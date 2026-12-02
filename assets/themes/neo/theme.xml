@@ -1,0 +1,80 @@
+<!-- Theme: Neo (IPOD/THEME 2, default): RockWheel-inspired airy flat theme with dedicated geometry set,
+     Classic Bold (TeX Gyre Heros) / Inter Medium typography, Multicolor per-section or 13 single tones,
+     Tinted Background, inset rounded pill selection, accent chevrons on every navigable row, hairline
+     status bar, slim capsule scrollbar, and Now Playing Cover Colors. -->
+<theme format="1" id="neo" name="Neo" index="2" extends="minimal">
+  <!-- Dedicated Neo geometry set: 26 px hairline status bar over a 294 px client area, 36 px airy
+       single-line rows (8 visible), 56 px two-line/cover rows with 44 px rounded thumbnails. -->
+  <geometry name="neo" bar="26" pitch="36" body="36" art="44" art_inset="6" art_pitch="56"
+            art_body="56" text_art="0" text_art_inset="0" lib_pitch="36" lib_body="36" lib_inset="0"
+            lib_art="0" title24_y="6" title_y="8" meta_y="10" count_y="10" art_title24_y="4"
+            art_meta_y="32" song_pitch="56" song_body="56" song_title24_y="4" song_meta_y="32"
+            set_row="36" set_top="0" set_rows="8" set_icon="0" stream_row="56" bar_px="20"
+            bar_title_w="105" bar_right="60" batt_w="16" batt_h="11" text_x="20" list_end="252"
+            action_row="36" home_row="36" home_lib="1" np_ipod="0" stock_row="36" stock_body="36"
+            stock_title_y="2" stock_title_h="32" toolbar="0" search_row="56" search_body="56"
+            search_art="0" search_title_y="4" search_title24_y="4" search_title_h="28"
+            search_meta_y="32" search_meta_h="20"/>
+  <geometry set="neo"/>
+  <colorScheme sel.text="#ffffff" muted="#a5a2a5" light.paper="#ffffff" light.ink="#141414" light.sel.text="#ffffff"/>
+  <colorSchemes accents="graphite crimson tidal champagne cobalt tangerine plum green"/>
+  <option setting="time_title" preset="on"/>
+  <option key="SHOWQ2POD" label="Show Wordmark" default="On"><value label="Off"/><value label="On"/></option>
+  <option setting="light" preset="on" keep="auto"/>
+  <option setting="corners" preset="round"/>
+  <option setting="accent" key="NEO_ACCENT" default="cobalt" preset="cobalt"/>
+  <option key="NEO_COLOR" label="Colour" default="Multicolor" preset="Multicolor">
+    <value label="Multicolor"/><value label="Red"/><value label="Yellow"/><value label="Green"/>
+    <value label="Teal"/><value label="Blue"/><value label="Purple"/><value label="Pink"/>
+    <value label="Orange"/><value label="Desert"/><value label="Olive"/><value label="Glacier"/>
+    <value label="Deep Blue"/><value label="Burgundy"/>
+  </option>
+  <option key="NEO_TINT" label="Tinted Background" default="Off" preset="Off"><value label="Off"/><value label="On"/></option>
+  <option key="COVER_COLORS" label="Cover Colors" default="Whole Screen" preset="Whole Screen">
+    <value label="Off"/><value label="Accent Only"/><value label="Whole Screen"/><value label="Fill"/>
+  </option>
+  <option key="ANGLED_COVER" label="Angled Cover" default="Off" preset="Off"><value label="Off"/><value label="On"/></option>
+  <option key="NP_FORMAT" label="Format &amp; Bitrate" default="On" preset="On"><value label="Off"/><value label="On"/></option>
+  <option setting="home" preset="split"/>
+  <option setting="shortcut"/>
+  <option setting="battery" values="icon percent inside" default="inside"/>
+  <option key="HOMELIB" label="Library on Home" default="On" preset="On"><value label="Off"/><value label="On"/></option>
+  <option key="ROWPREVIEW" label="Row Preview" default="On" preset="On"><value label="Off"/><value label="On"/></option>
+  <view name="bar">
+    <element name="title" font="classic-light" font_size="20" caps="0"/>
+    <element name="fill" painter="neo"/>
+  </view>
+  <view name="list">
+    <element name="selection" painter="neo"/>
+    <element name="icons" mono="0" badge_muted="0" addon_mono="0" badge_ink="1"/>
+    <element name="row" font="classic-light" title_px="25" meta_font="inter-med" meta_px="17" text_end="345" tall_font="classic-light" tall_px="26"/>
+    <element name="art" x="18" text_x="72" text_end="335" placeholder="36" radius="6"/>
+    <element name="chevron" selected="0" all="1" x="348"/>
+    <element name="scrollbar" w="3" right="3" top="59" bottom="261" min="16" light.thumb="#428ad6" dark.thumb="#5a96de"/>
+  </view>
+  <view name="home">
+    <element name="rows" top="0" text_x="18" font="classic-light" font_px="25" full_row="375" label_end_split="24" label_end_full="33" caps="0"/>
+    <element name="chevron" visible="1" x="166"/>
+    <element name="pane" light.stops="#efeff7 0, #efeff7 100" dark.stops="#292829 0, #292829 100" light_a="0" shadow_w="0"
+             icon_x="43" icon_y="67" note_x="40" note_y="57" count_y="185" count_w="182" count_px="22" svc_x="46" svc_y="62" svc_px="96"/>
+  </view>
+  <view name="page">
+    <element name="rows" height="36" detail_height="56" text_x="18" title_y="2" title_h="28" detail_y="31" detail_h="20"/>
+    <element name="title" height="0"/>
+  </view>
+  <view name="settings"><element name="values" text="1"/></view>
+  <view name="playing" layout="ipod">
+    <element name="art" square="1"/>
+    <element name="title" font="classic-light" font_px="25"/>
+    <element name="album" caps="0" opacity="255"/>
+    <element name="state" opacity="0"/>
+    <element name="info" font="inter-med" font_size="17" light.value="#5a5c62" dark.value="#a5a2a5"/>
+  </view>
+  <view name="pages">
+    <element name="own" painter="flat" art_final="1" light.fill="#efeff7" dark.fill="#191819"/>
+    <element name="quick" light_ground="#efeff7"/>
+    <element name="date" gap="6"/>
+  </view>
+  <view name="dialog"><element name="confirm" painter="flat"/></view>
+  <view name="volume"><element name="panel" painter="flat"/></view>
+</theme>

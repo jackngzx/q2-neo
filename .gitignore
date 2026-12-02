@@ -1,0 +1,19 @@
+# Vendor firmware and anything derived from it (Shanling's copyrighted code)
+stock/
+work/
+build/
+build-*/
+dist/*
+*.zip
+*.tar
+*.squashfs
+
+__pycache__/
+.mypy_cache/
+.pytest_cache/
+.DS_Store
+mutants/
+q2remote.key
+.build-number*
+.coverage
+c-coverage/
