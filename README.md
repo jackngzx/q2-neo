@@ -26,20 +26,20 @@
 - **4-Row Touch QWERTY Keyboard:** Full touch keyboard (`lower`, `upper`, `123`, `sym`, plus Pinyin) shaped for the Q2's bottom bezel and themed across Light, Dark, and Tinted modes.
 - **Audiophile Core Included:** Gapless FLAC/MP3/AAC/Opus/Ogg & USB DAC, Crossfade, 30-band Parametric EQ + AutoEQ, ReplayGain, DSD & DAC filters, built-in **TIDAL**, **Internet Radio**, **Podcasts**, **`.m4b` Audiobooks**, lyrics/cover matching, Last.fm/ListenBrainz scrobbling, Wi-Fi File Transfer, Custom Boot Logos, and OTA **Network Update**.
 
-| Albums (Light Tinted) | Album Detail | Colour Picker |
+| Albums (Light Tinted) | Now Playing (Cover Colors) | Colour Picker |
 | :---: | :---: | :---: |
-| ![Albums](assets/screenshots/neo-albums-light.png) | ![Album Detail](assets/screenshots/neo-album-detail.png) | ![Colour Picker](assets/screenshots/neo-colour-picker.png) |
+| ![Albums](assets/screenshots/neo-albums-light.png) | ![Now Playing — Cover Colors](assets/screenshots/neo-np-dark.png) | ![Colour Picker](assets/screenshots/neo-colour-picker.png) |
 
 | Settings Hub | Now Playing Options | QWERTY Keyboard |
 | :---: | :---: | :---: |
 | ![Settings Hub](assets/screenshots/neo-settings-hub.png) | ![Now Playing Options](assets/screenshots/neo-np-options.png) | ![QWERTY Keyboard](assets/screenshots/neo-keyboard-dark.png) |
 
 <details>
-<summary>More screenshots (Dark mode, Linger Settings Guide, Structured Up Next, Light Now Playing)</summary>
+<summary>More screenshots (Album Detail, Dark mode, Linger Settings Guide, Structured Up Next, Light Now Playing)</summary>
 
-| Home (Dark) | Albums (Dark) | Now Playing (Light) |
+| Album Detail | Albums (Dark) | Now Playing (Light) |
 | :---: | :---: | :---: |
-| ![Home Dark](assets/screenshots/neo-home-dark.png) | ![Albums Dark](assets/screenshots/neo-albums-dark.png) | ![Now Playing Light](assets/screenshots/neo-np-light.png) |
+| ![Album Detail](assets/screenshots/neo-album-detail.png) | ![Albums Dark](assets/screenshots/neo-albums-dark.png) | ![Now Playing Light](assets/screenshots/neo-np-light.png) |
 
 | Settings Guide | Structured Up Next | QWERTY (Light) |
 | :---: | :---: | :---: |
