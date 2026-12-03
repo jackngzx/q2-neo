@@ -29,8 +29,8 @@ static int np_is_spoken(void) {
 
 /* True when mode m is available for the current playing track. */
 int np_mode_available(int m) {
-    if (m == NP_MODE_NORMAL || m == NP_MODE_SCRUB || m == NP_MODE_BIGCOVER) return 1;
-    if (m == NP_MODE_SPEED) return np_is_spoken();
+    if (m == NP_MODE_NORMAL || m == NP_MODE_SCRUB || m == NP_MODE_SPEED || m == NP_MODE_BIGCOVER)
+        return 1;
     if (m == NP_MODE_LYRICS) return np_lyrics_available();
     return 0;
 }
@@ -65,9 +65,9 @@ void np_mode_set(int next) {
         rearm(&nm.timer, mode_timeout, NP_MODE_TIMEOUT_MS);
     } else if (next == NP_MODE_SPEED) {
         nm.speed_val = (int)g_playspeed_mode & 3;
-        rearm(&nm.timer, mode_timeout, NP_MODE_TIMEOUT_MS);
+        rearm(&nm.timer, mode_timeout, np_is_spoken() ? NP_MODE_TIMEOUT_MS : 2500);
     } else if (next == NP_MODE_BIGCOVER) {
-        navigator_to("playing/bigcover_page");
+        navigator_to("bigcover_page");
     } else if (next == NP_MODE_LYRICS) {
         if (st.np_slide) widget_set_prop_int(st.np_slide, "value", 1);
         np_full(1);
@@ -132,6 +132,7 @@ int np_mode_key(widget_t *top, unsigned key) {
     if (key == KEY_NEXT || key == KEY_PREV) {
         int dir = key == KEY_NEXT ? 1 : -1;
         if (nm.mode == NP_MODE_SPEED) {
+            if (!np_is_spoken()) return STOP;
             int nv = nm.speed_val + dir;
             if (nv < 0) nv = 0;
             if (nv > 3) nv = 3;
@@ -171,18 +172,31 @@ void np_modes_paint(widget_t *w, canvas_t *canvas) {
     stock_canvas_set_fill_color(canvas, RGBA(ground));
     canvas_fill_rect(canvas, 0, sy - 2, ww, area_h);
 
-    int pw = 64, gap = 10, total = 4 * pw + 3 * gap;
-    int sx = (ww - total) / 2, py = sy + (area_h - 26) / 2;
-    for (int i = 0; i < 4; ++i) {
-        rect_t pill = { sx + i * (pw + gap), py, pw, 26 };
-        int on = i == nm.speed_val;
-        fill_box(canvas, &pill, RGBA(on ? acc : (neo_theme() ? neo_track_rgb() : 0x333333u)), 13);
-        unsigned ws[12];
-        unsigned len = wide_text(ws, 12, speed_labels[i]);
-        canvas_set_font(canvas, neo_theme() ? "classic-light" : "bold", neo_theme() ? 18 : 15);
+    if (!np_is_spoken()) {
+        unsigned ws[64];
+        unsigned len = wide_text(ws, 64, tr("Playback Speed: Podcasts & Audiobooks only"));
+        canvas_set_font(canvas, neo_theme() ? "classic-light" : "bold", neo_theme() ? 16 : 14);
         int tw = (int)canvas_measure_text(canvas, ws, len);
-        stock_canvas_set_text_color(canvas, RGBA(on ? 0xffffffu : S->ink));
+        int pw = tw + 24;
+        if (pw > ww - 16) pw = ww - 16;
+        rect_t pill = { (ww - pw) / 2, sy + (area_h - 26) / 2, pw, 26 };
+        fill_box(canvas, &pill, RGBA(neo_theme() ? neo_track_rgb() : 0x333333u), 13);
+        stock_canvas_set_text_color(canvas, RGBA(S->ink));
         canvas_draw_text(canvas, ws, len, pill.x + (pill.w - tw) / 2, pill.y + 5);
+    } else {
+        int pw = 64, gap = 10, total = 4 * pw + 3 * gap;
+        int sx = (ww - total) / 2, py = sy + (area_h - 26) / 2;
+        for (int i = 0; i < 4; ++i) {
+            rect_t pill = { sx + i * (pw + gap), py, pw, 26 };
+            int on = i == nm.speed_val;
+            fill_box(canvas, &pill, RGBA(on ? acc : (neo_theme() ? neo_track_rgb() : 0x333333u)), 13);
+            unsigned ws[12];
+            unsigned len = wide_text(ws, 12, speed_labels[i]);
+            canvas_set_font(canvas, neo_theme() ? "classic-light" : "bold", neo_theme() ? 18 : 15);
+            int tw = (int)canvas_measure_text(canvas, ws, len);
+            stock_canvas_set_text_color(canvas, RGBA(on ? 0xffffffu : S->ink));
+            canvas_draw_text(canvas, ws, len, pill.x + (pill.w - tw) / 2, pill.y + 5);
+        }
     }
 
     ui_ink_raw(raw);

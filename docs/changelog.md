@@ -1,5 +1,9 @@
 # Changelog
 
+- **1.0.1**:
+  - **Now Playing Large Cover:** fixed Centre-button cycling into Large Cover (`bigcover_page`) and prevented wheel turns from closing Large Cover while active.
+  - **Playback Speed Nudge:** pressing Centre into Speed mode on music tracks now shows an inline `"Playback Speed: Podcasts & Audiobooks only"` pill instead of silently skipping the mode.
+
 - **1.0.0**:
   - Initial public release of **Q2 Neo**, an independent, music-focused custom firmware for the Shanling Q2 built on stock firmware V1.36 and forked from [DiamondBond/q2-pod](https://github.com/DiamondBond/q2-pod).
   - **Neo Theme:** flat, high-contrast default UI inspired by Rockwheel with Light, Dark, and Auto (sunrise/sunset) modes, **Multicolor** plus 13 accent tones with live swatch previews, **Tinted Background**, **Cover Colors** (Accent Only, Full Tint, Vibrant), **Classic Bold** UI + `17 px` Inter Medium metadata typography, rounded section headers, a redesigned Neo battery capsule (**Percent Inside** and **Icon**), and a redesigned **At a Glance** lock screen with a live battery-percentage pill. Classic and Minimal themes remain included and preserved.

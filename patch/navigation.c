@@ -10066,8 +10066,12 @@ int ringnav(void *ctx, event_t *event) {
     /* Outside a scrub the volume's band over Now Playing leaves the keys the page's: Centre's
      * presses as on it, the wheel the volume's, and a pending press survives the ticks */
     int np = top == st.np_win || (!st.scrub && vol_band(wm));
-    if (!np || window_manager_is_animating(wm) || pointer_down())
+    int bc = np_mode_current() == NP_MODE_BIGCOVER && top &&
+             !tk_strcmp(widget_get_prop_str(top, "name", ""), "bigcover_page");
+    if ((!np && !bc) || window_manager_is_animating(wm) || pointer_down())
         np_cancel();
+    else if (bc)
+        ; /* let wheel fall through to stock volume without closing bigcover_page */
     else if (np_mode_key(st.np_win, key) || (key != KEY_CENTER && np_lyrics(key)))
         return STOP;
     else if (key == KEY_CENTER || st.scrub)

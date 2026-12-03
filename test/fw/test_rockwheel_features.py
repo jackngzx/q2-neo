@@ -399,9 +399,11 @@ def test_np_format_build_and_mode_cycle(fw, st):
     mode_next()
     assert mode_cur() == 1  # NP_MODE_SCRUB
     mode_next()
-    assert mode_cur() == 3  # NP_MODE_BIGCOVER (SPEED skipped for music)
+    assert mode_cur() == 2  # NP_MODE_SPEED (shows visual nudge for music)
+    mode_next()
+    assert mode_cur() == 3  # NP_MODE_BIGCOVER
     assert mode_key(win.addr, KEY_RETURN) == STOP and mode_cur() == 0
-    # Spoken track includes SPEED (2)
+    # Spoken track also enters SPEED (2)
     st('rs_spoken').value = 1
     mode_next()
     assert mode_cur() == 1
