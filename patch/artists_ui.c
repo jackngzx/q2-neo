@@ -16,6 +16,7 @@ typedef struct {
 } artist_stat_t;
 
 static struct {
+    int loaded;
     unsigned gen;
     int atype;
     unsigned n;
@@ -82,12 +83,14 @@ static int stat_row_cb(void *ctx, int n, char **v, char **col) {
 
 /* Populate cached per-artist stats once per (library_gen, artist_type). */
 void artists_ui_refresh(void) {
-    int atype = I(g_artist_type, 0) == 1;
-    if (au.rows && au.gen == library_gen && au.atype == atype) return;
+    int atype = I(artist_type, 0) == 1;
+    unsigned gen = __atomic_load_n(&library_gen, __ATOMIC_ACQUIRE);
+    if (au.loaded && au.gen == gen && au.atype == atype) return;
     free(au.rows);
     au.rows = 0;
     au.n = 0;
-    au.gen = library_gen;
+    au.loaded = 1;
+    au.gen = gen;
     au.atype = atype;
     au.col_nkeys = -1;
     const char *col = atype ? "albumsonger" : "songer";
@@ -135,8 +138,9 @@ void artists_collage_paint(widget_t *w, canvas_t *canvas, int x, int y, int side
                            const unsigned keys[4], int nkeys) {
     if (!w || !canvas || !P(canvas, CANVAS_LCD) || side < 16) return;
     int half = side / 2;
-    int nk = nkeys > 4 ? 4 : (nkeys < 0 ? 0 : nkeys);
-    int hit = au.col_nkeys == nk && au.col_gen == library_gen;
+    int nk = keys ? (nkeys > 4 ? 4 : (nkeys < 0 ? 0 : nkeys)) : 0;
+    unsigned gen = __atomic_load_n(&library_gen, __ATOMIC_ACQUIRE);
+    int hit = au.col_nkeys == nk && au.col_gen == gen;
     for (int i = 0; hit && i < nk; ++i)
         if (au.col_keys[i] != keys[i]) hit = 0;
     unsigned now = (unsigned)time_now_ms();
@@ -149,7 +153,7 @@ void artists_collage_paint(widget_t *w, canvas_t *canvas, int x, int y, int side
             tk_snprintf(path, sizeof path, PEQ_ROOT "/mnt/mmc/.coverflow/%08x.jpg", keys[i]);
             if (file_size(path) > 0) au.col_valid[nv++] = keys[i];
         }
-        au.col_gen = library_gen;
+        au.col_gen = gen;
         au.col_at = now;
         au.col_nkeys = nk;
         au.col_nv = nv;
@@ -158,8 +162,8 @@ void artists_collage_paint(widget_t *w, canvas_t *canvas, int x, int y, int side
     const unsigned *valid = au.col_valid;
     char url[264];
     if (!nv) {
-        unsigned bitmap[64];
-        if (!widget_load_image(w, "default_album_big", bitmap)) {
+        unsigned bitmap[64] = { 0 };
+        if (!widget_load_image(w, "default_album_big", bitmap) && bitmap[0] && bitmap[1]) {
             rect_t src = { 0, 0, (int)bitmap[0], (int)bitmap[1] };
             rect_t dst = { x, y, side, side };
             canvas_draw_image(canvas, bitmap, &src, &dst);
@@ -168,8 +172,8 @@ void artists_collage_paint(widget_t *w, canvas_t *canvas, int x, int y, int side
     }
     if (nv == 1) {
         tk_snprintf(url, sizeof url, "file://" PEQ_ROOT "/mnt/mmc/.coverflow/%08x.jpg", valid[0]);
-        unsigned bitmap[64];
-        if (!widget_load_image(w, url, bitmap)) {
+        unsigned bitmap[64] = { 0 };
+        if (!widget_load_image(w, url, bitmap) && bitmap[0] && bitmap[1]) {
             rect_t src = { 0, 0, (int)bitmap[0], (int)bitmap[1] };
             rect_t dst = { x, y, side, side };
             canvas_draw_image(canvas, bitmap, &src, &dst);
@@ -179,8 +183,8 @@ void artists_collage_paint(widget_t *w, canvas_t *canvas, int x, int y, int side
     for (int q = 0; q < 4; ++q) {
         unsigned k = valid[q % nv];
         tk_snprintf(url, sizeof url, "file://" PEQ_ROOT "/mnt/mmc/.coverflow/%08x.jpg", k);
-        unsigned bitmap[64];
-        if (widget_load_image(w, url, bitmap)) continue;
+        unsigned bitmap[64] = { 0 };
+        if (widget_load_image(w, url, bitmap) || !bitmap[0] || !bitmap[1]) continue;
         rect_t src = { 0, 0, (int)bitmap[0], (int)bitmap[1] };
         rect_t dst = { x + (q & 1) * half, y + (q >> 1) * half, half, half };
         canvas_draw_image(canvas, bitmap, &src, &dst);
@@ -208,7 +212,7 @@ int artists_all_songs_open(const char *artist) {
     if (!artist || !*artist) return 0;
     void *tracks = song_list();
     if (!tracks) return 0;
-    all_qctx_t qctx = { artist, I(g_artist_type, 0) == 1 };
+    all_qctx_t qctx = { artist, I(artist_type, 0) == 1 };
     staged_into(tracks, artist_all_query, &qctx);
     library_sort_apply(tracks, SORT_CTX_SONGS);
     if (!deque_size(tracks)) {

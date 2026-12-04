@@ -215,7 +215,7 @@ unsigned long long now_ms(void); /* CLOCK_MONOTONIC */
  * that starts a track or seeks, and 0 at a natural change; hciplayer reads it at init's end and
  * seek's unmute. */
 #define PRESS_FILE PEQ_ROOT "/tmp/q2press"
-extern int
+extern volatile int
     press_natural; /* crossfade.c: inside a track change nobody pressed for, nothing stamps */
 void press_stamp(void), press_forget(void);
 /* An unpause goes back to where the fade began (docs/internals.md#unpause): demo writes now_ms,
@@ -643,7 +643,6 @@ void switch_row(widget_t *win, widget_t *view); /* the toolbar's, as a row */
 void stock_more_speed(widget_t *win);
 void stock_more_into(widget_t *win);
 int np_options_take(widget_t *host);
-int neo_theme(void);
 /* lockscreen.c: ringnav_input's lock screen events, 1 taken; Layout's row was clicked; a label's
  * face (0 the system font) at px, set again only when it changes */
 int lockscreen_input(widget_t *wm, event_t *e);
@@ -690,8 +689,9 @@ int need_link(int (*fn)(void *, event_t *),
 /* the work smart_wifi.c keeps the radio on for: scrobble.c's, tidal.c's, netupdate.c's and
  * onlinematch.c's */
 int scrobble_busy(void), tidal_busy(void), netupdate_busy(void), album_lyrics_busy(void);
-void netupdate_poll(void);             /* power_poll: a newer release told on Home (netupdate.c) */
-const char *coverflow_sort_name(void); /* coverflow.c */
+void netupdate_poll(void); /* power_poll: a newer release told on Home (netupdate.c) */
+void netupdate_stop(void), scrobble_stop(void); /* USB storage: join workers before unmount */
+const char *coverflow_sort_name(void);          /* coverflow.c */
 unsigned coverflow_sort_count(void);
 int coverflow_sort_at(unsigned i), coverflow_sort_current(void);
 const char *coverflow_sort_label(int sort);

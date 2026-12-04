@@ -333,7 +333,6 @@ void library_sort_bar_sync(widget_t *win) {
         ls.bar = widget_lookup(win, "q2_sort_bar", 0);
         ls.ctx = ctx;
         ls.focused = 0;
-        widget_on(win, EVT_DESTROY, sort_bar_gone, win);
     } else {
         ls.ctx = ctx;
     }
@@ -348,6 +347,7 @@ void library_sort_bar_sync(widget_t *win) {
             widget_set_prop_int(ls.bar, style_key(key, states[i], "border_color"), 0);
         }
         widget_on(ls.bar, EVT_CLICK, sort_bar_click, win);
+        widget_on(win, EVT_DESTROY, sort_bar_gone, win);
     }
     if (I(ls.bar, W_X) != 0 || I(ls.bar, W_Y) != 0 || I(ls.bar, W_W) != 375 || I(ls.bar, W_H) != h)
         widget_move_resize(ls.bar, 0, 0, 375, h);

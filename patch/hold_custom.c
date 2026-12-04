@@ -82,14 +82,12 @@ int hold_center_np(void) {
     unsigned long long ts = k ? *(const unsigned long long *)(k + INPUT_KEY_TIME) : 0;
     if ((ts && hc.center_press == ts) || (!ts && hc.center_latched)) return 1;
     if (is_np) {
+        int opened = neo_theme() ? np_options_open() : qm_open_top(top);
+        if (!opened) return 0;
         hc.center_press = ts;
         hc.center_latched = !ts;
         drop_input();
         np_cancel();
-        if (neo_theme())
-            np_options_open();
-        else
-            qm_open_top(top);
         return 1;
     }
     if (!qm_open_top(top)) return 0;
@@ -124,6 +122,8 @@ int hold_play_custom(widget_t *top) {
     }
     if (!pod_value(POD_HOLD_PLAY)) return 0; /* Queue Menu: qm_hold */
     if (modal_prompt(top)) return 0;
+    const char *wtype = widget_get_type(top);
+    if (wtype && *wtype && tk_strcmp(wtype, "window")) return 0;
     const char *name = widget_get_prop_str(top, "name", "");
     if (!tk_strcmp(name, "statusbar_dialog")) return 0; /* keep Quick Settings' wheel toggle */
     hold_taken(play_key());

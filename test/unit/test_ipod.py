@@ -155,7 +155,7 @@ def test_status_bar_widgets():
     assert n['label_battery'][1][2] == ipod.BATT_PCT_W and n['label_battery'][2]['visible'] == 'false'
     assert n['view_battery'][:3] == ['view', [0, 0, ipod.BATT_H_W, 0], {'name': 'view_battery', 'visible': 'false'}]
     left, right = root[3][:2]
-    assert [c[2]['name'] for c in left[3]] == ipod.STATUS_LEFT and [c[2]['name'] for c in right[3]] == ipod.STATUS_RIGHT
+    assert left[3] == [] and [c[2]['name'] for c in right[3]] == ipod.STATUS_RIGHT_CLASSIC_LIGHT + ['label_eq']
     for view in (left, right):
         assert view[2]['children_layout'] == f'default(c=3,xm={ipod.STATUS_MARGIN},s={ipod.inc("STATUS_GAP")})'
 
@@ -168,19 +168,14 @@ def test_status_bar_hidden_stay_off_screen():
     assert n['img_vol'][1] == [-200, 5, 30, 30] and n['label_vol'][1] == [-200, 6, 30, 30] and n['img_synclink'][1] == [-200, 1, 20, 30]
 
 
-def test_status_bar_clock_and_idle_labels():
+def test_status_bar_clock_and_title_labels():
     root = bar()
     ipod.status_bar(root)
-    idle, clock = root[3][-2:]
-    assert idle == ['label', [ipod.STATUS_MARGIN, 0, 28, 30], {
-        'name': 'label_idle', 'text': 'Q2', 'visible': 'false', 'style:normal:font_size': '18',
-        'style:normal:text_color': '#FFFFFF', 'style:normal:text_align_h': 'left'}, []]
-    gap = ipod.inc('STATUS_GAP')
-    left = ipod.STATUS_MARGIN + 20 + 28 + gap
-    right = ipod.STATUS_MARGIN + 20 + 14 + 30 + 2 * gap
-    extent = max(left, right)
-    assert clock == ['hscroll_label', [extent, 0, 375 - 2 * extent, 30], {
-        'name': 'label_clock', 'style': 's_scrlabel_white20c', 'style:normal:font_size': '16', 'only_focus': 'true', 'ellipses': 'true'}, []]
+    clock, title = root[3][-2:]
+    assert clock == ['hscroll_label', [ipod.STATUS_MARGIN - 2, 0, 54, 30], {
+        'name': 'label_clock', 'style': 's_scrlabel_white20l', 'style:normal:font_size': '16', 'only_focus': 'true', 'ellipses': 'true'}, []]
+    assert title == ['hscroll_label', [(375 - ipod.CLOCK_MIN) // 2, 0, ipod.CLOCK_MIN, 30], {
+        'name': 'label_title', 'style': 's_scrlabel_white20c', 'style:normal:font_size': '16', 'only_focus': 'true', 'ellipses': 'true'}, []]
 
 
 def test_status_bar_wants_its_views():
@@ -213,26 +208,10 @@ def test_status_bar_wants_the_stock_layout(view):
         ipod.status_bar(root)
 
 
-def test_status_bar_clock_must_fit():
-    root = bar()
-    named(root)['img_state'][1][2] = 80
-    with pytest.raises(ValueError, match=r'^Status bar clock \d+px, too narrow$'):
-        ipod.status_bar(root)
-
-
-def test_status_bar_clock_exactly_the_minimum():
-    root = bar()
-    gap = ipod.inc('STATUS_GAP')
-    extent = (375 - ipod.CLOCK_MIN) // 2
-    named(root)['img_state'][1][2] = extent - ipod.STATUS_MARGIN - 28 - gap
-    ipod.status_bar(root)
-    assert named(root)['label_clock'][1][2] == ipod.CLOCK_MIN + (375 - ipod.CLOCK_MIN) % 2 or named(root)['label_clock'][1][2] >= ipod.CLOCK_MIN
-
-
 def test_status_bar_right_view_must_reach_the_edge():
     root = bar()
     root[3][1][1][2] = 180
-    with pytest.raises(ValueError, match='too narrow$'):
+    with pytest.raises(ValueError, match=r'^Status bar battery needs \d+px of \d+px$'):
         ipod.status_bar(root)
 
 
@@ -788,7 +767,7 @@ def test_classic_light_home_rows_are_32():
 def test_status_bar_takes_the_bar_height():
     root = bar(); ipod.status_bar(root, g=T26); n = named(root)
     assert [root[1][3], n['view_left'][1][3], n['view_right'][1][3]] == [26, 26, 26]
-    assert n['label_idle'][1] == [ipod.STATUS_MARGIN, 0, 28, 26] and n['label_clock'][1][3] == 26
+    assert n['label_clock'][1][3] == 26 and n['label_title'][1][3] == 26
     assert [n[x][1][3] for x in ipod.STATUS_HIDDEN] == [26, 26, 26]
 
 
@@ -819,9 +798,8 @@ def test_status_metrics_centre_the_caps_in_the_classic_light_bar():
     assert m['inset'] == ipod.corner_inset(6) + ipod.BAR_PAD == 59  # BAR_PAD clear of the glass at the caps' top
     assert m['clock_text'] == 64 and classic_light_text_w('12:59 PM') <= 64  # its numbers only: Minimal's and Classic's keep CLOCK_TEXT
     assert ipod.CLOCK_TEXT == 70
-    assert m['title'] == [57, -1, 109, g.bar - 1]  # text on columns 59 to 164; the widest clock beside a title, 23:59 or 11:59 (37 px), starts at 169
-    assert m['title'][0] + m['title'][2] - 2 < (375 - classic_light_text_w('23:59')) / 2  # the title's text ends left of the clock's ink
-    assert 2 * m['clock'][0] + m['clock'][2] == 375 and m['title'][1::2] == m['clock'][1::2] == [m['label_y'], g.bar - 1]
+    assert m['title'] == [(375 - (g.bar_title_w + 4)) // 2, -1, g.bar_title_w + 4, g.bar - 1]
+    assert m['clock'][0] == m['inset'] - 2 and m['title'][1::2] == m['clock'][1::2] == [m['label_y'], g.bar - 1]
     # what a title fits: Local Songs and Now Playing, whole
     assert classic_light_text_w('Local Songs') <= m['title'][2] - 4 and classic_light_text_w('Now Playing') <= m['title'][2] - 4
 

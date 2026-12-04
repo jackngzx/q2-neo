@@ -75,6 +75,7 @@ static struct {
     unsigned since;
     unsigned char full;
 } td __attribute__((section(".scratch")));
+static volatile int td_tag_pid __attribute__((section(".scratch")));
 
 /* mcl_tidalStartPlayer's only caller, the stream-URL thread (0x487b28), keeps its own copy of the
  * song id it fetched in $s2 from 0x48721c until it frees it after the call, so a skip that has
@@ -91,9 +92,16 @@ __asm__("1: jr $ra\nnop\n.set pop\n");
 
 /* path is one of Download All's songs, saved or passed: trim keeps every file as new as the oldest
  */
-static void run_song(const char *path) {
+static void run_song_locked(const char *path) {
     unsigned st[36];
     if (!__xstat(3, path, st) && (!td.since || st[16] < td.since)) td.since = st[16];
+}
+static void run_song(const char *path) {
+    unsigned st[36];
+    if (__xstat(3, path, st)) return;
+    pthread_mutex_lock(td.lock);
+    if (!td.since || st[16] < td.since) td.since = st[16];
+    pthread_mutex_unlock(td.lock);
 }
 
 /* Deletes the oldest finished downloads until the rest fit Streaming's Configuration cap
@@ -122,6 +130,7 @@ static void trim(void) {
     unsigned long long total = 0;
     trim_item_t *items = 0;
     unsigned n = 0, cap_n = 0;
+    int oom = 0;
     char path[300];
     unsigned st[36];
     void *d = opendir(TIDAL_DIR);
@@ -133,23 +142,38 @@ static void trim(void) {
         if (n == cap_n) {
             unsigned next = cap_n ? cap_n * 2 : 64;
             trim_item_t *p = realloc(items, next * sizeof *items);
-            if (!p) break;
+            if (!p) {
+                oom = 1;
+                break;
+            }
             items = p;
             cap_n = next;
         }
         char *dup = strdup(path);
-        if (!dup) break;
+        if (!dup) {
+            oom = 1;
+            break;
+        }
         items[n++] = (trim_item_t){ dup, st[12], (long)st[16] };
     }
     if (d) closedir(d);
-    if (total > cap && n > 1) qsort(items, n, sizeof *items, trim_cmp);
-    for (unsigned i = 0; total > cap && i < n; ++i) {
-        if (td.all && td.since && (unsigned)items[i].mtime >= td.since) {
-            td.full = 1;
-            break;
+    if (!oom && total > cap) {
+        if (n > 1) qsort(items, n, sizeof *items, trim_cmp);
+        pthread_mutex_lock(td.lock);
+        int all_on = td.all != 0;
+        unsigned since = td.since;
+        pthread_mutex_unlock(td.lock);
+        for (unsigned i = 0; total > cap && i < n; ++i) {
+            if (all_on && since && (unsigned)items[i].mtime >= since) {
+                pthread_mutex_lock(td.lock);
+                td.full = 1;
+                pthread_mutex_unlock(td.lock);
+                break;
+            }
+            if (unlink(items[i].path))
+                break; /* a read-only card must not trap the download worker */
+            total = total > items[i].size ? total - items[i].size : 0;
         }
-        if (unlink(items[i].path)) break; /* a read-only card must not trap the download worker */
-        total = total > items[i].size ? total - items[i].size : 0;
     }
     for (unsigned i = 0; i < n; ++i) free(items[i].path);
     free(items);
@@ -189,6 +213,7 @@ static void tag(const char *tmp, char (*tags)[TIDAL_TAG], int pic) {
     int flac = strstr(tmp, ".flac.tmp") != 0;
     tk_snprintf(out, sizeof out, "%s.tag.tmp", tmp);
     int pid = fork();
+    if (pid < 0) return;
     if (!pid) {
         child_oom_first();
         if (pic && flac)
@@ -202,8 +227,15 @@ static void tag(const char *tmp, char (*tags)[TIDAL_TAG], int pic) {
                   "-f", flac ? "flac" : "ipod", "-y", out, (char *)0);
         child_exit(127);
     }
+    pthread_mutex_lock(td.lock);
+    td_tag_pid = pid;
+    pthread_mutex_unlock(td.lock);
     unsigned left = TIDAL_TAG_MS; /* a hung remux is killed: a failure, as any */
-    if (!ff_reap(pid, &left) && file_size(out) > 0 && synced(out) && !rename(out, tmp)) return;
+    int reaped = ff_reap(pid, &left);
+    pthread_mutex_lock(td.lock);
+    td_tag_pid = 0;
+    pthread_mutex_unlock(td.lock);
+    if (!reaped && file_size(out) > 0 && synced(out) && !rename(out, tmp)) return;
     if (!access(out, 0)) unlink(out);
 }
 
@@ -255,10 +287,17 @@ static void *download(void *unused) {
             ok = ok && !fflush(f) && !fsync(fileno(f)) && !ferror(f);
             ok = !fclose(f) && ok;
         }
+        if (ok) {
+            pthread_mutex_lock(td.lock);
+            int alive = cleared == td.cleared && (all ? td.all != 0 : td.gen == td.want);
+            pthread_mutex_unlock(td.lock);
+            if (!alive) ok = 0;
+        }
         if (ok && tags[0][6]) tag(tmp, tags, pic); /* a title past "title=": a queue row named it */
-        pthread_mutex_lock(td.lock);               /* a Clear All since the job began drops it */
-        ok = ok && cleared == td.cleared && !rename(tmp, path);
-        if (ok && all && td.all) run_song(path);
+        pthread_mutex_lock(td.lock); /* a Clear All or cancel since the job began drops it */
+        int alive = cleared == td.cleared && (all ? td.all != 0 : td.gen == td.want);
+        ok = ok && alive && !rename(tmp, path);
+        if (ok && all && td.all) run_song_locked(path);
         pthread_mutex_unlock(td.lock);
         /* The rename onto the card: FAT gives the new name its size and first cluster only when the
          * file is written back, so the folder's sync alone would leave it there at 0 bytes. Neither
@@ -345,11 +384,17 @@ int tidal_play(const char *url, const char *id, const char *reply) {
     if (!all) {
         headset_manual();
         /* another track: cancels the download of the one before */
+        pthread_mutex_lock(td.lock);
         if (!id || strcmp(id, td.id)) ++td.gen;
+        pthread_mutex_unlock(td.lock);
     }
     int level = I(tidalStreamingLevelNow, 0);
     if (!id || !*id || strstr(id, "/") || strlen(id) > 40 || !tidal_ext(url, ext, sizeof ext)) {
-        if (all) td.tried = 1;
+        if (all) {
+            pthread_mutex_lock(td.lock);
+            td.tried = 1;
+            pthread_mutex_unlock(td.lock);
+        }
         return started(url, all);
     }
     /* AAC comes in an .mp4, which stock's file lists skip: kept as .m4a, so Tidal Downloads lists
@@ -394,9 +439,11 @@ int tidal_play(const char *url, const char *id, const char *reply) {
         start = !td.busy, td.busy = 1;
     }
     pthread_mutex_unlock(td.lock);
-    if (start && pthread_create(&td.thread, 0, download, 0))
+    if (start && pthread_create(&td.thread, 0, download, 0)) {
+        pthread_mutex_lock(td.lock);
         td.busy = td.job = 0;
-    else if (start)
+        pthread_mutex_unlock(td.lock);
+    } else if (start)
         pthread_detach(td.thread);
     return started(url, all);
 }
@@ -481,7 +528,9 @@ int ringnav_tidal_track(void *a, void *b, void *c, void *d) {
     if (*td.asked) tidalfurlstart = 0;
     pthread_mutex_unlock(td.lock);
     int ret = stock_tidaltrack_trampoline(a, b, c, d);
+    pthread_mutex_lock(td.lock);
     td.starting = 0;
+    pthread_mutex_unlock(td.lock);
     sem_post(stream_gate);
     return ret;
 }
@@ -510,8 +559,18 @@ void tidal_card_away(void) {
     tidal_all_stop();
     pthread_mutex_lock(td.lock);
     ++td.gen, td.job = 0;
+    int pid = td_tag_pid;
     pthread_mutex_unlock(td.lock);
-    for (unsigned start = time_now_ms(); td.busy && time_now_ms() - start < 3000;) sleep_ms(50);
+    if (pid > 0) chapter_kill(pid, 9);
+    for (unsigned start = time_now_ms();;) {
+        pthread_mutex_lock(td.lock);
+        int busy = td.busy;
+        pid = td_tag_pid;
+        pthread_mutex_unlock(td.lock);
+        if (!busy || time_now_ms() - start >= 3000) break;
+        if (pid > 0) chapter_kill(pid, 9);
+        sleep_ms(50);
+    }
 }
 
 /* Tidal Downloads' first row (library_lists.c): its caption in out. A press starts Download All on
@@ -567,18 +626,22 @@ void tidal_poll(void) {
         char s[160]; /* a sentence in any language */
         if (!g_backlight_status) return;
         /* td.full: the run's next song would have deleted one of its own (trim) */
-        const char *fmt = td.full      ? td.of == 1 ? tr("Tidal Cache full: %u of %u song saved")
-                                                    : tr("Tidal Cache full: %u of %u songs saved")
-                          : td.of == 1 ? tr("Downloaded %u of %u song")
-                                       : tr("Downloaded %u of %u songs");
+        const char *fmt;
+        if (td.full)
+            fmt = td.of == 1 ? tr("Tidal Cache full: %u of %u song saved")
+                             : tr("Tidal Cache full: %u of %u songs saved");
+        else
+            fmt = td.of == 1 ? tr("Downloaded %u of %u song") : tr("Downloaded %u of %u songs");
         tk_snprintf(s, sizeof s, fmt, td.told - 1, td.of);
         td.told = 0;
         toast(s);
         return;
     }
     reset_poweroptions_timer(1, 1, 0);
-    int tried = td.tried; /* before busy: tidal_play sets the two together */
-    if (td.busy) {
+    pthread_mutex_lock(td.lock);
+    int tried = td.tried, busy = td.busy; /* together: tidal_play sets both under td.lock */
+    pthread_mutex_unlock(td.lock);
+    if (busy) {
         td.idle = 0;
         return;
     }
@@ -622,5 +685,10 @@ void tidal_poll(void) {
 
 /* Smart Wi-Fi (smart_wifi.c smart_needed): a download in progress, or Download All between two,
  * keeps the radio on. */
-int tidal_busy(void) { return td.busy || td.all; }
+int tidal_busy(void) {
+    pthread_mutex_lock(td.lock);
+    int b = td.busy || td.all;
+    pthread_mutex_unlock(td.lock);
+    return b;
+}
 #endif

@@ -373,12 +373,16 @@ static void ple_show(void) {
         free(in);
     } else
         for (int i = 0; i < n; i++) {
-            const char *caption =
-                mode == 0 && i < 2 ? (i ? tr("Done") : tr("Add Songs"))
-                : mode == 2        ? tr(actions[i])
-                : mode == 3 ? (i ? tr("Cancel") : tr("Remove from Playlist"))
-                            : track_name(name, sizeof name,
-                                         deque_at(ple.songs, (unsigned)(i - (mode == 0 ? 2 : 0))));
+            const char *caption;
+            if (mode == 0 && i < 2)
+                caption = i ? tr("Done") : tr("Add Songs");
+            else if (mode == 2)
+                caption = tr(actions[i]);
+            else if (mode == 3)
+                caption = i ? tr("Cancel") : tr("Remove from Playlist");
+            else
+                caption = track_name(name, sizeof name,
+                                     deque_at(ple.songs, (unsigned)(i - (mode == 0 ? 2 : 0))));
             page_row_detail(ple.view, i, caption, 0, ple_pick);
         }
     /* only the selected row's long title moves, as Songs' */

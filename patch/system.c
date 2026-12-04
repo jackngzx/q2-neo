@@ -6,9 +6,9 @@
 static struct {
     int standby_off; /* Standby limit's alarm ended a Standby, so the next pass powers off */
     int wdt;         /* the hardware watchdog's fd: 0 untried, -1 none or refused (wdt_poll) */
-    int wdt_long;    /* counting WDT_LONG_MS for a long pass (ringnav_wdt_long) */
-    int ended; /* a clean end began: no feed and no state record from here (ringnav_clean_end) */
-    int suspended;  /* inside Standby's suspend (ringnav_standby), for the state record */
+    volatile int wdt_long;  /* counting WDT_LONG_MS for a long pass (ringnav_wdt_long) */
+    volatile int ended;     /* a clean end began: no feed and no state record from here */
+    volatile int suspended; /* inside Standby's suspend (ringnav_standby), for the state record */
     int card_quiet; /* a Standby resumed at card_at: its card toasts are dropped (ringnav_cardmount)
                      */
     unsigned card_at;
@@ -186,6 +186,46 @@ static char *stall_add(char *p, char *end, const char *label, const char *s) { /
     *p++ = '\n';
     return p;
 }
+/* Verify [sp, sp+4) lies in a readable mapping in /proc/self/maps (using only open/read/close,
+ * no malloc or locks) and return the readable upper bound clamped to top, or 0. */
+static unsigned long stall_stack_limit(unsigned long sp, unsigned long top) {
+    int fd = open("/proc/self/maps", 0x80000); /* O_RDONLY | O_CLOEXEC */
+    if (fd < 0) return 0;
+    char buf[512];
+    int used = 0;
+    unsigned long limit = 0;
+    for (;;) {
+        int got = read(fd, buf + used, (unsigned)(sizeof buf - 1 - (unsigned)used));
+        if (got > 0) used += got;
+        buf[used] = 0;
+        char *line = buf, *nl;
+        while ((nl = strstr(line, "\n")) || (got <= 0 && *line)) {
+            if (nl) *nl = 0;
+            unsigned long lo = 0, hi = 0, d;
+            const char *q = line;
+            while ((d = *q >= '0' && *q <= '9' ? *q - '0' : (*q | 32) - 'a' + 10) < 16)
+                lo = (lo << 4) | d, ++q;
+            if (*q == '-') {
+                ++q;
+                while ((d = *q >= '0' && *q <= '9' ? *q - '0' : (*q | 32) - 'a' + 10) < 16)
+                    hi = (hi << 4) | d, ++q;
+                if (*q == ' ' && q[1] == 'r' && sp >= lo && sp + 4 <= hi) {
+                    limit = top < hi ? top : hi;
+                    break;
+                }
+            }
+            if (!nl) break;
+            line = nl + 1;
+        }
+        if (limit || got <= 0) break;
+        int rem = used - (int)(line - buf);
+        if (rem >= (int)sizeof buf - 1) rem = 0;
+        if (rem > 0) memmove(buf, line, (unsigned)rem);
+        used = rem;
+    }
+    close(fd);
+    return limit;
+}
 static void stall_write(unsigned age) {
     char in[STALL_IN], out[2560], *p = out, *last = out + sizeof out - 1, *end = last - 11;
     char state = '?';
@@ -216,20 +256,36 @@ static void stall_write(unsigned age) {
     stall_read(in, "/proc/vmstat");
     p = stall_add(p, last, "", stall_find(in, "pgmajfault "));
     p = stall_add(p, last, "", stall_find(in, "workingset_refault_file "));
-    /* The stack's words that could be code, as --prof's, read in place: from a blocked thread's sp
-     * up to the main stack's top is its own stack, mapped; no other is within 8 MB of that top. */
+    /* The stack's words that could be code, as --prof's, read in place only after verifying via
+     * /proc/self/maps that [sp, limit) is a readable mapping (preventing SIGSEGV on invalid sp). */
     if (sp && !(sp & 3) && sp < top && top - sp < 0x800000 && p + 40 < end) {
-        p += snprintf(p, 40, "%lu %c %lx 0", tid, state, pc);
-        for (unsigned long a = sp; a < sp + 4 * STALL_WORDS && a + 4 <= top && p < end; a += 4) {
-            unsigned w = *(const volatile unsigned *)a;
-            if (w >= 0x400000 && w < 0x80000000 && !(w & 3)) p += snprintf(p, 10, " %x", w);
+        unsigned long limit = stall_stack_limit(sp, top);
+        if (limit >= sp + 4) {
+            p += snprintf(p, 40, "%lu %c %lx 0", tid, state, pc);
+            for (unsigned long a = sp; a < sp + 4 * STALL_WORDS && a + 4 <= limit && p < end;
+                 a += 4) {
+                unsigned w = *(const volatile unsigned *)a;
+                if (w >= 0x400000 && w < 0x80000000 && !(w & 3)) p += snprintf(p, 10, " %x", w);
+            }
+            *p++ = '\n';
         }
-        *p++ = '\n';
     }
     /* O_WRONLY | O_CREAT | O_CLOEXEC, and O_APPEND, or O_TRUNC for the first */
     int fd = open(STALL_FILE, stall.level ? 0x80109 : 0x80301, 0644);
     if (fd < 0) return;
-    write(fd, out, p - out);
+    const char *wp = out;
+    unsigned rem = (unsigned)(p - out);
+    while (rem) {
+        int wrote = write(fd, wp, rem);
+        if (wrote > 0) {
+            wp += wrote;
+            rem -= (unsigned)wrote;
+        } else if (wrote < 0 && *__errno_location() == 4) {
+            continue;
+        } else {
+            break;
+        }
+    }
     fsync(fd);
     close(fd);
     ++stall.level;
@@ -274,7 +330,7 @@ static void wdt_poll(void) {
     if (pw.wdt) return;
     int fd = open(WDT_DEV, 0x80002), ms = WDT_MS; /* O_RDWR, as libhardware2, | O_CLOEXEC (MIPS) */
     pw.wdt = fd > 0 && !ioctl(fd, WDT_START, &ms) ? fd : -1;
-    if (fd > 0 && pw.wdt < 0) close(fd);
+    if (fd >= 0 && pw.wdt < 0) close(fd);
     unsigned long tid;
     if (pw.wdt > 0 && !pthread_create(&tid, 0, stall_watch, 0)) pthread_detach(tid);
 }
@@ -426,14 +482,16 @@ int ringnav_config_write(const char *path, const char *section, const char *key,
 int ringnav_config_write_batch(const char *path, const config_kv_t *kvs, unsigned n) {
     if (!n) return 0;
     char fresh[300];
-    if (access(path, 0) || snprintf(fresh, sizeof fresh, "%s.new", path) >= (int)sizeof fresh) {
-        int res = 0;
-        for (unsigned i = 0; i < n; ++i)
-            if (toolsWriteConfig(path, kvs[i].section, kvs[i].key, kvs[i].value)) res = -1;
-        return res;
-    }
     int result = -1;
     pthread_mutex_lock(pw.config_mutex);
+    if (access(path, 0) || snprintf(fresh, sizeof fresh, "%s.new", path) >= (int)sizeof fresh) {
+        result = 0;
+        for (unsigned i = 0; i < n; ++i)
+            if (stock_config_write_trampoline(path, kvs[i].section, kvs[i].key, kvs[i].value))
+                result = -1;
+        pthread_mutex_unlock(pw.config_mutex);
+        return result;
+    }
     ini_buf_t ini;
     ini_buf_open(&ini, path);
     int any = 0;

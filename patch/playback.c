@@ -454,6 +454,7 @@ static struct {
     unsigned char ready;
     unsigned char bits[128]; /* 1024-bit Bloom filter over folder FNV hashes */
 } speed_mask __attribute__((section(".scratch")));
+static unsigned speed_lock[16] __attribute__((section(".scratch")));
 
 static void speed_mask_set(unsigned h) {
     unsigned idx = (h ^ (h >> 10) ^ (h >> 20)) & 1023u;
@@ -461,9 +462,13 @@ static void speed_mask_set(unsigned h) {
 }
 
 static int speed_mask_has(unsigned h) {
+    pthread_mutex_lock(speed_lock);
     if (!speed_mask.ready) {
         void *d = opendir("/mnt/data");
-        if (!d) return 1; /* fallback when opendir is unavailable/unmocked */
+        if (!d) {
+            pthread_mutex_unlock(speed_lock);
+            return 1; /* fallback when opendir is unavailable/unmocked */
+        }
         for (struct dirent *e; (e = readdir(d));) {
             if (strncmp(e->d_name, "ringnav-speed-", 14)) continue;
             unsigned v = 0, i = 0;
@@ -482,7 +487,9 @@ static int speed_mask_has(unsigned h) {
         speed_mask.ready = 1;
     }
     unsigned idx = (h ^ (h >> 10) ^ (h >> 20)) & 1023u;
-    return (speed_mask.bits[idx >> 3] >> (idx & 7)) & 1;
+    int has = (speed_mask.bits[idx >> 3] >> (idx & 7)) & 1;
+    pthread_mutex_unlock(speed_lock);
+    return has;
 }
 
 static unsigned speed_file(char path[80], const char *folder) {
@@ -534,7 +541,9 @@ int ringnav_speed(int mode) {
         toast(tr("Could not save folder speed"));
         return stock_speed_trampoline(g_playspeed_mode);
     }
-    if (speed_mask.ready) speed_mask_set(h);
+    pthread_mutex_lock(speed_lock);
+    speed_mask_set(h);
+    pthread_mutex_unlock(speed_lock);
     g_playspeed_mode = (unsigned char)mode;
     close_preload(); /* an already-open decoder still has the previous speed */
     return stock_speed_trampoline(mode);
@@ -547,7 +556,7 @@ static const char *track_path(int at) {
     void *r = q && at >= 0 && (unsigned)at < deque_size(q) ? deque_at(q, (unsigned)at) : 0;
     return r && I(r, REC_TYPE) == 8 ? P(r, REC_PATH) : 0;
 }
-static int
+static volatile int
     too_long; /* set where mclStartPlayer runs, maybe off the UI thread; toasted by the poll */
 /* The file the player holds: the last one started. A start closes it before it opens the next, yet
  * MemAvailable still counts its index here. The same file again (a CUE book's next chapter) would
@@ -556,13 +565,20 @@ static int
  * ponytail: RAM taken since that file's start is not counted; a boot's first start always checks.
  */
 static char started[1024];
+static unsigned started_lock[16] __attribute__((section(".scratch")));
 int playback_start_fits(void) {
     const char *path = track_path(M(MCL_POS));
-    if (path && strcmp(path, started) && !mp4_start_fits(path, started)) {
+    char prev[sizeof started];
+    pthread_mutex_lock(started_lock);
+    memcpy(prev, started, sizeof prev);
+    pthread_mutex_unlock(started_lock);
+    if (path && strcmp(path, prev) && !mp4_start_fits(path, prev)) {
         too_long = 1;
         return 0;
     }
+    pthread_mutex_lock(started_lock);
     tk_snprintf(started, sizeof started, "%s", path ? path : ""); /* a stream: the book is closed */
+    pthread_mutex_unlock(started_lock);
     return 1;
 }
 
@@ -1231,8 +1247,8 @@ static int local_class(int cls) { return cls == 1 || (cls & 0xf000) == 0xf000; }
  * Another key asks again and arms for itself, so Previous can't confirm what a stray Next asked. */
 #define RESTART_ASK_MS 3000
 static unsigned restart_at;
-static int restart_key; /* change_music's next: 0 Previous, 1 Next */
-static int restart_ask; /* set here, maybe off the UI thread; toasted by the poll */
+static int restart_key;          /* change_music's next: 0 Previous, 1 Next */
+static volatile int restart_ask; /* set here, maybe off the UI thread; toasted by the poll */
 int restart_armed(int key) {
     return restart_at && restart_key == key &&
            (unsigned)time_now_ms() - restart_at <= RESTART_ASK_MS;
@@ -1453,6 +1469,7 @@ static void reverse_rows(void *queue, unsigned from, unsigned to) {
  * whether or not advanced play is on; the preload closes as mclSetPlayMode @0x5bd98c does, flag -1,
  * then advanced play's own state follows. Returns the index the first track lands at. */
 unsigned playback_queue_insert(void *queue, void *add, int next) {
+    follow_queue();
     unsigned size = deque_size(queue), n = deque_size(add), pos = (unsigned)M(MCL_POS);
     unsigned at = next && pos < size ? pos + 1 : size;
     for (unsigned i = 0; i < n; ++i) _deque_push_back(queue, deque_at(add, i));
@@ -1464,11 +1481,13 @@ unsigned playback_queue_insert(void *queue, void *add, int next) {
         reverse_rows(queue, at, size + n);
     }
     void *pool = P(MCL_POOL, 0);
-    for (unsigned i = 0; i < deque_size(pool); ++i) {
-        int *index = deque_at(pool, i);
-        if ((unsigned)*index >= at) *index += (int)n;
+    if (pool) {
+        for (unsigned i = 0; i < deque_size(pool); ++i) {
+            int *index = deque_at(pool, i);
+            if ((unsigned)*index >= at) *index += (int)n;
+        }
+        for (unsigned i = 0; i < n; ++i) _deque_push_back(pool, (int)(at + i));
     }
-    for (unsigned i = 0; i < n; ++i) _deque_push_back(pool, (int)(at + i));
     if (M(MCL_LASTPOS) != -1 && (unsigned)M(MCL_LASTPOS) >= at) M(MCL_LASTPOS) += (int)n;
     /* back_to is the previous index + 1 (0 none), shifted like the rest */
     if (back_to && (unsigned)back_to - 1 >= at) back_to += (int)n;

@@ -26,8 +26,9 @@ static struct {
  * lyrics page (lyrics.c) ends with its last line in the middle. */
 /* The offset that centres row i of lrc in its view. */
 static int lyric_centre(widget_t *lrc, int i) {
+    if (!lrc) return 0;
     widget_t *row = widget_get_child(lrc, i);
-    /* NOLINTNEXTLINE(clang-analyzer-core.NullPointerArithm): callers pass lrc past lyrics_on */
+    if (!row) return 0;
     return I(row, W_Y) + (I(row, W_H) - I(lrc, W_H)) / 2;
 }
 
@@ -175,6 +176,7 @@ void lyric_init(void) {
  * finger is on the screen. Its rows repaint while it is in front (front) and lit. */
 #define LYRIC_FOLLOW_MS 250
 static void lyric_follow(widget_t *lrc, int ms, int front, int shown) {
+    if (!lrc) return;
     int line = lyrics_line(lrc, ms, front), to = lyric_centre(lrc, line > 0 ? line : 0);
     if (to < 0) to = 0;
     if (st.lyric_held || nl.lyric_spun == 2 || pointer_down())
@@ -199,9 +201,11 @@ static void lyric_follow(widget_t *lrc, int ms, int front, int shown) {
  * both self_layouts are their old place again. A page without a slide_view has none of this. */
 #define NP_FULL_FOOT 20
 void np_full(int on) {
-    if (!st.np_slide || !on == !st.np_full) return; /* without stock's slide_view: no column */
-    widget_t *col = P(st.np_slide, W_PARENT), *dots = widget_lookup(col, "slide_indicator1", 1),
-             *view = P(st.np_lrc, W_PARENT);
+    if (!st.np_win || !st.np_slide || !st.np_lrc || !on == !st.np_full)
+        return; /* without stock's slide_view: no column */
+    widget_t *col = P(st.np_slide, W_PARENT);
+    if (!col) return;
+    widget_t *dots = widget_lookup(col, "slide_indicator1", 1), *view = P(st.np_lrc, W_PARENT);
     /* off, the layout it started in: Centred's setting changes only the next Now Playing's */
     int *was = nl.np_was, ipod = on ? np_layout() != NP_CENTRED && dots && view : st.np_full == 2;
     if (on) {
@@ -211,6 +215,7 @@ void np_full(int on) {
         if (ipod) was[6] = I(view, W_Y), was[7] = I(view, W_H), was[8] = I(dots, W_Y);
     }
     st.np_full = on ? 1 + ipod : 0;
+    if (!on) np_mode_sync_leave(NP_MODE_LYRICS);
     widget_restack(col, on ? widget_count_children(st.np_win) : was[4]);
     widget_set_prop_str(col, "style:normal:bg_color", on ? "#000000" : "#00000000");
     int h = I(st.np_win, W_H), foot = on ? h - NP_FULL_FOOT : was[8];
@@ -218,7 +223,7 @@ void np_full(int on) {
         widget_move_resize(col, was[0], was[1], was[2], was[3]);
     else
         widget_move_resize(col, 0, ipod ? 0 : was[1], I(st.np_win, W_W), ipod ? h : was[3]);
-    if (ipod) {
+    if (ipod && dots && view) {
         char y[12], vy[12], vh[12];
         tk_snprintf(y, sizeof y, "%d", foot);
         tk_snprintf(vy, sizeof vy, "%d", on ? 0 : was[6]);

@@ -360,8 +360,10 @@ static int lrclib_search(const char *title, const char *artist, const char *out,
         void *f = text && *(text = lrc_body(text)) ? fopen(out, "w") : 0;
         if (text && *text && !f) found = LRC_CARD;
         if (f) {
-            fputs("\xef\xbb\xbf", f), fputs(text, f);
-            found = fclose(f) ? LRC_CARD : LRC_SAVED; /* a failed write shows at close */
+            int ok = fputs("\xef\xbb\xbf", f) >= 0 && fputs(text, f) >= 0 && !ferror(f) &&
+                     !fflush(f) && !fsync(fileno(f));
+            if (fclose(f)) ok = 0; /* a failed write shows at close */
+            found = ok ? LRC_SAVED : LRC_CARD;
         }
     }
     cJSON_Delete(json);
@@ -422,21 +424,28 @@ static void *lrc_song(const char *name) {
 static int lrc_copy(const char *tmp, const char *lrc) {
     char part[0x200 + 16], buf[4096];
     unsigned got;
-    snprintf(part, sizeof part, "%s.part", lrc);
+    if (snprintf(part, sizeof part, "%s.part", lrc) >= (int)sizeof part) return 0;
     void *in = fopen(tmp, "rb"), *out = in ? fopen(part, "wb") : 0;
     int ok = out != 0;
     while (ok && (got = fread(buf, 1, sizeof buf, in))) ok = fwrite(buf, 1, got, out) == got;
-    if (in) fclose(in);
-    if (out && fclose(out)) ok = 0; /* a failed write shows at close */
+    if (in) {
+        if (ferror(in)) ok = 0;
+        fclose(in);
+    }
+    if (out) {
+        if (ok && (fflush(out) || fsync(fileno(out)))) ok = 0;
+        if (fclose(out)) ok = 0; /* a failed write shows at close */
+    }
     if (ok && !rename(part, lrc)) return 1;
     unlink(part);
     return 0;
 }
 
-/* .downpic/<name> in out, 1 if it fits n; 0 too for a name with a '/', which no file name has, as
- * it could reach out of .downpic. */
+/* .downpic/<name> in out, 1 if it fits n; 0 too for empty, ".", "..", or a name with a '/', which
+ * no file name has, as it could reach out of .downpic. */
 static int downpic(char *out, unsigned n, const char *name) {
-    return !strrchr(name, '/') && snprintf(out, n, DOWNPIC "%s", name) < (int)n;
+    return name && *name && strcmp(name, ".") && strcmp(name, "..") && !strrchr(name, '/') &&
+           snprintf(out, n, DOWNPIC "%s", name) < (int)n;
 }
 
 /* Download Cover & Lyrics' accept (0x535f24) builds cp -rf /tmp/oslyric_N
@@ -585,8 +594,9 @@ static int al_click(void *ctx, event_t *event) {
             continue;
         char name[0x200];
         const char *file = P(s, REC_NAME);
-        if (file && lrc_name(name, sizeof name, file))
-            snprintf(t[k].shadow, sizeof t->shadow, DOWNPIC "%s", name);
+        if (file && lrc_name(name, sizeof name, file) &&
+            !downpic(t[k].shadow, sizeof t->shadow, name))
+            t[k].shadow[0] = 0;
         al_put(t[k].path, sizeof t->path, path);
         al_put(t[k].title, sizeof t->title, P(s, REC_TITLE));
         al_put(t[k++].artist, sizeof t->artist, P(s, REC_ARTIST));
@@ -680,7 +690,8 @@ static void covers(void) {
     /* ponytail: MusicBrainz unreachable means likely offline, so iTunes isn't tried either (one
      * timeout, not two, before stock's sources); ask iTunes anyway if one service is down alone. */
     if (mb && !body) return;
-    void *json = cJSON_Parse(body), *list = json ? cJSON_GetObjectItem(json, "releases") : 0;
+    void *json = body ? cJSON_Parse(body) : 0,
+         *list = json ? cJSON_GetObjectItem(json, "releases") : 0;
     n = list ? cJSON_GetArraySize(list) : 0;
     /* a release group's chosen front once; at most 4 groups asked */
     for (int i = 0; i < n && groups < 4 && online_getsize_coverlist() < COVER_FILL; ++i) {

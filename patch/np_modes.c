@@ -55,6 +55,14 @@ static int mode_timeout(const void *info) {
     return 0;
 }
 
+/* Called by scrub_end() / np_full(0) when a sub-mode ends externally (timer expiry, tap/swipe). */
+void np_mode_sync_leave(int mode) {
+    if (nm.mode == mode) {
+        nm.mode = NP_MODE_NORMAL;
+        stop_timer(&nm.timer);
+    }
+}
+
 void np_mode_set(int next) {
     if (next == nm.mode) return;
     int old = nm.mode;
@@ -62,7 +70,7 @@ void np_mode_set(int next) {
     mode_leave(old);
     if (next == NP_MODE_SCRUB) {
         np_scrub_enter();
-        rearm(&nm.timer, mode_timeout, NP_MODE_TIMEOUT_MS);
+        rearm(&nm.timer, mode_timeout, SCRUB_MS);
     } else if (next == NP_MODE_SPEED) {
         nm.speed_val = (int)g_playspeed_mode & 3;
         rearm(&nm.timer, mode_timeout, np_is_spoken() ? NP_MODE_TIMEOUT_MS : 2500);
@@ -99,7 +107,14 @@ void np_mode_reset(void) {
 
 static int np_mode_single_cb(const void *info) {
     nm.press_t = 0;
-    if (g_backlight_status) np_mode_next();
+    widget_t *wm = window_manager();
+    widget_t *top = wm ? window_manager_get_top_window(wm) : (void *)0;
+    if (!g_backlight_status || !usable() || pointer_down() || !top ||
+        window_manager_is_animating(wm))
+        return 0;
+    int is_bc = !tk_strcmp(widget_get_prop_str(top, "name", ""), "bigcover_page");
+    if (!hold_is_np(top) && !(is_bc && nm.mode == NP_MODE_BIGCOVER)) return 0;
+    np_mode_next();
     return 0;
 }
 
@@ -111,6 +126,7 @@ int np_mode_key(widget_t *top, unsigned key) {
     if (!hold_is_np(top) && !(is_bc && nm.mode == NP_MODE_BIGCOVER)) return 0;
 
     if (key == KEY_RETURN) {
+        stop_timer(&nm.press_t);
         if (nm.mode != NP_MODE_NORMAL) {
             np_mode_set(NP_MODE_NORMAL);
             return STOP;
@@ -145,7 +161,7 @@ int np_mode_key(widget_t *top, unsigned key) {
             return STOP;
         }
         if (nm.mode == NP_MODE_SCRUB) {
-            rearm(&nm.timer, mode_timeout, NP_MODE_TIMEOUT_MS);
+            rearm(&nm.timer, mode_timeout, SCRUB_MS);
             return 0; /* np_key's scrub ramp handles wheel seek */
         }
     }
@@ -189,7 +205,8 @@ void np_modes_paint(widget_t *w, canvas_t *canvas) {
         for (int i = 0; i < 4; ++i) {
             rect_t pill = { sx + i * (pw + gap), py, pw, 26 };
             int on = i == nm.speed_val;
-            fill_box(canvas, &pill, RGBA(on ? acc : (neo_theme() ? neo_track_rgb() : 0x333333u)), 13);
+            fill_box(canvas, &pill, RGBA(on ? acc : (neo_theme() ? neo_track_rgb() : 0x333333u)),
+                     13);
             unsigned ws[12];
             unsigned len = wide_text(ws, 12, speed_labels[i]);
             canvas_set_font(canvas, neo_theme() ? "classic-light" : "bold", neo_theme() ? 18 : 15);

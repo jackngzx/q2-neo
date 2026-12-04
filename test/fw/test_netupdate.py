@@ -893,8 +893,8 @@ def test_a_press_downloads_a_newer_release_and_hands_it_to_stock_s_card_update(f
     assert checked == [(RET_REPEAT, 'Verifying…')]
     assert {args[:3] for _, args in fw.calls('reset_poweroptions_timer')} == {(1, 1, 0)}  # standby held, not the screen
     assert card.files[TAR] == BODY and PART not in card.files
-    # the part on the card before it replaces the old tar, then the rename's own entry before stock flashes it
-    assert [e for e in card.log if e[0] in ('rename', 'fsync')] == [('fsync', PART), ('rename', PART, TAR), ('fsync', b'/mnt/mmc')]
+    # the part on the card before it replaces the old tar, then the tar and directory entry before stock flashes it
+    assert [e for e in card.log if e[0] in ('rename', 'fsync')] == [('fsync', PART), ('rename', PART, TAR), ('fsync', TAR), ('fsync', b'/mnt/mmc')]
     assert row.wait() == 0 and row.flashed == 1 and row.toasts == [] and row.tr == {row.LABEL: 'update_online'}
     assert row.nu.state == NU_IDLE
 
@@ -1292,5 +1292,27 @@ def test_system_update_s_row_names_the_newer_release_until_a_press_finds_none(fw
 def test_without_a_newer_release_the_row_keeps_its_name(fw):
     row = UpdateRow(fw)
     assert row.label() is None and row.tr == {}  # stock's own, untouched
+
+
+def test_semver_comparison_orders_multi_digit_versions_numerically(fw):
+    cmp_fn = fw.fn('netupdate_ver_cmp', C.c_int, C.c_char_p, C.c_char_p)
+    assert cmp_fn(b'1.10.0', b'1.2.0') > 0
+    assert cmp_fn(b'1.0.10', b'1.0.9') > 0
+    assert cmp_fn(b'1.2.0', b'1.10.0') < 0
+    assert cmp_fn(b'1.10.0', b'1.10.0') == 0
+    assert cmp_fn(b'2.0.0', b'1.99.99') > 0
+
+
+def test_netupdate_stop_cancels_and_joins_safely_for_usb(fw):
+    slot(fw)
+    row = UpdateRow(fw)
+    joined = []
+    fw.mock('fw_pthread_join', lambda tid, *_: joined.append(tid) or 0)
+    row.press()
+    assert row.nu.state == NU_RUNNING
+    fw.fn('netupdate_stop', None)()
+    assert row.nu.cancel == 2 and row.nu.state == NU_IDLE and len(joined) == 1
+    assert row.wait() == 0 and len(joined) == 1  # timer exits without double-joining
+
 
 

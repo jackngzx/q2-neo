@@ -1158,6 +1158,15 @@ def test_queue_insert_shifts_the_shuffle_pool_and_last_index(fw, player, mcl):
     assert list(held) == [0, 4, 6] and player.deques[pool][3:] == [2, 3] and mcl.lastpos == 5
 
 
+def test_queue_insert_handles_null_shuffle_pool(fw, player, mcl):
+    rows = player.load(player.albums(3), 0)
+    C.c_uint64.from_address(O['MCL_POOL']).value = 0
+    add = [player.song(b'/m/N/1.flac')]
+    want = paths(rows[:1] + add + rows[1:])
+    assert fw.fn('playback_queue_insert', C.c_uint, C.c_void_p, C.c_void_p, C.c_int)(player.handle, player.deques.new(add), 1) == 1
+    assert paths(player.deques[player.handle]) == want
+
+
 def play_next(fw, player, mcl, size, pos, n):
     """Play Next of n songs at pos in a queue of size whose rows libcstl holds: the queue's paths after,
     the index the first lands at and the deques."""

@@ -491,6 +491,7 @@ static int pl_tick(const void *unused) {
 void playlist_art_stop(void) {
     worker_stop(pl.thread, &pl.running, &pl.cancel, &pl.timer);
     pl_reset();
+    ++pl_art_cache.gen;
 }
 
 /* A clean end (coverflow_clean_end): the worker stops after the cover it is on, beginning no other,

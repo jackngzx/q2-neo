@@ -26,11 +26,16 @@ class ScanHarness:
         self.files = Files(fw, {})
         self.tree = {}       # dir_path -> [(name, is_dir), ...]
         self.stats = {}      # file_path -> (size, mtime, ns)
+        self.stat_errors = {}  # file_path -> errno (e.g. 5 for EIO)
+        self.fail_dirs = set()  # dir_path whose opendir fails transiently
+        self.fail_tag_paths = set()  # file_path where toolsGetMusicInfo fails
+        self.on_dir_closed = None  # optional hook(path) called on closedir
         self.tags = {}       # file_path -> dict(title, artist, album, year, track, disc, bitdepth, samprate)
         self.cue_rows = {}   # dir_path -> [(name, path, cue_start, cue_end, title, album), ...]
         self.inserted = []
         self.folder_lists = []
         self.tag_reads = []
+        self.indexes_at_insert = []
         self.stop_flag = 0
         self.deques = {}
         self.next_dq = 1
@@ -39,15 +44,17 @@ class ScanHarness:
 
         # Wire opendir / readdir / closedir over self.tree.
         open_dirs = {}
+        open_paths = {}
         next_dir = [100]
 
         def opendir(path, *_):
             p = C.string_at(path).decode()
-            if p not in self.tree:
+            if p in self.fail_dirs or p not in self.tree:
                 return 0
             h = next_dir[0]
             next_dir[0] += 1
             open_dirs[h] = list(self.tree[p])
+            open_paths[h] = p
             return h
 
         def readdir(h, *_):
@@ -64,22 +71,70 @@ class ScanHarness:
 
         def closedir(h, *_):
             open_dirs.pop(h, None)
+            p = open_paths.pop(h, None)
+            if self.on_dir_closed and p is not None:
+                self.on_dir_closed(p)
             return 0
 
         fw.mock('fw_opendir', opendir)
         fw.mock('fw_readdir', readdir)
         fw.mock('fw_closedir', closedir)
 
-        # Wire ringnav_statx over self.stats and self.tree.
+        # Wire open / read / close for card_alive() (/mnt/mmc dirfd + /proc/self/fd/<dfd>/...).
+        open_fds: dict[int, tuple[str, str]] = {}
+        next_fd = [500]
+
+        def fd_open(path, flags, *_):
+            p = C.string_at(path).decode()
+            if p in self.tree and p not in self.fail_dirs:
+                fd = next_fd[0]
+                next_fd[0] += 1
+                open_fds[fd] = ('dir', p)
+                return fd
+            if p.startswith('/proc/self/fd/'):
+                rest = p[len('/proc/self/fd/'):]
+                if '/' in rest:
+                    dfd_s, rel = rest.split('/', 1)
+                    if dfd_s.isdigit():
+                        base = open_fds.get(int(dfd_s))
+                        if base and base[0] == 'dir':
+                            full = f'{base[1]}/{rel}'
+                            st = self.stats.get(full)
+                            if st and st[0] > 0:
+                                fd = next_fd[0]
+                                next_fd[0] += 1
+                                open_fds[fd] = ('file', full)
+                                return fd
+            return -1
+
+        def fd_read(fd, buf, count, *_):
+            ent = open_fds.get(fd)
+            if ent and ent[0] == 'file':
+                st = self.stats.get(ent[1])
+                if st and st[0] > 0:
+                    return min(count, st[0])
+            return -1
+
+        def fd_close(fd, *_):
+            open_fds.pop(fd, None)
+            return 0
+
+        fw.mock('fw_open', fd_open)
+        fw.mock('fw_read', fd_read)
+        fw.mock('fw_close', fd_close)
+
+        # Wire ringnav_statx over self.stats and self.tree (MIPS returns positive errno, 2 = ENOENT).
         def statx(dirfd, path, flags, mask, buf, *_):
             p = C.string_at(path).decode()
+            if p in self.stat_errors:
+                return self.stat_errors[p]
             sx = (C.c_uint * 64).from_address(buf)
             if p in self.tree:
                 sx[7] = 0o040755
                 return 0
             st = self.stats.get(p)
             if not st:
-                return -1
+                return 2
             sx[7] = 0o100644
             sx[10], sx[28], sx[30] = st
             return 0
@@ -109,6 +164,8 @@ class ScanHarness:
         def get_music_info(audio_props, out, path, *_):
             p = C.string_at(path).decode()
             self.tag_reads.append((audio_props, p))
+            if p in self.fail_tag_paths:
+                return 0
             meta = self.tags.get(p, {})
             buf = (C.c_char * 0x698).from_address(out)
             C.memset(out, 0, 0x698)
@@ -132,8 +189,8 @@ class ScanHarness:
         def deque_at(dq, idx, *_):
             return self.deques[dq][idx]
 
-        fw.mock('deque_size', deque_size)
-        fw.mock('deque_at', deque_at)
+        fw.mock('fw_deque_size', deque_size)
+        fw.mock('fw_deque_at', deque_at)
 
         def scan_folder_list(dir_ptr, *_):
             d = C.string_at(dir_ptr).decode()
@@ -144,7 +201,7 @@ class ScanHarness:
                     rows.append(self._make_rec(name, path, cs, ce, title, album))
             else:
                 for name, is_dir in self.tree.get(d, []):
-                    if is_dir or name.startswith('.') or not name.lower().endswith(('.flac', '.mp3', '.m4b')):
+                    if is_dir or name.startswith('.') or not name.lower().endswith(('.flac', '.mp3', '.m4b', '.dff')):
                         continue
                     rows.append(self._make_rec(name, f'{d}/{name}'))
             dq = self.next_dq
@@ -156,6 +213,8 @@ class ScanHarness:
         fw.mock('tools_scan_folder_list', scan_folder_list)
 
         def insert_song(rec, table, *_):
+            if not self.inserted:
+                self.indexes_at_insert.append(self.indexes())
             path = C.string_at(struct.unpack_from('<Q', C.string_at(rec, 0x60), O['REC_PATH'])[0]).decode()
             name = path.rsplit('/', 1)[-1]
             cs = C.c_int.from_address(rec + O['REC_CUE_START']).value
@@ -211,8 +270,16 @@ class ScanHarness:
         self.inserted.clear()
         self.folder_lists.clear()
         self.tag_reads.clear()
+        self.indexes_at_insert.clear()
         root = C.create_string_buffer(b'/mnt/mmc')
         return self.fw.fn('coverflow_scan_all', C.c_int, C.c_void_p, C.c_void_p)(C.addressof(root), 1)
+
+    def indexes(self):
+        return sorted(
+            r[0] for r in self.db.execute(
+                "select name from sqlite_master where type='index' and tbl_name='songtable'"
+            ).fetchall()
+        )
 
     def rows(self):
         return self.db.execute(
@@ -356,3 +423,183 @@ def test_updatemusic_page_relabels_quick_scan_and_adds_full_scan_row(fw):
     C.CFUNCTYPE(C.c_int, C.c_void_p, C.c_void_p)(cb)(ctx, 0)
     assert dispatched == [(0x200, O['EVT_CLICK'], 1)]
     fw.fn('fast_scan_force_full', None, C.c_int)(0)
+
+
+def test_failed_tag_refresh_keeps_old_tags_and_retries_next_scan(fw, tmp_path):
+    h = ScanHarness(fw, tmp_path)
+    p1 = '/mnt/mmc/Music/01.flac'
+    p2 = '/mnt/mmc/Music/02.flac'
+    h.tags[p1] = {'title': 'Old Title', 'year': 2020}
+    h.tags[p2] = {'title': 'Untouched', 'year': 2021}
+    h.set_card(
+        {'/mnt/mmc': [('Music', True)], '/mnt/mmc/Music': [('01.flac', False), ('02.flac', False)]},
+        {p1: (1000, 500, 0), p2: (2000, 501, 0)})
+    h.scan()
+
+    # Modify 01.flac, but simulate a failed tag read on this scan.
+    h.tags[p1] = {'title': 'New Title', 'year': 2026}
+    h.stats[p1] = (1000, 999, 0)
+    h.fail_tag_paths.add(p1)
+    h.scan()
+
+    rows = {r[1]: r for r in h.rows()}
+    assert rows[p1][2] == 'Old Title' and rows[p1][3] == 2020
+    assert h.tag_reads == [(1, p1)]
+
+    # Next scan with no further mtime change must retry 01.flac (stamp was not advanced) and skip 02.flac.
+    h.fail_tag_paths.clear()
+    h.scan()
+    rows = {r[1]: r for r in h.rows()}
+    assert rows[p1][2] == 'New Title' and rows[p1][3] == 2026
+    assert h.tag_reads == [(1, p1)]
+
+
+def test_opendir_failure_preserves_unseen_rows_and_manifest(fw, tmp_path):
+    h = ScanHarness(fw, tmp_path)
+    pa = '/mnt/mmc/AlbA/01.flac'
+    pb = '/mnt/mmc/AlbB/02.flac'
+    pc = '/mnt/mmc/AlbB/03.flac'
+    h.set_card(
+        {'/mnt/mmc': [('AlbA', True), ('AlbB', True)],
+         '/mnt/mmc/AlbA': [('01.flac', False)],
+         '/mnt/mmc/AlbB': [('02.flac', False), ('03.flac', False)]},
+        {pa: (1000, 10, 0), pb: (2000, 20, 0), pc: (3000, 30, 0)})
+    h.scan()
+    old_manifest = h.files.files[MANIFEST]
+
+    # AlbB fails opendir (02.flac still exists on disk, 03.flac returns EIO), while 01.flac is untouched.
+    h.fail_dirs.add('/mnt/mmc/AlbB')
+    h.stat_errors[pc] = 5  # EIO
+    h.scan()
+
+    assert [r[1] for r in h.rows()] == [pa, pb, pc]
+    assert h.files.files[MANIFEST] == old_manifest
+
+
+def test_card_pulled_mid_scan_or_empty_mount_aborts_deletes(fw, tmp_path):
+    h = ScanHarness(fw, tmp_path)
+    p1 = '/mnt/mmc/Music/01.flac'
+    p2 = '/mnt/mmc/Music/02.flac'
+    h.set_card(
+        {'/mnt/mmc': [('Music', True)], '/mnt/mmc/Music': [('01.flac', False), ('02.flac', False)]},
+        {p1: (1000, 10, 0), p2: (2000, 20, 0)})
+    h.scan()
+    old_manifest = h.files.files[MANIFEST]
+
+    # Case 1: unmounted card looks like an empty /mnt/mmc directory — must delete nothing.
+    h.set_card({'/mnt/mmc': []}, {})
+    h.scan()
+    assert [r[1] for r in h.rows()] == [p1, p2]
+    assert h.files.files[MANIFEST] == old_manifest
+
+    # Case 2: card pulled right after Music is read (02.flac vanished, probe file disappears before card_alive).
+    h.set_card({'/mnt/mmc': [('Music', True)], '/mnt/mmc/Music': [('01.flac', False)]}, {p1: (1000, 10, 0)})
+
+    def pull_card(path):
+        if path == '/mnt/mmc/Music':
+            h.stats.pop(p1, None)
+
+    h.on_dir_closed = pull_card
+    h.scan()
+    h.on_dir_closed = None
+    assert [r[1] for r in h.rows()] == [p1, p2]
+    assert h.files.files[MANIFEST] == old_manifest
+
+
+def test_bulk_change_drops_indexes_before_writes_and_rebuilds(fw, tmp_path):
+    h = ScanHarness(fw, tmp_path)
+    initial_files = [(f'{i:04d}.flac', False) for i in range(520)]
+    initial_stats = {f'/mnt/mmc/M/{i:04d}.flac': (1000 + i, 100, 0) for i in range(520)}
+    h.set_card({'/mnt/mmc': [('M', True)], '/mnt/mmc/M': initial_files}, initial_stats)
+    h.scan()
+    expected_idx = ['songtable_album', 'songtable_filename', 'songtable_fileurl', 'songtable_time_create']
+    assert h.indexes() == expected_idx
+
+    # Replace 515 tracks (> 500 + 520 // 64 = 508): bulk path drops all indexes before inserts,
+    # then library_scan() rebuilds all four indexes once at the end.
+    new_files = [(f'{i:04d}.flac', False) for i in range(5)] + [(f'n{i:04d}.flac', False) for i in range(515)]
+    new_stats = {f'/mnt/mmc/M/{i:04d}.flac': (1000 + i, 100, 0) for i in range(5)}
+    new_stats.update({f'/mnt/mmc/M/n{i:04d}.flac': (2000 + i, 200, 0) for i in range(515)})
+    h.set_card({'/mnt/mmc': [('M', True)], '/mnt/mmc/M': new_files}, new_stats)
+    h.scan()
+
+    assert h.indexes_at_insert == [[]]
+    assert h.indexes() == expected_idx
+    assert len(h.rows()) == 520 and h.music_num() == 520
+
+
+def test_interrupted_full_scan_unlinks_stale_manifest(fw, tmp_path):
+    h = ScanHarness(fw, tmp_path)
+    h.set_card({'/mnt/mmc': [('Music', True)], '/mnt/mmc/Music': [('01.flac', False)]},
+               {'/mnt/mmc/Music/01.flac': (1000, 10, 0)})
+    h.scan()
+    assert MANIFEST in h.files.files
+
+    # Force a full scan and stop mid-walk: stale manifest must be unlinked before table drop.
+    def stop_on_music(path):
+        if path == '/mnt/mmc':
+            h.stop_flag = 1
+
+    h.on_dir_closed = stop_on_music
+    fw.fn('fast_scan_force_full', None, C.c_int)(1)
+    h.scan()
+    h.on_dir_closed = None
+    h.stop_flag = 0
+    assert MANIFEST not in h.files.files
+
+
+def test_missing_indexes_recreate_fileurl_or_force_full_on_stock_db(fw, tmp_path):
+    h = ScanHarness(fw, tmp_path)
+    p1 = '/mnt/mmc/Music/01.flac'
+    h.tags[p1] = {'title': 'One', 'year': 2020}
+    h.set_card({'/mnt/mmc': [('Music', True)], '/mnt/mmc/Music': [('01.flac', False)]}, {p1: (1000, 10, 0)})
+    h.scan()
+
+    # Missing only songtable_fileurl (e.g. interrupted bulk scan): still runs diff and recreates index.
+    h.db.execute('drop index songtable_fileurl')
+    h.db.commit()
+    h.tags[p1] = {'title': 'One Updated', 'year': 2025}
+    h.stats[p1] = (1000, 20, 0)
+    h.scan()
+    assert h.folder_lists == []
+    assert h.rows()[0][2] == 'One Updated'
+    assert 'songtable_fileurl' in h.indexes()
+
+    # Missing songtable_album (e.g. stock firmware rebuilt DB): forces a full scan.
+    h.db.execute('drop index songtable_album')
+    h.db.commit()
+    h.scan()
+    assert h.folder_lists == ['/mnt/mmc/Music']
+    assert 'songtable_album' in h.indexes()
+
+
+def test_non_taglib_dff_refreshes_without_taglib(fw, tmp_path):
+    h = ScanHarness(fw, tmp_path)
+    p = '/mnt/mmc/DSD/01.dff'
+    h.tags[p] = {'title': 'DSD One', 'year': 2023}
+    h.set_card({'/mnt/mmc': [('DSD', True)], '/mnt/mmc/DSD': [('01.dff', False)]}, {p: (4096, 100, 0)})
+    h.scan()
+
+    # TagLib cannot open .dff, but toolsGetMusicInfo succeeds; quick scan must refresh and cache it.
+    fw.mock('taglib_file_new', lambda *_: 0)
+    h.tags[p] = {'title': 'DSD Remaster', 'year': 2026}
+    h.stats[p] = (4096, 200, 0)
+    h.scan()
+    assert h.rows()[0][2] == 'DSD Remaster' and h.rows()[0][3] == 2026
+
+    # Next scan with unchanged mtime must skip it cleanly (not stuck in SCAN_REC_SKIP).
+    h.scan()
+    assert h.tag_reads == []
+
+
+def test_snapshot_error_aborts_without_dropping_songtable(fw, tmp_path):
+    h = ScanHarness(fw, tmp_path)
+    p1 = '/mnt/mmc/Music/01.flac'
+    h.set_card({'/mnt/mmc': [('Music', True)], '/mnt/mmc/Music': [('01.flac', False)]}, {p1: (1000, 10, 0)})
+    h.scan()
+    assert len(h.rows()) == 1
+
+    # Simulate sqlite3_open failure during load_db_snapshot: must abort without dropping songtable.
+    fw.mock('sqlite3_open', lambda *_: 5)  # SQLITE_BUSY
+    h.scan()
+    assert [r[1] for r in h.rows()] == [p1]

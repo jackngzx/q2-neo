@@ -116,7 +116,7 @@ class Glance:
         return {name: args[:4] for name, args in self.win.calls('widget_move_resize')}
 
     def text(self, name):
-        return self.texts.get(self.win[name])
+        return self.texts.get(self.win[name], '')
 
 
 class Timers:

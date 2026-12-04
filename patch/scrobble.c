@@ -43,6 +43,7 @@ static struct {
     volatile int running, done, ok, sent;
     char cfg[CONFIG_N][256];
 } up __attribute__((section(".scratch")));
+static volatile int up_cancel __attribute__((section(".scratch")));
 
 static const char header[] = "#AUDIOSCROBBLER/1.1\n#TZ/UTC\n#CLIENT/Q2 Pod\n";
 
@@ -120,20 +121,44 @@ void *read_all(const char *path, unsigned max, unsigned *size) {
     return p;
 }
 
-/* path's bytes from offset, at most max, NUL-terminated (a file longer than max is no failure). */
-static char *read_head_at(const char *path, unsigned offset, unsigned max, unsigned *size) {
+/* path's bytes from offset, at most max, NUL-terminated (a file longer than max is no failure).
+ * Sets *err to 1 on open/seek/alloc/read errors (distinguished from clean EOF). */
+static char *read_head_at(const char *path, unsigned offset, unsigned max, unsigned *size,
+                          int *err) {
+    *size = 0;
+    if (err) *err = 0;
     void *f = fopen(path, "rb");
-    long n = f && !fseek(f, 0, 2) ? ftell(f) : -1;
-    if (n < 0 || (unsigned long)n <= offset) {
-        if (f) fclose(f);
-        *size = 0;
+    if (!f) {
+        if (err && !access(path, 0)) *err = 1;
+        return 0;
+    }
+    long n = !fseek(f, 0, 2) ? ftell(f) : -1;
+    if (n < 0) {
+        fclose(f);
+        if (err) *err = 1;
+        return 0;
+    }
+    if ((unsigned long)n <= offset) {
+        fclose(f);
         return 0;
     }
     unsigned long left = (unsigned long)n - offset;
     unsigned want = left > max ? max : (unsigned)left;
     char *p = !fseek(f, (long)offset, 0) ? calloc(1, want + 1) : 0;
-    *size = p ? (unsigned)fread(p, 1, want, f) : 0;
-    if (f) fclose(f);
+    if (!p) {
+        fclose(f);
+        if (err) *err = 1;
+        return 0;
+    }
+    unsigned got = (unsigned)fread(p, 1, want, f);
+    if (got < want && ferror(f)) {
+        free(p);
+        fclose(f);
+        if (err) *err = 1;
+        return 0;
+    }
+    *size = got;
+    fclose(f);
     return p;
 }
 
@@ -221,7 +246,15 @@ static long post(const char *url, const char *body, const char *auth, reply_t *r
     long code = 0;
     if (!c) return 0;
     if (keep) *keep = c;
-    if (auth) h = curl_slist_append(curl_slist_append(0, auth), "Content-Type: application/json");
+    if (auth) {
+        void *h1 = curl_slist_append(0, auth);
+        h = h1 ? curl_slist_append(h1, "Content-Type: application/json") : 0;
+        if (!h) {
+            if (h1) curl_slist_free_all(h1);
+            if (!keep) curl_easy_cleanup(c);
+            return 0;
+        }
+    }
     r->n = 0;
     r->s[0] = 0;
     curl_easy_setopt(c, 10002, url);                                  /* URL */
@@ -230,7 +263,10 @@ static long post(const char *url, const char *body, const char *auth, reply_t *r
     curl_easy_setopt(c, 20011, got);                                  /* WRITEFUNCTION */
     curl_easy_setopt(c, 10001, r);                                    /* WRITEDATA */
     if (!curl_easy_perform(c)) curl_easy_getinfo(c, 0x200002, &code); /* RESPONSE_CODE */
-    if (!keep) curl_easy_cleanup(c);
+    if (keep)
+        curl_easy_setopt(c, 10023, (void *)0); /* clear before freeing header list */
+    else
+        curl_easy_cleanup(c);
     curl_slist_free_all(h);
     return code;
 }
@@ -345,7 +381,7 @@ static int scrobble_lastfm(const entry_t *e, int n, const char *sk, buf_t *b, re
         add(p, &m, "track", i, e[i].title);
         add(p, &m, "album", i, e[i].album);
         add(p, &m, "timestamp", i, e[i].time);
-        if (atoi(e[i].length) > 0) add(p, &m, "duration", i, e[i].length);
+        if (epoch(e[i].length)) add(p, &m, "duration", i, e[i].length);
     }
     return lastfm(p, m, b, r, keep);
 }
@@ -401,7 +437,15 @@ static int retire(unsigned done) {
         if (fclose(sent)) ok = 0;
     }
     if (in) fclose(in);
-    if (ok) ok = !rename(LOG_FILE ".tmp", LOG_FILE);
+    if (ok) {
+        ok = !rename(LOG_FILE ".tmp", LOG_FILE);
+        if (ok) {
+            void *lg = fopen(LOG_FILE, "rb"); /* FAT directory size + cluster flush */
+            if (lg) fsync(fileno(lg)), fclose(lg);
+            void *dir = fopen(PEQ_ROOT "/mnt/mmc", "r");
+            if (dir) fsync(fileno(dir)), fclose(dir);
+        }
+    }
     if (!ok) unlink(LOG_FILE ".tmp"); /* a full card gets its room back */
     pthread_mutex_unlock(up.lock);
     return ok;
@@ -420,12 +464,14 @@ static void *worker(void *unused) {
     void *curl = 0;
     /* A window at a time, advancing total_done across LOG_HEAD windows and rewriting the log once
      * at the end (O(B) card writes instead of O(B^2) per-window rewrites). */
-    for (int more = 1; ok && more;) {
+    for (int more = 1; ok && more && !up_cancel;) {
         unsigned done = 0;
+        int rerr = 0;
         pthread_mutex_lock(up.lock);
-        char *log = read_head_at(LOG_FILE, total_done, LOG_HEAD, &size);
+        char *log = read_head_at(LOG_FILE, total_done, LOG_HEAD, &size, &rerr);
         pthread_mutex_unlock(up.lock);
-        for (unsigned at = 0; ok && log;) {
+        if (rerr) ok = 0;
+        for (unsigned at = 0; ok && log && !up_cancel;) {
             int n = 0;
             while (n < BATCH && at < size) { /* complete lines only */
                 unsigned j = at;
@@ -467,9 +513,19 @@ int scrobble_start(void) {
     if (!on) return -1;
     if (!(on & 2)) up.cfg[FM_KEY][0] = 0; /* an incomplete Last.fm is off */
     up.done = 0;
+    up_cancel = 0;
     if (pthread_create(&up.thread, 0, worker, 0)) return -1;
     up.running = 1;
     return 1;
+}
+
+/* USB storage takes the card (navigation.c ringnav_usbmode): stop any active upload and join its
+ * worker thread before stock unmounts /mnt/mmc. */
+void scrobble_stop(void) {
+    if (!up.running) return;
+    up_cancel = 1;
+    pthread_join(up.thread, 0);
+    up.running = 0;
 }
 
 /* Smart Wi-Fi (smart_wifi.c smart_needed): an upload in progress, the user's or the automatic one,

@@ -273,3 +273,32 @@ def test_a_closed_page_lets_view_queue_open_a_new_one(fw, up):
     page.close()
     page.open()
     assert len(fw.calls('window_create')) == 2 and len(page.rows) == len(NAMES) - 1
+
+
+def test_neo_structured_up_next_headers_do_not_skew_sel_or_hold(fw, mcl, low):
+    """Under Neo, disabled section header bands take no un.idx slot: COUNT equals clickable rows
+    (Currently Playing + upcoming tracks), and holding Play/Pause moves the exact selected track."""
+    Config(fw, THEME=b'2')
+    assert fw.fn('accent', C.c_int)() >= 0
+    queue = Queue(fw, mcl, low)
+    # On 64-bit host, P(t, REC_ALBUM) at +0x14 reads 8 bytes overlapping 32-bit REC_ARTIST at +0x18;
+    # zero REC_ARTIST on test records so Neo's add_cover_row reads NULL cleanly for both.
+    for rec in queue.records:
+        C.c_uint.from_address(rec + O['REC_ARTIST']).value = 0
+    page = Page(fw)
+    page.open()
+    headers = {'Next in Queue', 'Next From List'}
+    clickable = [r[0] for r in page.rows if r[0] not in headers]
+    assert len(clickable) == len(NAMES) and clickable[0] == queue.name(mcl.pos)
+    assert page.props[C.addressof(page.view), COUNT] == len(clickable)
+    # Row 0 is Currently Playing: hold does nothing.
+    page.props[C.addressof(page.view), SEL] = 0
+    assert page.un_hold() == 0
+    # Row 3 is the 3rd upcoming track (after Currently Playing at 0 and 1st/2nd upcoming at 1..2).
+    assert page.hold(3) == 0
+    assert page.toasts == []
+    # Now both "Next in Queue" and "Next From List" bands are present, yet COUNT still equals clickable rows.
+    bands = [r[0] for r in page.rows if r[0] in headers]
+    assert bands == ['Next in Queue', 'Next From List']
+    assert page.selected() == (1, len(clickable))
+    assert queue.played(2) == [clickable[3], clickable[1]]

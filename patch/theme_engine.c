@@ -27,7 +27,13 @@ void ini_buf_open(ini_buf_t *ini, const char *path) {
     while (p) {
         unsigned n = (unsigned)fread(p + len, 1, cap - len, f);
         len += n;
-        if (len < cap) break;
+        if (len < cap) {
+            if (ferror(f)) {
+                free(p);
+                p = 0;
+            }
+            break;
+        }
         if (cap >= INI_BUF_MAX) {
             free(p);
             p = 0;
@@ -147,8 +153,10 @@ unsigned flip_if(int on, unsigned c) { return on ? flip_rgb(c) : c; }
 unsigned unflip(unsigned v) {
     if (!ipod_paper()) return v;
     const scheme_t *S = light_row();
-    int p = (int)((S->paper >> 16) + (S->paper >> 8 & 255) + (S->paper & 255)) / 3,
-        u = ((int)v - p) * 255 / ((int)(S->ink & 255) - p);
+    int p = (int)((S->paper >> 16) + (S->paper >> 8 & 255) + (S->paper & 255)) / 3;
+    int d = (int)(S->ink & 255) - p;
+    if (!d) return v;
+    int u = ((int)v - p) * 255 / d;
     return (unsigned)(u < 0 ? 0 : u > 255 ? 255 : u);
 }
 

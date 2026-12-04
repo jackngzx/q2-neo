@@ -1574,7 +1574,8 @@ class Stall:
                       b'/proc/meminfo': b'MemTotal:         118000 kB\nMemFree:            2100 kB\nMemAvailable:       3400 kB\n'
                                         b'Buffers:               0 kB\n',
                       b'/proc/vmstat': b'nr_free_pages 525\nworkingset_refault_anon 0\nworkingset_refault_file 678\n'
-                                       b'pgfault 99000\npgmajfault_x 1\npgmajfault 1234\n'}
+                                       b'pgfault 99000\npgmajfault_x 1\npgmajfault 1234\n',
+                      b'/proc/self/maps': b'%x-%x rw-p 00000000 00:00 0 [stack]\n' % (self.sp, self.sp + C.sizeof(self.stack))}
         fw.mock('fw_clock_gettime', self.clock)
         fw.mock('fw_open', self.open)
         fw.mock('fw_read', self.read)
@@ -1803,6 +1804,18 @@ def test_stall_record_with_no_stack_to_read(fw, case, power):
     s.step()
     s.wait(STALL_MS)
     assert s.record == want
+
+
+def test_stall_record_skips_unmapped_stack_without_crashing(fw, power):
+    s = Stall(fw, power)
+    fake_sp = 0x1000
+    s.syscall = b'4003 0x5 0x7fd2a0 0x400 0x0 0x0 0x0 %#x %#x' % (fake_sp, STALL_PC)
+    s.files[b'/proc/self/syscall'] = s.syscall + b'\n'
+    s.files[b'/proc/self/stat'] = (b'812 (demo) D 1 812 812 0 -1 4194560 9000 0 1200 0 300 40 0 0 20 0 12 0 900 '
+                                   b'33554432 2100 4294967295 4194304 11534336 %d 0 0\n' % (fake_sp + 4096))
+    s.step()
+    s.wait(STALL_MS)
+    assert s.record == s.expect(STALL_MS, stack=b'')
 
 
 class Clock:

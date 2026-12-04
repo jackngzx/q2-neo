@@ -153,14 +153,16 @@ static void invalidate_overlay(widget_t *win, int top_place) {
     }
 }
 
-/* Find the selected row widget on a settings window's scroll surface. */
+/* Find the selected row widget on a settings window's scroll surface using a local menu_t so
+ * global g_menu and paint-pass rows_cache_w are never clobbered. */
 static widget_t *selected_row(widget_t *win) {
     widget_t *s = surface_under(win, (void *)0, (void *)0, 0);
-    if (!s || !load_rows(&g_menu, s) || !g_menu.n) return (void *)0;
+    menu_t m;
+    if (!s || !load_rows(&m, s) || !m.n) return (void *)0;
     int sel = widget_get_prop_int(s, SEL, -1);
-    for (int i = 0; i < g_menu.n; ++i)
-        if (g_menu.id[i] == sel) return g_menu.at[i];
-    return g_menu.at[0];
+    for (int i = 0; i < m.n; ++i)
+        if (m.id[i] == sel) return m.at[i];
+    return m.at[0];
 }
 
 /* Bottom edge of row in win's local coordinates, accounting for surface scroll offset. */
@@ -201,6 +203,12 @@ static int linger_due(const void *info) {
     return 0;
 }
 
+static int guide_win_gone(void *ctx, event_t *event) {
+    (void)event;
+    if (ctx && ctx == sg.last_win) settings_guide_cancel();
+    return 0;
+}
+
 /* Called when selection changes on a list surface: hide any current overlay and arm the 1.5 s
  * linger timer when on a non-picker settings page with Settings Guide enabled. */
 void settings_guide_select(widget_t *surface, widget_t *row) {
@@ -215,6 +223,10 @@ void settings_guide_select(widget_t *surface, widget_t *row) {
         widget_t *top = window_manager_get_top_window(window_manager());
         if (top && top == sg.last_win) invalidate_overlay(top, sg.top_place);
         sg.shown = 0;
+    }
+    if (win && win != sg.last_win && !widget_get_prop_int(win, "_q2_sg_hook", 0)) {
+        prop(win, "_q2_sg_hook", 1);
+        widget_on(win, EVT_DESTROY, guide_win_gone, win);
     }
     sg.last_win = win;
     sg.last_row = row;

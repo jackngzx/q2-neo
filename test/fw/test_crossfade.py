@@ -355,7 +355,7 @@ class Page:
     NAMES = 'view_navbar img_bootswitch view_bootvol slider_bootvol img_dec img_add label_vol'.split()
 
     def __init__(self, fw, values=None, name=b'bootvol_page', missing=(), opens=True):
-        self.fw, self.config = fw, Config(fw, values)
+        self.fw, self.config = fw, Config(fw, {'THEME': 'classic', **(values or {})})
         self.top, self.opens = BELOW, opens
         self.widgets = {n: PAGE + 0x100 + 0x10 * i for i, n in enumerate(self.NAMES) if n not in missing}
         self.title = PAGE + 0x200
@@ -381,7 +381,10 @@ class Page:
         name = C.string_at(name).decode()
         return self.widgets.get(name, 0) if parent == PAGE else self.rows.get(name, 0) if parent == WM else 0
 
-    def row_text(self, maker, label=0x7400):
+    def row_text(self, maker, label=None):
+        if label is None:
+            buf = C.create_string_buffer(0x100)
+            label = C.addressof(buf)
         self.fw.fn(maker, None, C.c_void_p)(label)
         return self.text[label]
 

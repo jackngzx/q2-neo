@@ -28,9 +28,9 @@ static int pick(void *ctx, event_t *event);
  * never kept. The scans run on stock's scan thread, and first walk the card for folder markers. */
 volatile unsigned library_gen __attribute__((section(".scratch"))); /* also Most Played's */
 static int library_write(int (*stock)(void *, void *), void *a, void *b) {
-    ++library_gen;
+    __atomic_add_fetch(&library_gen, 1, __ATOMIC_ACQ_REL);
     int result = stock(a, b);
-    ++library_gen;
+    __atomic_add_fetch(&library_gen, 1, __ATOMIC_ACQ_REL);
     return result;
 }
 /* Stock's songtable has only its primary key, so an album's songs (getMusicByAlbum's like, on the
@@ -67,15 +67,19 @@ static int library_scan(int (*stock)(void *, void *), void *a, void *b, int drop
         library_scope_scan();
     }
     int result = library_write(stock, a, b);
-    toolsUpdateDbTable(
-        "/mnt/data/database.db",
-        "create index if not exists songtable_album on songtable(album collate nocase);"
-        "create index if not exists songtable_filename on songtable(filename);"
-        "create index if not exists songtable_time_create on songtable(time_create desc);"
-        "create index if not exists songtable_fileurl on songtable(fileurl)");
-    /* Scan Song Durations' pass after a whole scan: a stopped one leaves part of the library */
-    if (!toolsGetUserStop()) durations_scanned();
-    return result;
+    if (toolsGetUserStop() != 2) {
+        static const char *const idx_sql[] = {
+            "create index if not exists songtable_fileurl on songtable(fileurl)",
+            "create index if not exists songtable_album on songtable(album collate nocase)",
+            "create index if not exists songtable_filename on songtable(filename)",
+            "create index if not exists songtable_time_create on songtable(time_create desc)",
+        };
+        for (unsigned i = 0; i < sizeof idx_sql / sizeof *idx_sql; ++i)
+            toolsUpdateDbTable("/mnt/data/database.db", idx_sql[i]);
+    }
+    /* Scan Song Durations' pass after a whole scan: a stopped or failed one leaves work undone */
+    if (result >= 0 && !toolsGetUserStop()) durations_scanned();
+    return result < 0 ? 1 : result;
 }
 int coverflow_scan_all(void *a, void *b) { return library_scan(fast_scan_wrapper, a, b, 1); }
 /* toolsGetFileCreateTime (0x5d0954) dates a song (time_create, Recently Added's order) by stat's
@@ -1830,10 +1834,17 @@ int blob_io(const char *path, const char *tmp, void *buf, unsigned size, int wri
     int ok = write ? fwrite(buf, size, 1, f) == 1 : fread(buf, size, 1, f) == 1;
     if (write && (fflush(f) || fsync(fileno(f)))) ok = 0;
     if (fclose(f) || !ok) {
-        if (!write) memset(buf, 0, size);
+        if (write)
+            unlink(tmp);
+        else
+            memset(buf, 0, size);
         return 0;
     }
-    return !write || !rename(tmp, path);
+    if (write && rename(tmp, path)) {
+        unlink(tmp);
+        return 0;
+    }
+    return 1;
 }
 
 /* A table kept whole in path (play counts, saved places, ratings) read into buf: 1 with what the
@@ -4039,7 +4050,7 @@ void coverflow_refresh_art(void) {
         if (dir) closedir(dir);
     }
     image_manager_unload_all(image_manager());
-    ++library_gen;
+    __atomic_add_fetch(&library_gen, 1, __ATOMIC_ACQ_REL);
 }
 
 /* The library's order as SORT_FILE holds it, Album when it holds none of all_sorts. */

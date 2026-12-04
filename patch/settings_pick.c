@@ -77,18 +77,6 @@ static int pick_click(void *ctx, event_t *event) {
         navigator_back();
         return 0;
     }
-    if (id == PICK_NP_HOLD_CENTER) {
-        pod_set(POD_NP_HOLD_CENTER, v);
-        pod_text(POD_NP_HOLD_CENTER);
-        navigator_back();
-        return 0;
-    }
-    if (id == PICK_NP_HOLD_PLAY) {
-        pod_set(POD_NP_HOLD_PLAY, v);
-        pod_text(POD_NP_HOLD_PLAY);
-        navigator_back();
-        return 0;
-    }
     if (id == PICK_CF_SORT) {
         coverflow_sort_set(v);
         pod_text(POD_CF_SORT);
@@ -100,7 +88,10 @@ static int pick_click(void *ctx, event_t *event) {
 
 static int pick_view_gone(void *ctx, event_t *event) {
     (void)event;
-    if (pk.view == ctx) pk.view = (void *)0;
+    if (pk.view == ctx) {
+        pk.view = (void *)0;
+        settings_set_theme_view((void *)0);
+    }
     return 0;
 }
 
@@ -111,9 +102,11 @@ static void add_pick_row(widget_t *view, int value, int active, const char *labe
                        : value == active    ? "select"
                                             : "unselect";
     widget_t *lbl = list_row(view, icon, pick_click, (void *)(long)value);
+    if (!lbl) return;
     widget_set_text_utf8(lbl, label);
-    if (pk.id == PICK_COLOUR && lbl) {
-        widget_t *item = P(P(lbl, W_PARENT), W_PARENT);
+    if (pk.id == PICK_COLOUR) {
+        widget_t *btn = P(lbl, W_PARENT);
+        widget_t *item = btn ? P(btn, W_PARENT) : (void *)0;
         if (item) {
             prop(item, "_pick_col", value + 1);
             if (value == active) prop(item, "_pick_active", 1);
@@ -181,9 +174,7 @@ void settings_pick_rows(widget_t *win, widget_t *view) {
         /* Theme-owned schemes first (e.g. Classic Blue), then built-ins in accent_next order. */
         for (int v = ACCENT_N; v < T->n_schemes; ++v)
             if (mask >> v & 1)
-                add_pick_row(view, v, cur,
-                             T->schemes[v].label ? tr(T->schemes[v].label)
-                                                 : after_colon(tr(accent_names[v])));
+                add_pick_row(view, v, cur, T->schemes[v].label ? tr(T->schemes[v].label) : "");
         static const unsigned char order[] = { 0, 1, 2, 3, 4, 5, 6, 8, 7 };
         for (unsigned k = 0; k < sizeof order; ++k) {
             int v = order[k];
@@ -206,18 +197,6 @@ void settings_pick_rows(widget_t *win, widget_t *view) {
             tk_snprintf(buf, sizeof buf, tr("%u h"), standby_hours[i]);
             add_pick_row(view, i, cur, buf);
         }
-    } else if (pk.id == PICK_NP_HOLD_CENTER) {
-        static const char *const opts[4] = { N_("Shut Down"), N_("Playback"), N_("Equalizer"),
-                                             N_("Options") };
-        heading = tr("NP Hold Select");
-        int cur = pod_value(POD_NP_HOLD_CENTER);
-        for (int i = 0; i < 4; ++i) add_pick_row(view, i, cur, tr(opts[i]));
-    } else if (pk.id == PICK_NP_HOLD_PLAY) {
-        static const char *const opts[4] = { N_("Options"), N_("Lock Screen"), N_("Playback"),
-                                             N_("Equalizer") };
-        heading = tr("NP Hold Play");
-        int cur = pod_value(POD_NP_HOLD_PLAY);
-        for (int i = 0; i < 4; ++i) add_pick_row(view, i, cur, tr(opts[i]));
     } else if (pk.id == PICK_CF_SORT) {
         heading = tr("Sort");
         int cur = coverflow_sort_current();

@@ -592,6 +592,21 @@ def test_trim_goes_oldest_first_until_the_rest_fit(fw):
     assert trim(fw, card) == ['a', 'c']  # 670 MB: b, then at 520 d
 
 
+def test_usb_storage_kills_active_ffmpeg_tag_child_and_skips_rename(fw, queue):
+    card = Card(fw)
+    Cdn(fw, {URL: b'fLaC'})
+    queue.row('123', 'Song', 'Artist', 'Album', '')
+    killed, now = [], [0]
+    fw.mock('chapter_kill', lambda pid, sig, *_: killed.append((pid, sig)) or 0)
+    fw.mock('time_now_ms', lambda *_: now[0])
+    fw.mock('sleep_ms', lambda ms, *_: now.__setitem__(0, now[0] + ms) or 0)
+    Ffmpeg(fw, card, then=lambda: fw.fn('tidal_card_away', None)())
+    t = Tidal(fw, card)
+    t.play(URL, '123')
+    t.run()
+    assert (4242, 9) in killed and card.listing() == []
+
+
 def test_partial_and_dot_files_never_count_nor_go(fw):
     card = Card(fw, {CACHE_SIZE: b'512', cached('a.flac.tmp'): b'', cached('.hidden'): b'', cached('b.flac'): b''})
     card.sizes.update({cached('a.flac.tmp'): 4000 * MB, cached('.hidden'): 4000 * MB, cached('b.flac'): 500 * MB})

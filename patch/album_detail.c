@@ -18,6 +18,7 @@ static struct {
     int is_collage;
     unsigned collage_keys[4];
     int collage_n;
+    char cover_url[1040]; /* file:// URL bound to header image, unloaded on close */
 } ad __attribute__((section(".scratch")));
 
 /* Format "YYYY · N songs · M min" (omitting year if <= 0, minutes if < 60s). */
@@ -145,8 +146,24 @@ static const char *resolve_cover(char *buf, unsigned cap, void *r, void *first) 
     return "default_album_big";
 }
 
+static void ad_unload_art(void) {
+    void *im = image_manager();
+    if (!im) return;
+    if (ad.cover_url[0]) image_manager_unload_bitmap_by_name(im, ad.cover_url);
+    if (ad.is_collage) {
+        char url[264];
+        for (int i = 0; i < ad.collage_n && i < 4; ++i) {
+            if (!ad.collage_keys[i]) continue;
+            tk_snprintf(url, sizeof url, "file://" PEQ_ROOT "/mnt/mmc/.coverflow/%08x.jpg",
+                        ad.collage_keys[i]);
+            image_manager_unload_bitmap_by_name(im, url);
+        }
+    }
+}
+
 static int ad_closed(void *ctx, event_t *event) {
     if (ctx != ad.page) return 0;
+    ad_unload_art();
     if (ad.tracks) deque_destroy(ad.tracks);
     memset(&ad, 0, sizeof ad);
     return 0;
@@ -190,6 +207,10 @@ static int ad_build(widget_t *host, int cls, const char *title, const char *subt
     if (old && old != page) {
         ad_closed(old, (void *)0);
         window_manager_close_window_force(window_manager(), old);
+    } else if (old == page) {
+        ad_unload_art();
+        if (ad.tracks) deque_destroy(ad.tracks);
+        memset(&ad, 0, sizeof ad);
     }
     if (host) {
         widget_destroy_children(host);
@@ -201,8 +222,9 @@ static int ad_build(widget_t *host, int cls, const char *title, const char *subt
     ad.page = page;
     ad.cls = cls;
     ad.is_collage = is_collage;
-    ad.collage_n = cn > 4 ? 4 : cn;
+    ad.collage_n = cn > 4 ? 4 : (cn < 0 ? 0 : cn);
     for (int i = 0; i < ad.collage_n; ++i) ad.collage_keys[i] = ckeys[i];
+    ad.cover_url[0] = 0;
 
     int total_sec = 0, multidisc = 0, first_disc = 0;
     for (unsigned i = 0; i < n; ++i) {
@@ -220,62 +242,82 @@ static int ad_build(widget_t *host, int cls, const char *title, const char *subt
 
     /* Hidden status-bar title only (the 104 px header below shows the full album title). */
     widget_t *ptitle = label_create(ad.page, 0, 0, 0, 0);
-    widget_set_name(ptitle, PAGE_TITLE);
-    widget_set_text_utf8(ptitle, title && *title ? title : tr("Album"));
-    widget_set_visible(ptitle, 0, 0);
-    bar_title_sync(ad.page);
+    if (ptitle) {
+        widget_set_name(ptitle, PAGE_TITLE);
+        widget_set_text_utf8(ptitle, title && *title ? title : tr("Album"));
+        widget_set_visible(ptitle, 0, 0);
+        bar_title_sync(ad.page);
+    }
 
     /* Fixed 104 px Album Header above the track list_view (never squished by list item_height). */
     widget_t *hdr =
         widget_factory_create_widget(widget_factory(), "view", ad.page, 0, 0, 375, AD_HDR_H);
     if (!hdr) {
-        ad.page = (void *)0;
+        memset(&ad, 0, sizeof ad);
+        if (!host) window_manager_close_window_force(window_manager(), page);
         return 0;
     }
     prop(hdr, AD_HDR_PROP, 1);
     if (!is_collage) {
         widget_t *img = image_create(hdr, 14, 10, 84, 84);
-        image_set_draw_type(img, 4); /* scale_auto */
-        image_base_set_image(img, cover ? cover : "default_album_big");
+        if (img) {
+            const char *src = cover ? cover : "default_album_big";
+            if (tk_str_start_with(src, "file://"))
+                tk_snprintf(ad.cover_url, sizeof ad.cover_url, "%s", src);
+            image_set_draw_type(img, 4); /* scale_auto */
+            image_base_set_image(img, src);
+        }
     }
 
     const scheme_t *S = scheme();
     int tx = 110, tw = 375 - tx - 14;
     widget_t *l_title = hscroll_label_create(hdr, tx, 12, tw, 30);
-    widget_use_style(l_title, "s_scrlabel_white20l");
-    widget_set_prop_int(l_title, "style:normal:font_size", 19);
-    widget_set_text_utf8(l_title, title && *title ? title : tr("Unknown Album"));
-    theme_font(l_title, ROLE_TITLE, FONT_ROW);
+    if (l_title) {
+        widget_use_style(l_title, "s_scrlabel_white20l");
+        widget_set_prop_int(l_title, "style:normal:font_size", 19);
+        widget_set_text_utf8(l_title, title && *title ? title : tr("Unknown Album"));
+        theme_font(l_title, ROLE_TITLE, FONT_ROW);
+    }
 
     widget_t *l_sub = hscroll_label_create(hdr, tx, 46, tw, 22);
-    widget_use_style(l_sub, "s_scrlabel_white20l");
-    widget_set_prop_int(l_sub, "style:normal:font_size", 15);
-    widget_set_prop_int(l_sub, "style:normal:text_color",
-                        (int)RGBA(neo_theme() ? S->tones[0] : (S->muted ? S->muted : 0xaaaaaau)));
-    widget_set_text_utf8(l_sub, subtitle && *subtitle ? subtitle : "");
-    theme_font(l_sub, ROLE_META, FONT_ROW);
+    if (l_sub) {
+        widget_use_style(l_sub, "s_scrlabel_white20l");
+        widget_set_prop_int(l_sub, "style:normal:font_size", 15);
+        widget_set_prop_int(
+            l_sub, "style:normal:text_color",
+            (int)RGBA(neo_theme() ? S->tones[0] : (S->muted ? S->muted : 0xaaaaaau)));
+        widget_set_text_utf8(l_sub, subtitle && *subtitle ? subtitle : "");
+        theme_font(l_sub, ROLE_META, FONT_ROW);
+    }
 
     char meta[96] = "";
     album_detail_meta(meta, sizeof meta, year, (int)n, total_sec);
     widget_t *l_meta = hscroll_label_create(hdr, tx, 72, tw, 20);
-    widget_use_style(l_meta, "s_scrlabel_white20l");
-    widget_set_prop_int(l_meta, "style:normal:font_size", 13);
-    widget_set_prop_int(l_meta, "style:normal:text_color",
-                        (int)RGBA(S->muted ? S->muted : 0xaaaaaau));
-    widget_set_text_utf8(l_meta, meta);
-    theme_font(l_meta, ROLE_INFO, FONT_ROW);
+    if (l_meta) {
+        widget_use_style(l_meta, "s_scrlabel_white20l");
+        widget_set_prop_int(l_meta, "style:normal:font_size", 13);
+        widget_set_prop_int(l_meta, "style:normal:text_color",
+                            (int)RGBA(S->muted ? S->muted : 0xaaaaaau));
+        widget_set_text_utf8(l_meta, meta);
+        theme_font(l_meta, ROLE_INFO, FONT_ROW);
+    }
 
     int rh = neo_theme() ? 36 : page_h(48);
     int page_h_px = widget_get_prop_int(ad.page, "h", client_h());
     int avail = page_h_px > AD_HDR_H ? page_h_px - AD_HDR_H : client_h() - AD_HDR_H;
     int list_h = (int)n * rh < avail ? (int)n * rh : avail;
     widget_t *lv = list_view_create(ad.page, 0, AD_HDR_H, 375, list_h);
-    widget_set_prop_int(lv, "item_height", rh);
-    widget_set_prop_int(lv, "style:normal:bg_color", (int)0xff000000u);
-    widget_set_prop_int(lv, "style:normal:border_color", 0);
-    widget_t *view = ad.view = scroll_view_create(lv, 0, 0, 375, list_h);
+    widget_t *view = (void *)0;
+    if (lv) {
+        widget_set_prop_int(lv, "item_height", rh);
+        widget_set_prop_int(lv, "style:normal:bg_color", (int)0xff000000u);
+        widget_set_prop_int(lv, "style:normal:border_color", 0);
+        view = ad.view = scroll_view_create(lv, 0, 0, 375, list_h);
+    }
     if (!view) {
-        ad.page = (void *)0;
+        ad_unload_art();
+        memset(&ad, 0, sizeof ad);
+        if (!host) window_manager_close_window_force(window_manager(), page);
         return 0;
     }
     ad.tracks = tracks;

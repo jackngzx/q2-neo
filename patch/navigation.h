@@ -698,6 +698,7 @@ int tidal_downloads(void *ctx, event_t *event);
 
 /* tags.c */
 int scan_quote(char *sql, unsigned cap, unsigned *n, const char *s);
+int tags_refresh_file(void *db, const char *path, const char *name);
 
 /* fast_scan.c */
 int fast_scan_all(int (*stock)(void *, void *), void *a, void *b);
@@ -794,15 +795,7 @@ enum {
     DISPLAY_SHORTCUT,
     DISPLAY_PICKER
 };
-enum {
-    PICK_COLOUR = 1,
-    PICK_ACCENT,
-    PICK_COVER_COLORS,
-    PICK_STANDBY,
-    PICK_NP_HOLD_CENTER,
-    PICK_NP_HOLD_PLAY,
-    PICK_CF_SORT
-};
+enum { PICK_COLOUR = 1, PICK_ACCENT, PICK_COVER_COLORS, PICK_STANDBY, PICK_CF_SORT };
 int settings_pick_open(int picker_id);
 void settings_pick_rows(widget_t *win, widget_t *view);
 void settings_pick_paint(widget_t *w, canvas_t *canvas);
@@ -870,6 +863,7 @@ int np_mode_available(int m);
 void np_mode_set(int next);
 void np_mode_next(void);
 void np_mode_reset(void);
+void np_mode_sync_leave(int mode);
 int np_mode_key(widget_t *top, unsigned key);
 void np_modes_paint(widget_t *w, canvas_t *canvas);
 int np_lyrics_available(void);

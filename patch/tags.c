@@ -236,42 +236,40 @@ int scan_quote(char *sql, unsigned cap, unsigned *n, const char *s) {
     sql[*n] = 0;
     return 1;
 }
-/* Only toolsLoadAllFile's folder-scan duplicate check calls this. Keep the row's ID, CUE bounds,
- * creation time and library count, so saved queues/favourites still refer to the same song. */
-int ringnav_scan_refresh(void *row, const char *table, int type) {
-    int exists = toolsCheckItemExist(row, table, type);
-    if (!exists || !table || strcmp(table, "songtable")) return exists;
-    const char *path = P(row, REC_PATH), *name = P(row, REC_NAME);
-    if (!path || !name) return exists;
-    char info[0x698] = { 0 };
-    int cue = I(row, REC_CUE_START) || I(row, REC_CUE_END);
-    if (!cue) {
-        /* Stock returns success even when TagLib cannot open/read a tag; keep the old tags then.
-         * An oversized Ogg header is xiph.c's to read (ogg_music_info), not TagLib's. */
-        xiph_tags t;
-        int big = ogg_tags(path, &t);
-        void *file = big ? 0 : taglib_file_new(path, 0);
-        int valid = big ? t.kind : file && taglib_file_tag(file);
-        if (file) taglib_file_free(file);
-        /* Refresh tags without the audio-properties probe that can walk the whole file. */
-        if (!valid || toolsGetMusicInfo(0, info, path) != 1) return exists;
-    }
-    enum { SQL_CAP = 8192 };
-    char *sql = calloc(1, SQL_CAP);
-    if (!sql) return exists;
+#define TAGGED(info) ((info)[0] || (info)[0x100] || (info)[0x280]) /* album, artist or title */
+
+/* Formats stock toolsGetMusicInfo() parses natively without TagLib 2.0.1. */
+static int tags_non_taglib(const char *path) {
+    const char *dot = path ? strrchr(path, '.') : 0;
+    return dot && (!strcasecmp(dot, ".dff") || !strcasecmp(dot, ".tak") ||
+                   !strcasecmp(dot, ".dts") || !strcasecmp(dot, ".ac3"));
+}
+
+/* Stock returns success even when TagLib cannot open/read a tag; keep the old tags then.
+ * An oversized Ogg header is xiph.c's to read (ogg_music_info), not TagLib's. */
+static int tags_valid(const char *path) {
+    if (tags_non_taglib(path)) return 1;
+    xiph_tags t;
+    if (ogg_tags(path, &t)) return t.kind;
+    void *file = taglib_file_new(path, 0);
+    int valid = file && taglib_file_tag(file);
+    if (file) taglib_file_free(file);
+    return valid;
+}
+
+/* Build the common UPDATE songtable SET ... prefix (up to WHERE) for folder and quick scans. */
+static int tags_build_update(char *sql, unsigned cap, unsigned *n, const char *name, int cue,
+                             void *row, const char *info, int audio_props) {
     static const char *const fields[] = { "album", "songer",   "style",
                                           "name",  "composer", "albumsonger" };
     static const unsigned offsets[] = { 0, 0x100, 0x200, 0x280, 0x480, 0x580 };
     static const unsigned records[] = { REC_ALBUM, REC_ARTIST, 0x1c,
                                         REC_TITLE, 0x20,       REC_ALBUM_ARTIST };
-    unsigned n = tk_snprintf(sql, SQL_CAP, "update songtable set ");
+    *n = (unsigned)tk_snprintf(sql, cap, "update songtable set ");
     for (unsigned i = 0; i < sizeof fields / sizeof *fields; ++i) {
-        n += tk_snprintf(sql + n, SQL_CAP - n, "%s%s=", i ? "," : "", fields[i]);
-        if (n >= SQL_CAP ||
-            !scan_quote(sql, SQL_CAP, &n, cue ? P(row, records[i]) : info + offsets[i])) {
-            free(sql);
-            return exists;
-        }
+        *n += (unsigned)tk_snprintf(sql + *n, cap - *n, "%s%s=", i ? "," : "", fields[i]);
+        if (*n >= cap || !scan_quote(sql, cap, n, cue ? P(row, records[i]) : info + offsets[i]))
+            return 0;
     }
     /* Stock indexes the trimmed title's pinyin initial, falling back to the filename. */
     char title[128] = "", key[128] = "";
@@ -286,21 +284,75 @@ int ringnav_scan_refresh(void *row, const char *table, int type) {
     initial = initial >= 'A' && initial <= 'Z'   ? initial
               : initial >= '0' && initial <= '9' ? '*'
                                                  : '#';
-    n += tk_snprintf(sql + n, SQL_CAP - n,
-                     ",Initial=%u,year=%d,track=%d,cd_num=%d where filename=", initial,
-                     cue ? I(row, 0x30) : I(info, 0x680), cue ? I(row, REC_TRACK) : I(info, 0x688),
-                     cue ? I(row, REC_DISC) : I(info, 0x684));
+    *n += (unsigned)tk_snprintf(sql + *n, cap - *n, ",Initial=%u,year=%d,track=%d,cd_num=%d",
+                                initial, cue ? I(row, 0x30) : I(info, 0x680),
+                                cue ? I(row, REC_TRACK) : I(info, 0x688),
+                                cue ? I(row, REC_DISC) : I(info, 0x684));
+    if (*n >= cap) return 0;
+    if (audio_props && !cue) {
+        *n += (unsigned)tk_snprintf(sql + *n, cap - *n, ",bitdepth=%d,samprate=%d", I(info, 0x68c),
+                                    I(info, 0x690));
+        if (*n >= cap) return 0;
+    }
+    return 1;
+}
+
+/* Refresh one modified regular song row in place on an open SQLite handle (tags + bitdepth /
+ * samprate), keeping id and time_create. Returns 1 only when tags read cleanly and SQL ran. */
+int tags_refresh_file(void *db, const char *path, const char *name) {
+    if (!db || !path || !name) return 0;
+    char info[0x698] = { 0 };
+    if (toolsGetMusicInfo(1, info, path) != 1 || (!TAGGED(info) && !tags_valid(path))) return 0;
+    enum { SQL_CAP = 8192 };
+    char *sql = calloc(1, SQL_CAP);
+    if (!sql) return 0;
+    unsigned n = 0;
+    int ok = tags_build_update(sql, SQL_CAP, &n, name, 0, 0, info, 1);
+    if (ok) {
+        n += (unsigned)tk_snprintf(sql + n, SQL_CAP - n, " where fileurl=");
+        ok = n < SQL_CAP && scan_quote(sql, SQL_CAP, &n, path);
+    }
+    if (ok) {
+        n += (unsigned)tk_snprintf(sql + n, SQL_CAP - n, " and time=0 and time_end=0");
+        ok = n < SQL_CAP && sqlite3_exec(db, sql, 0, 0, 0) == 0;
+    }
+    free(sql);
+    return ok;
+}
+
+/* Only toolsLoadAllFile's folder-scan duplicate check calls this. Keep the row's ID, CUE bounds,
+ * creation time and library count, so saved queues/favourites still refer to the same song. */
+int ringnav_scan_refresh(void *row, const char *table, int type) {
+    int exists = toolsCheckItemExist(row, table, type);
+    if (!exists || !table || strcmp(table, "songtable")) return exists;
+    const char *path = P(row, REC_PATH), *name = P(row, REC_NAME);
+    if (!path || !name) return exists;
+    char info[0x698] = { 0 };
+    int cue = I(row, REC_CUE_START) || I(row, REC_CUE_END);
+    /* Refresh tags without the audio-properties probe that can walk the whole file. */
+    if (!cue && (!tags_valid(path) || toolsGetMusicInfo(0, info, path) != 1 ||
+                 (!TAGGED(info) && !tags_valid(path))))
+        return exists;
+    enum { SQL_CAP = 8192 };
+    char *sql = calloc(1, SQL_CAP);
+    if (!sql) return exists;
+    unsigned n = 0;
+    if (!tags_build_update(sql, SQL_CAP, &n, name, cue, row, info, 0)) {
+        free(sql);
+        return exists;
+    }
+    n += (unsigned)tk_snprintf(sql + n, SQL_CAP - n, " where filename=");
     if (n >= SQL_CAP || !scan_quote(sql, SQL_CAP, &n, name)) {
         free(sql);
         return exists;
     }
-    n += tk_snprintf(sql + n, SQL_CAP - n, " and fileurl=");
+    n += (unsigned)tk_snprintf(sql + n, SQL_CAP - n, " and fileurl=");
     if (n >= SQL_CAP || !scan_quote(sql, SQL_CAP, &n, path)) {
         free(sql);
         return exists;
     }
-    n += tk_snprintf(sql + n, SQL_CAP - n, " and time=%d and time_end=%d", I(row, REC_CUE_START),
-                     I(row, REC_CUE_END));
+    n += (unsigned)tk_snprintf(sql + n, SQL_CAP - n, " and time=%d and time_end=%d",
+                               I(row, REC_CUE_START), I(row, REC_CUE_END));
     if (n < SQL_CAP) toolsUpdateDbTable("/mnt/data/database.db", sql);
     free(sql);
     return exists;

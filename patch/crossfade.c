@@ -38,6 +38,7 @@ static struct {
     widget_t *page, *sw, *view, *slider, *dec, *add, *label;
     unsigned press, press_at;
 } xf __attribute__((section(".scratch")));
+static unsigned xf_lock[16] __attribute__((section(".scratch")));
 
 /* Q2POD XFADE (0, 1) and XFADESEC (XF_MIN..XF_MAX) in config.ini, read once. */
 static void settings(void) {
@@ -138,11 +139,15 @@ static volatile int *shared_int(const char *tmp, const char *path) {
  * cut, a stamp on a change nobody pressed for would lengthen its gap. Only a local queue's: DLNA
  * and online queues (0xf1, 0xf2) start tracks by themselves through the same calls. One int write
  * per press. */
-int press_natural __attribute__((section(".scratch")));
+volatile int press_natural __attribute__((section(".scratch")));
 static int press_word(void) {
     unsigned type = *(volatile unsigned *)MCL_TYPE;
     if (!(type == 1 || (type & 0xf000) == 0xf000)) return 0;
-    if (!xf.press_file) xf.press_file = shared_int(PRESS_FILE ".tmp", PRESS_FILE);
+    if (!xf.press_file) {
+        pthread_mutex_lock(xf_lock);
+        if (!xf.press_file) xf.press_file = shared_int(PRESS_FILE ".tmp", PRESS_FILE);
+        pthread_mutex_unlock(xf_lock);
+    }
     return xf.press_file != 0;
 }
 void press_stamp(void) {
@@ -152,7 +157,7 @@ void press_stamp(void) {
  * natural start skips both, so the old track is heard to its end, and leaves an even mark for
  * ao_init, whose reopen mutes after the drain, or which keeps the PCM open. Only ringnav_next(1)
  * sets press_natural to 2: anything else, or no word to leave the mark in, keeps stock's. */
-static int start_quiet __attribute__((section(".scratch")));
+static volatile int start_quiet __attribute__((section(".scratch")));
 int start_mute(int value) {
     start_quiet = press_natural == 2 && press_word();
     if (!start_quiet) {
@@ -169,7 +174,11 @@ int start_sleep(unsigned us) {
     return usleep(us);
 }
 void mute_stamp(void) {
-    if (!xf.mute_file) xf.mute_file = shared_int(MUTE_FILE ".tmp", MUTE_FILE);
+    if (!xf.mute_file) {
+        pthread_mutex_lock(xf_lock);
+        if (!xf.mute_file) xf.mute_file = shared_int(MUTE_FILE ".tmp", MUTE_FILE);
+        pthread_mutex_unlock(xf_lock);
+    }
     if (xf.mute_file) *xf.mute_file = (int)now_ms() | 1; /* odd: never 0 */
 }
 void press_forget(void) {

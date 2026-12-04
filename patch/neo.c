@@ -198,6 +198,8 @@ static void neo_refresh(const scheme_t *base) {
     neo.tones[3] = acc;
     neo.tones[4] = mix(acc, 0xffffffu, 1, 5);
     if (base) neo.row = *base;
+    neo.row.flags = 0;
+    neo.row.mode = SCHEME_DERIVE;
     neo.row.tones = neo.tones;
     neo.row.fill = acc;
     neo.row.chevron = acc;

@@ -79,14 +79,18 @@ int cover_colors_extract(const unsigned char *px, int w, int h, int stride, int 
         { 2, 1, 0 }, /* 3: BGRA */
         { 1, 2, 3 }, /* 4: ARGB */
     };
-    if (!px || w <= 0 || h <= 0 || stride <= 0 || fmt < 1 || fmt > 5) return 0;
+    if (!px || w <= 0 || h <= 0 || w > 4096 || h > 4096 || fmt < 1 || fmt > 5) return 0;
+    int bpp = fmt == 5 ? 2 : 4;
+    if (stride < w * bpp) return 0;
     unsigned bw[12] = { 0 }, br[12] = { 0 }, bg[12] = { 0 }, bb[12] = { 0 };
     int chromatic = 0;
     for (int gy = 0; gy < 8; ++gy) {
         int y = (gy * 2 + 1) * h / 16;
+        if (y < 0 || y >= h) continue;
         const unsigned char *row = px + y * stride;
         for (int gx = 0; gx < 8; ++gx) {
             int x = (gx * 2 + 1) * w / 16;
+            if (x < 0 || x >= w) continue;
             int r, g, b;
             if (fmt == 5) {
                 unsigned p16 = (unsigned)row[x * 2] | ((unsigned)row[x * 2 + 1] << 8);
@@ -160,12 +164,12 @@ void cover_colors_poll(unsigned key) {
         return;
     }
     if (key == cc.key) return;
-    cc.key = key;
     int prev_valid = cc.valid, prev_hue = cc.hue, prev_sat = cc.sat, prev_lit = cc.lit;
     unsigned prev_rgb = cc.rgb;
-    cc.valid = 0;
     const char *img = widget_get_prop_str(st.np_cover, "image", "");
     if (!img || !*img || !tk_strcmp(img, "play_defaultcover")) {
+        cc.key = key;
+        cc.valid = 0;
         if (prev_valid) {
             if (st.np_win) widget_invalidate_force(st.np_win, (void *)0);
             if (*(void *const *)system_bar)
@@ -173,7 +177,8 @@ void cover_colors_poll(unsigned key) {
         }
         return;
     }
-    unsigned bitmap[64];
+    unsigned bitmap[64] = { 0 };
+    int sampled = 0;
     if (!widget_load_image(st.np_cover, img, bitmap)) {
         int w = (int)bitmap[0], h = (int)bitmap[1];
         int fmt = (int)(*(unsigned short *)((char *)bitmap + 0xe));
@@ -183,8 +188,11 @@ void cover_colors_poll(unsigned key) {
             cc.valid =
                 cover_colors_extract(px, w, h, stride, fmt, &cc.hue, &cc.sat, &cc.lit, &cc.rgb);
             bitmap_unlock_buffer(bitmap);
+            sampled = 1;
         }
     }
+    if (!sampled) return;
+    cc.key = key;
     if (cc.valid != prev_valid || (cc.valid && (cc.hue != prev_hue || cc.sat != prev_sat ||
                                                 cc.lit != prev_lit || cc.rgb != prev_rgb))) {
         if (st.np_win) widget_invalidate_force(st.np_win, (void *)0);

@@ -12,19 +12,20 @@
 #define UN_HDR_PROP "_q2_un_hdr"
 #define UN_NOW_PROP "_q2_un_now"
 
-enum { UN_ROW_TRACK = 0, UN_ROW_NOW, UN_ROW_HDR };
+enum { UN_ROW_TRACK = 0, UN_ROW_NOW };
 
 static struct {
     widget_t *page;             /* Up Next's page, one at a time */
-    unsigned idx[UP_NEXT_ROWS]; /* its rows' queue indices */
+    unsigned idx[UP_NEXT_ROWS]; /* enabled rows' queue indices (matches navigation.c SEL) */
     unsigned char kind[UP_NEXT_ROWS];
     widget_t *view;        /* its list */
-    unsigned n, hash, row; /* its rows, the queue_hash they were taken from, a hold's */
+    int has_now;           /* 1 when row 0 is Currently Playing */
+    unsigned n, hash, row; /* clickable rows, the queue_hash they were taken from, a hold's */
 } un __attribute__((section(".scratch")));
 
 static int un_play(void *ctx, event_t *event) {
     unsigned row = (unsigned)(long)ctx;
-    if (row >= UP_NEXT_ROWS) return 0;
+    if (row >= un.n || row >= UP_NEXT_ROWS) return 0;
     if (un.kind[row] == UN_ROW_NOW) {
         navigator_back();
         return 0;
@@ -140,11 +141,13 @@ static void un_fill(int sel) {
     widget_t *view = un.view =
         page_list_or(un.page, un.page, tr("Up Next"), tr("Nothing to play next"), (int)total, 56);
     un.n = 0;
+    un.has_now = 0;
     if (!total || !view) return;
     widget_destroy_children(view);
 
     int y = 0, first_sel = 0;
     if (has_now) {
+        un.has_now = 1;
         un.kind[un.n] = UN_ROW_NOW;
         un.idx[un.n] = (unsigned)pos;
         add_cover_row(view, y, (int)un.n, deque_at(q, (unsigned)pos), 1);
@@ -152,10 +155,9 @@ static void un_fill(int sel) {
         y += 56;
     }
     if (npend > 0 && un.n < UP_NEXT_ROWS) {
-        un.kind[un.n] = UN_ROW_HDR;
-        un.idx[un.n] = 0;
+        /* Disabled header bands are skipped by navigation.c:collect(), so they take no un.idx
+         * slot; un.n tracks strictly clickable rows 1:1 with SEL. */
         y += add_band(view, y, tr("Next in Queue"));
-        ++un.n;
         for (unsigned i = 0; i < npend && un.n < UP_NEXT_ROWS; ++i) {
             un.kind[un.n] = UN_ROW_TRACK;
             un.idx[un.n] = up[i];
@@ -165,10 +167,7 @@ static void un_fill(int sel) {
         }
     }
     if (nup > npend && un.n < UP_NEXT_ROWS) {
-        un.kind[un.n] = UN_ROW_HDR;
-        un.idx[un.n] = 0;
         y += add_band(view, y, tr("Next From List"));
-        ++un.n;
         for (unsigned i = npend; i < nup && un.n < UP_NEXT_ROWS; ++i) {
             un.kind[un.n] = UN_ROW_TRACK;
             un.idx[un.n] = up[i];
@@ -234,14 +233,15 @@ static int un_move(const void *unused) {
     unsigned at = un.idx[row];
     while (i < n && up[i] != at) ++i;
     int stale = queue_hash(q) != un.hash || i == n || (i && playback_move(at) < 0);
-    un_fill(neo_theme() ? 2 : 0);
+    int next_sel = neo_theme() ? (un.has_now ? 1 : 0) : 0;
+    un_fill(next_sel);
     if (stale) toast(tr("Queue changed"));
     return 0;
 }
 int un_hold(widget_t *top) {
     int row = top && top == un.page ? widget_get_prop_int(un.view, SEL, -1) : -1;
-    if (row < 0 || (unsigned)row >= UP_NEXT_ROWS || un.kind[row] != UN_ROW_TRACK ||
-        !timer_add(un_move, (void *)0, 0))
+    if (row < 0 || (unsigned)row >= un.n || (unsigned)row >= UP_NEXT_ROWS ||
+        un.kind[row] != UN_ROW_TRACK || !playback_listable() || !timer_add(un_move, (void *)0, 0))
         return 0;
     un.row = (unsigned)row;
     return 1;

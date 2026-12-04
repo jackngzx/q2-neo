@@ -631,10 +631,10 @@ def test_the_rewrite_holds_the_lock_and_writes_the_new_log_before_sent(fw):
     upload(fw, log)
     names = [(n, C.string_at(a[0]).decode() if n == 'fw_fopen' else '') for n, a in fw.calls()
              if n in ('fw_pthread_mutex_lock', 'fw_pthread_mutex_unlock', 'fw_fopen', 'fw_rename')]
-    assert names[-6:] == [('fw_pthread_mutex_lock', ''), ('fw_fopen', LOG), ('fw_fopen', LOG + '.tmp'), ('fw_fopen', LOG + '.sent'),
-                          ('fw_rename', ''), ('fw_pthread_mutex_unlock', '')]
+    assert names[-8:] == [('fw_pthread_mutex_lock', ''), ('fw_fopen', LOG), ('fw_fopen', LOG + '.tmp'), ('fw_fopen', LOG + '.sent'),
+                          ('fw_rename', ''), ('fw_fopen', LOG), ('fw_fopen', '/mnt/mmc'), ('fw_pthread_mutex_unlock', '')]
     syncs = [n for n, _ in fw.calls() if n in ('fw_fsync', 'fw_rename')]
-    assert syncs == ['fw_fsync', 'fw_fsync', 'fw_rename']  # both files on the card before the old log goes
+    assert syncs == ['fw_fsync', 'fw_fsync', 'fw_rename', 'fw_fsync']  # both files synced before rename, then new log synced
 
 
 def test_a_second_start_while_one_runs_is_refused(fw):
@@ -651,3 +651,31 @@ def test_no_thread_is_no_upload(fw):
     fw.mock('fw_pthread_create', lambda *_: 11)  # EAGAIN
     assert fw.fn('scrobble_start', C.c_int)() == -1
     assert fw.fn('scrobble_poll', C.c_int, C.POINTER(C.c_int))(C.byref(C.c_int())) == 0  # nothing to report
+
+
+def test_read_head_at_error_reports_upload_failure_instead_of_success(fw):
+    log = HEADER + line()
+    (_, result, sent), card, net = upload(fw, log, fail=[f'open:{LOG}'])
+    assert (result, sent) == (-1, 0) and not net.requests and card.files[LOG] == log
+
+
+def test_lastfm_duration_rejects_non_numeric_garbage(fw):
+    log = HEADER + line(length='200abc')
+    (_, result, sent), _, net = upload(fw, log, values={k: v for k, v in ACCOUNT.items() if k[0] == 'LASTFM'})
+    assert (result, sent) == (1, 1)
+    form = dict(urllib.parse.parse_qsl(net.requests[-1][2]))
+    assert 'duration[0]' not in form
+
+
+def test_scrobble_stop_joins_running_worker_for_usb(fw):
+    config(fw, ACCOUNT)
+    Card(fw)
+    Net(fw)
+    up = Upload(fw)
+    joined = []
+    fw.mock('fw_pthread_join', lambda tid, *_: joined.append(tid) or 0)
+    assert up.start() == 1 and fw.fn('scrobble_busy', C.c_int)() == 1
+    fw.fn('scrobble_stop', None)()
+    assert fw.fn('scrobble_busy', C.c_int)() == 0 and len(joined) == 1
+    assert fw.fn('scrobble_poll', C.c_int, C.POINTER(C.c_int))(C.byref(C.c_int())) == 0
+

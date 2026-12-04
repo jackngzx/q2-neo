@@ -24,6 +24,7 @@
 enum {
     SCAN_REC_AUDIO = 0,
     SCAN_REC_CUE_DIGEST = 1,
+    SCAN_REC_SKIP = 2,
 };
 
 typedef struct {
@@ -31,7 +32,7 @@ typedef struct {
     unsigned size;          /* low 32 bits of stx_size (or CUE digest word 0) */
     unsigned mtime;         /* stx_mtime.tv_sec (or CUE digest word 1) */
     unsigned ns;            /* stx_mtime.tv_nsec (or CUE digest word 2) */
-    unsigned flags;         /* SCAN_REC_AUDIO or SCAN_REC_CUE_DIGEST */
+    unsigned flags;         /* SCAN_REC_AUDIO, SCAN_REC_CUE_DIGEST, or SCAN_REC_SKIP */
 } scan_rec_t;
 
 typedef struct {
@@ -47,6 +48,7 @@ typedef struct {
     char *dir;
     char *name;
     char *path;
+    unsigned rec_idx; /* index into ctx->new_recs (for modified files) */
 } pending_file_t;
 
 typedef struct {
@@ -57,6 +59,12 @@ typedef struct {
 typedef struct {
     int full;
     int failed;
+    int manifest_overflow;
+    int need_fileurl_idx;
+    const char *root;
+    unsigned walk_errors;
+    unsigned confirmed_del;
+    char probe_file[SCAN_PATH_MAX + 16]; /* last non-empty walked file for card-alive check */
     /* Old manifest (sorted by key). */
     char *old_blob;
     const scan_rec_t *old_recs;
@@ -77,6 +85,7 @@ typedef struct {
 
 static volatile int force_full_flag __attribute__((section(".scratch")));
 
+static int music_num_get(void) { return *(volatile int *)SCAN_MUSIC_NUM; }
 static void music_num_set(int n) { *(volatile int *)SCAN_MUSIC_NUM = n; }
 static void music_num_add(int delta) { *(volatile int *)SCAN_MUSIC_NUM += delta; }
 static void *scan_deque_get(void) { return *(void *volatile *)SCAN_DEQUE; }
@@ -127,7 +136,7 @@ static int str_cmp(const void *a, const void *b) {
 }
 
 static int pending_push(pending_file_t **arr, unsigned *n, unsigned *cap, const char *dir,
-                        const char *name, const char *path) {
+                        const char *name, const char *path, unsigned rec_idx) {
     if (*n == *cap) {
         unsigned next = *cap ? *cap * 2 : 32;
         pending_file_t *more = realloc(*arr, next * sizeof *more);
@@ -142,7 +151,7 @@ static int pending_push(pending_file_t **arr, unsigned *n, unsigned *cap, const 
         free(p);
         return 0;
     }
-    (*arr)[(*n)++] = (pending_file_t){ d, f, p };
+    (*arr)[(*n)++] = (pending_file_t){ d, f, p, rec_idx };
     return 1;
 }
 
@@ -156,17 +165,18 @@ static void pending_free(pending_file_t *arr, unsigned n) {
 }
 
 static int manifest_push(scan_ctx_t *ctx, scan_rec_t rec) {
+    if (ctx->manifest_overflow) return 1;
     if (ctx->new_n >= MANIFEST_MAX_ENTRIES) {
-        ctx->failed = 1;
-        return 0;
+        ctx->manifest_overflow = 1;
+        return 1;
     }
     if (ctx->new_n == ctx->new_cap) {
         unsigned cap = ctx->new_cap ? ctx->new_cap * 2 : 1024;
         if (cap > MANIFEST_MAX_ENTRIES) cap = MANIFEST_MAX_ENTRIES;
         scan_rec_t *more = realloc(ctx->new_recs, cap * sizeof *more);
         if (!more) {
-            ctx->failed = 1;
-            return 0;
+            ctx->manifest_overflow = 1;
+            return 1;
         }
         ctx->new_recs = more;
         ctx->new_cap = cap;
@@ -212,6 +222,11 @@ static int manifest_load(scan_ctx_t *ctx) {
 }
 
 static void manifest_save(scan_rec_t *recs, unsigned n) {
+    unsigned kept = 0;
+    for (unsigned i = 0; i < n; ++i) {
+        if (recs[i].flags != SCAN_REC_SKIP) recs[kept++] = recs[i];
+    }
+    n = kept;
     if (n > 1) qsort(recs, n, sizeof *recs, rec_cmp);
     unsigned out_n = 0;
     for (unsigned i = 0; i < n; ++i) {
@@ -237,9 +252,8 @@ static const char *os_path(const char *logical, char buf[SCAN_PATH_MAX + 128]) {
 static int scan_stat_file(const char *logical, unsigned stamp[3]) {
     char buf[SCAN_PATH_MAX + 128];
     unsigned sx[64]; /* struct statx: stx_mode half at byte 28, stx_size 40, stx_mtime 112 */
-    if (ringnav_statx(-100, os_path(logical, buf), 0, 0x241 /* TYPE, MTIME, SIZE */, sx) ||
-        (sx[7] & 0170000) != 0100000)
-        return 0;
+    if (ringnav_statx(-100, os_path(logical, buf), 0, 0x241 /* TYPE, MTIME, SIZE */, sx)) return -1;
+    if ((sx[7] & 0170000) != 0100000) return 0;
     stamp[0] = sx[10], stamp[1] = sx[28], stamp[2] = sx[30];
     return 1;
 }
@@ -249,6 +263,16 @@ static int scan_is_dir(const char *logical) {
     unsigned sx[64];
     return !ringnav_statx(-100, os_path(logical, buf), 0, 1 /* STATX_TYPE */, sx) &&
            (sx[7] & 0170000) == 0040000;
+}
+
+static int scan_stat_errno(const char *logical) {
+    char buf[SCAN_PATH_MAX + 128];
+    unsigned sx[64];
+    return ringnav_statx(-100, os_path(logical, buf), 0, 1 /* STATX_TYPE */, sx);
+}
+
+static void record_probe_file(scan_ctx_t *ctx, const char *path, unsigned size) {
+    if (size > 0) tk_snprintf(ctx->probe_file, sizeof ctx->probe_file, "%s", path);
 }
 
 /* Exact stock excluded folder list + hidden dot folders (ringnav_scan_dir). */
@@ -357,15 +381,42 @@ static void *open_local_db(void) {
     return db;
 }
 
+static void db_free(scan_ctx_t *ctx) {
+    for (unsigned i = 0; i < ctx->db_n; ++i) free(ctx->db[i].url);
+    free(ctx->db);
+    ctx->db = 0;
+    ctx->db_n = ctx->db_cap = 0;
+}
+
+/* Returns 1 when diff snapshot is ready, 0 when songtable is empty or rebuilt without
+ * songtable_album (safe full-scan fallback), or -1 on SQLite/OOM error (abort safely). */
 static int load_db_snapshot(scan_ctx_t *ctx) {
     void *db = open_local_db();
-    if (!db) return 0;
+    if (!db) return -1;
+    int has_album = 0, has_fileurl = 0;
+    if (sqlite3_exec(db,
+                     "select count(*) from sqlite_master where type='index' and "
+                     "name='songtable_album'",
+                     db_count_cb, &has_album, 0) != 0 ||
+        sqlite3_exec(db,
+                     "select count(*) from sqlite_master where type='index' and "
+                     "name='songtable_fileurl'",
+                     db_count_cb, &has_fileurl, 0) != 0) {
+        sqlite3_close(db);
+        return -1;
+    }
+    if (!has_album) {
+        sqlite3_close(db);
+        return 0;
+    }
+    ctx->need_fileurl_idx = !has_fileurl;
     int rc = sqlite3_exec(
         db,
         "select fileurl, max(time != 0 or time_end != 0), count(*) from songtable group by fileurl",
         db_snapshot_cb, ctx, 0);
     sqlite3_close(db);
-    if (rc || ctx->failed || !ctx->db_n) return 0;
+    if (rc || ctx->failed) return -1;
+    if (!ctx->db_n) return 0;
     if (ctx->db_n > 1) qsort(ctx->db, ctx->db_n, sizeof *ctx->db, db_cmp);
     return 1;
 }
@@ -381,7 +432,7 @@ static int query_total_songs(void) {
 
 /* Delegate one directory (non-recursive) to stock's tools_scan_folder_list +
  * tools_insert_song_to_db. */
-static void scan_stock_folder(const char *dir) {
+static void scan_stock_folder(scan_ctx_t *ctx, const char *dir) {
     toolsSetScanFolderPath(dir);
     tools_scan_folder_list(dir);
     void *dq = scan_deque_get();
@@ -392,7 +443,9 @@ static void scan_stock_folder(const char *dir) {
         if (!r || I(r, REC_TYPE) != 8) continue;
         const char *path = P(r, REC_PATH);
         if (!path || strlen(path) >= SCAN_PATH_MAX) continue;
-        tools_insert_song_to_db(r, "songtable");
+        int before = music_num_get();
+        int rc = tools_insert_song_to_db(r, "songtable");
+        if (rc != 1 || music_num_get() == before) ctx->failed = 1;
     }
 }
 
@@ -458,6 +511,7 @@ static void walk_dir(scan_ctx_t *ctx, const char *root, unsigned depth) {
 
         void *dp = opendir(os_path(dir, fsbuf));
         if (!dp) {
+            ++ctx->walk_errors;
             free(cur.dir);
             continue;
         }
@@ -497,7 +551,12 @@ static void walk_dir(scan_ctx_t *ctx, const char *root, unsigned depth) {
             for (unsigned i = 0; i < cue_iso.n && !toolsGetUserStop(); ++i) {
                 tk_snprintf(full, sizeof full, "%s/%s", dir, cue_iso.items[i]);
                 unsigned stamp[3];
-                if (!scan_stat_file(full, stamp)) continue;
+                int sr = scan_stat_file(full, stamp);
+                if (sr <= 0) {
+                    if (sr < 0) ++ctx->walk_errors;
+                    continue;
+                }
+                record_probe_file(ctx, full, stamp[0]);
                 mix_digest(digest, cue_iso.items[i], stamp);
                 if (!ctx->full && has_ext(cue_iso.items[i], ".iso")) {
                     db_file_t *db = db_find(ctx, full, scan_fnv64(full));
@@ -518,11 +577,17 @@ static void walk_dir(scan_ctx_t *ctx, const char *root, unsigned depth) {
             for (unsigned i = 0; i < audio.n && !toolsGetUserStop(); ++i) {
                 tk_snprintf(full, sizeof full, "%s/%s", dir, audio.items[i]);
                 unsigned stamp[3];
-                if (!scan_stat_file(full, stamp)) continue;
+                int sr = scan_stat_file(full, stamp);
+                if (sr <= 0) {
+                    if (sr < 0) ++ctx->walk_errors;
+                    continue;
+                }
+                record_probe_file(ctx, full, stamp[0]);
                 scan_rec_t rec = { scan_fnv64(full), stamp[0], stamp[1], stamp[2], SCAN_REC_AUDIO };
                 manifest_push(ctx, rec);
             }
-            if ((audio.n > 0 || has_cue_iso) && !toolsGetUserStop()) scan_stock_folder(dir);
+            if ((audio.n > 0 || has_cue_iso) && !toolsGetUserStop() && !ctx->failed)
+                scan_stock_folder(ctx, dir);
         } else {
             const scan_rec_t *old_cue = manifest_find(ctx->old_recs, ctx->old_n, cue_dir_key(dir));
             if (has_cue_iso) {
@@ -548,8 +613,14 @@ static void walk_dir(scan_ctx_t *ctx, const char *root, unsigned depth) {
             for (unsigned i = 0; i < audio.n && !toolsGetUserStop() && !ctx->failed; ++i) {
                 tk_snprintf(full, sizeof full, "%s/%s", dir, audio.items[i]);
                 unsigned stamp[3];
-                if (!scan_stat_file(full, stamp)) continue;
+                int sr = scan_stat_file(full, stamp);
+                if (sr <= 0) {
+                    if (sr < 0) ++ctx->walk_errors;
+                    continue;
+                }
+                record_probe_file(ctx, full, stamp[0]);
                 unsigned long long key = scan_fnv64(full);
+                unsigned rec_idx = ctx->new_n;
                 scan_rec_t rec = { key, stamp[0], stamp[1], stamp[2], SCAN_REC_AUDIO };
                 if (!manifest_push(ctx, rec)) break;
 
@@ -580,14 +651,14 @@ static void walk_dir(scan_ctx_t *ctx, const char *root, unsigned depth) {
 
                 if (!db) {
                     if (!pending_push(&ctx->added, &ctx->added_n, &ctx->added_cap, dir,
-                                      audio.items[i], full))
+                                      audio.items[i], full, rec_idx))
                         ctx->failed = 1;
                 } else {
                     db->seen = 1;
                     if (unchanged) {
                         dir_unchanged_rows += db->count;
                     } else if (!pending_push(&ctx->modified, &ctx->modified_n, &ctx->modified_cap,
-                                             dir, audio.items[i], full)) {
+                                             dir, audio.items[i], full, rec_idx)) {
                         ctx->failed = 1;
                     }
                 }
@@ -648,71 +719,88 @@ static void walk_dir(scan_ctx_t *ctx, const char *root, unsigned depth) {
     free(stack);
 }
 
-/* Refresh one modified regular song row in place (tags + bitdepth/samprate), keeping id &
- * time_create. */
-static int refresh_modified_song(void *db, const pending_file_t *f) {
-    char info[0x698] = { 0 };
-    xiph_tags t;
-    int big = ogg_tags(f->path, &t);
-    void *tf = big ? 0 : taglib_file_new(f->path, 0);
-    int valid = big ? t.kind : tf && taglib_file_tag(tf);
-    if (tf) taglib_file_free(tf);
-    if (!valid || toolsGetMusicInfo(1, info, f->path) != 1) return 0;
-
-    enum { SQL_CAP = 8192 };
-    char *sql = calloc(1, SQL_CAP);
-    if (!sql) return 0;
-
-    static const char *const fields[] = { "album", "songer",   "style",
-                                          "name",  "composer", "albumsonger" };
-    static const unsigned offsets[] = { 0, 0x100, 0x200, 0x280, 0x480, 0x580 };
-    unsigned n = (unsigned)tk_snprintf(sql, SQL_CAP, "update songtable set ");
-    for (unsigned i = 0; i < sizeof fields / sizeof *fields; ++i) {
-        n += (unsigned)tk_snprintf(sql + n, SQL_CAP - n, "%s%s=", i ? "," : "", fields[i]);
-        if (n >= SQL_CAP || !scan_quote(sql, SQL_CAP, &n, info + offsets[i])) {
-            free(sql);
-            return 0;
+/* Confirm the card still answers before deleting rows or committing a new manifest. Reads 4 KB
+ * past the page cache (O_DIRECT) from the last walked non-empty file through an open dirfd on
+ * root, so a card pulled, unmounted or swapped mid-scan fails this check. */
+static int card_alive(const scan_ctx_t *ctx) {
+    if (!ctx->root) return 0;
+    char fsbuf[SCAN_PATH_MAX + 128];
+    int dfd = open(os_path(ctx->root, fsbuf), 0x80000); /* O_RDONLY | O_CLOEXEC */
+    if (dfd < 0) return 0;
+    int ok = 1;
+    unsigned rlen = strlen(ctx->root);
+    if (ctx->probe_file[0] && !strncmp(ctx->probe_file, ctx->root, rlen) &&
+        ctx->probe_file[rlen] == '/') {
+        char path[SCAN_PATH_MAX + 64];
+        char *buf = calloc(2, 4096);
+        ok = 0;
+        if (buf) {
+            tk_snprintf(path, sizeof path, "/proc/self/fd/%d%s", dfd, ctx->probe_file + rlen);
+            int fd = open(path, 0x88000);         /* O_RDONLY | O_DIRECT | O_CLOEXEC */
+            if (fd < 0) fd = open(path, 0x80000); /* filesystem without O_DIRECT */
+            if (fd >= 0) {
+                void *aligned = (void *)(((unsigned long)buf + 4095ul) & ~4095ul);
+                ok = read(fd, aligned, 4096) > 0;
+                close(fd);
+            }
+            free(buf);
         }
     }
-
-    char title[128] = "", key[128] = "";
-    tk_snprintf(title, 31, "%s", info + 0x280);
-    toolsTrimLeft(title);
-    toolsTrimRight(title);
-    if (!*title || !strcmp(title, "(null)")) tk_snprintf(title, 31, "%s", f->name);
-    toolsHanziToPinyin(title, key);
-    unsigned initial = (unsigned char)*key;
-    if (initial >= 'a' && initial <= 'z') initial -= 'a' - 'A';
-    initial = initial >= 'A' && initial <= 'Z'   ? initial
-              : initial >= '0' && initial <= '9' ? '*'
-                                                 : '#';
-
-    n += (unsigned)tk_snprintf(
-        sql + n, SQL_CAP - n,
-        ",Initial=%u,year=%d,track=%d,cd_num=%d,bitdepth=%d,samprate=%d where fileurl=", initial,
-        I(info, 0x680), I(info, 0x688), I(info, 0x684), I(info, 0x68c), I(info, 0x690));
-    if (n >= SQL_CAP || !scan_quote(sql, SQL_CAP, &n, f->path)) {
-        free(sql);
-        return 0;
-    }
-    n += (unsigned)tk_snprintf(sql + n, SQL_CAP - n, " and time=0 and time_end=0");
-    int ok = n < SQL_CAP && sqlite3_exec(db, sql, 0, 0, 0) == 0;
-    free(sql);
+    close(dfd);
     return ok;
 }
 
-static int apply_deletes_and_updates(scan_ctx_t *ctx) {
-    int need_del = 0;
-    for (unsigned i = 0; i < ctx->db_n; ++i) {
-        if (!ctx->db[i].seen || ctx->db[i].drop) {
-            need_del = 1;
-            break;
+/* Only delete unseen DB rows whose file actually answers ENOENT or ENOTDIR. Rows inside a folder
+ * whose opendir() failed (or whose statx returns a transient I/O error) are kept intact. */
+static void verify_deletes(scan_ctx_t *ctx) {
+    ctx->confirmed_del = 0;
+    for (unsigned i = 0; i < ctx->db_n && !toolsGetUserStop(); ++i) {
+        if (ctx->db[i].drop) {
+            ++ctx->confirmed_del;
+            continue;
+        }
+        if (ctx->db[i].seen) continue;
+        int err = scan_stat_errno(ctx->db[i].url);
+        if (err == 2 /* ENOENT */ || err == 20 /* ENOTDIR */) {
+            ctx->db[i].drop = 1;
+            ++ctx->confirmed_del;
+        } else {
+            ++ctx->walk_errors;
         }
     }
-    if (!need_del && !ctx->modified_n) return 1;
+}
+
+static void drop_indexes(void *db, int include_fileurl) {
+    if (!include_fileurl) {
+        sqlite3_exec(db,
+                     "drop index if exists songtable_album;"
+                     "drop index if exists songtable_filename;"
+                     "drop index if exists songtable_time_create",
+                     0, 0, 0);
+    } else {
+        sqlite3_exec(db, "drop index if exists songtable_fileurl", 0, 0, 0);
+    }
+}
+
+static int apply_deletes_and_updates(scan_ctx_t *ctx, int bulk) {
+    int need_del = ctx->confirmed_del > 0;
+    int need_ins = ctx->added_n > 0 || ctx->dirty_cue_dirs.n > 0;
+    if (!need_del && !ctx->modified_n && !(bulk && need_ins)) {
+        db_free(ctx);
+        return 1;
+    }
 
     void *db = open_local_db();
-    if (!db) return 0;
+    if (!db) {
+        db_free(ctx);
+        return 0;
+    }
+
+    if (bulk && !toolsGetUserStop()) drop_indexes(db, 0);
+    if (ctx->need_fileurl_idx && (need_del || ctx->modified_n) && !toolsGetUserStop()) {
+        sqlite3_exec(db, "create index if not exists songtable_fileurl on songtable(fileurl)", 0, 0,
+                     0);
+    }
 
     int ok = 1;
     if (need_del && !toolsGetUserStop()) {
@@ -721,7 +809,7 @@ static int apply_deletes_and_updates(scan_ctx_t *ctx) {
             char sql[4096];
             unsigned n = 0, queued = 0;
             for (unsigned i = 0; i < ctx->db_n && ok && !toolsGetUserStop(); ++i) {
-                if (ctx->db[i].seen && !ctx->db[i].drop) continue;
+                if (!ctx->db[i].drop) continue;
                 const char *url = ctx->db[i].url;
                 unsigned est = 4;
                 for (const char *c = url; *c; ++c) est += 1u + (*c == '\'');
@@ -733,6 +821,7 @@ static int apply_deletes_and_updates(scan_ctx_t *ctx) {
                     queued = 0;
                 }
                 if (!ok) break;
+                unsigned saved_n = n;
                 if (!queued) {
                     memcpy(sql, head, sizeof head - 1);
                     n = sizeof head - 1;
@@ -740,8 +829,10 @@ static int apply_deletes_and_updates(scan_ctx_t *ctx) {
                     sql[n++] = ',';
                 }
                 if (!scan_quote(sql, sizeof sql - 2, &n, url)) {
-                    if (queued) --n;
-                    continue;
+                    n = saved_n;
+                    sql[n] = 0;
+                    ok = 0;
+                    break;
                 }
                 ++queued;
             }
@@ -759,21 +850,50 @@ static int apply_deletes_and_updates(scan_ctx_t *ctx) {
         }
     }
 
+    /* Release the DB URL snapshot before TagLib probes and SQLite inserts to minimize peak RAM. */
+    db_free(ctx);
+
     if (ok && ctx->modified_n && !toolsGetUserStop()) {
-        int in_tx = sqlite3_exec(db, "begin immediate", 0, 0, 0) == 0;
-        unsigned batch = 0;
-        for (unsigned i = 0; i < ctx->modified_n && !toolsGetUserStop(); ++i) {
-            toolsSetScanFolderPath(ctx->modified[i].dir);
-            refresh_modified_song(db, ctx->modified + i);
-            music_num_add(1);
-            if (in_tx && ++batch >= 100) {
-                sqlite3_exec(db, "commit", 0, 0, 0);
-                in_tx = sqlite3_exec(db, "begin immediate", 0, 0, 0) == 0;
-                batch = 0;
+        if (sqlite3_exec(db, "begin immediate", 0, 0, 0) != 0) {
+            ok = 0;
+        } else {
+            unsigned batch = 0;
+            for (unsigned i = 0; i < ctx->modified_n && ok && !toolsGetUserStop(); ++i) {
+                toolsSetScanFolderPath(ctx->modified[i].dir);
+                if (!tags_refresh_file(db, ctx->modified[i].path, ctx->modified[i].name)) {
+                    unsigned idx = ctx->modified[i].rec_idx;
+                    if (!ctx->manifest_overflow && idx < ctx->new_n)
+                        ctx->new_recs[idx].flags = SCAN_REC_SKIP;
+                }
+                music_num_add(1);
+                if (++batch >= 100) {
+                    if (sqlite3_exec(db, "commit", 0, 0, 0) != 0) {
+                        sqlite3_exec(db, "rollback", 0, 0, 0);
+                        ok = 0;
+                        break;
+                    }
+                    batch = 0;
+                    if (i + 1 < ctx->modified_n && !toolsGetUserStop() &&
+                        sqlite3_exec(db, "begin immediate", 0, 0, 0) != 0) {
+                        ok = 0;
+                        break;
+                    }
+                }
+            }
+            if (ok && batch > 0) {
+                if (toolsGetUserStop()) {
+                    sqlite3_exec(db, "rollback", 0, 0, 0);
+                } else if (sqlite3_exec(db, "commit", 0, 0, 0) != 0) {
+                    sqlite3_exec(db, "rollback", 0, 0, 0);
+                    ok = 0;
+                }
             }
         }
-        if (in_tx) sqlite3_exec(db, "commit", 0, 0, 0);
     }
+
+    /* Drop songtable_fileurl right before bulk inserts so stock inserts into a bare table;
+     * library_scan() (coverflow.c) rebuilds all four indexes once at the end. */
+    if (ok && bulk && need_ins && !toolsGetUserStop()) drop_indexes(db, 1);
 
     sqlite3_close(db);
     return ok;
@@ -788,24 +908,25 @@ static void apply_inserts(scan_ctx_t *ctx) {
     for (unsigned i = 0; i < ctx->added_n && !toolsGetUserStop(); ++i) {
         const pending_file_t *a = ctx->added + i;
         toolsSetScanFolderPath(a->dir);
-        char row[0x60];
+        unsigned row[0x60 / 4];
         memset(row, 0, sizeof row);
         P(row, REC_NAME) = a->name;
         P(row, REC_PATH) = a->path;
         I(row, REC_TYPE) = 8;
         I(row, 0x50) = toolsGetFileCreateTime(a->path);
-        tools_insert_song_to_db(row, "songtable");
+        int before = music_num_get();
+        int rc = tools_insert_song_to_db(row, "songtable");
+        if (rc != 1 || music_num_get() == before) ctx->failed = 1;
     }
     for (unsigned i = 0; i < ctx->dirty_cue_dirs.n && !toolsGetUserStop(); ++i)
-        scan_stock_folder(ctx->dirty_cue_dirs.items[i]);
+        scan_stock_folder(ctx, ctx->dirty_cue_dirs.items[i]);
     toolsDatabaseCommit();
 }
 
 static void ctx_free(scan_ctx_t *ctx) {
     free(ctx->old_blob);
     free(ctx->new_recs);
-    for (unsigned i = 0; i < ctx->db_n; ++i) free(ctx->db[i].url);
-    free(ctx->db);
+    db_free(ctx);
     pending_free(ctx->added, ctx->added_n);
     pending_free(ctx->modified, ctx->modified_n);
     str_vec_free(&ctx->dirty_cue_dirs);
@@ -813,7 +934,7 @@ static void ctx_free(scan_ctx_t *ctx) {
 
 /* Entry called from coverflow_scan_all (under library_gen guard).
  * Falls back transparently to stock when root is NULL/unreadable (e.g., host mocks and
- * ScanLockMachine). */
+ * ScanLockMachine). Returns -1 on internal failure so library_scan() skips post-scan hooks. */
 int fast_scan_all(int (*stock)(void *, void *), void *a, void *b) {
     int forced = __atomic_exchange_n(&force_full_flag, 0, __ATOMIC_ACQ_REL);
     const char *root = (const char *)a;
@@ -831,39 +952,76 @@ int fast_scan_all(int (*stock)(void *, void *), void *a, void *b) {
 
     scan_ctx_t ctx;
     memset(&ctx, 0, sizeof ctx);
+    ctx.root = root;
 
-    /* Ensure the fileurl index exists before diff deletes/updates. */
     int drop_req = b != 0;
-    int can_diff = !forced && drop_req && manifest_load(&ctx) && load_db_snapshot(&ctx);
+    int can_diff = 0;
+    if (!forced && drop_req && manifest_load(&ctx)) {
+        int snap = load_db_snapshot(&ctx);
+        if (snap < 0) {
+            ctx_free(&ctx);
+            return -1; /* SQLite busy / OOM: abort safely without touching songtable */
+        }
+        can_diff = snap > 0;
+        if (!can_diff) {
+            free(ctx.old_blob);
+            ctx.old_blob = 0;
+            ctx.old_recs = 0;
+            ctx.old_n = 0;
+            db_free(&ctx);
+        }
+    }
     ctx.full = !can_diff;
 
     toolsClearDbCount();
     library_scope_begin();
 
     if (ctx.full) {
+        if (drop_req)
+            unlink(MANIFEST_FILE); /* never let a stale manifest outlive a dropped table */
         if (toolsInitDatabase(STOCK_DB_PATH, "songtable", drop_req ? 1 : 0, 0) != 1) {
             library_scope_abort();
             ctx_free(&ctx);
-            return 1;
+            return -1;
         }
         walk_dir(&ctx, root, 0);
         toolsDatabaseCommit();
+        if (!toolsGetUserStop() && !ctx.failed && !card_alive(&ctx)) ctx.failed = 1;
     } else {
         walk_dir(&ctx, root, 0);
+        /* Old manifest blob is no longer needed once walk_dir() has classified all files. */
+        free(ctx.old_blob);
+        ctx.old_blob = 0;
+        ctx.old_recs = 0;
+        ctx.old_n = 0;
         if (!toolsGetUserStop() && !ctx.failed) {
-            if (!apply_deletes_and_updates(&ctx)) ctx.failed = 1;
+            /* An empty walk over a non-empty library looks identical to an unmounted card. */
+            if (!ctx.new_n && ctx.db_n) {
+                ctx.failed = 1;
+            } else {
+                verify_deletes(&ctx);
+                if (!card_alive(&ctx)) ctx.failed = 1;
+            }
+        }
+        if (!toolsGetUserStop() && !ctx.failed) {
+            unsigned moved =
+                ctx.confirmed_del + ctx.modified_n + ctx.added_n + ctx.dirty_cue_dirs.n;
+            int bulk = moved > 500u + ctx.db_n / 64u;
+            if (!apply_deletes_and_updates(&ctx, bulk)) ctx.failed = 1;
             if (!ctx.failed) apply_inserts(&ctx);
         }
     }
 
-    if (!toolsGetUserStop() && !ctx.failed) {
+    int failed = ctx.failed;
+    if (!toolsGetUserStop() && !failed) {
         library_scope_end();
+        int save_ok = !ctx.walk_errors && !ctx.manifest_overflow;
         scan_rec_t *recs = ctx.new_recs;
         unsigned rec_n = ctx.new_n;
         ctx.new_recs = 0;
         ctx.new_n = ctx.new_cap = 0;
-        ctx_free(&ctx); /* release old_blob, db, and diff queues before writing manifest */
-        manifest_save(recs, rec_n);
+        ctx_free(&ctx); /* release diff queues before writing manifest */
+        if (save_ok) manifest_save(recs, rec_n);
         free(recs);
         int total = query_total_songs();
         if (total >= 0) music_num_set(total);
@@ -871,7 +1029,7 @@ int fast_scan_all(int (*stock)(void *, void *), void *a, void *b) {
         library_scope_abort();
         ctx_free(&ctx);
     }
-    return 1;
+    return failed ? -1 : 1;
 }
 
 /* Update Library page (updatemusic_page_init, 0x542514): relabel stock's Scan music now row to

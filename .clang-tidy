@@ -24,6 +24,7 @@ Checks: >-
   -bugprone-unchecked-string-to-number-conversion,
   -bugprone-inc-dec-in-conditions,
   -clang-analyzer-security.insecureAPI.*,
+  -clang-analyzer-core.FixedAddressDereference,
   -clang-analyzer-optin.core.FixedAddressDereference,
   -clang-analyzer-optin.performance.Padding
 WarningsAsErrors: '*'

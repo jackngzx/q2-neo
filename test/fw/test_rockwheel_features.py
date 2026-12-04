@@ -46,27 +46,23 @@ def test_rockwheel_defaults_out_of_the_box(fw):
     assert pod_value(fw, 'POD_SETTINGS_GUIDE') == 1
 
 
-@pytest.mark.parametrize('mode, expected_page', [
-    (b'1', 'playset/playset_page'),
-    (b'2', 'playset/equalizer_page'),
-])
-def test_np_hold_center_opens_playback_or_eq_and_swallows_release(fw, mode, expected_page):
+def test_np_hold_center_opens_options_and_swallows_release(fw):
     ui = Ui(fw)
-    Config(fw, NPHOLDCENTER=mode)
+    Config(fw, NPHOLDCENTER=b'1')
     set_lit(fw, 1)
     win = ui.window('playing_page')
     ids = input_status(KEY_CENTER, 123456)
     fw.mock('window_manager_get_input_device_status', lambda *_: C.addressof(ids))
     opened = []
-    fw.mock('navigator_to', lambda name, *_: opened.append(C.string_at(name).decode()) or 0)
+    fw.mock('window_create', lambda p, x, y, w, h, *_: opened.append(ui.window('')) or opened[-1].addr)
     stock_called = []
     fw.mock('stock_keylong_trampoline', lambda *_: stock_called.append(1) or 0)
     ev = key_event(KEY_CENTER)
     keylong = fw.fn('ringnav_keylong', C.c_int, C.c_void_p, C.c_void_p)
-    # First hold opens the target page; repeated 1s long-press for same timestamp is suppressed
+    # First hold opens Now Playing Options; repeated 1s long-press for same timestamp is suppressed
     assert keylong(None, C.addressof(ev)) == STOP
     assert keylong(None, C.addressof(ev)) == STOP
-    assert opened == [expected_page] and not stock_called
+    assert len(opened) == 1 and opened[0].name == 'np_options_page' and not stock_called
     # Releasing that held Centre key is swallowed before stock or list handlers run
     keyup = fw.fn('ringnav', C.c_int, C.c_void_p, C.c_void_p)
     assert keyup(None, C.addressof(ev)) == STOP
@@ -195,28 +191,38 @@ def test_controls_page_cycles_holds_and_opens_np_hold_pickers(fw):
     assert written['NPHOLDPLAY'] == 0
 
 
+def make_clickable(w):
+    w._emitter, w._item = C.create_string_buffer(0x10), C.create_string_buffer(0x30)
+    struct.pack_into('<i', w._item, O['EMIT_TYPE'], O['EVT_CLICK'])
+    struct.pack_into('<Q', w._emitter, 0, C.addressof(w._item))
+    struct.pack_into('<Q', w.block, O['W_EMITTER'], C.addressof(w._emitter))
+    return w
+
+
 def test_settings_guide_linger_smart_placement_and_picker_suppression(fw):
     ui = Ui(fw)
     Config(fw)
     set_lit(fw, 1)
+    fw.mock('widget_get_prop_bool', lambda w, name, default, *_: default)
     win = ui.window('sysset_page')
     win.box = (0, 0, 375, 294)
     lst = ui.add('list_view', win, (0, 0, 375, 294), 'list_sysset')
     sv = ui.add('scroll_view', lst, (0, 0, 375, 294), 'scroll_view_sysset')
+    sv.block[O['VIEW_VERTICAL']] = 1
     top_item = ui.add('list_item', sv, (0, 0, 375, 36), 'row_top')
-    top_btn = ui.add('button', top_item, (0, 0, 375, 36))
+    top_btn = make_clickable(ui.add('button', top_item, (0, 0, 375, 36)))
     top_lbl = ui.add('label', top_btn, (20, 0, 200, 36))
     top_lbl.text = 'Playback'
     bot_item = ui.add('list_item', sv, (0, 250, 375, 36), 'row_bot')
-    bot_btn = ui.add('button', bot_item, (0, 0, 375, 36))
+    bot_btn = make_clickable(ui.add('button', bot_item, (0, 0, 375, 36)))
     bot_lbl = ui.add('label', bot_btn, (20, 0, 200, 36))
     bot_lbl.text = 'System'
     # Full list height is always preserved (overlay does not shrink the list)
     assert fw.fn('settings_list_height', C.c_int, C.c_void_p, C.c_int)(lst.addr, 0) == 294
     # Description lookup matches new hub entries and strips ": value" / " (info)" suffixes
     desc_fn = fw.fn('settings_desc_for', C.c_char_p, C.c_char_p)
-    assert b'Main Menu' in desc_fn(b'Hold Return: Home')
-    assert b'Playback Settings' in desc_fn(b'NP Hold Select: Playback')
+    assert b'Home' in desc_fn(b'Hold Return: Home')
+    assert b'Options' in desc_fn(b'Hold Centre: Options')
     assert b'80%' in desc_fn(b'Charge Limit (80%)')
     assert b'1.5 seconds' in desc_fn(b'Settings Guide')
     assert b'Play Mode' in desc_fn(b'Playback')
@@ -234,7 +240,7 @@ def test_settings_guide_linger_smart_placement_and_picker_suppression(fw):
     select_fn = fw.fn('settings_guide_select', None, C.c_void_p, C.c_void_p)
     paint_fn = fw.fn('settings_guide_paint', None, C.c_void_p, C.c_void_p)
     cancel_fn = fw.fn('settings_guide_cancel', None)
-    sv.props['_ringnav_sel'] = 0
+    sv.props['_ringnav_index'] = 0
     select_fn(sv.addr, top_btn.addr)
     assert timers[-1][1] == 1500
     paint_fn(win.addr, C.addressof(canvas))
@@ -245,7 +251,7 @@ def test_settings_guide_linger_smart_placement_and_picker_suppression(fw):
     assert drawn and all(y >= 294 - 66 for y, _ in drawn)
     # Smart placement: lingering on a row overlapping the bottom 66 px band flips the overlay to top (y < 66)
     drawn.clear()
-    sv.props['_ringnav_sel'] = 1
+    sv.props['_ringnav_index'] = 1
     select_fn(sv.addr, bot_btn.addr)
     C.CFUNCTYPE(C.c_int, C.c_void_p)(timers[-1][0])(None)
     paint_fn(win.addr, C.addressof(canvas))
@@ -496,17 +502,20 @@ def test_settings_guide_insets_bottom_lines_for_rounded_corners(fw):
     ui = Ui(fw)
     Config(fw)
     set_lit(fw, 1)
+    fw.mock('widget_get_prop_bool', lambda w, name, default, *_: default)
     win = ui.window('display_page')
     win.box = (0, 0, 375, 294)
     lst = ui.add('list_view', win, (0, 0, 375, 294), 'list_display')
     sv = ui.add('scroll_view', lst, (0, 0, 375, 294), 'scroll_view_display')
+    sv.block[O['VIEW_VERTICAL']] = 1
     row = ui.add('list_item', sv, (0, 0, 375, 36), 'row_color')
-    btn = ui.add('button', row, (0, 0, 375, 36))
+    btn = make_clickable(ui.add('button', row, (0, 0, 375, 36)))
     lbl = ui.add('label', btn, (20, 0, 200, 36), 'lbl')
     lbl.text = 'Colour: Olive'
     timers = []
     fw.mock('timer_add', lambda fn, ctx, ms, *_: timers.append(fn) or len(timers))
     fw.mock('timer_remove', lambda *_: 0)
+    sv.props['_ringnav_index'] = 0
     fw.fn('settings_guide_select', None, C.c_void_p, C.c_void_p)(sv.addr, btn.addr)
     C.CFUNCTYPE(C.c_int, C.c_void_p)(timers[-1])(None)
     xs = []
@@ -617,7 +626,7 @@ def test_hold_sanitize_keys_clears_stale_emitted_after_shutdown_cancel(fw):
     ev = C.create_string_buffer(0x40)
     struct.pack_into('<i', ev, O['EVENT_TYPE'], O['EVT_KEY_DOWN'])
     struct.pack_into('<i', ev, EVENT_KEY, KEY_PLAY)
-    fw.fn('ringnav_input', C.c_int, C.c_void_p, C.c_void_p)(ui.wm, C.addressof(ev))
+    fw.fn('ringnav_input', C.c_int, C.c_void_p, C.c_void_p)(ui.wm.addr, C.addressof(ev))
     assert seen == [(0, 0, KEY_RETURN, 1)]
 
 
@@ -647,6 +656,73 @@ def test_neo_battery_icon_mode_paints_rounded_capsule_without_digits(fw):
     paint_at(C.addressof(canvas), 309, 46, O['BATT_INSIDE_W'], O['BATT_INSIDE_H'],
              65 << 3, 0x201010, 0xffffff, C.addressof(s), 2)
     assert texts == [2]
+
+
+def test_np_options_reopens_when_buried_under_another_page(fw):
+    ui = Ui(fw)
+    Config(fw, THEME=b'2')
+    ui.window('playing_page')
+    opened, closed = [], []
+    fw.mock('window_create', lambda p, x, y, w, h, *_: opened.append(ui.window('')) or opened[-1].addr)
+    fw.mock('window_manager_close_window_force', lambda wm, w, *_: closed.append(w) or 0)
+    open_fn = fw.fn('np_options_open', C.c_int)
+    assert open_fn() == 1 and len(opened) == 1
+    first = opened[0].addr
+    # Bury np_options_page under a sub-page and re-open: must close stale instance and open a new one.
+    ui.window('playing_page')
+    assert open_fn() == 1 and len(opened) == 2 and closed == [first]
+
+
+def test_np_mode_single_cb_guards_offscreen_and_reconciles_scrub_expiry(fw, st):
+    ui = Ui(fw)
+    Config(fw, THEME=b'2')
+    set_lit(fw, 1)
+    assert fw.fn('accent', C.c_int)() >= 0
+    np_win = ui.window('playing_page')
+    timers = []
+    removed = []
+    fw.mock('time_now_ms', lambda *_: 1000)
+    fw.mock('timer_add', lambda fn, ctx, ms, *_: timers.append((fn, ms)) or len(timers))
+    fw.mock('timer_remove', lambda tid, *_: removed.append(tid) or 0)
+    mode_key = fw.fn('np_mode_key', C.c_int, C.c_void_p, C.c_uint)
+    mode_cur = fw.fn('np_mode_current', C.c_int)
+
+    # Single-press Centre arms single-press timer; Return cancels it even in NORMAL mode.
+    assert mode_key(np_win.addr, KEY_CENTER) == STOP
+    assert len(timers) == 1
+    assert mode_key(np_win.addr, KEY_RETURN) == 0
+    assert 1 in removed
+
+    # If timer fires after navigating away to home_page, it must NOT cycle modes off-screen.
+    ui.window('home_page')
+    C.CFUNCTYPE(C.c_int, C.c_void_p)(timers[0][0])(None)
+    assert mode_cur() == 0
+
+    # When scrub_end() fires externally (e.g. 3s scrub timeout), nm.mode syncs back to NORMAL.
+    fw.var('np_modes__nm', C.c_int * 5)[0] = 1  # NP_MODE_SCRUB
+    st('scrub').value = 1
+    fw.fn('scrub_end', None)()
+    assert mode_cur() == 0
+
+
+def test_cover_colors_extract_rejects_bad_stride_and_oversized_dims(fw):
+    extract = fw.fn('cover_colors_extract', C.c_int, C.c_void_p, C.c_int, C.c_int, C.c_int, C.c_int,
+                    C.c_void_p, C.c_void_p, C.c_void_p, C.c_void_p)
+    buf = (C.c_ubyte * 64)(*([255, 0, 0, 255] * 16))
+    assert extract(buf, 4, 4, 8, 1, None, None, None, None) == 0  # stride < w * 4
+    assert extract(buf, 4097, 4, 4097 * 4, 1, None, None, None, None) == 0  # w > 4096
+    assert extract(buf, 4, 4097, 16, 1, None, None, None, None) == 0  # h > 4096
+
+
+def test_np_format_probe_skips_urls_and_dotted_folders(fw):
+    probe = fw.fn('np_format_probe', C.c_int, C.c_char_p, C.POINTER(C.c_char_p), C.POINTER(C.c_char_p))
+    opens = []
+    fw.mock('fw_open', lambda p, *_: opens.append(C.string_at(p)) or -1)
+    codec, detail = C.c_char_p(), C.c_char_p()
+    assert probe(b'http://stream.example.com/live', C.byref(codec), C.byref(detail)) == 0
+    assert codec.value == b'' and opens == []
+    assert probe(b'/mnt/mmc/Dr. Dre/track', C.byref(codec), C.byref(detail)) == 0
+    assert codec.value == b''
 
 
 

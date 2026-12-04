@@ -1,5 +1,12 @@
 # Changelog
 
+- **1.0.2**:
+  - **Quick Library Scan & SD Card Safety:** protects the library database and manifest on mid-scan SD card pulls, memory pressure, or `SQLITE_BUSY`; fixes tag refresh for `.dff`/`.tak`/`.dts`/`.ac3`; and makes manifest, cover, and lyrics writes atomic and `fsync`-backed.
+  - **Neo Up Next:** fixes row indexing across **Next in Queue** and **Next From List** headers so holding **Play/Pause** moves the exact selected track.
+  - **Now Playing Controls & Options:** keeps Centre-button modes in sync after Scrub timeout or Large Cover exit, prevents stray off-screen popups, and fixes reopening **Now Playing Options** (`⋯` / hold) after jumping to an artist or album.
+  - **Memory & UI Stability:** frees cover bitmaps when closing **Album Detail** and **Artists** pages and cleans up **Settings Guide** overlays and row caches on exit.
+  - **USB Storage & Network Workers:** cleanly stops active **Network Update**, **Scrobble**, and **TIDAL** workers (including active `ffmpeg` tagging) before entering **USB Storage**; upgrades OTA version checks to numeric semver (`1.10.0 > 1.2.0`) with transient `5xx`/`429` retries; and fixes Scrobble read-error reporting, TIDAL cache trimming on OOM, and playback/settings thread safety.
+
 - **1.0.1**:
   - **Now Playing Large Cover:** fixed Centre-button cycling into Large Cover (`bigcover_page`) and prevented wheel turns from closing Large Cover while active.
   - **Playback Speed Nudge:** pressing Centre into Speed mode on music tracks now shows an inline `"Playback Speed: Podcasts & Audiobooks only"` pill instead of silently skipping the mode.

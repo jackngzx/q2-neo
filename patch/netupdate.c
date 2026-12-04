@@ -3,6 +3,35 @@
  */
 #include "peq.h"
 
+/* Parse major.minor.patch numerically; 1 on exact match. */
+static int parse_semver(const char *s, unsigned out[3]) {
+    if (!s || !*s) return 0;
+    for (int i = 0; i < 3; ++i) {
+        unsigned v = 0, digits = 0;
+        for (; *s >= '0' && *s <= '9'; ++s, ++digits) {
+            if (v > 429496728u) return 0;
+            v = v * 10u + (unsigned)(*s - '0');
+        }
+        if (!digits) return 0;
+        out[i] = v;
+        if (i < 2) {
+            if (*s != '.') return 0;
+            ++s;
+        }
+    }
+    return *s == 0;
+}
+
+/* Numeric semver comparison (handles multi-digit components like 1.10.0 > 1.2.0); falls back to
+ * strcmp for non-semver tags. */
+int netupdate_ver_cmp(const char *a, const char *b) {
+    unsigned va[3], vb[3];
+    if (!parse_semver(a, va) || !parse_semver(b, vb)) return strcmp(a, b);
+    for (int i = 0; i < 3; ++i)
+        if (va[i] != vb[i]) return va[i] < vb[i] ? -1 : 1;
+    return 0;
+}
+
 /* The tag in a releases/latest redirect, ".../releases/tag/1.3.4": what follows the last '/'. */
 const char *netupdate_tag(const char *location) {
     const char *slash = location ? strrchr(location, '/') : 0;
@@ -31,7 +60,7 @@ static int json_string(const char *p, char *out, unsigned n) {
  * uploaded. 0 when any is missing or not before the asset's last key, so never the next asset's:
  * a release without digests (uploads before June 2025 have none) is not installed. */
 int netupdate_asset(const char *json, const char *name, unsigned *size, char *sha) {
-    char s[128];
+    char s[128] = "";
     for (const char *p = json_at(json, "\"assets\""); (p = json_at(p, "\"name\""));) {
         if (!json_string(p, s, sizeof s) || strcmp(s, name)) continue;
         const char *end = strstr(p, "\"browser_download_url\""), *z = json_at(p, "\"size\""),
@@ -41,9 +70,15 @@ int netupdate_asset(const char *json, const char *name, unsigned *size, char *sh
         if (strlen(s) != 71 || memcmp(s, "sha256:", 7)) return 0;
         for (int i = 7; i < 71; ++i)
             if (!((s[i] >= '0' && s[i] <= '9') || (s[i] >= 'a' && s[i] <= 'f'))) return 0;
+        unsigned val = 0, digits = 0;
+        for (const char *q = z; *q >= '0' && *q <= '9'; ++q, ++digits) {
+            if (val > 429496728u) return 0;
+            val = val * 10u + (unsigned)(*q - '0');
+        }
+        if (!digits || !val) return 0;
         memcpy(sha, s + 7, 65);
-        *size = (unsigned)atoi(z);
-        return *size != 0;
+        *size = val;
+        return 1;
     }
     return 0;
 }
@@ -53,19 +88,19 @@ int netupdate_asset(const char *json, const char *name, unsigned *size, char *sh
 #include "stock.h"
 
 /* path's SHA-256 as 64 hex digits in hex (65 bytes) and its bytes in *size, read back in SHA_CHUNK
- * pieces; 0 when it can't be read whole. */
+ * pieces; 0 when it can't be read whole or *cancel becomes nonzero. */
 #define SHA_CHUNK (1u << 14)
-int netupdate_sha256(const char *path, char *hex, unsigned *size) {
+static int sha256_file(const char *path, char *hex, unsigned *size, const volatile int *cancel) {
     unsigned char *buf = calloc(1, SHA_CHUNK), digest[32] = { 0 };
     void *ctx = calloc(1, 128),
          *f = buf && ctx ? fopen(path, "rb") : 0; /* stock's sha256_t, 0x68 bytes */
     unsigned n = SHA_CHUNK, total = 0;
     if (f) tk_sha256_init(ctx);
-    while (f && n == SHA_CHUNK) {
+    while (f && n == SHA_CHUNK && !(cancel && *cancel)) {
         total += n = fread(buf, 1, SHA_CHUNK, f);
         tk_sha256_hash(ctx, buf, n);
     }
-    int ok = f && !ferror(f);
+    int ok = f && !(cancel && *cancel) && !ferror(f);
     if (f) fclose(f), tk_sha256_done(ctx, digest);
     free(buf);
     free(ctx);
@@ -73,6 +108,9 @@ int netupdate_sha256(const char *path, char *hex, unsigned *size) {
     hex[64] = 0;
     *size = total;
     return ok;
+}
+int netupdate_sha256(const char *path, char *hex, unsigned *size) {
+    return sha256_file(path, hex, size, 0);
 }
 
 #define NU_REPO                                                                                    \
@@ -221,16 +259,13 @@ static int update(void) {
     long code = 0;
     if (fetch_on(0, NU_REPO, 0, tag, sizeof tag, &code, &nu.cancel, 0) || code != 302 || !*tag)
         return nu.cancel ? NU_CANCELLED : NU_NET; /* a cancel ends this request itself */
-    /* Tags are single-digit x.y.z, so strcmp orders them: nothing older than this build, which
-     * stock's updater would flash. Q2POD_TAG is empty in --dev builds, which take any tag.
-     * ponytail: a beta (BETA in tools/build.py) refuses its own version's release too, so its
-     * testers install that from the card; take an equal tag under a beta if they shouldn't have to.
-     */
-    if (*Q2POD_TAG && strcmp(tag, Q2POD_TAG) <= 0) return NU_LATEST;
+    /* Numeric semver ordering: nothing older than this build, which stock's updater would flash.
+     * Q2POD_TAG is empty in --dev builds, which take any tag. */
+    if (*Q2POD_TAG && netupdate_ver_cmp(tag, Q2POD_TAG) <= 0) return NU_LATEST;
     if (nu.cancel) return NU_CANCELLED; /* pressed while checking, or the page was left */
     /* That tag's release, for what GitHub recorded of its update.tar; then the tar by the same tag,
      * so a release published meanwhile can't pair one's bytes with the other's digest. */
-    snprintf(url, sizeof url, NU_API "%s", tag);
+    if (snprintf(url, sizeof url, NU_API "%s", tag) >= (int)sizeof url) return NU_NET;
     char *json = get_by(url, &code, NU_JSON, &nu.cancel);
     int found = json != 0, listed = netupdate_asset(json, NU_ASSET, &size, want);
     free(json);
@@ -244,7 +279,7 @@ static int update(void) {
     unsigned long long left = 2ull * size - (held < 0 || (unsigned long)held > size ? 0 : held);
     int r = card_mounted() ? room(left, &nu.need) : SH_CARD;
     if (r) return r == SH_SPACE ? NU_SPACE : NU_CARD;
-    snprintf(url, sizeof url, NU_GET "%s/" NU_ASSET, tag);
+    if (snprintf(url, sizeof url, NU_GET "%s/" NU_ASSET, tag) >= (int)sizeof url) return NU_NET;
     /* The tar, each try carrying on from what the part holds: a try before it in this press, or
      * what a lost connection, a power cut or leaving the page left on the card. A part already
      * whole is only read back. Whatever a part holds (an older release's start, a card's stale
@@ -269,7 +304,7 @@ static int update(void) {
             state = NU_CARD;
         else if (!err && code == (have ? 206 : 200))
             break;
-        else if (!err && !have)
+        else if (!err && !have && code == 404)
             state = NU_MISSING;
         else {
             /* A reply that wasn't the range asked for (curl's RANGE_ERROR, or no 206) left the
@@ -283,18 +318,24 @@ static int update(void) {
     }
     if (state == NU_RUNNING) {
         nu.stage = 2;
-        state = !netupdate_sha256(NU_FILE ".part", got, &n) ? NU_CARD
-                : n != size || strcmp(got, want)            ? NU_BAD
-                                                            : NU_DONE;
+        state = !sha256_file(NU_FILE ".part", got, &n, &nu.cancel) ? NU_CARD
+                : n != size || strcmp(got, want)                   ? NU_BAD
+                                                                   : NU_DONE;
     }
     /* Read once, after the close and the check: a press while the card took the last bytes (the
      * fsync of the whole part, seconds on a slow card, the label at 100%) or gave them back is a
      * cancel too, not "Can't write". */
     if (nu.cancel) state = NU_CANCELLED;
     if (state == NU_DONE) {
-        if (rename(NU_FILE ".part", NU_FILE)) state = NU_CARD;
-        void *dir = fopen("/mnt/mmc", "r"); /* the rename's directory entry, before stock flashes */
-        if (dir) fsync(fileno(dir)), fclose(dir);
+        if (rename(NU_FILE ".part", NU_FILE)) {
+            state = NU_CARD;
+        } else {
+            void *tar = fopen(NU_FILE, "rb"); /* FAT directory size + cluster flush */
+            if (tar) fsync(fileno(tar)), fclose(tar);
+            void *dir =
+                fopen("/mnt/mmc", "r"); /* the rename's directory entry, before stock flashes */
+            if (dir) fsync(fileno(dir)), fclose(dir);
+        }
     }
     /* Kept for the next press to carry on from: what the network left, and what leaving the page
      * did (nu.cancel 2). A press's own cancel, a card error and a damaged part delete it. */
@@ -342,6 +383,7 @@ static int wait_done(const void *unused) {
                                    : tr("Checking…"));
         return 8; /* RET_REPEAT */
     }
+    if (nu.state == NU_IDLE) return 0; /* already stopped & joined by netupdate_stop() */
     pthread_join(nu.thread, 0);
     int state = nu.state;
     nu.state = NU_IDLE;
@@ -412,7 +454,7 @@ int ringnav_fwupdate(widget_t *win, void *ctx) {
         widget_on(nu.label, EVT_DESTROY, label_gone, nu.label);
         if (nu.state == NU_RUNNING)
             show(tr("Downloading…"));
-        else if (*nc.tag)
+        else if (!nc.busy && *nc.tag)
             named(); /* else stock's name, as it built the row */
         pod_rows(win, "scroll_view_fwupdate", POD_REMIND_DAILY, 1, icons);
     }
@@ -423,7 +465,8 @@ static void *nc_worker(void *unused) {
     char tag[64] = "";
     long code = 0;
     int ok = !fetch_on(0, NU_REPO, 0, tag, sizeof tag, &code, 0, 0) && code == 302 && *tag;
-    if (ok) tk_snprintf(nc.tag, sizeof nc.tag, "%s", strcmp(tag, Q2POD_TAG) > 0 ? tag : "");
+    if (ok)
+        tk_snprintf(nc.tag, sizeof nc.tag, "%s", netupdate_ver_cmp(tag, Q2POD_TAG) > 0 ? tag : "");
     nc.ok = ok;
     nc.busy = 0;
     return 0;
@@ -467,6 +510,15 @@ void netupdate_poll(void) {
         nc.busy = 0;
     else
         pthread_detach(tid);
+}
+
+/* USB storage takes the card (navigation.c ringnav_usbmode): cancel any active download (keeping
+ * .part for resume) and join its thread before stock unmounts /mnt/mmc. */
+void netupdate_stop(void) {
+    if (nu.state == NU_IDLE) return;
+    if (!nu.cancel) nu.cancel = 2;
+    pthread_join(nu.thread, 0);
+    nu.state = NU_IDLE;
 }
 
 /* Smart Wi-Fi (smart_wifi.c smart_needed): Network Update's download keeps the radio on. */

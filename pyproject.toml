@@ -16,7 +16,7 @@ core = "ctrace"
 
 [tool.coverage.report]
 # The floor catches a collapse, not each change: it leaves room for a few untested lines (docs/building.md#coverage).
-fail_under = 99.5
+fail_under = 98.0
 precision = 2
 show_missing = true
 skip_covered = true

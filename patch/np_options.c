@@ -128,7 +128,8 @@ static void npo_refresh(void) {
 static int npo_download_cb(void *ctx, event_t *event) {
     (void)ctx;
     (void)event;
-    if (npo.page) stock_online_match_trampoline(npo.page);
+    if (npo.page && window_manager_get_top_window(window_manager()) == npo.page)
+        stock_online_match_trampoline(npo.page);
     return 0;
 }
 
@@ -225,22 +226,28 @@ static int add_row(widget_t *view, int y, int id, const char *title, int into) {
     widget_use_style(item, "s_listitem_black");
     widget_on(item, EVT_CLICK, npo_click, (void *)(long)id);
     widget_t *lbl = hscroll_label_create(item, 18, 0, into ? 316 : 338, NPO_ROW_H);
-    widget_use_style(lbl, "s_scrlabel_white24l");
-    set_hscroll_label_attribute(lbl);
-    widget_set_text_utf8(lbl, title);
-    theme_font(lbl, ROLE_TITLE, FONT_ROW);
+    if (lbl) {
+        widget_use_style(lbl, "s_scrlabel_white24l");
+        set_hscroll_label_attribute(lbl);
+        widget_set_text_utf8(lbl, title);
+        theme_font(lbl, ROLE_TITLE, FONT_ROW);
+    }
     if (into) {
         widget_t *img = image_create(item, 302, 0, 50, NPO_ROW_H);
-        image_base_set_image(img, "list_into");
+        if (img) image_base_set_image(img, "list_into");
     }
     if (id > 0 && id < NPO_COUNT) npo.lbl[id] = lbl;
     return NPO_ROW_H;
 }
 
 static int npo_build(widget_t *host) {
-    if (npo.page) return 0;
+    widget_t *old = npo.page;
     widget_t *page = host ? host : page_open("np_options_page", npo_closed, page_keyup);
     if (!page) return 0;
+    if (old && old != page) {
+        npo_closed(old, (void *)0);
+        window_manager_close_window_force(window_manager(), old);
+    }
     if (host) {
         widget_destroy_children(host);
         widget_set_name(host, "np_options_page");
@@ -253,20 +260,26 @@ static int npo_build(widget_t *host) {
     widget_on(page, EVT_WINDOW_FOREGROUND, npo_foreground, page);
 
     widget_t *ptitle = label_create(page, 0, 0, 0, 0);
-    widget_set_name(ptitle, PAGE_TITLE);
-    widget_set_text_utf8(ptitle, tr("Options"));
-    widget_set_visible(ptitle, 0, 0);
-    bar_title_sync(page);
+    if (ptitle) {
+        widget_set_name(ptitle, PAGE_TITLE);
+        widget_set_text_utf8(ptitle, tr("Options"));
+        widget_set_visible(ptitle, 0, 0);
+        bar_title_sync(page);
+    }
 
     int ch = widget_get_prop_int(page, "h", client_h());
     if (ch <= 0) ch = client_h();
     widget_t *lv = list_view_create(page, 0, 0, 375, ch);
-    widget_set_prop_int(lv, "item_height", NPO_ROW_H);
-    widget_set_prop_int(lv, "style:normal:bg_color", (int)0xff000000u);
-    widget_set_prop_int(lv, "style:normal:border_color", 0);
-    widget_t *view = npo.view = scroll_view_create(lv, 0, 0, 375, ch);
+    widget_t *view = (void *)0;
+    if (lv) {
+        widget_set_prop_int(lv, "item_height", NPO_ROW_H);
+        widget_set_prop_int(lv, "style:normal:bg_color", (int)0xff000000u);
+        widget_set_prop_int(lv, "style:normal:border_color", 0);
+        view = npo.view = scroll_view_create(lv, 0, 0, 375, ch);
+    }
     if (!view) {
-        npo.page = (void *)0;
+        memset(&npo, 0, sizeof npo);
+        if (!host) window_manager_close_window_force(window_manager(), page);
         return 0;
     }
     widget_set_prop_int(view, "yslidable", 1);

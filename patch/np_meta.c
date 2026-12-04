@@ -14,11 +14,13 @@ static struct {
 static void ext_codec(const char *path, char *out, unsigned cap) {
     out[0] = 0;
     if (!path) return;
-    const char *dot = strrchr(path, '.');
+    const char *slash = strrchr(path, '/');
+    const char *base = slash ? slash + 1 : path;
+    const char *dot = strrchr(base, '.');
     if (!dot || !dot[1]) return;
     ++dot;
     unsigned i = 0;
-    for (; dot[i] && i + 1 < cap; ++i) {
+    for (; dot[i] && dot[i] != '?' && dot[i] != '#' && dot[i] != '/' && i + 1 < cap; ++i) {
         char c = dot[i];
         out[i] = c >= 'a' && c <= 'z' ? (char)(c - 32) : c;
     }
@@ -92,22 +94,25 @@ int np_format_probe(const char *path, const char **codec, const char **detail) {
         npm.codec[0] = npm.detail[0] = 0;
         ext_codec(path, npm.codec, sizeof npm.codec);
         int bits = 0, rate = 0, kbps = 0;
-        probe_header(path, &bits, &rate);
-        if (!ogg_tags(path, 0)) {
-            void *f = taglib_file_new(path, 1);
-            void *p = f ? taglib_file_audioproperties(f) : (void *)0;
-            if (p) {
-                void **vt = *(void ***)p;
-                /* TagLib 2.0.1 AudioProperties vtable (verified in libtag_c.so.2.0.1):
-                 * vt[5]=bitrate, vt[6]=sampleRate, vt[8]=bitsPerSample. */
-                kbps = ((int (*)(void *))vt[5])(p);
-                if (kbps < 0 || kbps > 50000) kbps = 0;
-                if (!rate) rate = ((int (*)(void *))vt[6])(p);
-                if (!bits) bits = ((int (*)(void *))vt[8])(p);
-                if (bits < 0 || bits > 64) bits = 0;
+        if (path[0] == '/') {
+            probe_header(path, &bits, &rate);
+            if (!ogg_tags(path, 0)) {
+                void *f = taglib_file_new(path, 1);
+                void *p = f ? taglib_file_audioproperties(f) : (void *)0;
+                if (p) {
+                    void **vt = *(void ***)p;
+                    /* TagLib 2.0.1 AudioProperties vtable (verified in libtag_c.so.2.0.1):
+                     * vt[5]=bitrate, vt[6]=sampleRate, vt[8]=bitsPerSample. */
+                    kbps = ((int (*)(void *))vt[5])(p);
+                    if (kbps < 0 || kbps > 50000) kbps = 0;
+                    if (!rate) rate = ((int (*)(void *))vt[6])(p);
+                    if (!bits) bits = ((int (*)(void *))vt[8])(p);
+                }
+                if (f) taglib_file_free(f);
             }
-            if (f) taglib_file_free(f);
         }
+        if (bits < 0 || bits > 64) bits = 0;
+        if (rate < 8000 || rate > 12000000) rate = 0;
         np_format_build(npm.detail, sizeof npm.detail, bits, rate, kbps);
     }
     if (codec) *codec = npm.codec;

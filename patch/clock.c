@@ -346,6 +346,7 @@ static int clock_sin(int deg) {
 #define CLOCK_SUB 4
 #define CLOCK_ROWS 64 /* the tallest shape, and its cut */
 static void clock_fill(canvas_t *canvas, const int *p, int n, unsigned rgb) {
+    if (n <= 0) return;
     int top = p[1], foot = p[1], los[CLOCK_ROWS * CLOCK_SUB], his[CLOCK_ROWS * CLOCK_SUB];
     unsigned color = RGBA(rgb);
     for (int i = 1; i < n; ++i) {

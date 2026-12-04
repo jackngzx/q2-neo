@@ -105,9 +105,9 @@ void library_scope_begin(void) {
 
 void library_scope_visit(const char *dir) {
     if (!walk.out || walk.failed || !dir) return;
-    char buf[PATH_MAX_SCOPE];
+    char buf[PATH_MAX_SCOPE + 32];
     int n = scope_snprintf(buf, sizeof buf, "%s%s", PEQ_ROOT, dir);
-    if (n < 0 || (unsigned)n + 258 >= PATH_MAX_SCOPE) {
+    if (n < 0 || (unsigned)n + 24 >= sizeof buf) {
         walk.failed = 1;
         return;
     }
@@ -131,8 +131,8 @@ void library_scope_end(void) {
         walk.failed = 1;
     }
     if (walk.failed || rename(RULES ".tmp", RULES)) {
+        /* Preserve any existing valid RULES file on walk/write error rather than wiping it. */
         unlink(RULES ".tmp");
-        unlink(RULES);
     }
     pthread_mutex_lock(&scope_lock);
     scope.ready = 0;
@@ -147,7 +147,10 @@ static void scope_walk(char *path, unsigned depth) {
     }
     scope_check_dir(path, n);
     void *dir = opendir(path);
-    if (!dir) return;
+    if (!dir) {
+        walk.failed = 1;
+        return;
+    }
     for (struct dirent *e; !walk.failed && (e = readdir(dir));) {
         /* dot folders: ., .., and caches such as .sldp and .coverflow, thousands of files */
         if (e->d_name[0] == '.' || (e->d_type && e->d_type != 4)) continue;

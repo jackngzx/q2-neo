@@ -62,10 +62,14 @@ static void *songs_by_id(const unsigned *ids, unsigned n) {
         at += (unsigned)tk_snprintf(sql + at, size - at, i ? ",%u" : "%u", ids[i]);
     memcpy(sql + at, tail, sizeof tail);
     char *expanded = library_scope_query(sql);
-    int count;
+    int count = 0;
     void *out = staged(path_query, expanded ? expanded : sql, &count);
     free(expanded);
     free(sql);
+    if (count < 0) {
+        if (out) deque_destroy(out);
+        return 0;
+    }
     return out;
 }
 
@@ -191,7 +195,7 @@ static int counted_query(void *unused) {
  * in its order, in a deque of their own; 0 without memory for the fetch's SQL. */
 static void *counted_songs(void) {
     unsigned keys[PLAYS_SLOTS], n = 0;
-    int count;
+    int count = 0;
     plays_load(0);
     for (int j = 0; j < PLAYS_SLOTS; j++)
         if (st.plays[j].key) keys[n++] = st.plays[j].key;
@@ -201,6 +205,11 @@ static void *counted_songs(void) {
         cs.keys = keys, cs.n = n;
         deque_destroy(staged(counted_query, 0, &count));
         cs.keys = 0;
+        if (count < 0) {
+            free(ids.v);
+            ids.v = 0, ids.n = ids.cap = 0;
+            return 0;
+        }
     }
     void *out = songs_by_id(ids.v, ids.n);
     free(ids.v);

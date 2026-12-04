@@ -904,12 +904,17 @@ int load_rows(menu_t *m, widget_t *w) {
             }
         }
     }
-    if (m == &g_menu) rows_cache_w = w;
     return 1;
 }
 
+/* Paint-pass row cache: armed only between a list's background hook and its border hook, never by
+ * general load_rows() callers; cleared on any other load, paint_bg, paint end, wm_paint, or
+ * virtual-table row rebind. */
 static int load_rows_cached(widget_t *w) {
-    return w && rows_cache_w == w && g_menu.w == w ? 1 : load_rows(&g_menu, w);
+    if (w && rows_cache_w == w && g_menu.w == w) return 1;
+    if (!load_rows(&g_menu, w)) return 0;
+    rows_cache_w = w;
+    return 1;
 }
 
 /* The Theme, Shortcut, or settings_pick.c picker's rows, while it shows. ponytail: compared, never
@@ -2527,7 +2532,7 @@ static void paint_selection(widget_t *w, canvas_t *canvas) {
          * holds. Loading, recall and settling read the top page's state, so none of it runs.
          * A pending untouch is a Return by button, which shows the row of the page behind. Home's
          * carousel shows its selected card, as below. */
-        if (!usable() || !load_rows(&g_menu, w) || g_menu.kind == 3) return;
+        if (!usable() || !load_rows_cached(w) || g_menu.kind == 3) return;
         i = index_of(&g_menu, widget_get_prop_int(w, SEL, -1));
         top = own;
         if (st.untouch_timer) shown = 1;
@@ -2537,6 +2542,7 @@ static void paint_selection(widget_t *w, canvas_t *canvas) {
             cancel_center();
             return;
         }
+        rows_cache_w = w;
         if (st.center_timer && !pending_matches(top, &g_menu)) cancel_center();
         if (g_menu.kind == 3) return; /* Home shows its selected card. */
         i = reconcile(&g_menu, !moving(&g_menu) && !pointer_down());
@@ -4292,6 +4298,7 @@ static void row_faces(widget_t *w) {
  * on_load_data writes the row's text with no relayout, so the faces its layout picked would stay
  * with the last text: a CJK name in Classic's face, which has none of it, drew blank (#217). */
 int ringnav_table_load(void *ctx, unsigned index, widget_t *row) {
+    rows_cache_w = (void *)0;
     int ret = ((int (*)(void *, unsigned, widget_t *))P(P(row, W_PARENT), TABLE_LOAD_DATA))(
         ctx, index, row);
     row_faces(row);
@@ -4328,6 +4335,7 @@ void scrub_end(void) {
     if (!st.scrub) return;
     st.scrub = 0;
     stop_timer(&st.scrub_timer);
+    np_mode_sync_leave(NP_MODE_SCRUB);
     int seek = st.scrub_moved && np_track() == st.scrub_track;
     if (seek) st.held_sec = seek_position(st.scrub_to);
     st.scrub_moved = 0;
@@ -4822,8 +4830,9 @@ static void bc_fit(widget_t *win) {
         st.bc_url = url; /* the square when it won't load or is past 4:1 */
         if (tk_strcmp(name, "default_bigcover")) {
             image_manager_unload_bitmap_by_name(image_manager(), name);
-            const char *path =
-                !memcmp(name, "file://", 7) ? name + 7 : (*name == '/' ? name : (const char *)0);
+            const char *path = tk_str_start_with(name, "file://")
+                                   ? name + 7
+                                   : (*name == '/' ? name : (const char *)0);
             int pw = 0, ph = 0, pkind = path ? picture_size(path, &pw, &ph) : 0;
             if (pkind && pw > 0 && ph > 0) {
                 if (pw < 1 << 16 && ph < 1 << 16 && pw <= 4 * ph && ph <= 4 * pw)
@@ -5626,6 +5635,7 @@ int bar_title_fits(widget_t *label) {
  * the top window or the bar keeps the bar's clock, Home's art and Now Playing's labels current;
  * Home's art is also checked when Home is painted under another window. */
 int ringnav_paint_bg(widget_t *w, canvas_t *canvas) {
+    if (w == rows_cache_w) rows_cache_w = (void *)0;
     st.paint_w = w;
     album_meta_sync(w);
     quick_fill(w);
@@ -8527,6 +8537,8 @@ int ringnav_folder_click(void *ctx, event_t *event) {
 int ringnav_usbmode(void *a, void *b, void *c, void *d) {
     tidal_card_away();
     album_lyrics_stop();
+    netupdate_stop();
+    scrobble_stop();
     playlist_art_stop();
     durations_shutdown(0);
     return stock_usbmode_trampoline(a, b, c, d);
@@ -9533,6 +9545,7 @@ int ringnav_input(widget_t *wm, event_t *e) {
  * while the screen is off, unless a window animates (AWTK steps it from the paint); the first lit
  * pass repaints the whole screen (ringnav_sleep; docs/internals.md Battery). */
 int ringnav_wm_paint(widget_t *wm) {
+    rows_cache_w = (void *)0;
     if (wm && !g_backlight_status && !window_manager_is_animating(wm)) return 0; /* RET_OK */
     np_update_poll(); /* before the paint, so the frame that shows it is right */
     void *vt = wm ? P(wm, 0x94) : (void *)0;
