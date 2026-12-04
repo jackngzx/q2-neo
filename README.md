@@ -49,13 +49,17 @@
 
 ## Q2 Neo vs. Q2 Pod
 
+Both firmwares share the same core audiophile foundation (gapless playback, 30-band PEQ + AutoEQ, ReplayGain, Crossfade, TIDAL, Internet Radio, Podcasts, `.m4b` Audiobooks, lyrics/cover matching, scrobbling, and OTA updates), but take different directions in design and scope.
+
 | Area | Q2 Pod | Q2 Neo |
 | :--- | :--- | :--- |
-| **Scope** | All-in-one platform (Card Apps, Q2 Shelf, Card Themes, Spotify, AirPlay sender, Games, Photos, Rockbox, 5-star Ratings) | **Music only.** Removes non-music extras, Card Themes, 5-star ratings (keeping heart Favourites / **My Fav**), and legacy Modern themes for cleaner menus and extra headroom. |
-| **Themes** | Classic / Minimal / Modern + Card Themes | **Neo** *(default)*, **Minimal**, and byte-identical **Classic** (built-in only). |
-| **Settings** | Split across Playback, System, and Wireless menus | **Unified 13-row hub** with native toggles, live pickers, and a 1.5 s **Settings Guide** overlay. |
-| **Library Scan** | Full rebuild; prompts on USB/SD | Incremental **`Quick Library Scan`** + zero-prompt **Automatic Update** (+ **Full Library Scan**). |
-| **Controls & UI** | Stock menus, settings-driven sort | Inline `Sort By`, **Album Detail**, unified **Now Playing Options**, **Up Next**, **QWERTY keyboard**, and **5 customizable holds**. |
+| **Philosophy & Scope** | Full all-in-one platform: **Card Apps**, **Q2 Shelf**, **Card Themes**, **Spotify**, **AirPlay sender**, **Games**, **Photos**, **Rockbox**, and **5-star Ratings**. | **Music-only focus.** Removes non-music extras, Card Themes, legacy Modern themes, and 5-star ratings (keeping heart Favourites / **My Fav**) for cleaner menus and extra flash/RAM headroom. |
+| **Themes & Visuals** | **Classic**, **Minimal**, **Modern** + installable **Card Themes** (accent picker with Pink, Green, etc.). | **Neo** *(default)*, **Minimal**, and byte-identical **Classic** (built-in only). Neo adds **Multicolor** section accents + 13 tones with live swatches, **Tinted Background**, **Dynamic Cover Colors** on Now Playing, Neo battery capsule, and an updated **At a Glance** lock screen. |
+| **Settings** | Split across stock-style Playback, System, and Wireless menus. | **Unified 13-row Settings Hub** (*Music*, *Interface*, *Connections*, *Device*) with native switches, visual pickers, and a 1.5 s linger **Settings Guide** overlay. |
+| **Browsing & Sorting** | **Play/Pause hold → Sort** on Albums and Cover Flow; **Disc Headings**, **Split Artists / Split Genres**, and **Repair Playlist**. | Always-visible inline **`Sort By`** row on Albums, Songs, and Playlists (natural A–Z ignoring *The / A / An*), dedicated **Album Detail** header view, and chronological **Artists** 3D Cover Flow. |
+| **Input & Controls** | Stock keyboard, stock Now Playing menus, and standard Q2 Pod hold mappings. | Full **4-row touch QWERTY keyboard** (Light / Dark / Tinted), **5 customizable button holds**, single-press **Centre** mode cycling (*Volume → Scrubber → Speed → Large Cover → Live Lyrics*), unified **Now Playing Options** (`⋯` / hold), and always-accessible **Structured Up Next**. |
+
+**In short:** choose **Q2 Pod** if you want the broader platform (Card Apps, Card Themes, Rockbox, Spotify, Split Artists/Genres, or Disc Headings). Choose **Q2 Neo** if you want a distraction-free music player with the **Neo** UI, **Cover Colors**, unified **Settings Hub**, **Album Detail**, **Structured Up Next**, **QWERTY keyboard**, and customizable holds.
 
 <details>
 <summary>Customizable button hold defaults (<strong>Settings → Interface → Controls</strong>)</summary>
