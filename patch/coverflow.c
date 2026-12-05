@@ -2048,14 +2048,17 @@ static void column(shelf_t *f, int col, const unsigned *tex, int h, int bright, 
     unsigned *d = f->d + col;
     int top = cf_lift_hz ? cf_lift_y - h * cf_lift_hz / 256 : CF_TOP256(h), bottom = top + h,
         step = (ART_SIZE << 20) / (h >> 4);
-    int ins = h * inset / (ART_SIZE * 256), clipped_top = top + ins, clipped_bottom = bottom - ins;
+    int ins = inset ? h * inset / (ART_SIZE * 256) : 0;
+    int clipped_top = top + ins, clipped_bottom = bottom - ins;
     int solid_top = f->solid_top[col], solid_bottom = f->solid_bottom[col];
+    int touched = f->col_touched[col];
     int y = clipped_top >> 8, end = (clipped_bottom + 255) >> 8,
         last = end < cfs.view_h ? end : cfs.view_h;
     int first = y, final = end - 1; /* the rows the edges cross */
     int v = (((y << 8) + 128 - top) >> 4) * step >> 4, pitch = f->pitch; /* v: 16.16 texel row */
     if (y < 0) v -= y * step, y = 0;
-    unsigned *px = d + y * pitch, wash = shade(cf_paper, 256u - (unsigned)bright);
+    unsigned *px = d + y * pitch, ub = (unsigned)bright;
+    unsigned wash = shade(cf_paper, 256u - ub);
     int whole = bright >= 256; /* the texel as it is: shade(t, 256) is its colour, and no wash */
     while (y < last) {
         if (y >= solid_top && y < solid_bottom) {
@@ -2064,35 +2067,124 @@ static void column(shelf_t *f, int col, const unsigned *tex, int h, int bright, 
             continue;
         }
         int run = y < solid_top && solid_top < last ? solid_top : last; /* up to the opaque span */
-        for (; y < run; ++y, v += step, px += pitch) {
-            unsigned cov = 256, t;
-            if (y == first || y == final) { /* only the edge rows' centres can fall off the art */
-                int from = y << 8 > clipped_top ? y << 8 : clipped_top,
-                    to = (y + 1) << 8 < clipped_bottom ? (y + 1) << 8 : clipped_bottom;
-                cov = (unsigned)(to - from);
-                t = tex[v < 0 ? 0 : v >> 16 >= ART_SIZE ? ART_SIZE - 1 : v >> 16];
-            } else
-                t = tex[v >> 16];
-            put(px, whole ? t : shade(t, (unsigned)bright) + wash, cov); /* put ignores t's alpha */
+        if (y == first && y < run) {
+            int from = y << 8 > clipped_top ? y << 8 : clipped_top,
+                to = (y + 1) << 8 < clipped_bottom ? (y + 1) << 8 : clipped_bottom;
+            unsigned t = tex[v < 0 ? 0 : v >> 16 >= ART_SIZE ? ART_SIZE - 1 : v >> 16];
+            put(px, whole ? t : shade(t, ub) + wash, (unsigned)(to - from));
+            ++y, v += step, px += pitch;
+        }
+        int mid = run > final && final >= y ? final : run;
+        if (!touched) {
+            if (whole) {
+                for (; y < mid; ++y, v += step, px += pitch) *px = tex[v >> 16] | 0xff000000u;
+            } else {
+                unsigned wa = wash | 0xff000000u;
+                for (; y < mid; ++y, v += step, px += pitch) *px = shade(tex[v >> 16], ub) + wa;
+            }
+        } else if (whole) {
+            for (; y < mid; ++y, v += step, px += pitch) {
+                unsigned dst = *px, a = dst >> 24;
+                if (!a)
+                    *px = tex[v >> 16] | 0xff000000u;
+                else if (a < 255) {
+                    unsigned w = 256u - (a + (a >> 7));
+                    *px = ((dst & 0xffffffu) + shade(tex[v >> 16], w)) | 0xff000000u;
+                }
+            }
+        } else {
+            for (; y < mid; ++y, v += step, px += pitch) {
+                unsigned dst = *px, a = dst >> 24;
+                if (!a)
+                    *px = (shade(tex[v >> 16], ub) + wash) | 0xff000000u;
+                else if (a < 255) {
+                    unsigned w = 256u - (a + (a >> 7));
+                    *px = ((dst & 0xffffffu) + shade(shade(tex[v >> 16], ub) + wash, w)) |
+                          0xff000000u;
+                }
+            }
+        }
+        if (y < run) { /* y == final */
+            int from = y << 8 > clipped_top ? y << 8 : clipped_top,
+                to = (y + 1) << 8 < clipped_bottom ? (y + 1) << 8 : clipped_bottom;
+            unsigned t = tex[v < 0 ? 0 : v >> 16 >= ART_SIZE ? ART_SIZE - 1 : v >> 16];
+            put(px, whole ? t : shade(t, ub) + wash, (unsigned)(to - from));
+            ++y, v += step, px += pitch;
         }
     }
     /* The reflection starts where the body ends, sharing the row the body only partly covers. */
-    int reflect = h * cfs.reflect / ART_SIZE, stop = (bottom + reflect + 255) >> 8;
-    int fade = (256 << 16) / reflect; /* fading per 1/256 px, 16.16 */
-    unsigned dim = (unsigned)bright * cfs.reflect_top >> 8;
-    wash = shade(cf_paper, 256u - dim);
-    if (stop > cfs.view_h) stop = cfs.view_h;
-    for (y = (bottom + ins) >> 8, px = d + y * pitch; y < stop; ++y, px += pitch) {
-        int from = y << 8 > bottom + ins ? y << 8 : bottom + ins,
-            dist = ((from + ((y + 1) << 8)) >> 1) - bottom;
-        if (dist >= reflect) break;
-        if (y < 0 || (y >= solid_top && y < solid_bottom)) continue;
-        int mirrored = dist * step >> 8 >> 16; /* texel rows up from the bottom edge */
-        int row = ART_SIZE - 1 - (mirrored >= ART_SIZE ? ART_SIZE - 1 : mirrored);
-        unsigned cov =
-            (unsigned)(((y + 1) << 8) - from) * (256u - (unsigned)(dist * fade >> 16)) >> 8;
-        put(px, shade(tex[row], dim) + wash, cov);
+    int reflect = h * cfs.reflect / ART_SIZE;
+    if (reflect > 0) {
+        int stop = (bottom + reflect + 255) >> 8;
+        int fade = (256 << 16) / reflect; /* fading per 1/256 px, 16.16 */
+        unsigned dim = ub * cfs.reflect_top >> 8;
+        wash = shade(cf_paper, 256u - dim);
+        if (stop > cfs.view_h) stop = cfs.view_h;
+        y = (bottom + ins) >> 8;
+        px = d + y * pitch;
+        if (y < stop) {
+            /* First reflection row may be partially covered or shared with the body's bottom edge.
+             */
+            int from = y << 8 > bottom + ins ? y << 8 : bottom + ins,
+                dist = ((from + ((y + 1) << 8)) >> 1) - bottom;
+            if (dist < reflect) {
+                if (y >= 0 && !(y >= solid_top && y < solid_bottom)) {
+                    int mirrored = dist * step >> 8 >> 16;
+                    int row = ART_SIZE - 1 - (mirrored >= ART_SIZE ? ART_SIZE - 1 : mirrored);
+                    unsigned cov = (unsigned)(((y + 1) << 8) - from) *
+                                       (256u - (unsigned)(dist * fade >> 16)) >>
+                                   8;
+                    put(px, shade(tex[row], dim) + wash, cov);
+                }
+                ++y, px += pitch;
+                /* Remaining reflection rows are full-height (from == y << 8, dist steps by 256). */
+                if (y < 0) px += -y * pitch, y = 0;
+                dist = (y << 8) + 128 - bottom;
+                /* Upper bound on y where dist < reflect: avoids checking dist < reflect per row */
+                int r_end = y + ((reflect - dist + 255) >> 8);
+                if (r_end > stop) r_end = stop;
+                if (!touched) {
+                    /* First cover in this column: nothing below final is painted yet (no solid
+                     * span, no FB reads). Handle y <= final (at most 1 row) then tight loop. */
+                    for (; y < r_end && y <= final; ++y, px += pitch, dist += 256) {
+                        unsigned cov = 256u - (unsigned)(dist * fade >> 16);
+                        if (!cov) continue;
+                        int mirrored = dist * step >> 8 >> 16;
+                        int row = ART_SIZE - 1 - (mirrored >= ART_SIZE ? ART_SIZE - 1 : mirrored);
+                        put(px, shade(tex[row], dim) + wash, cov);
+                    }
+                    for (; y < r_end; ++y, px += pitch, dist += 256) {
+                        unsigned cov = 256u - (unsigned)(dist * fade >> 16);
+                        if (!cov) continue;
+                        int mirrored = dist * step >> 8 >> 16;
+                        int row = ART_SIZE - 1 - (mirrored >= ART_SIZE ? ART_SIZE - 1 : mirrored);
+                        unsigned c = shade(tex[row], dim) + wash;
+                        *px = shade(c, cov) | (cov > 255 ? 255u : cov) << 24;
+                    }
+                } else {
+                    while (y < r_end) {
+                        if (y >= solid_top && y < solid_bottom) {
+                            int skip = solid_bottom - y;
+                            y = solid_bottom, px += skip * pitch, dist += skip << 8;
+                            continue;
+                        }
+                        int run = y < solid_top && solid_top < r_end ? solid_top : r_end;
+                        for (; y < run; ++y, px += pitch, dist += 256) {
+                            unsigned dst = *px, a = dst >> 24;
+                            if (a == 255) continue;
+                            unsigned cov = 256u - (unsigned)(dist * fade >> 16);
+                            if (!cov) continue;
+                            int mirrored = dist * step >> 8 >> 16;
+                            int row =
+                                ART_SIZE - 1 - (mirrored >= ART_SIZE ? ART_SIZE - 1 : mirrored);
+                            put(px, shade(tex[row], dim) + wash, cov);
+                        }
+                    }
+                }
+            }
+        }
     }
+    f->col_touched[col] = 1;
     /* The rows this body covers whole are opaque now: join them to the known span, or keep the
      * longer of the two. */
     int s0 = (clipped_top + 255) >> 8, s1 = clipped_bottom >> 8;
@@ -2115,6 +2207,7 @@ void cf_column(unsigned *d, int pitch, short *solid, int col, const unsigned *te
     static shelf_t f;
     cf_paper = flat_page() & 0xffffff;
     f.d = d, f.pitch = pitch, f.solid_top[col] = solid[0], f.solid_bottom[col] = solid[1];
+    f.col_touched[col] = 1;
     column(&f, col, tex, h, bright, inset);
     solid[0] = f.solid_top[col], solid[1] = f.solid_bottom[col];
 }
@@ -2229,8 +2322,13 @@ void coverflow_render(unsigned *d, int pitch, int frac, const unsigned *const *r
     cf_paper = flat_page() & 0xffffff; /* 0xRRGGBB: the texels' order, the screen's */
     shelf_t f;
     f.d = d, f.pitch = pitch;
-    for (int x = 0; x < CF_VIEW_W; ++x) f.solid_top[x] = f.solid_bottom[x] = 0;
-    for (int y = 0; y < cfs.view_h; ++y) memset(d + y * pitch, 0, CF_VIEW_W * 4);
+    memset(f.solid_top, 0, sizeof f.solid_top);
+    memset(f.solid_bottom, 0, sizeof f.solid_bottom);
+    memset(f.col_touched, 0, sizeof f.col_touched);
+    if (pitch == CF_VIEW_W)
+        memset(d, 0, (unsigned)(cfs.view_h * CF_VIEW_W) * 4u);
+    else
+        for (int y = 0; y < cfs.view_h; ++y) memset(d + y * pitch, 0, CF_VIEW_W * 4);
     if (th.on && th.fold)
         draw_fold(&f, ring, fold_t16(), th.lean < 0 ? -1 : 1, (int)(th.fold_off * CF_ONE));
     else if (th.on && (th.jump || th.lead))
@@ -2244,15 +2342,42 @@ void coverflow_render(unsigned *d, int pitch, int frac, const unsigned *const *r
     /* Over black, or Light Mode's paper as the page's black flips to it, opaque, as stock copies it
      * (opaque_frame): stock's blends and Night Shift read the alpha it leaves on the screen. The
      * texels are the screen's BGRA8888 already. */
-    for (int y = 0; y < cfs.view_h; ++y) {
-        unsigned *p = d + y * pitch;
-        int x = CF_VIEW_W; /* count-down loops, which -Oz keeps tight */
-        if (cf_paper) {
-            do put(p, cf_paper, 256), ++p; /* put leaves every pixel's alpha 255 */
-            while (--x);
-        } else {
-            do *p++ |= 0xff000000u;
-            while (--x);
+    if (cf_paper) {
+        unsigned paper = cf_paper, paper_opaque = paper | 0xff000000u;
+        for (int y = 0; y < cfs.view_h; ++y) {
+            unsigned *p = d + y * pitch, *pe = p + CF_VIEW_W;
+            for (; p + 4 <= pe; p += 4) {
+                unsigned p0 = p[0], p1 = p[1], p2 = p[2], p3 = p[3];
+                if ((p0 | p1 | p2 | p3) == 0) {
+                    p[0] = p[1] = p[2] = p[3] = paper_opaque;
+                    continue;
+                }
+                if (((p0 & p1 & p2 & p3) >> 24) == 255) continue;
+                for (int k = 0; k < 4; ++k) {
+                    unsigned px = p[k], a = px >> 24;
+                    if (a == 255) continue;
+                    p[k] =
+                        !a ? paper_opaque
+                           : ((px & 0xffffffu) + shade(paper, 256u - (a + (a >> 7)))) | 0xff000000u;
+                }
+            }
+            for (; p < pe; ++p) {
+                unsigned px = *p, a = px >> 24;
+                if (a == 255) continue;
+                *p = !a ? paper_opaque
+                        : ((px & 0xffffffu) + shade(paper, 256u - (a + (a >> 7)))) | 0xff000000u;
+            }
+        }
+    } else {
+        for (int y = 0; y < cfs.view_h; ++y) {
+            unsigned *p = d + y * pitch, *pe = p + CF_VIEW_W;
+            for (; p + 4 <= pe; p += 4) {
+                p[0] |= 0xff000000u;
+                p[1] |= 0xff000000u;
+                p[2] |= 0xff000000u;
+                p[3] |= 0xff000000u;
+            }
+            for (; p < pe; ++p) *p |= 0xff000000u;
         }
     }
 }
@@ -2304,27 +2429,51 @@ int cf_decode(const char *url, unsigned *out, int unload, unsigned bar) {
         format < 4 && w && h && w <= 4096 && h <= 4096 ? bitmap_lock_buffer_for_read(bitmap) : 0;
     if (data) {
         const unsigned char *o = at[format];
-        unsigned stride = bitmap_get_line_length(bitmap), side = w > h ? w : h, xoff[ART_SIZE];
+        unsigned stride = bitmap_get_line_length(bitmap);
         unsigned paper = RGBA(flat_page());
-        for (unsigned x = 0; x < ART_SIZE; ++x) { /* ~0u: a bar; left of the image wraps to one */
-            unsigned sx = x * side / ART_SIZE - (side - w) / 2;
-            xoff[x] = sx < w ? sx * 4 : ~0u;
-        }
-        for (unsigned y = 0; y < ART_SIZE; ++y) {
-            unsigned sy = y * side / ART_SIZE - (side - h) / 2; /* wraps above the image */
-            for (unsigned x = 0; x < ART_SIZE; ++x) {
-                if (sy >= h || xoff[x] == ~0u) {
-                    out[x * ART_SIZE + y] = 0xff000000u | bar * 0x010101u;
-                    continue;
+        if (w == ART_SIZE && h == ART_SIZE) {
+            /* Fast 8x8 tiled transpose for standard 160x160 covers: avoids 640-byte strided writes
+             * thrashing L1D and skips per-pixel bounds/scaling math. */
+            unsigned o0 = o[0], o1 = o[1], o2 = o[2], o3 = o[3];
+            unsigned pr = paper & 255, pg = paper >> 8 & 255, pb = paper >> 16 & 255;
+            for (unsigned y0 = 0; y0 < ART_SIZE; y0 += 8)
+                for (unsigned x0 = 0; x0 < ART_SIZE; x0 += 8)
+                    for (unsigned y = y0; y < y0 + 8; ++y) {
+                        const unsigned char *row = data + y * stride + x0 * 4;
+                        for (unsigned x = x0; x < x0 + 8; ++x, row += 4) {
+                            unsigned a = row[o3], r = row[o0], g = row[o1], b = row[o2];
+                            if (a < 255) {
+                                unsigned k = 255 - a;
+                                r = (r * a + pr * k) / 255;
+                                g = (g * a + pg * k) / 255;
+                                b = (b * a + pb * k) / 255;
+                            }
+                            out[x * ART_SIZE + y] = 0xff000000u | r << 16 | g << 8 | b;
+                        }
+                    }
+        } else {
+            unsigned side = w > h ? w : h, xoff[ART_SIZE];
+            for (unsigned x = 0; x < ART_SIZE;
+                 ++x) { /* ~0u: a bar; left of the image wraps to one */
+                unsigned sx = x * side / ART_SIZE - (side - w) / 2;
+                xoff[x] = sx < w ? sx * 4 : ~0u;
+            }
+            for (unsigned y = 0; y < ART_SIZE; ++y) {
+                unsigned sy = y * side / ART_SIZE - (side - h) / 2; /* wraps above the image */
+                for (unsigned x = 0; x < ART_SIZE; ++x) {
+                    if (sy >= h || xoff[x] == ~0u) {
+                        out[x * ART_SIZE + y] = 0xff000000u | bar * 0x010101u;
+                        continue;
+                    }
+                    const unsigned char *px = data + sy * stride + xoff[x];
+                    unsigned a = px[o[3]], r = px[o[0]], g = px[o[1]], b = px[o[2]], k = 255 - a;
+                    /* over the page: black, or Light Mode's paper (the placeholder's corners) */
+                    if (a < 255)
+                        r = (r * a + (paper & 255) * k) / 255,
+                        g = (g * a + (paper >> 8 & 255) * k) / 255,
+                        b = (b * a + (paper >> 16 & 255) * k) / 255;
+                    out[x * ART_SIZE + y] = 0xff000000u | r << 16 | g << 8 | b;
                 }
-                const unsigned char *px = data + sy * stride + xoff[x];
-                unsigned a = px[o[3]], r = px[o[0]], g = px[o[1]], b = px[o[2]], k = 255 - a;
-                /* over the page: black, or Light Mode's paper (the placeholder's corners) */
-                if (a < 255)
-                    r = (r * a + (paper & 255) * k) / 255,
-                    g = (g * a + (paper >> 8 & 255) * k) / 255,
-                    b = (b * a + (paper >> 16 & 255) * k) / 255;
-                out[x * ART_SIZE + y] = 0xff000000u | r << 16 | g << 8 | b;
             }
         }
         bitmap_unlock_buffer(bitmap);
@@ -2403,11 +2552,20 @@ void fx_fill(int i, int a, int half) {
     char url[600] = "file://";
     fx.art[i] = FX_PLACEHOLDER, fx.half[i] = 0;
     if ((unsigned)a >= deque_size(cf.albums)) return;
-    if (half && cf.scoped != PLAYLISTS &&
-        half_read(album_key(deque_at(cf.albums, (unsigned)a)), buf))
-        fx.art[i] = buf, fx.half[i] = 1;
-    else if (art_url(url, (unsigned)a) && cf_decode(url, buf, 1, 0))
-        fx.art[i] = buf;
+    if (cf.scoped != PLAYLISTS) {
+        unsigned key = album_key(deque_at(cf.albums, (unsigned)a));
+        if (half && half_read(key, buf)) {
+            fx.art[i] = buf, fx.half[i] = 1;
+            return;
+        }
+        int jr = jpeg_load_full(key, buf, 0);
+        if (jr > 0) {
+            fx.art[i] = buf;
+            return;
+        }
+        if (jr < 0) return; /* 0-byte empty marker: definitely no art */
+    }
+    if (art_url(url, (unsigned)a) && cf_decode(url, buf, 1, 0)) fx.art[i] = buf;
 }
 
 /* want's k albums + 1 and album a (of n, round the ring) if it isn't one, while the pool has room;
@@ -2524,24 +2682,34 @@ static void fx_window(int c, int n, const unsigned **ring) {
                  : late ? FX_SLACK_MS
                         : FX_LETTERS_MS;
     int big = pod_value(POD_BIG_LIB), decodes = FX_DECODES;
+    int moving = th.on || coverflow_position_held() || (cf.slide && P(cf.slide, SLIDE_ANIMATOR));
+    int async_full = !half && moving && cf.scoped != PLAYLISTS;
     fx.todo = 0;
-    if (half || fx.ld_on > 0) ld_ask(want, half ? k : 0);
-    if (!half) fx_unletter(c);
+    if (half)
+        ld_ask_mode(want, k, 0);
+    else if (async_full)
+        ld_ask_mode(want, k, 1);
+    else if (fx.ld_on > 0)
+        ld_ask_mode(0, 0, 0);
+    if (!half && (fx.more || fx.no_more || fx.ld_on < 0)) fx_unletter(c);
+    int full_ld = async_full && ld_full_live();
     for (int up = 0; up < 2; ++up)
         for (int m = 0; m < k; ++m) {
-            int i = fx_slot(want[m]), h = half && !up,
-                s = h && fx.ld_on > 0 ? ld_find(want[m]) : -1;
+            int i = fx_slot(want[m]), h = half && !up;
+            int use_ld = (h && fx.ld_on > 0) || (!up && full_ld);
+            int s = use_ld ? ld_find(want[m]) : -1;
             int near = fx_near(want[m] - 1, c, n, r);
             if (up ? !(near && full && fx.half[i]) : fx.art[i] != 0) continue;
-            if (h && fx.ld_on > 0 && (s < 0 || ld_state(s) != LD_READY)) { /* still on the card */
+            if (use_ld && (s < 0 || ld_state(s) != LD_READY)) { /* still decoding on Core 2 */
                 fx.todo = 1;
                 continue;
             }
             unsigned t = (unsigned)time_now_ms();
             int spent = (int)(t - t0) + (h && (s < 0 || fx.ld[s].ok) ? fx.half_ms : fx.full_ms);
-            /* Off the thumb and the scrub, the shelf's covers load at once */
+            /* Off the thumb and the scrub, the shelf's covers load at once; ready Core 2 full
+             * covers are a fast memcpy (~0.1 ms) and are harvested without blocking. */
             if ((!th.on && !coverflow_position_held() && !up && m <= 2 * CF_REACH) ||
-                (big ? !any || spent <= budget : decodes-- > 0)) {
+                (!up && full_ld && s >= 0) || (big ? !any || spent <= budget : decodes-- > 0)) {
                 if (s >= 0)
                     ld_take(s, i, want[m] - 1);
                 else
@@ -2685,20 +2853,38 @@ void coverflow_flip_render(unsigned *d, int pitch, int e, const unsigned *const 
         int h = y1 - y0;
         if (h < 16) continue;
         int col = (back ? 4095 - u : u + 4096) * aw >> 13, step = (ah << 20) / (h >> 4);
-        int ins = back ? 0 : h * cf_inset[col] / (ART_SIZE * 256), from = y0 + ins, to = y1 - ins;
+        int ins = back || !cf_inset[col] ? 0 : h * cf_inset[col] / (ART_SIZE * 256);
+        int from = y0 + ins, to = y1 - ins;
         int first = from >> 8, last = (to - 1) >> 8, y = first < 0 ? 0 : first;
+        int y_end = last < FLIP_H ? last : FLIP_H - 1;
+        if (y > y_end) continue;
         unsigned *o = d + y * pitch + x;
         /* the texel column: the back is a capture, by rows; the front a texture, by columns */
         const unsigned *tc = back ? t + col : t + col * ART_SIZE;
         int down = back ? aw : 1;
-        for (; y <= last && y < FLIP_H; ++y, o += pitch) {
-            int v = (((y << 8) + 128 - y0) >> 4) * step >> 20; /* texel row */
-            unsigned px = tc[(v < 0 ? 0 : v >= ah ? ah - 1 : v) * down];
-            px |= 0xff000000u; /* both the screen's: the back a capture, the front a texture */
-            if (y != first && y != last) {
-                *o = px;
-                continue;
+        int v_acc = (((y << 8) + 128 - y0) >> 4) * step, v_step = step << 4;
+        if (y == first) {
+            int v = v_acc >> 20;
+            unsigned px = tc[(v < 0 ? 0 : v >= ah ? ah - 1 : v) * down] | 0xff000000u;
+            int a0 = y << 8 > from ? y << 8 : from, a1 = (y + 1) << 8 < to ? (y + 1) << 8 : to;
+            *o = tilt_mix(*o, px, (unsigned)(a1 - a0)) | 0xff000000u;
+            ++y, o += pitch, v_acc += v_step;
+        }
+        int mid_end = y_end == last ? last - 1 : y_end;
+        if (!back) {
+            for (; y <= mid_end; ++y, o += pitch, v_acc += v_step) {
+                int v = v_acc >> 20;
+                *o = tc[v < 0 ? 0 : v >= ah ? ah - 1 : v] | 0xff000000u;
             }
+        } else {
+            for (; y <= mid_end; ++y, o += pitch, v_acc += v_step) {
+                int v = v_acc >> 20;
+                *o = tc[(v < 0 ? 0 : v >= ah ? ah - 1 : v) * BACK_W] | 0xff000000u;
+            }
+        }
+        if (y <= y_end) { /* y == last */
+            int v = v_acc >> 20;
+            unsigned px = tc[(v < 0 ? 0 : v >= ah ? ah - 1 : v) * down] | 0xff000000u;
             int a0 = y << 8 > from ? y << 8 : from, a1 = (y + 1) << 8 < to ? (y + 1) << 8 : to;
             *o = tilt_mix(*o, px, (unsigned)(a1 - a0)) | 0xff000000u;
         }
@@ -4591,9 +4777,9 @@ void home_sharpen(unsigned *t, int n, int step) { /* test/coverflow.py */
 }
 
 /* The decoded image (data, stride, channel order o, w x h) box filtered to aw x ah texels at out,
- * ostride texels a row, over paper (a texel, red low). Alpha-weighted sums, so only the average
- * divides; at most 4 x 4 samples a texel, so a huge embedded cover filters as quickly as a small
- * one. */
+ * ostride texels a row, over paper (a texel in LCD_BGRA8888 order: 0x00RRGGBB). Alpha-weighted
+ * sums, so only the average divides; at most 4 x 4 samples a texel, so a huge embedded cover
+ * filters as quickly as a small one. */
 static void box_filter(const unsigned char *data, unsigned stride, const unsigned char *o,
                        unsigned w, unsigned h, unsigned *out, int ostride, int aw, int ah,
                        unsigned paper) {
@@ -4615,9 +4801,9 @@ static void box_filter(const unsigned char *data, unsigned stride, const unsigne
                 }
             unsigned m = n - a;
             /* NOLINTNEXTLINE(clang-analyzer-core.DivideZero): n >= 255: x1 > x0, y1 > y0 */
-            *px_out++ = 0xff000000u | (r + (paper & 255) * m) / n |
+            *px_out++ = 0xff000000u | (b + (paper & 255) * m) / n |
                         (g + (paper >> 8 & 255) * m) / n << 8 |
-                        (b + (paper >> 16 & 255) * m) / n << 16;
+                        (r + (paper >> 16 & 255) * m) / n << 16;
         }
     }
 }
@@ -4640,14 +4826,14 @@ static int home_tex(const char *url) {
     home_fit(w, h, &fw, &fh);
     int aw = fw * DRIFT_ZOOM_PCT / 100, ah = fh * DRIFT_ZOOM_PCT / 100;
     const unsigned char *data = 0;
-    if (!home.frame) home.frame = opaque_frame(HOME_PW, client_h(), 1);
+    if (!home.frame) home.frame = opaque_frame(HOME_PW, client_h(), LCD_BGRA8888);
     if (home.frame && format < 4 && w && h && w <= 8192 && h <= 8192 && aw <= DRIFT_TEXELS / ah) {
         free(home.tex);
         home.tex = calloc((unsigned)(ah + 3) * (unsigned)(aw + 3), 4);
         data = home.tex ? bitmap_lock_buffer_for_read(bitmap) : 0;
     }
     if (data) {
-        unsigned stride = bitmap_get_line_length(bitmap), paper = RGBA(flat_page()) & 0xffffff;
+        unsigned stride = bitmap_get_line_length(bitmap), paper = flat_page() & 0xffffffu;
         int ts = aw + 3;                   /* home.tex's row, its border included */
         unsigned *tex = home.tex + ts + 1; /* texel 0, 0 */
         box_filter(data, stride, at[format], w, h, tex, ts, aw, ah, paper);
@@ -4829,17 +5015,17 @@ void coverflow_slant_rgb(widget_t *w, canvas_t *canvas, unsigned bg_abgr) {
             key = hash_bytes(key, data + bh * j / 16 * stride + bw * i / 16 * 4, 4);
     const unsigned *f = slant.frame; /* bitmap_t: width @0, height @4 */
     if (f && (f[0] != (unsigned)side || f[1] != (unsigned)rows)) coverflow_slant_close();
-    if (!slant.frame) slant.frame = opaque_frame(side, rows, 1);
+    if (!slant.frame) slant.frame = opaque_frame(side, rows, LCD_BGRA8888);
     unsigned *tex = slant.frame && key != slant.key ? calloc((unsigned)(t * t), 4) : 0;
     unsigned *d = tex ? (unsigned *)bitmap_lock_buffer_for_write(slant.frame) : 0;
-    if (d) { /* fitted whole and centred on the background */
-        unsigned fit = bw > bh ? bw : bh;
+    if (d) { /* fitted whole and centred on the background (LCD_BGRA8888: fast image_copy blit) */
+        unsigned fit = bw > bh ? bw : bh, bg_bgra = bgra(bg24) & 0xffffffu;
         int aw = (int)(t * bw / fit), ah = (int)(t * bh / fit);
-        for (int i = 0; i < t * t; ++i) tex[i] = 0xff000000u | bg24;
+        for (int i = 0; i < t * t; ++i) tex[i] = 0xff000000u | bg_bgra;
         box_filter(data, stride, at[format], bw, bh, tex + (t - ah) / 2 * t + (t - aw) / 2, t, aw,
-                   ah, bg24);
+                   ah, bg_bgra);
         slant_render_rgb(d, (int)(bitmap_get_line_length(slant.frame) / 4), side, rows, tex, t,
-                         bg24);
+                         bg_bgra);
         bitmap_unlock_buffer(slant.frame);
         slant.key = key;
     }

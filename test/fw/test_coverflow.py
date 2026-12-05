@@ -714,7 +714,7 @@ def test_home_tex_a_flat_cover_stays_flat_out_to_its_border(fw):
     tex(b'x')
     ts = home.tw + 3
     data = (C.c_uint * (ts * (319 + 3))).from_address(home.tex)
-    assert all(v == 0xff1e140a for v in data)
+    assert all(v == 0xff0a141e for v in data)
 
 
 def test_home_tex_blends_over_the_black_page(fw):

@@ -106,6 +106,156 @@ int ringnav_standby_row(widget_t *button, event_t *event) {
     return stock_standby_row_trampoline(button, event);
 }
 
+/* Flattened Sleep & Standby controls directly inside Settings -> Power:
+ * - Idle Mode (Off / Auto-Shutdown / Auto-Standby via PICK_IDLE_MODE, keeping confirmation prompts)
+ * - Shutdown Timer (10 min / 30 min / 1 hour / 2 hours, inline sequential cycle; shown only when
+ *   Idle Mode == Auto-Shutdown)
+ * - Standby Shutdown (POD_STANDBY; shown only when Idle Mode == Auto-Standby) */
+static struct {
+    widget_t *view;
+    widget_t *mode_lbl;
+    widget_t *timer_lbl;
+    widget_t *timer_item;
+    widget_t *standby_item;
+    int last_shutdown; /* 1..4 remembered across Off/Standby toggles during this session */
+} idle_ui __attribute__((section(".scratch")));
+
+static int savepower_slot(void) {
+    unsigned v = g_savepower_mode;
+    return v >= 1 && v <= 4 ? (int)v : 0;
+}
+
+int power_idle_mode(void) {
+    if (g_standbyflag) return 2;
+    return savepower_slot() ? 1 : 0;
+}
+
+static void set_idle_row_vis(widget_t *view, widget_t *item, int on) {
+    if (!item) return;
+    int was = widget_get_visible(item) != 0;
+    if (was == (on != 0)) return;
+    widget_set_visible(item, on, 0);
+    int count = view ? widget_get_prop_int(view, COUNT, -1) : -1;
+    if (count >= 0) prop(view, COUNT, count + (on ? 1 : -1));
+}
+
+static void power_idle_sync(void) {
+    static const char *const mode_names[3] = { N_("Idle Mode: Off"), N_("Idle Mode: Auto-Shutdown"),
+                                               N_("Idle Mode: Auto-Standby") };
+    static const char *const timer_names[4] = { N_("Shutdown Timer: 10 min"),
+                                                N_("Shutdown Timer: 30 min"),
+                                                N_("Shutdown Timer: 1 hour"),
+                                                N_("Shutdown Timer: 2 hours") };
+    int mode = power_idle_mode();
+    if (idle_ui.mode_lbl) neo_value_label(idle_ui.mode_lbl, tr(mode_names[mode]));
+    int sm = savepower_slot();
+    if (!sm)
+        sm = idle_ui.last_shutdown >= 1 && idle_ui.last_shutdown <= 4 ? idle_ui.last_shutdown : 1;
+    if (idle_ui.timer_lbl) neo_value_label(idle_ui.timer_lbl, tr(timer_names[sm - 1]));
+    set_idle_row_vis(idle_ui.view, idle_ui.timer_item, mode == 1);
+    set_idle_row_vis(idle_ui.view, idle_ui.standby_item, mode == 2);
+    if (idle_ui.view) {
+        widget_layout(idle_ui.view);
+        widget_invalidate_force(idle_ui.view, (void *)0);
+    }
+}
+
+static int idle_view_gone(void *ctx, event_t *event) {
+    (void)event;
+    if (idle_ui.view == ctx) {
+        idle_ui.view = idle_ui.mode_lbl = idle_ui.timer_lbl = (void *)0;
+        idle_ui.timer_item = idle_ui.standby_item = (void *)0;
+    }
+    return 0;
+}
+
+static int idle_mode_click(void *ctx, event_t *event) {
+    (void)ctx;
+    (void)event;
+    return settings_pick_open(PICK_IDLE_MODE);
+}
+
+static int shutdown_timer_click(void *ctx, event_t *event) {
+    (void)ctx;
+    (void)event;
+    int cur = savepower_slot();
+    int next = cur ? (cur % 4) + 1 : 1;
+    g_savepower_mode = (unsigned char)next;
+    idle_ui.last_shutdown = next;
+    write_int_config(next, "SYSSET", "SAVEPOWERMODE");
+    reset_poweroptions_timer(0, 1, 0);
+    power_idle_sync();
+    return 0;
+}
+
+/* Apply Idle Mode (0 Off, 1 Auto-Shutdown, 2 Auto-Standby). Prompts before enabling Auto-Standby
+ * or enabling Auto-Shutdown while Charge Limit is on. Returns 1 when applied/unchanged, 0 when
+ * cancelled. */
+int power_idle_set(int mode) {
+    if (mode < 0 || mode > 2) return 0;
+    pod_settings();
+    int cur = power_idle_mode();
+    if (mode == cur) return 1;
+    if (mode == 2 || (mode == 1 && st.charge_limit)) {
+        widget_t *wm = window_manager();
+        widget_t *top = wm ? window_manager_get_top_window(wm) : (void *)0;
+        char ask[0x200];
+        if (mode == 1)
+            tk_snprintf(ask, sizeof ask, "%s\n%s",
+                        tr("Charge Limit is not enforced while the Q2 is off."),
+                        tr("Enable Auto-Shutdown?"));
+        else
+            tk_snprintf(ask, sizeof ask, "%s\n%s", tr("Standby may leave the Q2 unresponsive."),
+                        tr("Use Auto-Shutdown instead. Enable Standby?"));
+        if (confirm_over(ask, tr("Accept"), 0) != 10) return 0;
+        if (wm && top) {
+            unsigned held = widget_count_children(wm);
+            while (held && widget_get_child(wm, held - 1) != top) --held;
+            if (!held) return 0;
+        }
+    }
+    int prev = savepower_slot();
+    if (prev) idle_ui.last_shutdown = prev;
+    if (mode == 0) {
+        g_standbyflag = 0;
+        g_savepower_mode = 0;
+    } else if (mode == 1) {
+        int sm =
+            idle_ui.last_shutdown >= 1 && idle_ui.last_shutdown <= 4 ? idle_ui.last_shutdown : 1;
+        g_standbyflag = 0;
+        g_savepower_mode = (unsigned char)sm;
+    } else {
+        g_standbyflag = 1;
+        g_savepower_mode = 0;
+    }
+    char sp[8];
+    tk_snprintf(sp, sizeof sp, "%d", savepower_slot());
+    const config_kv_t kvs[2] = { { "SYSSET", "STANDBYMODE", g_standbyflag ? "1" : "0" },
+                                 { "SYSSET", "SAVEPOWERMODE", sp } };
+    ringnav_config_write_batch("/mnt/data/config.ini", kvs, 2);
+    reset_poweroptions_timer(1, 1, 0);
+    power_idle_sync();
+    return 1;
+}
+
+void power_idle_rows(widget_t *win, widget_t *view, const char *icon) {
+    (void)win;
+    if (!view) return;
+    idle_ui.view = view;
+    idle_ui.standby_item = (void *)0;
+    widget_on(view, EVT_DESTROY, idle_view_gone, view);
+    idle_ui.mode_lbl = list_row(view, icon, idle_mode_click, (void *)0);
+    idle_ui.timer_lbl = list_row(view, icon, shutdown_timer_click, (void *)0);
+    widget_t *btn = idle_ui.timer_lbl ? P(idle_ui.timer_lbl, W_PARENT) : (void *)0;
+    idle_ui.timer_item = btn ? P(btn, W_PARENT) : (void *)0;
+}
+
+void power_idle_bind_standby(widget_t *standby_lbl) {
+    widget_t *btn = standby_lbl ? P(standby_lbl, W_PARENT) : (void *)0;
+    idle_ui.standby_item = btn ? P(btn, W_PARENT) : (void *)0;
+    power_idle_sync();
+}
+
 /* The Wi-Fi signal (docs/internals.md#battery), for networkGetWifiSignal's two pollers: the status
  * bar's bars (get_wifisignal) and the network monitor thread's connect status, each about once a
  * second. Stock asks with SIOCGIWSTATS, which the driver answers through get_station, whose TX

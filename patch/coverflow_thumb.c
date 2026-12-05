@@ -249,9 +249,9 @@ static void th_albums(widget_t *s, int n, int since, int ms) {
      * and snap the row out at one speed */
     th.tau = th.tau < rest ? th.tau : rest;
     th.tau = th.tau > base ? th.tau : base;
-    /* one spring, whatever the thumb does. ponytail: a slow step settles in about 0.6 s, not 0.3 s,
-     * and touch waits for it (th.on); arch_tau only while th_moving() or th.arch if that shows */
-    if (th_arched()) th.tau = cfs.arch_tau;
+    /* Use arch_tau only once the covers are actually moving fast or arched, so single-cover slow
+     * steps keep the snappy track/snap spring (~0.25-0.3 s settle) and free touch immediately. */
+    if (th_arched() && (th_moving() || th.arch > 0)) th.tau = cfs.arch_tau;
     /* its soft detent, slow and finger down: towards the albums, never against the thumb */
     int g0 = cf_floor(th.goal);
     float r0 = th.goal - (float)g0, k = th.finger ? (1 - f) * cfs.detent / 100 : 0;

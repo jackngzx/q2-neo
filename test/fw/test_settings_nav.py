@@ -83,7 +83,7 @@ def test_neo_appearance_splits_theme_now_playing_and_home_bar(fw):
     assert titles(page2.view()) == [
         'Home', 'Shortcut', 'Library on Home', 'Row Preview',
         'Time in Title', 'Show Wordmark', 'Battery',
-        'Hide Streaming', 'Hide Folder', 'Hide Hi-Res',
+        'Hide Streaming', 'Hide Folder',
     ]
     hb_buckets = [item.children[0].text for item in page2.view().children if item.name == '_q2_bucket']
     assert hb_buckets == ['Home', 'Status Bar', 'Hide from Menus']
@@ -134,7 +134,7 @@ def test_standby_limit_picker_saves_and_auto_returns(fw):
     back = []
     fw.mock('navigator_back', lambda *_: back.append(1) or 0)
     fw.fn('settings_pick_open', C.c_int, C.c_int)(4)  # PICK_STANDBY
-    assert page.title() == 'Standby Limit'
+    assert page.title() == 'Standby Shutdown'
     h1, h2, h3 = O['STANDBY_LIMIT_1'], O['STANDBY_LIMIT_2'], O['STANDBY_LIMIT_3']
     assert picks(page.view()) == [
         ('Off', 'unselect'), (f'{h1} h', 'select'), (f'{h2} h', 'unselect'), (f'{h3} h', 'unselect'),
@@ -175,7 +175,7 @@ def test_neo_on_off_rows_use_switches_and_value_rows_right_align(fw):
     # Home & Status Bar: Library on Home, Row Preview, Time in Title, Show Wordmark, Hide toggles all use switches
     hb_page = open_display_sub(fw, ui, DISPLAY_HOMEBAR, THEME=b'2')
     for title in ('Library on Home', 'Row Preview', 'Time in Title', 'Show Wordmark',
-                  'Hide Streaming', 'Hide Folder', 'Hide Hi-Res'):
+                  'Hide Streaming', 'Hide Folder'):
         btn = button_of(hb_page.view(), title)
         assert btn.find('_setting_switch') is not None and btn.find('_setting_value') is None, title
     # Controls: Hold Return, Hold Play, Hold Centre, Wake right-align their value,

@@ -21,12 +21,37 @@ int ringnav_rotate(void *fb, void *img, const int *r, int o) {
     unsigned char *d0 = bitmap_lock_buffer_for_write(fb);
     const unsigned char *s0 = bitmap_lock_buffer_for_read(img);
     int words = d0 && s0 && !((fl | il | (unsigned)d0 | (unsigned)s0) & 3);
-    /* a framebuffer row at a time: the image's column x + k, upwards */
-    for (int k = 0; words && k < w; ++k) {
-        const unsigned *s = (const unsigned *)(s0 + (unsigned)(y + h - 1) * il) + x + k;
-        unsigned *d = (unsigned *)(d0 + (unsigned)(x + k) * fl) + (ih - y - h);
-        for (int i = h; i > 0; --i, s = (const unsigned *)((const unsigned char *)s - il))
-            *d++ = *s;
+    /* Strip-mine 8 image columns at a time so each source load reads 8 contiguous words (one
+     * 32-byte L1 cache line) and writes 8 sequential framebuffer rows without column-stride L1D
+     * thrashing. Remaining columns fall through to the scalar loop. */
+    if (words) {
+        const unsigned char *s_bot = s0 + (unsigned)(y + h - 1) * il;
+        unsigned dst_col = (unsigned)(ih - y - h);
+        int k = 0;
+        for (; k + 8 <= w; k += 8) {
+            const unsigned *s = (const unsigned *)s_bot + x + k;
+            unsigned char *db = d0 + (unsigned)(x + k) * fl + dst_col * 4u;
+            unsigned *d_0 = (unsigned *)db;
+            unsigned *d_1 = (unsigned *)(db + fl);
+            unsigned *d_2 = (unsigned *)(db + 2u * fl);
+            unsigned *d_3 = (unsigned *)(db + 3u * fl);
+            unsigned *d_4 = (unsigned *)(db + 4u * fl);
+            unsigned *d_5 = (unsigned *)(db + 5u * fl);
+            unsigned *d_6 = (unsigned *)(db + 6u * fl);
+            unsigned *d_7 = (unsigned *)(db + 7u * fl);
+            for (int i = 0; i < h; ++i, s = (const unsigned *)((const unsigned char *)s - il)) {
+                unsigned p0 = s[0], p1 = s[1], p2 = s[2], p3 = s[3];
+                unsigned p4 = s[4], p5 = s[5], p6 = s[6], p7 = s[7];
+                d_0[i] = p0, d_1[i] = p1, d_2[i] = p2, d_3[i] = p3;
+                d_4[i] = p4, d_5[i] = p5, d_6[i] = p6, d_7[i] = p7;
+            }
+        }
+        for (; k < w; ++k) {
+            const unsigned *s = (const unsigned *)s_bot + x + k;
+            unsigned *d = (unsigned *)(d0 + (unsigned)(x + k) * fl) + dst_col;
+            for (int i = h; i > 0; --i, s = (const unsigned *)((const unsigned char *)s - il))
+                *d++ = *s;
+        }
     }
     bitmap_unlock_buffer(fb), bitmap_unlock_buffer(img);
     return words ? 0 : stock_rotate_trampoline(fb, img, r, o);

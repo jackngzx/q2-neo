@@ -84,12 +84,32 @@ static void warm(void *lcd) {
     x = x < 0 ? 0 : x, y = y < 0 ? 0 : y;
     x1 = x1 > (int)w ? (int)w : x1, y1 = y1 > (int)h ? (int)h : y1;
     if (x1 <= x || y1 <= y) return;
-    for (unsigned *line = fb + y * w + x, *last = fb + y1 * w + x; line < last; line += w)
-        for (unsigned *p = line, *end = line + (x1 - x); p < end; ++p) {
+    const unsigned char *ng = ns.g, *nb = ns.b;
+    unsigned rw = (unsigned)(x1 - x);
+    for (unsigned *line = fb + y * w + x, *last = fb + y1 * w + x; line < last; line += w) {
+        unsigned *p = line, *end4 = line + (rw & ~3u), *end = line + rw;
+        for (; p < end4; p += 4) {
+            unsigned c0 = p[0], c1 = p[1], c2 = p[2], c3 = p[3];
+            if (c0 >> 24 != NS_DONE)
+                p[0] = NS_DONE << 24 | (c0 & 0xff0000u) | (unsigned)ng[c0 >> 8 & 255] << 8 |
+                       nb[c0 & 255];
+            if (c1 >> 24 != NS_DONE)
+                p[1] = NS_DONE << 24 | (c1 & 0xff0000u) | (unsigned)ng[c1 >> 8 & 255] << 8 |
+                       nb[c1 & 255];
+            if (c2 >> 24 != NS_DONE)
+                p[2] = NS_DONE << 24 | (c2 & 0xff0000u) | (unsigned)ng[c2 >> 8 & 255] << 8 |
+                       nb[c2 & 255];
+            if (c3 >> 24 != NS_DONE)
+                p[3] = NS_DONE << 24 | (c3 & 0xff0000u) | (unsigned)ng[c3 >> 8 & 255] << 8 |
+                       nb[c3 & 255];
+        }
+        for (; p < end; ++p) {
             unsigned c = *p;
             if (c >> 24 != NS_DONE)
-                *p = NS_DONE << 24 | (c & 0xff0000) | ns.g[c >> 8 & 255] << 8 | ns.b[c & 255];
+                *p =
+                    NS_DONE << 24 | (c & 0xff0000u) | (unsigned)ng[c >> 8 & 255] << 8 | nb[c & 255];
         }
+    }
 }
 
 /* The screen's end_frame while on. Window snapshots are drawn on canvas_offline's own lcd, so

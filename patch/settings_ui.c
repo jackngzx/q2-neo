@@ -25,6 +25,13 @@ static struct {
     unsigned timer;
     int shown;
     int top_place;
+    /* Cached description & wrapped line spans while the linger overlay is visible. */
+    widget_t *wrap_win, *wrap_row;
+    const char *wrap_face;
+    int wrap_ww, wrap_py, wrap_win_y, wrap_px, wrap_lines;
+    unsigned wrap_ws[256];
+    unsigned short wrap_pos[DESC_LINES], wrap_len[DESC_LINES];
+    short wrap_pad[DESC_LINES];
 } sg __attribute__((section(".scratch")));
 
 int settings_guide_on(void) { return pod_value(POD_SETTINGS_GUIDE) != 0; }
@@ -107,7 +114,8 @@ void settings_buckets_sync(widget_t *view) {
 
 /* Draw a section header band in ringnav_paint_bg. Returns 1 when w is a bucket row. */
 int settings_bucket_paint(widget_t *w, canvas_t *canvas) {
-    if (!w || tk_strcmp(widget_get_prop_str(w, "name", ""), BUCKET_NAME)) return 0;
+    if (!w || I(w, W_H) != BUCKET_H || tk_strcmp(widget_get_prop_str(w, "name", ""), BUCKET_NAME))
+        return 0;
     if (!canvas || !P(canvas, CANVAS_LCD)) return 1;
     void *lcd = P(canvas, CANVAS_LCD);
     unsigned fill = (unsigned)I(lcd, LCD_FILL_COLOR);
@@ -186,6 +194,7 @@ void settings_guide_cancel(void) {
     }
     sg.last_win = (void *)0;
     sg.last_row = (void *)0;
+    sg.wrap_win = (void *)0;
 }
 
 static int linger_due(const void *info) {
@@ -197,6 +206,8 @@ static int linger_due(const void *info) {
     int wh = I(top, W_H);
     widget_t *s = surface_under(top, (void *)0, (void *)0, 0);
     widget_t *row = selected_row(top);
+    sg.last_row = row;
+    sg.wrap_win = (void *)0;
     sg.top_place = row && wh > DESC_H && row_window_bottom(top, s, row) > wh - DESC_H ? 1 : 0;
     sg.shown = 1;
     invalidate_overlay(top, sg.top_place);
@@ -230,6 +241,7 @@ void settings_guide_select(widget_t *surface, widget_t *row) {
     }
     sg.last_win = win;
     sg.last_row = row;
+    sg.wrap_win = (void *)0;
     rearm(&sg.timer, linger_due, DESC_LINGER_MS);
 }
 
@@ -330,14 +342,14 @@ static const struct {
     { "Battery", "Choose how battery charge is shown in the status bar." },
     { "Time in Title", "Show the current clock time in the status bar title area." },
     { "Centred Now Playing", "Centre the album artwork and track info on the Now Playing screen." },
-    { "Hide", "Hide unused sections such as Streaming, Folder or Hi-Res." },
+    { "Hide", "Hide unused sections such as Streaming or Folder." },
     /* Cover Flow */
     { "Artist View", "Choose Grid, Cover Flow or List layout when viewing an artist's albums." },
     { "Playlist View", "Browse playlists as a classic list or Cover Flow." },
     { "Sort", "Choose the album sort order used in Cover Flow." },
     { "Refresh Cover Flow", "Rebuild cached Cover Flow album artwork on the next open." },
     { "Fast Navigation", "Show jump letters and speed up scrolling across large libraries." },
-    { "Scan Song Durations", "Measure track lengths in the background for Long Songs and cues." },
+    { "Scan Song Durations", "Measure track lengths in the background for track lists and cues." },
     { "Update Library",
       "Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan." },
     { "Automatic Update",
@@ -395,9 +407,14 @@ static const struct {
     { "Folder Album Cover", "Display embedded or folder artwork while browsing folders." },
     { "playset_foldercover", "Display embedded or folder artwork while browsing folders." },
     /* Power */
+    { "Idle Mode", "Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle." },
+    { "Shutdown Timer",
+      "Power the Q2 completely off after this idle duration (10 min to 2 hours)." },
     { "Auto-Standby", "Put the Q2 into low-power standby after idle playback stops." },
     { "Auto-Shutdown", "Power the Q2 completely off after an idle period." },
     { "Sleep Timer", "Automatically pause playback and power down after a countdown." },
+    { "Standby Shutdown",
+      "Power off completely if the Q2 stays asleep in Standby past this hour limit." },
     { "Standby Limit", "Power off completely if the Q2 stays asleep past this hour limit." },
     { "Charge Limit", "Stop battery charging at 80% to extend long-term battery health." },
     { "USB Charging", "Enable or limit battery charging while connected over USB." },
@@ -421,7 +438,6 @@ static const struct {
       "Check daily over Wi-Fi and notify when a new release is available." },
     { "Hide Streaming", "Hide the Streaming entry from the Home menu." },
     { "Hide Folder", "Hide the Folder entry from the Home menu." },
-    { "Hide Hi-Res", "Hide Hi-Res from the Library menu." },
     /* Now Playing Options */
     { "Up Next", "View and reorder tracks coming up in the playback queue." },
     { "Go to Artist", "Open the current track's artist page." },
@@ -486,16 +502,19 @@ static int glass_inset(int screen_y, int h) {
     return inset > DESC_PAD_X ? inset : DESC_PAD_X;
 }
 
-/* Word-wrap wide string ws[0..len) into at most DESC_LINES lines, insetting each line to clear
- * the Q2's rounded bottom glass corners when drawn at the bottom. */
-static void draw_wrapped(canvas_t *canvas, const unsigned *ws, unsigned len, int ww, int y,
-                         int win_y) {
+/* Word-wrap wide string ws[0..len) into at most DESC_LINES lines into sg's cache, insetting each
+ * line to clear the Q2's rounded bottom glass corners when drawn at the bottom. */
+static void wrap_build(canvas_t *canvas, const char *desc, int ww, int y, int win_y) {
+    unsigned len = wide_text(sg.wrap_ws, sizeof sg.wrap_ws / sizeof *sg.wrap_ws, desc);
+    sg.wrap_lines = 0;
+    if (!len) return;
     int px = DESC_PX;
-    const char *face = theme_face(ws, (int)len, &px);
-    canvas_set_font(canvas, face, (unsigned)px);
+    sg.wrap_face = theme_face(sg.wrap_ws, (int)len, &px);
+    sg.wrap_px = px;
+    canvas_set_font(canvas, sg.wrap_face, (unsigned)px);
     unsigned pos = 0;
     for (int line = 0; line < DESC_LINES && pos < len; ++line) {
-        while (pos < len && ws[pos] == ' ') ++pos;
+        while (pos < len && sg.wrap_ws[pos] == ' ') ++pos;
         if (pos >= len) break;
         int ly = y + line * DESC_LINE_H;
         int pad = glass_inset(win_y + ly, DESC_PX);
@@ -505,7 +524,7 @@ static void draw_wrapped(canvas_t *canvas, const unsigned *ws, unsigned len, int
         unsigned lo = 1, hi = rem, fit_ok = 0;
         while (lo <= hi) {
             unsigned mid = lo + (hi - lo) / 2;
-            if (canvas_measure_text(canvas, ws + pos, mid) <= (float)max_w)
+            if (canvas_measure_text(canvas, sg.wrap_ws + pos, mid) <= (float)max_w)
                 fit_ok = mid, lo = mid + 1;
             else
                 hi = mid - 1;
@@ -518,13 +537,16 @@ static void draw_wrapped(canvas_t *canvas, const unsigned *ws, unsigned len, int
         } else {
             unsigned cut = 0;
             for (unsigned k = fit_ok; k > 0; --k)
-                if (ws[pos + k] == ' ') {
+                if (sg.wrap_ws[pos + k] == ' ') {
                     cut = k;
                     break;
                 }
             take = cut ? cut : (fit_ok ? fit_ok : 1);
         }
-        canvas_draw_text(canvas, ws + pos, take, pad, ly);
+        sg.wrap_pos[line] = (unsigned short)pos;
+        sg.wrap_len[line] = (unsigned short)take;
+        sg.wrap_pad[line] = (short)pad;
+        sg.wrap_lines = line + 1;
         pos += take;
     }
 }
@@ -537,15 +559,11 @@ void settings_guide_paint(widget_t *w, canvas_t *canvas) {
         return;
     int ww = I(w, W_W), wh = I(w, W_H);
     if (ww <= 2 * DESC_PAD_X || wh <= DESC_H) return;
-    widget_t *row = selected_row(w);
-    char title[128] = "";
-    if (row) row_label_text(row, title, sizeof title, 0);
-    const char *desc = settings_desc_for(title);
-    if (!desc) desc = title[0] ? title : tr("Select a setting to adjust.");
+    int py = sg.top_place ? 0 : wh - DESC_H, win_y = 320 - wh;
     void *lcd = P(canvas, CANVAS_LCD);
     unsigned fill = (unsigned)I(lcd, LCD_FILL_COLOR);
     unsigned text = (unsigned)I(lcd, LCD_TEXT_COLOR);
-    int light = ipod_light(), py = sg.top_place ? 0 : wh - DESC_H;
+    int light = ipod_light();
     unsigned bg = light ? RGBA(0xf0f2f5) : RGBA(0x16181c);
     unsigned line = light ? RGBA(0xd0d4dc) : RGBA(0x2d3139);
     unsigned ink = light ? RGBA(0x4b525e) : RGBA(0xb0b6c0);
@@ -554,13 +572,25 @@ void settings_guide_paint(widget_t *w, canvas_t *canvas) {
     canvas_fill_rect(canvas, 0, py, ww, DESC_H);
     stock_canvas_set_fill_color(canvas, line);
     canvas_fill_rect(canvas, 0, sg.top_place ? py + DESC_H - 1 : py, ww, 1);
-    unsigned ws[256];
-    unsigned len = wide_text(ws, sizeof ws / sizeof *ws, desc);
-    if (len) {
+    if (sg.wrap_win != w || sg.wrap_row != sg.last_row || sg.wrap_ww != ww || sg.wrap_py != py ||
+        sg.wrap_win_y != win_y) {
+        widget_t *row = sg.last_row ? sg.last_row : selected_row(w);
+        char title[128] = "";
+        if (row) row_label_text(row, title, sizeof title, 0);
+        const char *desc = settings_desc_for(title);
+        if (!desc) desc = title[0] ? title : tr("Select a setting to adjust.");
+        wrap_build(canvas, desc, ww, py + DESC_TOP_PAD, win_y);
+        sg.wrap_win = w, sg.wrap_row = sg.last_row;
+        sg.wrap_ww = ww, sg.wrap_py = py, sg.wrap_win_y = win_y;
+    }
+    if (sg.wrap_lines) {
         int raw = st.raw_ink;
         st.raw_ink = 1;
+        canvas_set_font(canvas, sg.wrap_face, (unsigned)sg.wrap_px);
         stock_canvas_set_text_color(canvas, ink);
-        draw_wrapped(canvas, ws, len, ww, py + DESC_TOP_PAD, 320 - wh);
+        for (int i = 0; i < sg.wrap_lines; ++i)
+            canvas_draw_text(canvas, sg.wrap_ws + sg.wrap_pos[i], sg.wrap_len[i], sg.wrap_pad[i],
+                             py + DESC_TOP_PAD + i * DESC_LINE_H);
         st.raw_ink = raw;
     }
     stock_canvas_set_fill_color(canvas, fill);

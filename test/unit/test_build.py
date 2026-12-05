@@ -820,6 +820,19 @@ def test_relabel_wants_each_stock_label(change):
         build.relabel(strings_bin(pairs))
 
 
+def test_savepower_times_and_labels():
+    old_secs = struct.unpack('<4h', b''.join(struct.pack('<I', old) for _, old, _ in build.SAVEPOWER_TIMES))
+    new_secs = struct.unpack('<4h', b''.join(struct.pack('<I', new) for _, _, new in build.SAVEPOWER_TIMES))
+    assert old_secs == (60, 180, 300, 600)
+    assert new_secs == (600, 1800, 3600, 7200)
+    labels = {k: (o, n) for k, o, n in build.LABELS}
+    assert labels[b'standbyoff_deep'] == (b'Auto-standby', b'Auto-Standby')
+    assert labels[b'standbyoff_saver'] == (b'Auto-shutdown', b'Auto-Shutdown')
+    assert [labels[k][1] for k in (b'standbyoff_1min', b'standbyoff_3min', b'standbyoff_5min', b'standbyoff_10min')] == [
+        b'10 min', b'30 min', b'1 hour', b'2 hours',
+    ]
+
+
 SOI = b'\xff\xd8'
 
 

@@ -9,6 +9,174 @@
  * well, and a slide through tens of albums can load them as it passes them. */
 #define HALF (ART_SIZE / 2)
 #define HALF_TEXELS (HALF * HALF)
+/* The 819 KB stage (32 x 25.6 KB half slots) also holds 8 x 102.4 KB full 160x160 BGRA8888 covers
+ * for Core 2 async libjpeg decoding during normal Cover Flow scrolling with zero extra RAM. */
+#define LD_FULL_SLOTS (LD_SLOTS / 4)
+
+static struct {
+    int full;           /* 1: stage holds LD_FULL_SLOTS full covers; 0: LD_SLOTS half copies */
+    volatile int alive; /* 1 once the real pthread loader() has started on Core 2 */
+} ldm __attribute__((section(".scratch")));
+
+#ifndef PEQ_HOST
+/* Stock demo dynamically links libjpeg 7.0 (audited from stock's JPEG reader at 0x5c85cc):
+ * JPEG_LIB_VERSION 70, sizeof(jpeg_decompress_struct) == 0x1d8, sizeof(jpeg_error_mgr) == 0x88. */
+#define CF_JPEG_VER 70
+#define CF_JPEG_CINFO_SIZE 0x1d8u
+#define CF_JPEG_ERR_SIZE 0x88u
+#define CF_JPEG_OUT_COLOR_SPACE 0x2c
+#define CF_JPEG_DCT_METHOD 0x48
+#define CF_JPEG_OUT_W 0x70
+#define CF_JPEG_OUT_H 0x74
+#define CF_JPEG_OUT_COMP 0x7c
+#define CF_JPEG_SCANLINE 0x8c
+
+typedef struct {
+    unsigned char mgr[CF_JPEG_ERR_SIZE];
+    unsigned jmp[64]; /* MIPS o32 jmp_buf is 160 B */
+} cf_jerr_t;
+
+static void cf_jpeg_error(void *cinfo) {
+    cf_jerr_t *e = *(cf_jerr_t **)cinfo;
+    longjmp(e->jmp, 1);
+}
+static void cf_jpeg_quiet(void *cinfo) { (void)cinfo; }
+static void cf_jpeg_emit(void *cinfo, int level) { (void)cinfo, (void)level; }
+
+/* Decode /mnt/mmc/.coverflow/<key>.jpg directly via libjpeg into tex (ART_SIZE x ART_SIZE,
+ * column-major BGRA8888, alpha 0xff). Thread-safe: never touches AWTK's image_manager.
+ * Returns:  1 decoded into tex
+ *          -1 missing file (when async) or 0-byte empty marker (definitely no art)
+ *           0 non-JPEG / unsupported / error (caller falls back to cf_decode) */
+int jpeg_load_full(unsigned key, unsigned *tex, int async) {
+    char path[512];
+    void *f = fopen(art_path(path, key, ""), "rb");
+    if (!f) return async ? -1 : 0;
+    unsigned char magic[2];
+    unsigned got = (unsigned)fread(magic, 1, 2, f);
+    if (got == 0) {
+        fclose(f);
+        return -1; /* 0-byte empty marker: no art */
+    }
+    if (got < 2 || magic[0] != 0xff || magic[1] != 0xd8) {
+        fclose(f);
+        return 0; /* not a JPEG (e.g. PNG/WebP): fall back to cf_decode */
+    }
+    fseek(f, 0, 0);
+    unsigned cinfo[CF_JPEG_CINFO_SIZE / 4];
+    cf_jerr_t jerr;
+    unsigned char *volatile rows = (void *)0;
+    memset(cinfo, 0, sizeof cinfo);
+    memset(&jerr, 0, sizeof jerr);
+    *(void **)cinfo = jpeg_std_error(jerr.mgr);
+    ((void (**)(void *))jerr.mgr)[0] = cf_jpeg_error;
+    ((void (**)(void *, int))jerr.mgr)[1] = cf_jpeg_emit;
+    ((void (**)(void *))jerr.mgr)[2] = cf_jpeg_quiet;
+    if (_setjmp(jerr.jmp)) {
+        jpeg_destroy_decompress(cinfo);
+        free((void *)rows);
+        fclose(f);
+        return 0;
+    }
+    jpeg_CreateDecompress(cinfo, CF_JPEG_VER, CF_JPEG_CINFO_SIZE);
+    jpeg_stdio_src(cinfo, f);
+    if (jpeg_read_header(cinfo, 1) != 1) {
+        jpeg_destroy_decompress(cinfo);
+        fclose(f);
+        return 0;
+    }
+    *(int *)((char *)cinfo + CF_JPEG_OUT_COLOR_SPACE) = 2; /* JCS_RGB */
+    *(int *)((char *)cinfo + CF_JPEG_DCT_METHOD) = 1;      /* JDCT_IFAST */
+    if (!jpeg_start_decompress(cinfo)) {
+        jpeg_destroy_decompress(cinfo);
+        fclose(f);
+        return 0;
+    }
+    unsigned w = *(unsigned *)((char *)cinfo + CF_JPEG_OUT_W);
+    unsigned h = *(unsigned *)((char *)cinfo + CF_JPEG_OUT_H);
+    unsigned comp = *(unsigned *)((char *)cinfo + CF_JPEG_OUT_COMP);
+    if (!w || !h || w > 1024 || h > 1024 || comp != 3) {
+        jpeg_destroy_decompress(cinfo);
+        fclose(f);
+        return 0;
+    }
+    if (w == ART_SIZE && h == ART_SIZE) {
+        /* 160x160 fast path: decode 8 scanlines into L1D-resident stack strip and 8x8 tile-
+         * transpose straight into column-major BGRA8888 with zero heap allocations. */
+        unsigned char strip[8][ART_SIZE * 3];
+        unsigned char *ptrs[8];
+        for (unsigned y0 = 0; y0 < ART_SIZE; y0 += 8) {
+            unsigned got_rows = 0;
+            while (got_rows < 8) {
+                for (unsigned k = 0; k < 8 - got_rows; ++k) ptrs[k] = strip[got_rows + k];
+                unsigned n = jpeg_read_scanlines(cinfo, ptrs, 8 - got_rows);
+                if (!n) break;
+                got_rows += n;
+            }
+            if (got_rows < 8) {
+                jpeg_destroy_decompress(cinfo);
+                fclose(f);
+                return 0;
+            }
+            for (unsigned x0 = 0; x0 < ART_SIZE; x0 += 8)
+                for (unsigned r = 0; r < 8; ++r) {
+                    const unsigned char *p = strip[r] + x0 * 3;
+                    unsigned y = y0 + r;
+                    for (unsigned x = x0; x < x0 + 8; ++x, p += 3)
+                        tex[x * ART_SIZE + y] =
+                            0xff000000u | (unsigned)p[0] << 16 | (unsigned)p[1] << 8 | p[2];
+                }
+        }
+    } else {
+        unsigned stride = w * 3;
+        unsigned char *buf = calloc(h, stride);
+        rows = buf;
+        if (!buf) {
+            jpeg_destroy_decompress(cinfo);
+            fclose(f);
+            return 0;
+        }
+        while (*(unsigned *)((char *)cinfo + CF_JPEG_SCANLINE) < h) {
+            unsigned sl = *(unsigned *)((char *)cinfo + CF_JPEG_SCANLINE);
+            unsigned char *rowp = buf + sl * stride;
+            if (!jpeg_read_scanlines(cinfo, &rowp, 1)) break;
+        }
+        if (*(unsigned *)((char *)cinfo + CF_JPEG_SCANLINE) < h) {
+            jpeg_destroy_decompress(cinfo);
+            free(buf);
+            fclose(f);
+            return 0;
+        }
+        unsigned side = w > h ? w : h, xoff[ART_SIZE];
+        for (unsigned x = 0; x < ART_SIZE; ++x) {
+            unsigned sx = x * side / ART_SIZE - (side - w) / 2;
+            xoff[x] = sx < w ? sx * 3 : ~0u;
+        }
+        for (unsigned y = 0; y < ART_SIZE; ++y) {
+            unsigned sy = y * side / ART_SIZE - (side - h) / 2;
+            for (unsigned x = 0; x < ART_SIZE; ++x) {
+                if (sy >= h || xoff[x] == ~0u)
+                    tex[x * ART_SIZE + y] = 0xff000000u;
+                else {
+                    const unsigned char *p = buf + sy * stride + xoff[x];
+                    tex[x * ART_SIZE + y] =
+                        0xff000000u | (unsigned)p[0] << 16 | (unsigned)p[1] << 8 | p[2];
+                }
+            }
+        }
+        free(buf);
+    }
+    jpeg_finish_decompress(cinfo);
+    jpeg_destroy_decompress(cinfo);
+    fclose(f);
+    return 1;
+}
+#else
+int jpeg_load_full(unsigned key, unsigned *tex, int async) {
+    (void)key, (void)tex, (void)async;
+    return 0;
+}
+#endif
 
 /* Album key's half copy read whole into half, HALF_TEXELS, by columns and in BGRA8888 as a texture
  * is (the file is by rows, red low); 0 when it has none whole. Files only: the loader's thread
@@ -115,13 +283,18 @@ __attribute__((noinline)) static int ld_step(void) {
         want = LD_WANT; /* the UI thread may have taken it back meanwhile */
     } while (!__atomic_compare_exchange_n(&fx.ld[s].state, &want, LD_READ, 0, __ATOMIC_ACQUIRE,
                                           __ATOMIC_RELAXED));
-    fx.ld[s].ok = half_load(fx.ld[s].key, fx.stage + s * HALF_TEXELS);
+    int full = __atomic_load_n(&ldm.full, __ATOMIC_ACQUIRE);
+    if (full && s < LD_FULL_SLOTS)
+        fx.ld[s].ok = jpeg_load_full(fx.ld[s].key, fx.stage + s * CF_TEXELS, 1);
+    else
+        fx.ld[s].ok = half_load(fx.ld[s].key, fx.stage + s * HALF_TEXELS);
     __atomic_store_n(&fx.ld[s].state, LD_READY, __ATOMIC_RELEASE);
     return 1;
 }
 
 static void *loader(void *unused) {
     thread_lower(1);
+    __atomic_store_n(&ldm.alive, 1, __ATOMIC_RELEASE);
     while (!__atomic_load_n(&fx.ld_stop, __ATOMIC_ACQUIRE))
         if (!ld_step()) sem_wait((void *)fx.gate);
     return 0;
@@ -155,26 +328,44 @@ void ld_quit(void) {
     }
     free(fx.stage);
     fx.stage = 0, fx.ld_on = fx.ld_stop = 0;
+    ldm.full = 0, ldm.alive = 0;
     memset(fx.gate, 0, sizeof fx.gate);
     memset(fx.ld, 0, sizeof fx.ld); /* none left LD_READY over a stage freed */
 }
 
-/* The half copies of want's k albums the pool lacks asked for, in want's order, the loader started
- * at the first; a request no longer wanted is taken back, or its copy dropped. With LD_SLOTS in
- * hand, a request this frame has not reached yet (seen) gives up its place, a copy read for it and
- * not yet taken too, so the covers wanted first are always asked for. */
-void ld_ask(const int *want, int k) {
+int ld_full_live(void) {
+    return fx.ld_on > 0 && ldm.full && __atomic_load_n(&ldm.alive, __ATOMIC_ACQUIRE);
+}
+
+/* Ask the Core 2 loader for up to cap covers (LD_FULL_SLOTS full 160x160 JPEGs when full == 1, or
+ * LD_SLOTS half copies when full == 0) in want's priority order. Mode transitions wait cleanly
+ * without blocking if an old LD_READ is still in flight on Core 2. */
+void ld_ask_mode(const int *want, int k, int full) {
     unsigned seen = 0;
     int asked = 0;
     if (!fx.ld_on && k) {
+        ldm.full = full;
         fx.stage = calloc(LD_SLOTS, HALF_TEXELS * 4);
         fx.ld_on = fx.stage && !pthread_create(&fx.loader, 0, loader, 0) ? 1 : -1;
     }
     if (fx.ld_on < 0) return;
+    if (k && full != ldm.full) {
+        int busy = 0;
+        for (int s = 0; s < LD_SLOTS; ++s) {
+            ld_drop(s);
+            if (ld_state(s) != LD_FREE) busy = 1;
+        }
+        if (busy) {
+            fx.todo = 1; /* switch mode on the next frame once Core 2 finishes its current read */
+            return;
+        }
+        __atomic_store_n(&ldm.full, full, __ATOMIC_RELEASE);
+    }
+    int cap = full ? LD_FULL_SLOTS : LD_SLOTS;
     for (int m = 0; m < k; ++m) {
         int i = fx_slot(want[m]), s = fx.art[i] ? LD_SLOTS : ld_find(want[m]);
-        for (int j = 0; s < 0 && j < LD_SLOTS; ++j) s = ld_state(j) == LD_FREE ? j : -1;
-        for (int j = 0; s < 0 && j < LD_SLOTS; ++j) s = !(seen >> j & 1) && ld_drop(j) ? j : -1;
+        for (int j = 0; s < 0 && j < cap; ++j) s = ld_state(j) == LD_FREE ? j : -1;
+        for (int j = 0; s < 0 && j < cap; ++j) s = !(seen >> j & 1) && ld_drop(j) ? j : -1;
         if (s < 0 || s == LD_SLOTS) continue; /* had, or none to spare: a later frame's */
         if (ld_state(s) == LD_FREE) {
             fx.ld[s].album = want[m];
@@ -191,14 +382,25 @@ void ld_ask(const int *want, int k) {
     if (asked) sem_post((void *)fx.gate);
 }
 
+void ld_ask(const int *want, int k) { ld_ask_mode(want, k, 0); }
+
 /* Request s's copy into pool slot i (album a): asked for again unless it is still this album's,
- * read since the last Refresh Coverflow; then spread there, or its own art decoded when it has
- * none whole. */
+ * read since the last Refresh Coverflow; then copied/spread there, or its own art decoded when it
+ * has none whole. */
 void ld_take(int s, int i, int a) {
     unsigned *buf = fx_buf(i);
     unsigned key = album_key(deque_at(cf.albums, (unsigned)a));
     if (fx.ld[s].key != key) {
         fx.todo = 1; /* asked for again */
+    } else if (ldm.full) {
+        if (fx.ld[s].ok > 0) {
+            memcpy(buf, fx.stage + s * CF_TEXELS, CF_TEXELS * 4);
+            fx.art[i] = buf, fx.half[i] = 0;
+        } else if (fx.ld[s].ok < 0) {
+            fx.art[i] = FX_PLACEHOLDER, fx.half[i] = 0; /* missing or empty marker: no UI stat */
+        } else {
+            fx_fill(i, a, 0); /* non-JPEG cover fallback */
+        }
     } else if (!fx.ld[s].ok)
         fx_fill(i, a, 0);
     else {

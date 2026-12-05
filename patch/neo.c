@@ -48,6 +48,7 @@ static struct {
     int bar_painted;
     unsigned tones[5];
     scheme_t row;
+    int frozen; /* >0 during a single paint frame: neo_refresh() is O(1) */
 } neo __attribute__((section(".scratch")));
 
 /* Integer fixed-point HSL -> 0xRRGGBB (h: 0..359, s: 0..1000, l: 0..1000). */
@@ -122,8 +123,7 @@ widget_t *neo_active_page(void) {
 
 /* Active UI section for Neo Multicolor, inferred from active page, media_root, and playing track.
  */
-int neo_section(void) {
-    widget_t *top = neo_active_page();
+static int neo_section_of(widget_t *top) {
     const char *name = top ? widget_get_prop_str(top, "name", "") : "";
     if (!tk_strcmp(name, "playing_page") || !tk_strcmp(name, "playing_page_stock") ||
         !tk_strcmp(name, "bigcover_page") || !tk_strcmp(name, "np_options_page")) {
@@ -150,16 +150,20 @@ int neo_section(void) {
         return NEO_SEC_MUSIC;
     return NEO_SEC_SYSTEM;
 }
+int neo_section(void) { return neo_section_of(neo_active_page()); }
 
 static int clamp_l(int v) { return v < 40 ? 40 : v > 960 ? 960 : v; }
 
 /* Recompute cached Neo surfaces and synthetic scheme_t when inputs change. */
 static void neo_refresh(const scheme_t *base) {
+    if (neo.frozen && neo.row.tones == neo.tones) return;
     int col = neo_color();
-    int sec = col ? 0 : neo_section();
+    int cc_on = cover_colors_mode();
+    widget_t *page = (!col || cc_on) ? neo_active_page() : (void *)0;
+    int sec = col ? 0 : neo_section_of(page);
     int light = ipod_light();
     int tint = neo_tint();
-    unsigned cc_stamp = cover_colors_stamp();
+    unsigned cc_stamp = cc_on ? cover_colors_stamp_of(page) : 0;
     unsigned key = 1u | ((unsigned)(col & 0x1f) << 1) | ((unsigned)(sec & 3) << 6) |
                    ((unsigned)(light & 1) << 8) | ((unsigned)(tint & 1) << 9);
     if (neo.key == key && neo.cc_stamp == cc_stamp && neo.row.tones == neo.tones) return;
@@ -188,8 +192,8 @@ static void neo_refresh(const scheme_t *base) {
         neo.ink = light ? 0x141414u : 0xf5f5f5u;
     }
     if (cc_stamp) {
-        cover_colors_apply(light, &neo.ground, &neo.hairline, &neo.track, &neo.accent, &neo.muted,
-                           &neo.ink);
+        cover_colors_apply_of(page, light, &neo.ground, &neo.hairline, &neo.track, &neo.accent,
+                              &neo.muted, &neo.ink);
         acc = neo.accent;
     }
     neo.tones[0] = acc;
@@ -208,6 +212,17 @@ static void neo_refresh(const scheme_t *base) {
     neo.row.sel_text = 0xffffffu;
     neo.row.paper = neo.ground;
     neo.row.ink = neo.ink;
+}
+
+/* Pin the resolved Neo palette for the duration of one window_manager_paint pass so the
+ * hundreds of style_get_color() and widget paint hooks in that frame do not re-walk the window
+ * tree or re-scan options. */
+void neo_frame_begin(void) {
+    if (!neo.frozen && neo_theme()) scheme();
+    ++neo.frozen;
+}
+void neo_frame_end(void) {
+    if (neo.frozen > 0) --neo.frozen;
 }
 
 const scheme_t *neo_scheme_row(const scheme_t *base) {

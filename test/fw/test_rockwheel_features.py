@@ -725,6 +725,311 @@ def test_np_format_probe_skips_urls_and_dotted_folders(fw):
     assert codec.value == b''
 
 
+def test_library_sort_indicator_and_own_order(fw):
+    ui = Ui(fw)
+    Config(fw)
+    deqs = Deques(fw)
+    set_sort = fw.fn('library_sort_set', None, C.c_int, C.c_int)
+    ind = fw.fn('library_sort_indicator', C.c_int, C.c_void_p, C.c_int, C.POINTER(C.c_uint), C.c_uint)
+    own = fw.fn('library_sort_own_order', C.c_int, C.c_void_p, C.c_char_p)
+
+    def make_rec(rid, artist=None, album_artist=None, album=None, year=0):
+        # On 64-bit host, REC_ALBUM (0x14) and REC_ARTIST (0x18) are 4 bytes apart so 8-byte pointers overlap.
+        assert not (artist is not None and album is not None)
+        r = C.create_string_buffer(0x60)
+        keep = []
+        struct.pack_into('<i', r, 0, rid)
+        struct.pack_into('<i', r, REC_YEAR, year)
+        for key, val in (('REC_ARTIST', artist), ('REC_ALBUM_ARTIST', album_artist), ('REC_ALBUM', album)):
+            if val is not None:
+                buf = C.create_string_buffer(val)
+                keep.append(buf)
+                C.c_void_p.from_address(C.addressof(r) + O[key]).value = C.addressof(buf)
+        return r, keep
+
+    def query(win, sel):
+        buf = (C.c_uint * 8)()
+        n = ind(win.addr, sel, buf, 8)
+        return ''.join(chr(buf[i]) for i in range(n)) if n > 0 else None
+
+    recs_artist = [
+        make_rec(1, artist=b'The Beatles', album_artist=b'The Clash', year=1975),
+        make_rec(2, artist=b'Pink Floyd', album_artist=b'', year=1984),
+        make_rec(3, artist='édith piaf'.encode('utf-8'), album_artist=b'', year=1999),
+        make_rec(4, artist=b'', album_artist=b'', year=2007),
+        make_rec(5, artist=b'Radiohead', album_artist=b'', year=2015),
+        make_rec(6, artist=b'Billie Eilish', album_artist=b'', year=2024),
+        make_rec(7, artist=b'Chopin', album_artist=b'', year=1895),
+        make_rec(8, artist=b'Undated', album_artist=b'', year=0),
+        make_rec(-1, artist=b'Unknown', album_artist=b'Unknown', year=1995),
+    ]
+    recs_album = [
+        make_rec(1, album=b'A Moon Shaped Pool'),
+        make_rec(2, album=b'  an apple'),
+        make_rec(3, album=b''),
+        make_rec(4, album=b'OK Computer'),
+    ]
+    show_artist = deqs.new([C.addressof(r) for r, _ in recs_artist])
+    show_album = deqs.new([C.addressof(r) for r, _ in recs_album])
+    fw.var('fw_ctx_p_deque_showlist', C.c_void_p).value = show_artist
+
+    # Songs (allmusic_page, 0xf001)
+    songs_win = ui.window('allmusic_page')
+    fw.var('fw_ctx_g_class_type', C.c_int).value = 0xf001
+    set_sort(1, 0)  # Title -> fallback to row title
+    assert query(songs_win, 0) is None and own(songs_win.addr, b'allmusic_page') == 0
+    set_sort(1, 1)  # Artist -> REC_ARTIST (article-stripped, UTF-8 uppercased, '#' if empty)
+    assert [query(songs_win, i) for i in (0, 1, 2, 3)] == ['B', 'P', 'É', '#']
+    assert own(songs_win.addr, b'allmusic_page') == -1
+    fw.var('fw_ctx_p_deque_showlist', C.c_void_p).value = show_album
+    set_sort(1, 2)  # Album -> REC_ALBUM (article-stripped, '#' if empty)
+    assert [query(songs_win, i) for i in (0, 1, 2, 3)] == ['M', 'A', '#', 'O']
+    assert own(songs_win.addr, b'allmusic_page') == -1
+    set_sort(1, 3)  # Recently Added -> unchanged
+    assert query(songs_win, 0) is None and own(songs_win.addr, b'allmusic_page') == 0
+
+    # Albums (album_page, CLASS_ALBUMS)
+    fw.var('fw_ctx_p_deque_showlist', C.c_void_p).value = show_artist
+    alb_win = ui.window('album_page')
+    fw.var('fw_ctx_g_class_type', C.c_int).value = CLASS_ALBUMS
+    set_sort(0, 0)  # Name -> fallback
+    assert query(alb_win, 0) is None
+    set_sort(0, 1)  # Artist -> prefers REC_ALBUM_ARTIST, falls back to REC_ARTIST, REC_ID==-1 -> '#'
+    assert [query(alb_win, i) for i in (0, 1, 3, 8)] == ['C', 'P', '#', '#']
+    for mode in (2, 3):  # Year Ascending & Year Descending -> Option A decades + en-dash undated
+        set_sort(0, mode)
+        assert [query(alb_win, i) for i in range(9)] == [
+            '70s', '80s', '90s', '2000s', '2010s', '2020s', '1890s', '\u2013', '\u2013',
+        ]
+    set_sort(0, 4)  # Recently Added -> unchanged
+    assert query(alb_win, 0) is None
+
+    # Stale showlist guard: once another window is pushed on top, alb_win must not read showlist
+    set_sort(0, 2)
+    ui.window('playing_page')
+    assert query(alb_win, 0) is None
+
+    # Playlists (playlist_page): Modified suppresses indicator; Add-to-Playlist mode (PL_MODE=1) does not
+    pl_win = ui.window('playlist_page')
+    set_sort(3, 0)
+    assert own(pl_win.addr, b'playlist_page') == 0
+    set_sort(3, 1)
+    assert own(pl_win.addr, b'playlist_page') == 1
+    pl_win.props['_pl_mode'] = 1
+    assert own(pl_win.addr, b'playlist_page') == 0
+
+
+def test_paint_letter_widens_box_for_decades_and_keeps_square_for_initials(fw, st):
+    ui = Ui(fw)
+    Config(fw)
+    deqs = Deques(fw)
+    fw.mock('widget_get_prop_bool', lambda w, name, default, *_: default)
+    win = ui.window('album_page')
+    win.box = (0, 0, 375, 294)
+    sv = ui.add('scroll_view', win, (0, 0, 375, 294), 'sv_albums')
+    sv.block[O['VIEW_VERTICAL']] = 1
+    row = ui.add('list_item', sv, (0, 0, 375, 48), 'row0')
+    btn = make_clickable(ui.add('button', row, (0, 0, 375, 48)))
+    lbl = ui.add('label', btn, (20, 0, 200, 48))
+    lbl.text = 'In Rainbows'
+
+    rec = C.create_string_buffer(0x60)
+    aa = C.create_string_buffer(b'The Beatles')
+    struct.pack_into('<i', rec, 0, 1)
+    struct.pack_into('<i', rec, REC_YEAR, 2007)
+    C.c_void_p.from_address(C.addressof(rec) + O['REC_ALBUM_ARTIST']).value = C.addressof(aa)
+    fw.var('fw_ctx_p_deque_showlist', C.c_void_p).value = deqs.new([C.addressof(rec)])
+    fw.var('fw_ctx_g_class_type', C.c_int).value = CLASS_ALBUMS
+
+    assert fw.fn('load', C.c_int, C.c_void_p, C.c_void_p, C.c_int)(
+        C.addressof(fw.var('g_menu', C.c_ubyte * 4)), sv.addr, 0
+    ) == 1
+    sv.props['_ringnav_index'] = 0
+    st('letter_timer').value = 1
+    st('wheel_surface', C.c_void_p).value = sv.addr
+    st('wheel_run').value = 1000
+    st('touch_mode').value = 0
+
+    lcd = C.create_string_buffer(0x200)
+    struct.pack_into('<I', lcd, LCD_FILL_COLOR, 0xff123456)
+    canvas = C.create_string_buffer(0x100)
+    C.c_void_p.from_address(C.addressof(canvas) + CANVAS_LCD).value = C.addressof(lcd)
+
+    drawn_boxes, drawn_texts, restored_fills = [], [], []
+
+    def get_clip(c, r, *_):
+        struct.pack_into('<4i', (C.c_char * 16).from_address(r), 0, 0, 0, 375, 320)
+        return 0
+
+    def fill_round(c, r, bg, fg, rad, *_):
+        drawn_boxes.append(struct.unpack_from('<4i', C.string_at(r, 16), 0))
+        return 0
+
+    def draw_text(c, s, n, r, *_):
+        text = ''.join(chr(C.c_uint.from_address(s + 4 * i).value) for i in range(n))
+        drawn_texts.append((text, struct.unpack_from('<4i', C.string_at(r, 16), 0)))
+        return 0
+
+    fw.mock('canvas_get_clip_rect', get_clip)
+    fw.mock('canvas_set_clip_rect', lambda *_: 0)
+    fw.mock('canvas_measure_text', lambda c, s, n, *_: float(n * 30))
+    fw.mock('canvas_fill_rounded_rect', fill_round)
+    fw.mock('canvas_draw_text_in_rect', draw_text)
+    fw.mock('canvas_set_fill_color', lambda c, col, *_: restored_fills.append(col & 0xffffffff) or 0)
+
+    set_sort = fw.fn('library_sort_set', None, C.c_int, C.c_int)
+    paint_letter = fw.fn('navigation__paint_letter', None, C.c_void_p, C.c_void_p)
+
+    # Year Ascending -> "2000s" in a widened centered box (w = 5*30 + 20 = 170 > 80, h = 80)
+    set_sort(0, 2)
+    paint_letter(sv.addr, C.addressof(canvas))
+    assert drawn_texts[-1][0] == '2000s'
+    bx, by, bw, bh = drawn_boxes[-1]
+    assert bw == 170 and bh == O['LETTER_BOX'] and bx == (375 - bw) // 2 and by == (294 - bh) // 2
+    assert restored_fills[-1] == 0xff123456
+
+    # Artist -> "B" ("The Beatles") in exact square LETTER_BOX x LETTER_BOX
+    set_sort(0, 1)
+    paint_letter(sv.addr, C.addressof(canvas))
+    assert drawn_texts[-1][0] == 'B'
+    bx, by, bw, bh = drawn_boxes[-1]
+    assert bw == O['LETTER_BOX'] and bh == O['LETTER_BOX'] and bx == (375 - bw) // 2
+
+
+def test_library_menu_removes_era_longsongs_hires_and_hide_hires_setting(fw):
+    ui = Ui(fw)
+    Config(fw, HIDEHIRES=b'0')
+    fw.mock('stock_localmusic_trampoline', lambda *_: 7)
+    win = ui.window('localmusic_page')
+    view = ui.add('scroll_view', win, (0, 0, 375, 294), 'scroll_view_localmusic')
+    stock_names = [
+        'Update Library', 'All Songs', 'Album', 'Artist', 'Genre',
+        'Hi-Res', 'My Fav', 'Frequent', 'Recent', 'Recently Added', 'Playlist',
+    ]
+    for i, label in enumerate(stock_names):
+        row = ui.add('list_item', view, (0, i * 40, 375, 40), f'row_{i}')
+        btn = ui.add('button', row, (0, 0, 375, 40), str(i))
+        lbl = ui.add('hscroll_label', btn, (20, 0, 200, 40))
+        lbl.text = label
+    assert fw.fn('ringnav_localmusic', C.c_int, C.c_void_p, C.c_void_p)(win.addr, None) == 7
+    rows = [(r.labels()[0].text, bool(r.visible)) for r in view.children if r.labels()]
+    visible_names = [name for name, vis in rows if vis]
+    assert 'Era' not in [name for name, _ in rows]
+    assert 'Long Songs' not in [name for name, _ in rows]
+    assert ('Hi-Res', False) in rows
+    assert 'Recently Added' in visible_names and 'My Fav' in visible_names
+
+    # Settings guide drops Hide Hi-Res and removes Hi-Res / Long Songs mentions
+    desc_fn = fw.fn('settings_desc_for', C.c_char_p, C.c_char_p)
+    assert desc_fn(b'Hide Hi-Res') is None
+    assert b'Hi-Res' not in desc_fn(b'Hide')
+    assert b'Long Songs' not in desc_fn(b'Scan Song Durations')
+
+
+def test_power_idle_mode_hides_inactive_rows_prompts_and_cycles_shutdown_timer(fw):
+    ui = Ui(fw)
+    Config(fw, THEME=b'0', CHARGELIMIT=b'1', STANDBYLIMIT=b'2')
+    fw.mock('fw_access', lambda *_: -1)
+    fw.mock('stock_power_trampoline', lambda *_: 0)
+    resets = []
+    fw.mock('reset_poweroptions_timer', lambda a, b, c, *_: resets.append((a, b, c)) or 0)
+    saved = []
+    fw.mock('stock_config_write_trampoline', lambda path, sec, key, val, *_: saved.append(
+        (C.string_at(sec), C.string_at(key), C.string_at(val))
+    ) or 0)
+
+    standby_flag = fw.var('g_standbyflag', C.c_ubyte)
+    save_mode = fw.var('g_savepower_mode', C.c_ubyte)
+    standby_flag.value, save_mode.value = 0, 0
+
+    win = ui.window('powermanager_page')
+    view = ui.add('scroll_view', win, (0, 0, 375, 294), 'scroll_view_powermanager')
+    # Stock's two rows: 0 Sleep Timer, 1 Standby (which ringnav_powermanager hides)
+    for i, text in enumerate(('Sleep Timer', 'Standby')):
+        row = ui.add('list_item', view, (0, i * 40, 375, 40), str(i))
+        btn = ui.add('button', row, (0, 0, 375, 40), str(i))
+        lbl = ui.add('hscroll_label', btn, (20, 0, 200, 40))
+        lbl.text = text
+
+    assert fw.fn('ringnav_powermanager', C.c_int, C.c_void_p, C.c_void_p)(win.addr, None) == 0
+
+    def row_vis(prefix):
+        for r in view.children:
+            for l in r.labels():
+                if l.text.startswith(prefix):
+                    return r, l, bool(r.visible)
+        raise AssertionError(f'missing row {prefix}')
+
+    # Stock's old Standby row is hidden; Off hides both Shutdown Timer and Standby Shutdown
+    assert not view.children[2].visible  # index 2 because Sleep & Standby bucket header is at 0
+    _, mode_lbl, mode_vis = row_vis('Idle Mode')
+    _, timer_lbl, timer_vis = row_vis('Shutdown Timer')
+    _, sb_lbl, sb_vis = row_vis('Standby Shutdown')
+    assert mode_vis and not timer_vis and not sb_vis
+    assert mode_lbl.text == 'Idle Mode: Off'
+
+    # Enabling Auto-Shutdown with Charge Limit ON prompts; Cancel keeps Off, Accept switches to Auto-Shutdown
+    prompts = []
+    answer = [4]  # Cancel first
+    fw.mock('navigator_to_with_context', lambda page, info, *_: prompts.append(
+        (C.string_at(info + 8), C.string_at(info + 0x208))
+    ) or answer[0])
+    set_idle = fw.fn('power_idle_set', C.c_int, C.c_int)
+    assert set_idle(1) == 0 and save_mode.value == 0 and len(prompts) == 1
+    assert b'Charge Limit' in prompts[-1][0]
+
+    answer[0] = 10  # Accept
+    assert set_idle(1) == 1 and save_mode.value == 1 and standby_flag.value == 0
+    assert row_vis('Idle Mode')[1].text == 'Idle Mode: Auto-Shutdown'
+    assert row_vis('Shutdown Timer')[2] is True and row_vis('Standby Shutdown')[2] is False
+    assert row_vis('Shutdown Timer')[1].text == 'Shutdown Timer: 10 min'
+
+    # Clicking Shutdown Timer rotates inline sequentially: 10 min -> 30 min -> 1 hour -> 2 hours -> 10 min
+    timer_btn = ui.at[timer_lbl.parent.addr]
+    for want_mode, want_text in (
+        (2, 'Shutdown Timer: 30 min'),
+        (3, 'Shutdown Timer: 1 hour'),
+        (4, 'Shutdown Timer: 2 hours'),
+        (1, 'Shutdown Timer: 10 min'),
+        (3, None),
+    ):
+        if want_text is None:
+            ui.click(timer_btn)
+            ui.click(timer_btn)
+            break
+        ui.click(timer_btn)
+        assert save_mode.value == want_mode and row_vis('Shutdown Timer')[1].text == want_text
+    assert save_mode.value == 3  # 1 hour
+
+    # Switching to Auto-Standby always prompts; Cancel keeps Auto-Shutdown, Accept switches & swaps visible row
+    answer[0] = 4
+    assert set_idle(2) == 0 and standby_flag.value == 0 and save_mode.value == 3
+    assert b'unresponsive' in prompts[-1][0]
+    answer[0] = 10
+    assert set_idle(2) == 1 and standby_flag.value == 1 and save_mode.value == 0
+    assert row_vis('Idle Mode')[1].text == 'Idle Mode: Auto-Standby'
+    assert row_vis('Shutdown Timer')[2] is False and row_vis('Standby Shutdown')[2] is True
+
+    # Switching back to Auto-Shutdown remembers the previous duration (1 hour)
+    assert set_idle(1) == 1 and save_mode.value == 3 and standby_flag.value == 0
+    assert row_vis('Shutdown Timer')[1].text == 'Shutdown Timer: 1 hour'
+
+    # Switching to Off requires no prompt and hides both timer rows
+    before = len(prompts)
+    assert set_idle(0) == 1 and len(prompts) == before and standby_flag.value == 0 and save_mode.value == 0
+    assert row_vis('Shutdown Timer')[2] is False and row_vis('Standby Shutdown')[2] is False
+    assert resets[-1] == (1, 1, 0)
+    assert saved[-2:] == [(b'SYSSET', b'STANDBYMODE', b'0'), (b'SYSSET', b'SAVEPOWERMODE', b'0')]
+
+    # Settings guide covers all three new/renamed Power labels
+    desc_fn = fw.fn('settings_desc_for', C.c_char_p, C.c_char_p)
+    assert desc_fn(b'Idle Mode: Auto-Shutdown') is not None
+    assert desc_fn(b'Shutdown Timer: 30 min') is not None
+    assert desc_fn(b'Standby Shutdown: 8 h') is not None
+
+
+
+
 
 
 

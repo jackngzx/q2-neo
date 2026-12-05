@@ -351,8 +351,24 @@ int setting(int i) {
     accent();
     return themes[st.theme].undeclared >> i & 1 ? 0 : *setting_values[i];
 }
-/* A theme's own choice (OWN_*): its stored value while the theme offers it, else 0. */
-static int theme_own(int k) { return option_of(theme(), SETTING_OWN + k) ? st.own[k] : 0; }
+/* A theme's own choice (OWN_*): its stored value while the theme offers it, else 0.
+ * Bitmask cached per theme so hot paint paths skip the 16-entry option_of() scan. */
+static struct {
+    int theme_p1;
+    unsigned mask;
+} own_cache __attribute__((section(".scratch")));
+static int theme_own(int k) {
+    const theme_t *T = theme();
+    if (own_cache.theme_p1 != st.theme + 1) {
+        unsigned m = 0;
+        for (int i = 0; i < T->n_opts; ++i)
+            if (T->opts[i].setting >= SETTING_OWN && T->opts[i].setting - SETTING_OWN < 32)
+                m |= 1u << (T->opts[i].setting - SETTING_OWN);
+        own_cache.mask = m;
+        own_cache.theme_p1 = st.theme + 1;
+    }
+    return (unsigned)k < 32 && (own_cache.mask >> k & 1u) ? st.own[k] : 0;
+}
 /* Classic's Home in Split (coverflow.c): Library on Home and Row Preview */
 int home_lib_on(void) { return theme_own(OWN_HOMELIB); }
 int row_preview_on(void) { return theme_own(OWN_ROWPREVIEW); }
@@ -466,18 +482,22 @@ unsigned accent_tone(int tone) {
  * Crimson is the identity. Light Mode (light) puts the red share over paper instead: a tint over
  * black becomes the same tint of tone over the light half's paper, its grey part flipped. */
 unsigned red_map(unsigned c, unsigned tone, unsigned glyph, int light) {
-    unsigned paper = light ? light_row()->paper : 0;
-    int ink = light ? (int)(light_row()->ink & 255) : 0;
+    const scheme_t *lr = light ? light_row() : (void *)0;
+    unsigned paper = lr ? lr->paper : 0;
+    int ink = lr ? (int)(lr->ink & 255) : 0;
     static const int red[3] = { STOCK_RED >> 16, STOCK_RED >> 8 & 255, STOCK_RED & 255 };
-    const int sum = red[0] + red[1] + red[2];
-    int ch[3] = { c & 255, c >> 8 & 255, c >> 16 & 255 }, s = ch[0] + ch[1] + ch[2], d = 0, dd = 0;
-    for (int i = 0; i < 3; ++i) {
-        d += (3 * ch[i] - s) * (3 * red[i] - sum);
-        dd += (3 * red[i] - sum) * (3 * red[i] - sum);
-    }
-    int t = d * 4096 / dd;
+    enum {
+        RED_SUM = (STOCK_RED >> 16) + (STOCK_RED >> 8 & 255) + (STOCK_RED & 255),
+        RED_D0 = 3 * (STOCK_RED >> 16) - RED_SUM,
+        RED_D1 = 3 * (STOCK_RED >> 8 & 255) - RED_SUM,
+        RED_D2 = 3 * (STOCK_RED & 255) - RED_SUM,
+        RED_DD = RED_D0 * RED_D0 + RED_D1 * RED_D1 + RED_D2 * RED_D2
+    };
+    int ch[3] = { c & 255, c >> 8 & 255, c >> 16 & 255 }, s = ch[0] + ch[1] + ch[2];
+    int d = (3 * ch[0] - s) * RED_D0 + (3 * ch[1] - s) * RED_D1 + (3 * ch[2] - s) * RED_D2;
+    int t = d * 4096 / RED_DD;
     if (t < 256 && glyph != 0xffffff) t = 0; /* a neutral glyph pixel takes the glyph colour too */
-    int k = (s * 4096 - t * sum) / (3 * 4096);
+    int k = (s * 4096 - t * RED_SUM) / (3 * 4096);
     if ((t && t < 256) || t > 4096 + 256 || k < -RED_TOLERANCE) return c;
     unsigned out = c & 0xff000000u;
     for (int i = 0; i < 3; ++i) {

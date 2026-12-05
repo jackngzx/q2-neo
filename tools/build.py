@@ -8,7 +8,7 @@ from typing import TypeVar
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ZIP_SHA = '4e298cab6c12d86cfc55565645f7e3ae11d3fb44677a93ca13991e7184ecec4e'
 DEMO_SHA = 'e65d638d6e70332b4c3193af8ac2044941ec0157d20e41e40233aac5b0c2c59f'
-VERSION = '1.0.2'  # major.minor.patch, single digits, shown as is (About and release tag)
+VERSION = '1.0.3'  # major.minor.patch, single digits, shown as is (About and release tag)
 BETA = 0  # a pre-release's beta number (1-9), 0 for the release itself
 REPO = 'jackngzx/q2-neo'  # whose releases Network Update fetches (--update-repo) and release.py publishes
 # The updater's identity (firmware_v20.info and demo's version literal) must be 5 characters and
@@ -464,6 +464,13 @@ KEY_ABORTED = (0x6b35fc, 0x10400011, 0x10000011)
 # device_standby's bal awake_screen after the resume from Standby becomes li $v0, 1: the screen stays dark,
 # so the resuming key acts as it does dark (Play plays, centre wakes).
 STANDBY_WAKE = (0x5024b4, 0x0411ff26, 0x24020001)
+# setsavepower_time's 4-entry int16_t seconds table at 0x783acc (stock: 1, 3, 5, 10 min -> 60, 180, 300, 600 s):
+# replaced with 10 min, 30 min, 1 hour, 2 hours (600, 1800, 3600, 7200 s). All fit signed int16_t (<= 32767)
+# and check_to_poweroption counts down the 32-bit g_savepower_time natively.
+SAVEPOWER_TIMES = (
+    (0x783acc, 0x00b4003c, 0x07080258),  # 60, 180 -> 600, 1800
+    (0x783ad0, 0x0258012c, 0x1c200e10),  # 300, 600 -> 3600, 7200
+)
 # config_init reads SYSSET NAVHIDE and WHEELMODE, V1.36's Show Navigation Bar and Wheel Function, into g_navhide_flag and
 # g_wheelmode. Q2 Pod's themes own the bar and every list's box, and its wheel is built on stock's Volume Mode (1): NAVHIDE's
 # sb stores $zero (the bar shown) and WHEELMODE's movz $v0, $zero, $v1 becomes li $v0, 1, whatever the keys hold. Neither
@@ -736,8 +743,13 @@ LABELS = tuple((k.encode(), o.encode(), n.encode()) for k, o, n in (
     ('msg_playlistfull', 'Playlist Is Full', 'Could not create playlist'),
     ('player_playlist', 'Playlists', 'Queue'), ('system_powermanager', 'Idle', 'Power'),
     ('powerm_deep_off', 'standby/shutdown', 'Standby'),
+    ('standbyoff_deep', 'Auto-standby', 'Auto-Standby'),
+    ('standbyoff_saver', 'Auto-shutdown', 'Auto-Shutdown'),
+    ('standbyoff_1min', '1min', '10 min'), ('standbyoff_3min', '3min', '30 min'),
+    ('standbyoff_5min', '5min', '1 hour'), ('standbyoff_10min', '10min', '2 hours'),
     ('local_songer', 'Artist', 'Artists'), ('local_album', 'Album', 'Albums'),
     ('local_allsongs', 'All Songs', 'Songs'), ('local_playlist', 'Playlist', 'Playlists'),
+    ('local_fav', 'My Fav', 'Favourites'), ('fav', 'My Fav', 'Favourites'),
     ('playset_bootvol', 'Default Vol', 'Default Volume'),
     ('playset_covermode', 'Enlarged album art(10s wait)', 'Enlarged Album Art'),
     ('playset_filter', 'Digital filters', 'Digital Filters'),
@@ -1946,13 +1958,17 @@ FLAGS = ['--target=mipsel-linux-gnu','-march=mips32r2','-mabi=32','-mfp64',
 # navigation.c and the files split out of it (patch/navigation.h), each its own object, linked in this order.
 NAVIGATION = ['navigation.c', 'theme_engine.c', 'playlists.c', 'classic_pages.c', 'home.c', 'np_bar.c', 'volume.c', 'smart_wifi.c', 'system.c', 'usb_charge.c', 'tags.c', 'scrobble_ui.c', 'lastfm_link.c', 'library_lists.c', 'durations.c', 'script.c', 'coverflow_position.c', 'scan_folders.c', 'folder_delete.c', 'battery.c', 'np_lyrics.c', 'quick_settings.c', 'flat.c', 'clock.c', 'queue_menu.c', 'np_marks.c', 'rotate.c', 'side_seek.c', 'language.c', 'bidi_text.c', 'sleep_row.c', 'shortcut_pick.c', 'name_sort.c', 'record_sort.c', 'window_split.c', 'bt_volume.c', 'btmeta.c', 'hold_custom.c', 'settings_ui.c', 'settings_pick.c', 'album_meta.c', 'neo.c', 'cover_colors.c', 'np_meta.c', 'np_modes.c', 'np_options.c', 'library_sort.c', 'album_detail.c', 'artists_ui.c', 'fast_scan.c']
 
+# Hot per-pixel rendering and flush units compiled with -O2 instead of -Oz (well within payload_room).
+HOT_SOURCES = {'rotate.c', 'nightshift.c', 'coverflow.c', 'coverflow_letters.c', 'coverflow_land.c'}
+
 def compile_payload(out):  # pragma: no mutate block
     """Compile and link the payload."""
     from peq import compile_common
     extra = compile_common(out, out/'stock-demo')  # also writes the libc/libcstl imports navigation.c uses
     nav = [out/f'{name[:-2]}.o' for name in NAVIGATION]
     for name, o in zip(NAVIGATION, nav):
-        run('clang',*FLAGS,'-I',out,'-c',ROOT/'patch'/name,'-o',o)
+        cflags = [('-O2' if f == '-Oz' else f) for f in FLAGS] if name in HOT_SOURCES else FLAGS
+        run('clang',*cflags,'-I',out,'-c',ROOT/'patch'/name,'-o',o)
     # A stock function used as a value takes its stub's address, not stock's, unless peq.py's STOCK_BY_ADDRESS names it.
     for o in [*nav, *extra]:
         for line in run('readelf','-rW',o).splitlines():
@@ -2255,6 +2271,8 @@ def build(zip_path, out, logo, dev=False, repo=REPO, stock_flac=False):  # pragm
                'long Return destination after stock input gates')
     patch_word(patched, *KEY_ABORTED, 'A press the window changed under stays ended until its release')
     patch_word(patched, *STANDBY_WAKE, 'Standby resume stays dark')
+    for address, old, new in SAVEPOWER_TIMES:
+        patch_word(patched, address, old, new, 'Auto-Shutdown timer options (10m/30m/1h/2h)')
     patch_word(patched, *NAV_SHOWN, "stock's navigation bar stays shown")
     patch_word(patched, *WHEEL_MODE, "stock's wheel stays in Volume Mode")
     patch_word(patched, *LANGUAGE_EN, 'every unit boots in English')

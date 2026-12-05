@@ -101,5 +101,5 @@ for i, v in enumerate((0, 30, 375, 282)): m.word(r + 4 * i, v)
 n = m.insns
 m.call(address=ENTRY, args=(fb, img, r, 270), gap=0, count=20_000_000)
 n = m.insns - n
-assert 5 * 375 * 282 < n < 7 * 375 * 282, n
+assert n < 5 * 375 * 282, n
 cost_line('screen flush rotate 375x282', n); passed()

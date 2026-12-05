@@ -450,3 +450,97 @@ int library_sort_key(widget_t *top, widget_t *surface, unsigned key, int cur_id,
     }
     return 0;
 }
+
+/* Extract the display initial for an Artist/Album sort key: skip leading spaces and leading
+ * English articles ("The ", "A ", "An "), decode one UTF-8 codepoint, and uppercase via
+ * script_upper(). Returns '#' when empty or malformed. */
+static unsigned sort_initial(const char *s) {
+    if (!s) return '#';
+    while (*s == ' ') ++s;
+    if (!*s) return '#';
+    const char *after = skip_article(s);
+    while (*after == ' ') ++after;
+    if (*after) s = after;
+    const unsigned char *p = (const unsigned char *)s;
+    unsigned c = *p++;
+    if (c >= 0xc2 && c <= 0xf4) {
+        unsigned n = c < 0xe0 ? 1 : c < 0xf0 ? 2 : 3;
+        c &= (1u << (6 - n)) - 1;
+        for (unsigned j = 0; j < n; ++j) {
+            if ((*p & 0xc0) != 0x80) return '#';
+            c = (c << 6) | (*p++ & 63);
+        }
+    } else if (c >= 0x80) {
+        return '#';
+    }
+    return script_upper(c);
+}
+
+/* Option A decade label: 1900-1999 -> "60s".."90s", 2000+ or < 1900 -> "2000s", "2010s", "2020s",
+ * "1890s"; undated (<= 0 or >= 10000) -> en-dash (U+2013). */
+static int format_decade(int year, unsigned *out, unsigned cap) {
+    if (!out || cap < 1) return 0;
+    if (year <= 0 || year >= 10000) {
+        out[0] = 0x2013;
+        return 1;
+    }
+    int dec = (year / 10) * 10;
+    char buf[8];
+    if (dec >= 1900 && dec < 2000)
+        tk_snprintf(buf, sizeof buf, "%02ds", dec % 100);
+    else
+        tk_snprintf(buf, sizeof buf, "%ds", dec);
+    unsigned n = 0;
+    for (; buf[n] && n < cap; ++n) out[n] = (unsigned char)buf[n];
+    return (int)n;
+}
+
+/* Sort-aware override for navigation.c's own_order():
+ * returns 1 to suppress the fast-scroll indicator (Playlists sorted by Modified),
+ * -1 to allow it even when stock g_sort_flag is Time added (Songs sorted by Artist/Album),
+ * 0 to defer to stock own_order(). */
+int library_sort_own_order(widget_t *top, const char *page) {
+    if (!page) return 0;
+    if (!tk_strcmp(page, "playlist_page") && top && !widget_get_prop_int(top, PL_MODE, 0) &&
+        library_sort_get(SORT_CTX_PLAYLISTS) == 1)
+        return 1;
+    if (!tk_strcmp(page, "allmusic_page") && I(g_class_type, 0) == 0xf001) {
+        int m = library_sort_get(SORT_CTX_SONGS);
+        if (m == 1 || m == 2) return -1;
+    }
+    return 0;
+}
+
+/* Sort-aware fast-scroll indicator for navigation.c's paint_letter(): writes wide characters into
+ * out[0..cap) and returns their count (> 0), or 0 to fall back to the default row-title initial. */
+int library_sort_indicator(widget_t *win, int sel, unsigned *out, unsigned cap) {
+    if (!win || !out || cap < 8 || sel < 0) return 0;
+    widget_t *wm = window_manager();
+    if (wm && window_manager_get_top_window(wm) != win) return 0;
+    const char *name = widget_get_prop_str(win, "name", "");
+    int cls = I(g_class_type, 0);
+    if (!tk_strcmp(name, "album_page") && cls == CLASS_ALBUMS) {
+        int mode = library_sort_get(SORT_CTX_ALBUMS);
+        if (mode != 1 && mode != 2 && mode != 3) return 0;
+        void *list = P(p_deque_showlist, 0);
+        if (!list || (unsigned)sel >= deque_size(list)) return 0;
+        void *r = deque_at(list, (unsigned)sel);
+        if (!r) return 0;
+        if (mode == 1) {
+            out[0] = I(r, REC_ID) == -1 ? '#' : sort_initial(rec_album_artist(r));
+            return 1;
+        }
+        return format_decade(I(r, REC_ID) == -1 ? 0 : I(r, REC_YEAR), out, cap);
+    }
+    if (!tk_strcmp(name, "allmusic_page") && cls == 0xf001) {
+        int mode = library_sort_get(SORT_CTX_SONGS);
+        if (mode != 1 && mode != 2) return 0;
+        void *list = P(p_deque_showlist, 0);
+        if (!list || (unsigned)sel >= deque_size(list)) return 0;
+        void *r = deque_at(list, (unsigned)sel);
+        if (!r) return 0;
+        out[0] = sort_initial(mode == 1 ? P(r, REC_ARTIST) : P(r, REC_ALBUM));
+        return 1;
+    }
+    return 0;
+}

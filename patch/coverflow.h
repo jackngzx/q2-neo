@@ -92,6 +92,8 @@ typedef struct {
     unsigned *d;
     int pitch;
     short solid_top[CF_VIEW_W], solid_bottom[CF_VIEW_W];
+    unsigned char
+        col_touched[CF_VIEW_W]; /* 0: every pixel in this column is still 0 (no FB read) */
 } shelf_t;
 
 /* fx.mode: the shelf, letters' held row (leaning right or left), the fold, the entry */
@@ -251,10 +253,13 @@ void draw_fold(shelf_t *f, const unsigned *const *ring, int t16, int lean, int o
 /* coverflow_loader.c: half copies, and the loader that reads them (its requests' LD_* states) */
 enum { LD_FREE, LD_WANT, LD_READ, LD_READY };
 int half_read(unsigned key, unsigned *tex);
+int jpeg_load_full(unsigned key, unsigned *tex, int async);
 int ld_state(int s);
 int ld_find(int album);
 int ld_drop(int s);
 void ld_ask(const int *want, int k);
+void ld_ask_mode(const int *want, int k, int full);
+int ld_full_live(void);
 void ld_take(int s, int i, int a);
 void ld_quit(void);
 void coverflow_halves(void);

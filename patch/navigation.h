@@ -795,10 +795,21 @@ enum {
     DISPLAY_SHORTCUT,
     DISPLAY_PICKER
 };
-enum { PICK_COLOUR = 1, PICK_ACCENT, PICK_COVER_COLORS, PICK_STANDBY, PICK_CF_SORT };
+enum {
+    PICK_COLOUR = 1,
+    PICK_ACCENT,
+    PICK_COVER_COLORS,
+    PICK_STANDBY,
+    PICK_CF_SORT,
+    PICK_IDLE_MODE
+};
 int settings_pick_open(int picker_id);
 void settings_pick_rows(widget_t *win, widget_t *view);
 void settings_pick_paint(widget_t *w, canvas_t *canvas);
+int power_idle_mode(void);
+int power_idle_set(int mode);
+void power_idle_rows(widget_t *win, widget_t *view, const char *icon);
+void power_idle_bind_standby(widget_t *standby_lbl);
 unsigned neo_swatch_rgb(int col, int quadrant);
 void pod_text(int i);
 void pod_set(int i, int value);
@@ -819,6 +830,8 @@ int np_format_on(void);
 unsigned neo_hsl_rgb(int h, int s, int l);
 widget_t *neo_active_page(void);
 int neo_section(void);
+void neo_frame_begin(void);
+void neo_frame_end(void);
 const scheme_t *neo_scheme_row(const scheme_t *base);
 unsigned neo_accent_rgb(void);
 unsigned neo_ground_rgb(void);
@@ -847,9 +860,12 @@ unsigned cover_colors_clamp(unsigned fg, unsigned bg, unsigned min_x100);
 int cover_colors_extract(const unsigned char *px, int w, int h, int stride, int fmt, int *out_hue,
                          int *out_sat, int *out_lit, unsigned *out_rgb);
 unsigned cover_colors_stamp(void);
+unsigned cover_colors_stamp_of(widget_t *page);
 void cover_colors_poll(unsigned key);
 unsigned cover_colors_apply(int light, unsigned *ground, unsigned *hairline, unsigned *track,
                             unsigned *accent, unsigned *muted, unsigned *ink);
+unsigned cover_colors_apply_of(widget_t *page, int light, unsigned *ground, unsigned *hairline,
+                               unsigned *track, unsigned *accent, unsigned *muted, unsigned *ink);
 
 /* np_meta.c: Now Playing format/bitrate badge. */
 int np_format_build(char *detail, unsigned cap, int bits, int rate, int kbps);
@@ -893,6 +909,8 @@ int ringnav_albumcovers(void *list);
 void library_sort_bar_paint(widget_t *w, canvas_t *canvas);
 int library_sort_key(widget_t *top, widget_t *surface, unsigned key, int cur_id, int has_rows);
 void library_sort_blur(void);
+int library_sort_own_order(widget_t *top, const char *page);
+int library_sort_indicator(widget_t *win, int sel, unsigned *out, unsigned cap);
 int ringnav_localclass(int cls);
 int ringnav_playlist(widget_t *win);
 int ringnav_artist_list(int tab);

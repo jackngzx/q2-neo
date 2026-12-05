@@ -187,6 +187,17 @@ LIBC = {
     'clock_gettime': ('int', 'int, void *'),
     'sinf': ('float', 'float'), 'cosf': ('float', 'float'),
     'write': ('int', 'int, const void *, unsigned'),
+    # Core 2 thread-safe JPEG cover decoder (stock demo links LIBJPEG_7.0 + _setjmp/longjmp)
+    'jpeg_std_error': ('void *', 'void *'),
+    'jpeg_CreateDecompress': ('void', 'void *, int, unsigned'),
+    'jpeg_stdio_src': ('void', 'void *, void *'),
+    'jpeg_read_header': ('int', 'void *, int'),
+    'jpeg_start_decompress': ('int', 'void *'),
+    'jpeg_read_scanlines': ('unsigned', 'void *, unsigned char **, unsigned'),
+    'jpeg_finish_decompress': ('int', 'void *'),
+    'jpeg_destroy_decompress': ('void', 'void *'),
+    '_setjmp': ('int', 'void *'),
+    'longjmp': ('void', 'void *, int'),
 }
 
 # The payload's C beside navigation.c (build.py compile_payload), in link order; test/fw builds the same set.
@@ -271,10 +282,12 @@ def compile_common(out, binary, player=False, flac_fast_paths=False):  # pragma:
     flags = [*FLAGS]
     if player: flags += ['-mnan=2008']
     objects = []
+    from build import HOT_SOURCES
     from flac import SOURCES as FLAC_SOURCES
     for name in (['peq.c', 'peq_player.c', 'mp3_gapless.c', 'lavf_gapless.c'] + (list(FLAC_SOURCES) if flac_fast_paths else [])) if player else UI_SOURCES:
         obj = out/(name+'.o')
-        run('clang', *flags, '-I', out, '-c', ROOT/'patch'/name, '-o', obj)
+        cflags = [('-O2' if f == '-Oz' else f) for f in flags] if not player and name in HOT_SOURCES else flags
+        run('clang', *cflags, '-I', out, '-c', ROOT/'patch'/name, '-o', obj)
         objects.append(obj)
     obj = out/'peq_imports.o'
     run('clang', *flags, '-c', out/'peq_imports.S', '-o', obj)

@@ -1830,7 +1830,9 @@ static void draw_letter(canvas_t *canvas, const unsigned *c, unsigned n, rect_t 
  * and Recently Added (0xf007-0xf009), Songs under Time added (getAllMusic 3 and 4) and a playlist's
  * songs (0xff13) under its Sort's Time added (g_playlistsort_flag not 0, getMusicByPlayList
  * 0x50b6c8) are in their own order. */
-static int own_order(const char *page) {
+static int own_order(widget_t *top, const char *page) {
+    int ls_own = library_sort_own_order(top, page);
+    if (ls_own) return ls_own > 0;
     if (!tk_strcmp(page, "allmusic_page")) {
         int cls = I(g_class_type, 0), sort = I(g_sort_flag, 0);
         return (cls >= 0xf007 && cls <= 0xf009) || (cls == 0xff13 && I(g_playlistsort_flag, 0)) ||
@@ -1842,9 +1844,10 @@ static int own_order(const char *page) {
 }
 
 /* iPod fast scroll: while the wheel ramp moves more than one row per step, the selected row's
- * first character sits in a dark translucent square over the list until LETTER_MS after the last
- * such step. A virtual table resolves the logical row in its recycled pool; an offscreen or
- * textless row shows nothing. The fill color and clip are restored. */
+ * sort key indicator (first character or decade) sits in a dark translucent rounded box over the
+ * list until LETTER_MS after the last such step. A virtual table resolves the logical row in its
+ * recycled pool; an offscreen or textless row shows nothing. The fill color and clip are restored.
+ */
 static void paint_letter(widget_t *w, canvas_t *canvas) {
     rect_t old;
     if (!st.letter_timer || w != st.wheel_surface || st.wheel_run <= LIST_FIRST_MS ||
@@ -1857,22 +1860,42 @@ static void paint_letter(widget_t *w, canvas_t *canvas) {
          * ponytail: the lists own_order doesn't know keep it (internals.md) */
         coverflow_tracks(window_of(w)))
         return;
-    int i = index_of(&g_menu, widget_get_prop_int(w, SEL, -1));
-    const unsigned *s = i < 0 ? (void *)0 : row_id(g_menu.at[i]).title;
-    while (s && *s == ' ') ++s;
-    if (!s || !*s || !clip_surface(canvas, &g_menu, &old)) return;
-    if (g_menu.ctx >= 0 && contexts[g_menu.ctx].kind == CTX_LOCAL) { /* the letter it sorts under */
-        char head[8];
-        unsigned k = 0;
-        for (; k < 7 && s[k]; ++k) head[k] = (char)(s[k] < 128 ? s[k] : 127);
-        head[k] = 0;
-        s += article(head);
+    int sel = widget_get_prop_int(w, SEL, -1);
+    int i = index_of(&g_menu, sel);
+    unsigned buf[8], n = 0;
+    int si = i >= 0 ? library_sort_indicator(window_of(w), sel, buf, 8) : 0;
+    if (si > 0) {
+        n = (unsigned)si;
+    } else {
+        const unsigned *s = i < 0 ? (void *)0 : row_id(g_menu.at[i]).title;
+        while (s && *s == ' ') ++s;
+        if (!s || !*s) return;
+        if (g_menu.ctx >= 0 &&
+            contexts[g_menu.ctx].kind == CTX_LOCAL) { /* the letter it sorts under
+                                                       */
+            char head[8];
+            unsigned k = 0;
+            for (; k < 7 && s[k]; ++k) head[k] = (char)(s[k] < 128 ? s[k] : 127);
+            head[k] = 0;
+            s += article(head);
+        }
+        buf[0] = *s >= 'a' && *s <= 'z' ? *s - 32 : *s;
+        n = 1;
     }
-    unsigned c = *s >= 'a' && *s <= 'z' ? *s - 32 : *s;
+    if (!clip_surface(canvas, &g_menu, &old)) return;
+    int bw = LETTER_BOX;
+    if (n > 1) {
+        const theme_t *T = theme();
+        int px = T->letter_px ? T->letter_px : LETTER_PX;
+        canvas_set_font(canvas, theme_face(buf, (int)n, &px), (unsigned)px);
+        int need = (int)canvas_measure_text(canvas, buf, n) + LETTER_BOX - px;
+        int max_w = I(w, W_W) - 16;
+        if (need > bw) bw = need;
+        if (max_w > LETTER_BOX && bw > max_w) bw = max_w;
+    }
     unsigned fill = (unsigned)I(P(canvas, CANVAS_LCD), LCD_FILL_COLOR);
-    rect_t box = { (I(w, W_W) - LETTER_BOX) / 2, (g_menu.height - LETTER_BOX) / 2, LETTER_BOX,
-                   LETTER_BOX };
-    draw_letter(canvas, &c, 1, &box);
+    rect_t box = { (I(w, W_W) - bw) / 2, (g_menu.height - LETTER_BOX) / 2, bw, LETTER_BOX };
+    draw_letter(canvas, buf, n, &box);
     stock_canvas_set_fill_color(canvas, fill);
     canvas_set_clip_rect(canvas, &old);
 }
@@ -3398,8 +3421,8 @@ void pod_text(int i) {
         { N_("Artist Album Order: Year"), N_("Artist Album Order: A–Z") },
         { N_("Volume Guard") },
         { N_("Hold Return: Now Playing"), N_("Hold Return: Home") },
-        { N_("Standby Limit: Off"), N_("Standby Limit: %u h"), N_("Standby Limit: %u h"),
-          N_("Standby Limit: %u h") },
+        { N_("Standby Shutdown: Off"), N_("Standby Shutdown: %u h"), N_("Standby Shutdown: %u h"),
+          N_("Standby Shutdown: %u h") },
         { N_("Control Device Volume") },
         { 0 }, /* Sort's from coverflow.c */
         { N_("Refresh Cover Flow") },
@@ -3542,9 +3565,12 @@ int ringnav_powermanager(widget_t *win, void *ctx) {
     static const char *const icons[] = { "usb_chargeswitch", "system_powermanager",
                                          "system_carmode", "wifiset_wifi" };
     int result = stock_power_trampoline(win, ctx);
-    pod_rows(win, "scroll_view_powermanager", POD_STANDBY, 1,
-             icons + 1); /* beside stock's Standby */
     widget_t *view = win ? widget_lookup(win, "scroll_view_powermanager", 1) : (void *)0;
+    if (view && widget_count_children(view) >= 2)
+        widget_set_visible(widget_get_child(view, 1), 0, 0); /* replaced by Idle Mode below */
+    power_idle_rows(win, view, icons[1]);
+    pod_rows(win, "scroll_view_powermanager", POD_STANDBY, 1, icons + 1);
+    power_idle_bind_standby(st.pod_label[POD_STANDBY]);
     unsigned charge_at = view ? widget_count_children(view) : 0;
     pod_rows(win, "scroll_view_powermanager", POD_CHARGE, 1, icons);
     usb_charge_row(win, view);
@@ -4552,9 +4578,26 @@ static void np_art_load(unsigned key, const char *file) {
     widget_invalidate_force(st.np_cover, (void *)0);
 }
 static void np_art_poll(void) {
-    const char *file;
+    const char *file = (void *)0;
     if (!st.np_cover || !g_backlight_status) return;
+    static struct {
+        void *rec;
+        unsigned key, at;
+        unsigned char type;
+    } art_p __attribute__((section(".scratch")));
+    unsigned at, n, now = time_now_ms();
+    void *r = queue_now(&at, &n);
+    unsigned char type = now_cover(r, &file);
+    const char *path = r ? P(r, REC_PATH) : (const char *)0;
+    /* Avoid stat()ing /tmp/coverpic.jpg at 125 Hz when the local track and cover type are
+     * unchanged and already loaded; URL queues (empty REC_PATH) and changes still stat at once. */
+    if (path && *path && r == art_p.rec && type == art_p.type && art_p.key &&
+        art_p.key == st.np_art && (unsigned)(now - art_p.at) < 200) {
+        cover_colors_poll(art_p.key);
+        return;
+    }
     unsigned key = np_art(&file);
+    art_p.rec = r, art_p.type = type, art_p.key = key, art_p.at = now;
     if (key != st.np_art) np_art_load(key, file);
     cover_colors_poll(key);
 }
@@ -5795,7 +5838,8 @@ unsigned *ringnav_style_color(unsigned *color, void *style, const char *name, un
         *color &= 0xffffff; /* paint_scrollbar draws it */
         return color;
     }
-    if (st.paint_w && name && tk_str_end_with(name, "text_color")) {
+    int is_text = name && tk_str_end_with(name, "text_color");
+    if (st.paint_w && is_text) {
         if (kb_key(st.paint_w)) { /* kb_paint_key draws it */
             *color &= 0xffffff;
             return color;
@@ -5838,7 +5882,7 @@ unsigned *ringnav_style_color(unsigned *color, void *style, const char *name, un
     int a = accent();
     if (S->flags & SCHEME_RAW_RED && !ipod_paper() && !neo_theme()) return color;
     unsigned c = accent_map(*color, a, TONE_LIGHT);
-    if (c != *color && name && tk_str_end_with(name, "text_color"))
+    if (c != *color && is_text && S->tones[TONE_LIGHT] != S->tones[TONE_RED] && !neutral(*color))
         c = accent_map(*color, a, TONE_RED);
     *color = c;
     return color;
@@ -6736,7 +6780,6 @@ int ringnav_display(widget_t *win, void *ctx) {
             if (is_bar_opt(T->opts[k].setting)) setting_row(view, T->opts[k].setting);
         unsigned hide_at = widget_count_children(view);
         pod_rows(win, "scroll_view_display", POD_HIDE_STREAM, 2, home_icons);
-        pod_rows(win, "scroll_view_display", POD_HIDE_HIRES, 1, home_icons);
         const settings_bucket_t hb_groups[] = { { 0, N_("Home") },
                                                 { bar_at, N_("Status Bar") },
                                                 { hide_at, N_("Hide from Menus") } };
@@ -9550,7 +9593,11 @@ int ringnav_wm_paint(widget_t *wm) {
     np_update_poll(); /* before the paint, so the frame that shows it is right */
     void *vt = wm ? P(wm, 0x94) : (void *)0;
     int (*paint)(widget_t *) = vt ? (int (*)(widget_t *))P(vt, 0xc) : (int (*)(widget_t *))0;
-    return paint ? paint(wm) : 0x10; /* RET_BAD_PARAMS, as stock */
+    if (!paint) return 0x10; /* RET_BAD_PARAMS, as stock */
+    neo_frame_begin();
+    int ret = paint(wm);
+    neo_frame_end();
+    return ret;
 }
 
 /* buzzeer_switch (0x4fe3f8), every Key Tone click, stock's and ringnav()'s: the MCU's buzzer
@@ -10192,7 +10239,7 @@ int ringnav(void *ctx, event_t *event) {
         int id = widget_get_prop_int(w, SEL, -1);
         /* No letter over a list in an order of its own. Tested here, as at paint the top may
          * already be the page a Return brings back. */
-        if (step > 1 && !own_order(widget_get_prop_str(top, "name", "")))
+        if (step > 1 && !own_order(top, widget_get_prop_str(top, "name", "")))
             rearm(&st.letter_timer, letter_expire, LETTER_MS);
         int next = clamp_step(id < 0 ? (cur >= 0 ? g_menu.id[cur] : 0) : id, g_menu.rows - 1,
                               id < 0 ? 0 : dir * step);

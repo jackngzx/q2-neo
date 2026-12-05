@@ -1,5 +1,11 @@
 # Changelog
 
+- **1.0.3**:
+  - **Smoother UI & Cover Flow:** faster scrolling and snappier responsiveness across menus, lists, and Cover Flow.
+  - **Sort-Aware Fast-Scroll Indicators:** shows the active sort key (**Artist**, **Album**, or release decade like `90s` / `2000s`) when fast-scrolling **Songs** and **Albums**, and hides the letter popup on **Playlists** sorted by **Modified**.
+  - **Cleaner Library Menu:** removes **Era**, **Long Songs**, and **Hi-Res** (along with **Hide Hi-Res**) and renames **My Fav** to **Favourites**.
+  - **Revamped Power Controls:** adds **10 min**, **30 min**, **1 hour**, and **2 hour** Auto-Shutdown timers, and simplifies **Settings → Power** into **Idle Mode**, **Shutdown Timer**, and **Standby Shutdown** (automatically hiding inactive options).
+
 - **1.0.2**:
   - **Quick Library Scan & SD Card Safety:** protects the library database and manifest on mid-scan SD card pulls, memory pressure, or `SQLITE_BUSY`; fixes tag refresh for `.dff`/`.tak`/`.dts`/`.ac3`; and makes manifest, cover, and lyrics writes atomic and `fsync`-backed.
   - **Neo Up Next:** fixes row indexing across **Next in Queue** and **Next From List** headers so holding **Play/Pause** moves the exact selected track.

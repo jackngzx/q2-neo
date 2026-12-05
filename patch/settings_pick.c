@@ -77,6 +77,10 @@ static int pick_click(void *ctx, event_t *event) {
         navigator_back();
         return 0;
     }
+    if (id == PICK_IDLE_MODE) {
+        if (power_idle_set(v)) navigator_back();
+        return 0;
+    }
     if (id == PICK_CF_SORT) {
         coverflow_sort_set(v);
         pod_text(POD_CF_SORT);
@@ -189,7 +193,7 @@ void settings_pick_rows(widget_t *win, widget_t *view) {
         int cur = st.own[OWN_COVER_COLORS];
         for (int i = 0; i < K->n; ++i) add_pick_row(view, i, cur, tr(K->names[i]));
     } else if (pk.id == PICK_STANDBY) {
-        heading = tr("Standby Limit");
+        heading = tr("Standby Shutdown");
         int cur = pod_value(POD_STANDBY);
         add_pick_row(view, 0, cur, tr("Off"));
         for (int i = 1; i < 4; ++i) {
@@ -197,6 +201,12 @@ void settings_pick_rows(widget_t *win, widget_t *view) {
             tk_snprintf(buf, sizeof buf, tr("%u h"), standby_hours[i]);
             add_pick_row(view, i, cur, buf);
         }
+    } else if (pk.id == PICK_IDLE_MODE) {
+        heading = tr("Idle Mode");
+        int cur = power_idle_mode();
+        add_pick_row(view, 0, cur, tr("Off"));
+        add_pick_row(view, 1, cur, tr("Auto-Shutdown"));
+        add_pick_row(view, 2, cur, tr("Auto-Standby"));
     } else if (pk.id == PICK_CF_SORT) {
         heading = tr("Sort");
         int cur = coverflow_sort_current();

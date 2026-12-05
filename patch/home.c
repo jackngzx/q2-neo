@@ -78,19 +78,13 @@ int ringnav_localmusic(widget_t *win, void *ctx) {
     widget_restack(library_row(view, "local_shuffle", shuffle_menu, 0, tr("Shuffle"), 1), n++);
     static const unsigned char middle[] = { L_ARTISTS,   L_ALBUMS, L_SONGS, L_GENRES,
                                             L_PLAYLISTS, L_FAV,    L_ADDED, L_RECENT };
-    for (unsigned i = 0; i < sizeof middle; i++)
-        if (middle[i] == L_GENRES) { /* browsing by a tag, as Genre */
-            widget_restack(stock[L_GENRES], n++);
-            widget_restack(library_row(view, "local_era", era_menu, 0, tr("Era"), 1), n++);
-        } else
-            widget_restack(stock[middle[i]], n++);
+    for (unsigned i = 0; i < sizeof middle; i++) widget_restack(stock[middle[i]], n++);
     widget_restack(library_row(view, "local_frequentplay", most_played, 0, tr("Most Played"), 1),
                    n++);
     widget_set_visible(stock[L_FREQUENT], 0, 0); /* Most Played is its list, from every listen */
     widget_restack(stock[L_FREQUENT], n++);
-    if (pod_value(POD_HIDE_HIRES)) widget_set_visible(stock[L_HIRES], 0, 0); /* kept, as My Fav */
+    widget_set_visible(stock[L_HIRES], 0, 0); /* removed from Library; kept for stock's index */
     widget_restack(stock[L_HIRES], n++);
-    widget_restack(library_row(view, "local_longsongs", long_songs, 0, tr("Long Songs"), 1), n++);
     /* Podcasts and Audiobooks, each only with its folder. */
     static const char *const icons[] = { "local_podcasts", "local_audiobooks" };
     char path[sizeof st.media_root];

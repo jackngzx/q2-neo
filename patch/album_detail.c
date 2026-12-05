@@ -12,7 +12,7 @@
 #define AD_PLAY_PROP "_q2_ad_play"
 
 static struct {
-    widget_t *page, *view;
+    widget_t *page, *view, *hdr, *playing_row;
     void *tracks; /* owned stSongInfo deque */
     int cls;
     int is_collage;
@@ -257,6 +257,7 @@ static int ad_build(widget_t *host, int cls, const char *title, const char *subt
         if (!host) window_manager_close_window_force(window_manager(), page);
         return 0;
     }
+    ad.hdr = hdr;
     prop(hdr, AD_HDR_PROP, 1);
     if (!is_collage) {
         widget_t *img = image_create(hdr, 14, 10, 84, 84);
@@ -336,7 +337,10 @@ static int ad_build(widget_t *host, int cls, const char *title, const char *subt
         widget_t *item = list_item_create(view, 0, y, 375, rh);
         widget_use_style(item, "s_listitem_black");
         int playing = now_key && listen_key(t) == now_key;
-        if (playing) prop(item, AD_PLAY_PROP, 1);
+        if (playing) {
+            ad.playing_row = item;
+            prop(item, AD_PLAY_PROP, 1);
+        }
 
         album_detail_trackno(num, sizeof num, I(t, REC_DISC), I(t, REC_TRACK), (int)i + 1,
                              multidisc);
@@ -438,8 +442,9 @@ void draw_speaker_glyph(canvas_t *canvas, int x, int y, unsigned color) {
 
 /* Paint Album Detail header hairline, optional 2x2 collage, and playing-track speaker glyph. */
 void album_detail_paint(widget_t *w, canvas_t *canvas) {
-    if (!w || !ad.page || !canvas || !P(canvas, CANVAS_LCD)) return;
-    if (widget_get_prop_int(w, AD_HDR_PROP, 0)) {
+    if (!w || !ad.page || (w != ad.hdr && w != ad.playing_row) || !canvas || !P(canvas, CANVAS_LCD))
+        return;
+    if (w == ad.hdr) {
         unsigned raw = ui_ink_raw(1);
         void *lcd = P(canvas, CANVAS_LCD);
         unsigned fill = (unsigned)I(lcd, LCD_FILL_COLOR);
@@ -449,7 +454,7 @@ void album_detail_paint(widget_t *w, canvas_t *canvas) {
         canvas_fill_rect(canvas, 14, I(w, W_H) - 1, I(w, W_W) - 28, 1);
         stock_canvas_set_fill_color(canvas, fill);
         ui_ink_raw(raw);
-    } else if (widget_get_prop_int(w, AD_PLAY_PROP, 0)) {
+    } else if (w == ad.playing_row) {
         unsigned raw = ui_ink_raw(1);
         int selected =
             ad.view && widget_get_prop_int(ad.view, SEL, -1) >= 0 &&

@@ -37,9 +37,12 @@ unsigned cover_colors_contrast(unsigned a, unsigned b) {
 /* Step fg toward white (if bg is dark) or black (if bg is light) until WCAG contrast >= min_x100.
  */
 unsigned cover_colors_clamp(unsigned fg, unsigned bg, unsigned min_x100) {
-    unsigned target = cover_colors_luminance(bg) < 5000 ? 0xffffffu : 0x000000u;
+    unsigned lb = cover_colors_luminance(bg);
+    unsigned target = lb < 5000 ? 0xffffffu : 0x000000u;
     for (int step = 0; step < 32; ++step) {
-        if (cover_colors_contrast(fg, bg) >= min_x100) return fg;
+        unsigned la = cover_colors_luminance(fg);
+        unsigned hi = la >= lb ? la : lb, lo = la >= lb ? lb : la;
+        if ((hi + 500) * 100 / (lo + 500) >= min_x100) return fg;
         fg = mix(fg, target, 1, 12);
     }
     return target;
@@ -138,11 +141,15 @@ int cover_colors_extract(const unsigned char *px, int w, int h, int stride, int 
 /* Lightweight cache key for neo.c: 0 when Cover Colors are inactive or off Now Playing. Keyed by
  * extracted rgb + mode (not track key) so same-album track skips do not trigger palette repaints.
  */
-unsigned cover_colors_stamp(void) {
+unsigned cover_colors_stamp_of(widget_t *page) {
     int mode = cover_colors_mode();
     if (!mode || !cc.valid) return 0;
-    if (!hold_is_np(neo_active_page())) return 0;
+    if (!hold_is_np(page)) return 0;
     return 0x80000000u | ((cc.rgb & 0xffffffu) << 3) | (unsigned)(mode & 7);
+}
+unsigned cover_colors_stamp(void) {
+    if (!cover_colors_mode() || !cc.valid) return 0;
+    return cover_colors_stamp_of(neo_active_page());
 }
 
 /* Refresh cached cover colors when Now Playing's cover changes (called from np_art_poll). */
@@ -191,7 +198,18 @@ void cover_colors_poll(unsigned key) {
             sampled = 1;
         }
     }
-    if (!sampled) return;
+    if (!sampled) {
+        /* Remember failed key so an unreadable/corrupt cover does not retry widget_load_image()
+         * synchronously on every main-loop pass. */
+        cc.key = key;
+        cc.valid = 0;
+        if (prev_valid) {
+            if (st.np_win) widget_invalidate_force(st.np_win, (void *)0);
+            if (*(void *const *)system_bar)
+                widget_invalidate_force(*(void *const *)system_bar, (void *)0);
+        }
+        return;
+    }
     cc.key = key;
     if (cc.valid != prev_valid || (cc.valid && (cc.hue != prev_hue || cc.sat != prev_sat ||
                                                 cc.lit != prev_lit || cc.rgb != prev_rgb))) {
@@ -202,11 +220,11 @@ void cover_colors_poll(unsigned key) {
 }
 
 /* Apply Cover Colors overrides on Now Playing. Returns a non-zero stamp when active. */
-unsigned cover_colors_apply(int light, unsigned *ground, unsigned *hairline, unsigned *track,
-                            unsigned *accent, unsigned *muted, unsigned *ink) {
+unsigned cover_colors_apply_of(widget_t *page, int light, unsigned *ground, unsigned *hairline,
+                               unsigned *track, unsigned *accent, unsigned *muted, unsigned *ink) {
     int mode = cover_colors_mode();
     if (!mode || !cc.valid) return 0;
-    if (!hold_is_np(neo_active_page())) return 0;
+    if (!hold_is_np(page)) return 0;
     int sat = cc.sat > 550 ? 550 : cc.sat < 220 ? 220 : cc.sat;
     if (mode == CC_ACCENT_ONLY) {
         unsigned raw = neo_hsl_rgb(cc.hue, sat + 120 > 850 ? 850 : sat + 120, light ? 440 : 620);
@@ -233,4 +251,9 @@ unsigned cover_colors_apply(int light, unsigned *ground, unsigned *hairline, uns
     *muted = cover_colors_clamp(mix(*ink, *ground, 1, 3), *ground, 350);
     *accent = cover_colors_clamp(neo_hsl_rgb(cc.hue, 780, light ? 340 : 740), *ground, 320);
     return (cc.key ^ 0x303u) | 1u;
+}
+unsigned cover_colors_apply(int light, unsigned *ground, unsigned *hairline, unsigned *track,
+                            unsigned *accent, unsigned *muted, unsigned *ink) {
+    return cover_colors_apply_of(neo_active_page(), light, ground, hairline, track, accent, muted,
+                                 ink);
 }

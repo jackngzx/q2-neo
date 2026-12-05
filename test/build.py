@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Boot logo size and --dev tag checks; optionally pass the stock ZIP to test packaging with a custom logo and quoted paths too."""
 import io, math, re, sys; sys.path.insert(0, sys.path[0] + '/../tools')  # tools/ first: test/build.py must import tools/build.py
-from build import jal, j, ICONS, LABELS, relabel, ROOT, STOCK_EQ, STOCK_PAGES, TAG, dev_tag, jpeg_size, FONT, TAG_C, patch_m4b_cover, WEB, patch_web, DEFAULT_CONFIG, default_config
+from build import jal, j, ICONS, LABELS, SAVEPOWER_TIMES, relabel, ROOT, STOCK_EQ, STOCK_PAGES, TAG, dev_tag, jpeg_size, FONT, TAG_C, patch_m4b_cover, WEB, patch_web, DEFAULT_CONFIG, default_config
 
 logo = (ROOT/'assets/boot-logo.jpg').read_bytes()
 assert jpeg_size(logo) == (320, 375)
@@ -366,6 +366,11 @@ def validate_assets(directory):
     n = 2 * struct.unpack_from('<H', new, 2)[0]
     table = dict(zip(*[iter(new[o:new.index(b'\0', o)] for o in struct.unpack_from(f'<{n}I', new, 4))] * 2))
     assert [table[k] for k, _, _ in LABELS] == [v for _, _, v in LABELS] and table[b'powerm_sleep'] == b'Sleep Timer'
+    # Auto-Shutdown timer table at 0x783acc (SAVEPOWER_TIMES): stock 1/3/5/10 min replaced with 10m/30m/1h/2h.
+    demo_raw, demo_out = read('stock.squashfs', 'release/bin/demo'), read('rootfs.squashfs', 'release/bin/demo')
+    for addr, old_w, new_w in SAVEPOWER_TIMES:
+        assert struct.unpack_from('<I', demo_raw, fileoff(demo_raw, addr))[0] == old_w
+        assert struct.unpack_from('<I', demo_out, fileoff(demo_out, addr))[0] == new_w
     # Settings icons: the audited 52px artwork, packaged as SET_ICON RGBA with the same transparency
     # and, on a plain background, the same average colour. Minimal greys them
     # as they load (navigation.c ringnav_image_add: every disc MINIMAL_CHEVRON, glyphs white).

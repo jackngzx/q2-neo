@@ -202,15 +202,25 @@ void np_modes_paint(widget_t *w, canvas_t *canvas) {
     } else {
         int pw = 64, gap = 10, total = 4 * pw + 3 * gap;
         int sx = (ww - total) / 2, py = sy + (area_h - 26) / 2;
+        static int cached_neo __attribute__((section(".scratch")));
+        static short cached_tw[4] __attribute__((section(".scratch")));
+        int is_neo = neo_theme();
+        canvas_set_font(canvas, is_neo ? "classic-light" : "bold", is_neo ? 18 : 15);
+        if (cached_neo != is_neo + 1) {
+            for (int j = 0; j < 4; ++j) {
+                unsigned wj[12];
+                unsigned lj = wide_text(wj, 12, speed_labels[j]);
+                cached_tw[j] = (short)canvas_measure_text(canvas, wj, lj);
+            }
+            cached_neo = is_neo + 1;
+        }
         for (int i = 0; i < 4; ++i) {
             rect_t pill = { sx + i * (pw + gap), py, pw, 26 };
             int on = i == nm.speed_val;
-            fill_box(canvas, &pill, RGBA(on ? acc : (neo_theme() ? neo_track_rgb() : 0x333333u)),
-                     13);
+            fill_box(canvas, &pill, RGBA(on ? acc : (is_neo ? neo_track_rgb() : 0x333333u)), 13);
             unsigned ws[12];
             unsigned len = wide_text(ws, 12, speed_labels[i]);
-            canvas_set_font(canvas, neo_theme() ? "classic-light" : "bold", neo_theme() ? 18 : 15);
-            int tw = (int)canvas_measure_text(canvas, ws, len);
+            int tw = cached_tw[i];
             stock_canvas_set_text_color(canvas, RGBA(on ? 0xffffffu : S->ink));
             canvas_draw_text(canvas, ws, len, pill.x + (pill.w - tw) / 2, pill.y + 5);
         }
