@@ -18,34 +18,37 @@
 
 ## Highlights
 
-- **Neo Interface:** Flat, high-contrast default theme (*Minimal* and byte-identical *Classic* also included) with **Light / Dark / Auto** modes, **Multicolor** section accents + 13 single tones with live swatches, **Tinted Background**, **Dynamic Cover Colors** on Now Playing, redesigned Neo battery pill, and an **At a Glance** lock screen.
-- **Unified Settings Hub & Linger Guide:** One flat 13-row **Settings** hub (*Music*, *Interface*, *Connections*, *Device*) with native toggle switches, checkmark pickers, and a non-shrinking **Settings Guide** overlay that appears after lingering 1.5 s on any option.
-- **Fast Incremental Library Scan:** **Quick Library Scan** diffs your card against a compact file-signature manifest to skip unchanged files and preserve **Recently Added** order; **Automatic Update** scans automatically on USB disconnect or SD insertion with zero prompts.
-- **Library & Cover Flow Ergonomics:** Inline `Sort By` row on Albums, Songs, and Playlists (natural A–Z ignoring *The / A / An*), **Album Detail** view with cover header and numbered tracks, and chronological **Artists** 3D Cover Flow.
-- **Now Playing, Queue & Wheel Controls:** Single-press **Centre** cycles *Volume → Scrubber → Speed → Large Cover → Live Lyrics*; unified full-screen **Now Playing Options** (`⋯` or hold), always-accessible **Structured Up Next**, and **5 customizable button holds**.
-- **4-Row Touch QWERTY Keyboard:** Full touch keyboard (`lower`, `upper`, `123`, `sym`, plus Pinyin) shaped for the Q2's bottom bezel and themed across Light, Dark, and Tinted modes.
-- **Audiophile Core Included:** Gapless FLAC/MP3/AAC/Opus/Ogg & USB DAC, Crossfade, 30-band Parametric EQ + AutoEQ, ReplayGain, DSD & DAC filters, built-in **TIDAL**, **Internet Radio**, **Podcasts**, **`.m4b` Audiobooks**, lyrics/cover matching, Last.fm/ListenBrainz scrobbling, Wi-Fi File Transfer, Custom Boot Logos, and OTA **Network Update**.
+### Neo Interface & Adaptive Cover Colors
 
-| Albums (Light Tinted) | Now Playing (Cover Colors) | Colour Picker |
+Flat, high-contrast default theme (*Minimal* and byte-identical *Classic* also included) with **Light / Dark / Auto** modes, **Tinted** and **Clean** backgrounds, **Multicolor** section accents + 13 single tones with live preview, **Dynamic Cover Colors** on Now Playing, redesigned Neo battery pill, and an **At a Glance** lock screen.
+
+| Neo Interface | Theme Colour Picker | Adaptive Now Playing Background |
 | :---: | :---: | :---: |
-| ![Albums](assets/screenshots/neo-albums-light.png) | ![Now Playing — Cover Colors](assets/screenshots/neo-np-dark.png) | ![Colour Picker](assets/screenshots/neo-colour-picker.png) |
+| ![](assets/screenshots/neo-home-modes.gif) | ![](assets/screenshots/neo-colour-picker.gif) | ![](assets/screenshots/neo-cover-colors.gif) |
 
-| Settings Hub | Now Playing Options | QWERTY Keyboard |
-| :---: | :---: | :---: |
-| ![Settings Hub](assets/screenshots/neo-settings-hub.png) | ![Now Playing Options](assets/screenshots/neo-np-options.png) | ![QWERTY Keyboard](assets/screenshots/neo-keyboard-dark.png) |
+### Unified Settings Hub & Linger Guide
 
-<details>
-<summary>More screenshots (Album Detail, Dark mode, Linger Settings Guide, Structured Up Next, Light Now Playing)</summary>
+One flat 13-row **Settings** hub (*Music*, *Interface*, *Connections*, *Device*) with native toggle switches, checkmark pickers, revamped **Power** idle controls (*Idle Mode*, *Shutdown Timer*, *Standby Shutdown*), and a non-shrinking **Settings Guide** overlay that appears after lingering 1.5 s on any option.
 
-| Album Detail | Albums (Dark) | Now Playing (Light) |
-| :---: | :---: | :---: |
-| ![Album Detail](assets/screenshots/neo-album-detail.png) | ![Albums Dark](assets/screenshots/neo-albums-dark.png) | ![Now Playing Light](assets/screenshots/neo-np-light.png) |
+| Settings Hub | Settings Guide |
+| :---: | :---: |
+| ![](assets/screenshots/neo-settings-hub.png) | ![](assets/screenshots/neo-settings-guide.png) |
 
-| Settings Guide | Structured Up Next | QWERTY (Light) |
-| :---: | :---: | :---: |
-| ![Settings Guide](assets/screenshots/neo-settings-guide.png) | ![Structured Up Next](assets/screenshots/neo-up-next.png) | ![QWERTY Light](assets/screenshots/neo-keyboard-light.png) |
+### Library & Sort-Aware Browsing
 
-</details>
+Inline **`Sort By`** row on Albums, Songs, and Playlists (natural A–Z ignoring *The / A / An*), sort-aware fast-scroll indicators (**Artist**, **Album**, or release decade like `90s` / `2000s`), dedicated **Album Detail** view with cover header and numbered tracks, and chronological **Artists** 3D Cover Flow.
+
+| Albums | Album Detail |
+| :---: | :---: |
+| ![](assets/screenshots/neo-albums-light.png) | ![](assets/screenshots/neo-album-detail.png) |
+
+### Now Playing, Queue & Wheel Controls
+
+Single-press **Centre** cycling (*Volume → Scrubber → Speed → Large Cover → Live Lyrics*), unified full-screen **Now Playing Options** (`⋯` or hold), always-accessible **Structured Up Next**, and **5 customizable button holds**.
+
+| Now Playing Options | Structured Up Next |
+| :---: | :---: |
+| ![](assets/screenshots/neo-np-options.png) | ![](assets/screenshots/neo-up-next.png) |
 
 <details>
 <summary>Customizable button hold defaults (<strong>Settings → Interface → Controls</strong>)</summary>
@@ -59,6 +62,22 @@
 | **Hold Play** | Now Playing | **Lock Screen** | `Options` |
 
 </details>
+
+### 4-Row Touch QWERTY Keyboard
+
+Full touch keyboard (`lower`, `upper`, `123`, `sym`, plus Pinyin) shaped for the Q2's bottom bezel and themed across Light, Dark, and Tinted modes for Search, Wi-Fi passwords, TIDAL login, Scrobbling setup, and playlists.
+
+| Dark Mode | Light Mode |
+| :---: | :---: |
+| ![](assets/screenshots/neo-keyboard-dark.png) | ![](assets/screenshots/neo-keyboard-light.png) |
+
+### Fast Incremental Scan & Audiophile Core
+
+**Quick Library Scan** diffs your card against a compact file-signature manifest to skip unchanged files and preserve **Recently Added** order (**Automatic Update** runs silently on USB disconnect or SD insertion). Retains gapless FLAC/MP3/AAC/Opus/Ogg & USB DAC, Crossfade, 30-band Parametric EQ + AutoEQ, ReplayGain, DSD & DAC filters, built-in **TIDAL**, **Internet Radio**, **Podcasts**, **`.m4b` Audiobooks**, lyrics/cover matching, Last.fm/ListenBrainz scrobbling, Wi-Fi File Transfer, Custom Boot Logos, and OTA **Network Update**.
+
+| Format & Bitrate Badge | Albums |
+| :---: | :---: |
+| ![](assets/screenshots/neo-np-light.png) | ![](assets/screenshots/neo-albums-dark.png) |
 
 ## Install
 
