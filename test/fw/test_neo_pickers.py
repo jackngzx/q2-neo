@@ -8,14 +8,13 @@
 import ctypes as C
 
 from conftest import Card, O, rgba
-from test_nav_painters import CLASSIC, MODERN, Canvas, Ui, theme
+from test_nav_painters import MODERN, Canvas, Ui, theme
 
 PICK_COLOUR = 1
-PICK_ACCENT = 2
-PICK_COVER_COLORS = 3
-PICK_STANDBY = 4
-PICK_CF_SORT = 5
-PICK_IDLE_MODE = 6
+PICK_COVER_COLORS = 2
+PICK_STANDBY = 3
+PICK_CF_SORT = 4
+PICK_IDLE_MODE = 5
 
 EVT_CLICK = O['EVT_CLICK']
 EVT_DESTROY = O['EVT_DESTROY']
@@ -110,8 +109,8 @@ def test_colour_picker_swatch_paint_adds_outer_halo_in_light_mode(fw):
     assert [rad for _, _, rad in canvas.boxes] == [12, 11, 9]
 
 
-def test_colour_picker_swatch_paint_noop_under_classic_or_other_picker(fw):
-    _, _, _, view, _, _, _ = open_picker(fw, PICK_COLOUR, which=CLASSIC)
+def test_colour_picker_swatch_paint_noop_for_other_picker(fw):
+    _, _, _, view, _, _, _ = open_picker(fw, PICK_STANDBY)
     item0 = view.children[0]
     item0.move(0, 0, 375, 58)
     canvas = Canvas(fw)
@@ -128,21 +127,6 @@ def test_cover_colors_picker_saves_and_auto_returns(fw):
     ui.fire(row_button(view.children[1]), EVT_CLICK)
     assert ('COVER_COLORS', 1) in settings.written
     assert nav_back == [1]
-
-
-def test_accent_picker_updates_checkmarks_without_closing(fw):
-    settings, ui, _, view, title, _, nav_back = open_picker(fw, PICK_ACCENT, NEO_ACCENT=b'4')
-    assert ui.text(title) == 'Accent'
-    assert len(view.children) >= 8
-    selected = [i for i, item in enumerate(view.children) if row_icon(item) == 'select']
-    assert len(selected) == 1
-
-    target = 0 if selected[0] != 0 else 1
-    ui.fire(row_button(view.children[target]), EVT_CLICK)
-    assert any(k == 'NEO_ACCENT' for k, _ in settings.written)
-    assert nav_back == []
-    assert row_icon(view.children[target]) == 'select'
-    assert row_icon(view.children[selected[0]]) == 'unselect'
 
 
 def test_standby_picker_saves_and_auto_returns(fw):

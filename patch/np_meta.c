@@ -129,7 +129,7 @@ static struct {
 
 /* Paint Neo Now Playing format/bitrate badge under the album name. */
 void np_meta_paint(widget_t *w, canvas_t *canvas) {
-    if (!w || w != st.np_win || !canvas || !P(canvas, CANVAS_LCD) || !neo_theme()) return;
+    if (!w || w != st.np_win || !canvas || !P(canvas, CANVAS_LCD)) return;
     if (st.np_full) return; /* full-screen lyrics active */
     if (st.np_slide && widget_get_prop_int(st.np_slide, "value", 0) != 0) return;
     if (!np_format_on()) return;

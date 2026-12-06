@@ -4,17 +4,19 @@ title and Classic's times and bar; classic_pages.c's keyboard, Search's field an
 import ctypes as C
 import re
 import struct
+import typing
 
 import pytest
 
 import host
-import art as tools_art  # tools/, on the path host.py set: the art's own sizes
+import ipod as tools_ipod
 from conftest import NAVIGATION_SOURCE, O, Config, Deques, Files, Externpic, channels_low_first, in_fork, rgba, ui_name
 
-THEMES = host.tools_theme.builtins()
-SETS = host.tools_theme.geometry_sets(THEMES)
-MINIMAL, CLASSIC, MODERN = THEMES[:3]
-GEOM = {t['name']: SETS.index(host.tools_theme.geometry(t)) for t in THEMES}
+MODERN: dict[str, typing.Any] = {'index': 0, 'name': 'neo'}
+THEMES: list[dict[str, typing.Any]] = [MODERN]
+MINIMAL = CLASSIC = MODERN
+SETS = [tools_ipod.SET0]
+GEOM = {'neo': 0}
 RET_REPEAT, STOP = 8, 11
 FONT_ROW = -2
 ROLE_TITLE = 0
@@ -326,12 +328,11 @@ class Canvas:
         return out
 
 
-def theme(fw, st, t=MINIMAL, light=0, **keys):
-    """The theme t on its own geometry set (theme_boot's), light or dark."""
-    Config(fw, THEME=t['index'], LIGHT=light, **keys)
+def theme(fw, st, t=MODERN, light=0, **keys):
+    """Read Neo config.ini values (light or dark)."""
+    Config(fw, LIGHT=light, **keys)
     st.settings_read = 0
     fw.fn('accent', C.c_int)()
-    st.geom = GEOM[t['name']]
 
 
 # The status bar's battery slot (bar_sync) and what view_battery paints in it (paint_battery).
@@ -1187,7 +1188,7 @@ def test_classics_home_keeps_the_clock_with_time_in_title_on(fw, st, ui):
 # else stock's, which has CJK.
 LATIN, CYRILLIC, CJK = 'Albums', 'Альбом', '专辑'
 VIETNAMESE = ('Mỹ Anh', 'Tiếng Việt')  # letters with tone marks, past the Latin block
-TITLE_PX = CLASSIC['font_px[ROLE_TITLE]']
+TITLE_PX = 20
 FACES = [b'default', b'bold', b'classic-light']  # navigation.c's font_faces, by FONT_*
 
 
@@ -2355,14 +2356,14 @@ def test_the_players_file_waits_until_it_is_this_tracks_cover(fw, ui, mcl, st):
 
 # The geometry sets' boot (theme_boot): tools/ipod.py bakes SET0 into stock's row immediates; another set
 # rewrites the low halfwords that differ, every page RWX first, then written, flushed and back to R-X.
-SITES = [(int(a, 16), g['value']) for g in host.tools_theme.AUDIT['immediates'] if isinstance(g['value'], str)
+SITES = [(int(a, 16), g['value']) for g in tools_ipod.AUDIT['immediates'] if isinstance(g['value'], str)
          for a, _ in g['sites']]
 PAGE = 4096
 RWX, RX = 7, 5
 
 
-def set_values(g):
-    return host.tools_theme.immediate_values(SETS[g])
+def set_values(g=0):
+    return tools_ipod.immediate_values(tools_ipod.SET0)
 
 
 @pytest.fixture
@@ -2439,24 +2440,7 @@ def test_only_the_pages_with_a_stale_site_open(fw, st, code):
     assert code[a].value == 0x5a5a0000 | set_values(g)[name]
 
 
-@pytest.mark.parametrize('rowart, label', [(1, 'On'), (0, 'Off')])
-def test_row_art_picks_classics_set(fw, st, rowart, label):
-    theme(fw, st, CLASSIC, ROWART=rowart)
-    T = fw.fn('theme', C.c_void_p)()
-    want = SETS.index(host.tools_theme.geometry(CLASSIC, {'ROWART': label}))
-    assert fw.fn('theme_geom', C.c_int, C.c_void_p)(T) == want
-    geom_with = fw.fn('navigation__geom_with', C.c_int, C.c_void_p, C.c_int, C.c_int, C.c_int)
-    assert geom_with(T, -1, 0, 1) == SETS.index(host.tools_theme.geometry(CLASSIC, {'ROWART': 'On'}))  # a switch presets On
-
-
-@pytest.mark.parametrize('t', [MINIMAL, MODERN], ids=['Minimal', 'Modern'])
-def test_a_theme_without_a_set_option_boots_its_own(fw, st, t):
-    theme(fw, st, t, ROWART=0)
-    T = fw.fn('theme', C.c_void_p)()
-    assert fw.fn('theme_geom', C.c_int, C.c_void_p)(T) == GEOM[t['name']] == SETS.index(host.tools_theme.geometry(t))
-
-
-# A-B markers on Classic's bar fitted to the track (ringnav_ab_x): the same share of it.
+# A-B markers on the progress bar.
 def test_an_ab_marker_keeps_its_share_of_a_fitted_bar(fw, ui, mcl, st):
     theme(fw, st, CLASSIC)
     values = set_values(GEOM['Classic'])
@@ -2725,9 +2709,7 @@ def search(fw, ui):
     return win, nav, item, edit, glass, group
 
 
-# The keyboard's art and the field's image at the sizes tools/art.py draws them.
-ART = {b'classic_light_' + name.encode(): size for name, (size, _) in tools_art.KB_GLYPHS.items()}
-ART[b'classic_light_field'] = (tools_art.FIELD_W, tools_art.FIELD_H)
+ART: dict[bytes, tuple[int, int]] = {}
 EMPTY_PX, TYPED_PX = b'style:empty:font_size', b'style:normal:font_size'
 
 

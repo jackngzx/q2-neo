@@ -27,7 +27,7 @@ O = {k: int(v, 0) for k, v in re.findall(r'^#define (\w+) +(0x[0-9a-f]+|\d+)\b',
 # navigation.c's source with peq.h (pod_rows' POD_ enum), navigation.h and the units split out of it (each
 # includes navigation.h), for tests that read a #define or enum the UI's code shares
 NAVIGATION_UNITS = sorted(p.stem for p in (ROOT/'patch').glob('*.c') if '#include "navigation.h"' in p.read_text())
-NAVIGATION_SOURCE = ''.join((ROOT/'patch'/n).read_text() for n in ['peq.h', 'navigation.h', *(f'{u}.c' for u in NAVIGATION_UNITS)])
+NAVIGATION_SOURCE = ''.join((ROOT/'patch'/n).read_text() for n in ['peq.h', 'theme.h', 'navigation.h', *(f'{u}.c' for u in NAVIGATION_UNITS)])
 
 
 def ui_name(lib, name):

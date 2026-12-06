@@ -300,7 +300,7 @@ void artist_page(unsigned cls, void *r) {
 static void qm_goto(void *r, int album) {
     unsigned char *info = (unsigned char *)g_local_classinfo_save;
     widget_t *page = window_manager_get_top_window(window_manager());
-    if (album && neo_theme() && album_detail_open(CLASS_ALBUMS, r)) return;
+    if (album && album_detail_open(CLASS_ALBUMS, r)) return;
     if (album && (navigator_window_is_exist("coverflow_page") || pod_value(POD_ARTIST_CF)) &&
         coverflow_goto_album(r))
         return;
@@ -412,17 +412,13 @@ static int qm_run(const void *unused) {
     } else if (r && a == QA_CHAPTERS) {
         chapters_open(r);
     } else if (r && a == QA_QUEUE) {
-        /* Under Neo, Structured Up Next is always accessible (Shuffle On or Off). */
-        if (playback_listable() || neo_theme()) {
-            void *queue = P(mcl_pdeqplaylist, 0);
-            unsigned at = st.qm_forced - 1;
-            st.qm_forced = 0;
-            if (queue && at < deque_size(queue) &&
-                rec_hash(deque_at(queue, at)) == st.qm_forced_hash)
-                playback_move(at);
-            up_next();
-        } else
-            navigator_to("playerqueue_page");
+        /* Structured Up Next is always accessible (Shuffle On or Off). */
+        void *queue = P(mcl_pdeqplaylist, 0);
+        unsigned at = st.qm_forced - 1;
+        st.qm_forced = 0;
+        if (queue && at < deque_size(queue) && rec_hash(deque_at(queue, at)) == st.qm_forced_hash)
+            playback_move(at);
+        up_next();
     } else if (a == QA_MORE && qm.qm_kind == QM_PLAYLIST) {
         if (r) navigator_to_with_context("localmusic/playlistsmore_page", (void *)(long)st.qm_idx);
     } else if (a == QA_NEW_PLAYLIST || a == QA_EDIT_PLAYLISTS) {
@@ -523,26 +519,19 @@ static int qm_pick(void *action, event_t *event) {
 
 /* Deferred out of the long-press dispatch. The sortselect init is synchronous and non-modal
  * (it clears to_modal), so the dialog is the top window once navigator_to returns. */
-/* Hold menu rows: stock sortselect's list is 210, so three whole rows and the reading margin
- * (SCROLL_MARGIN) show at every scroll, never a half row under the title. */
-#define QM_ROW 66
-/* Under Classic (classic_dialogs) the hold menu is Cover Flow's flip panel
- * (docs/ipod.md#cover-flow) centred under the bar, opaque: QM_HEAD rows of header holding the
- * navbar's title, then the theme's page rows, QM_ROWS at most (past them it scrolls), all clear of
- * the glass. Under the flat look (flat_dialogs) a round card as wide, HOLD_FOOT of paper under its
- * rows, and as many as keep its ring above QM_FOOT. No dim; hold_paint draws the panel or card. */
+/* Flat hold menu card centred under the bar, opaque: QM_HEAD rows of header holding the navbar's
+ * title, then NEO_PAGE_ROW rows (QM_ROWS at most, past them it scrolls), and HOLD_FOOT of paper
+ * under them. No dim; hold_paint draws the card. */
 #define QM_HEAD 44
 #define QM_ROWS 6
-static int own_hold(void) { return classic_dialogs() || flat_dialogs(); }
 static void hold_open(widget_t *dialog, int n) {
     widget_t *nav = widget_lookup(dialog, "view_navbar", 1),
              *list = widget_lookup(dialog, "list_view", 1);
     if (!nav || !list) return;
-    int flat = flat_dialogs(), row = theme()->page_row, foot = flat ? HOLD_FOOT : 0,
-        fit = (2 * QM_FOOT - 320 - BAR_ROWS - QM_HEAD - foot) / row,
+    int row = NEO_PAGE_ROW, fit = (2 * QM_FOOT - 320 - BAR_ROWS - QM_HEAD - HOLD_FOOT) / row,
         rows = n < QM_ROWS ? n : QM_ROWS;
     if (rows > fit) rows = fit;
-    int h = QM_HEAD + rows * row + foot, y = BAR_ROWS + (320 - BAR_ROWS - h) / 2;
+    int h = QM_HEAD + rows * row + HOLD_FOOT, y = BAR_ROWS + (320 - BAR_ROWS - h) / 2;
     widget_t *title = widget_lookup(nav, "scrlabel_title", 1);
     widget_set_prop_str(dialog, "highlight", "");
     widget_set_prop_int(dialog, "style:normal:bg_color", 0);
@@ -550,22 +539,16 @@ static void hold_open(widget_t *dialog, int n) {
     widget_move_resize(nav, PANEL_X, y, BACK_W, QM_HEAD);
     widget_set_visible(widget_lookup(nav, "img_return", 1), 0, 0);
     widget_move_resize(title, 12, (QM_HEAD - 33) / 2, BACK_W - 24, 33);
-    if (flat) { /* the rows' size and ink: white, which Light Mode turns on the paper */
-        panel_font(title, 25, 1);
-        widget_set_prop_int(title, "style:normal:text_color", (int)0xffffffffu);
-    } else {
-        panel_font(title, 31, 1);
-        text_ink(title, 0xffffffffu, INK_LABEL); /* white on the header in either half */
-    }
+    panel_font(title, 25, 1);
+    widget_set_prop_int(title, "style:normal:text_color", (int)0xffffffffu);
     widget_set_prop_int(list, "style:normal:bg_color", 0);
     widget_move_resize(list, PANEL_X, y + QM_HEAD, BACK_W, rows * row);
     widget_set_prop_str(widget_lookup(list, "scroll_view", 1), "self_layout",
                         "default(x=0,y=0,w=100%,h=100%)");
 }
-/* A row's label as the flip panel's track: the theme's face, left; Light Mode flips its white. */
 static void hold_label(widget_t *item, widget_t *label) {
     widget_set_prop_int(item, "style:normal:bg_color", 0);
-    widget_move_resize(label, 12, 0, BACK_W - 24, theme()->page_row);
+    widget_move_resize(label, 12, 0, BACK_W - 24, NEO_PAGE_ROW);
     panel_font(label, 25, 1);
 }
 /* The title loops, as Now Playing's; stock's sortselect title doesn't. Its holds at its start and
@@ -604,21 +587,20 @@ static int qm_open(const void *unused) {
             int count = library_sort_count(sctx), cur = library_sort_get(sctx);
             qm_title(dialog, tr("Sort By"));
             widget_destroy_children(view);
-            int painted = own_hold(), row = painted ? theme()->page_row : QM_ROW,
-                w = painted ? BACK_W : 375;
+            int row = NEO_PAGE_ROW, w = BACK_W;
             for (int i = 0; i < count; ++i) {
                 widget_t *item = list_item_create(view, 0, i * row, w, row);
                 widget_use_style(item, "s_listitem_black");
                 widget_t *label = hscroll_label_create(item, 30, 0, 310, row);
                 widget_use_style(label, "s_scrlabel_white24l");
                 widget_set_text_utf8(label, library_sort_label(sctx, i));
-                if (painted) hold_label(item, label);
+                hold_label(item, label);
                 if (i == cur)
                     image_base_set_image(image_create(item, w - 35, 0, 24, row), "select");
                 widget_on(item, EVT_CLICK, qm_pick, (void *)(long)(100 + i));
             }
             widget_set_prop_int(view, "virtual_h", count * row);
-            if (painted) hold_open(dialog, count);
+            hold_open(dialog, count);
             st.qm_dialog = dialog;
             ringnav_select(view, cur, count);
             return 0;
@@ -647,21 +629,20 @@ static int qm_open(const void *unused) {
                                                : groups;
         qm_title(dialog, kind == 0 ? tr("Shuffle") : kind == 1 ? tr("Repeat") : tr("Group by"));
         widget_destroy_children(view);
-        int painted = own_hold(), row = painted ? theme()->page_row : QM_ROW,
-            w = painted ? BACK_W : 375;
+        int row = NEO_PAGE_ROW, w = BACK_W;
         for (int i = 0; i < count; ++i) {
             widget_t *item = list_item_create(view, 0, i * row, w, row);
             widget_use_style(item, "s_listitem_black");
             widget_t *label = hscroll_label_create(item, 30, 0, 310, row);
             widget_use_style(label, "s_scrlabel_white24l");
             widget_set_text_utf8(label, tr(names[i]));
-            if (painted) hold_label(item, label);
+            hold_label(item, label);
             if (i == playback_option(kind))
                 image_base_set_image(image_create(item, w - 35, 0, 24, row), "select");
             widget_on(item, EVT_CLICK, qm_pick, (void *)(long)(100 + i));
         }
         widget_set_prop_int(view, "virtual_h", count * row);
-        if (painted) hold_open(dialog, count);
+        hold_open(dialog, count);
         st.qm_dialog = dialog;
         ringnav_select(view, playback_option(kind), count);
         return 0;
@@ -756,10 +737,9 @@ static int qm_open(const void *unused) {
                                         N_("New Playlist"),
                                         N_("Select Playlists…"),
                                         N_("Sort By…") };
-    /* stock sortselect row styles */
-    int painted = own_hold(), pitch = painted ? theme()->page_row : QM_ROW;
+    int pitch = NEO_PAGE_ROW;
     for (int i = 0; i < n; ++i) {
-        widget_t *item = list_item_create(view, 0, i * pitch, painted ? BACK_W : 375, pitch);
+        widget_t *item = list_item_create(view, 0, i * pitch, BACK_W, pitch);
         widget_use_style(item, "s_listitem_black");
         widget_t *label = hscroll_label_create(item, 30, 0, 266, pitch);
         widget_use_style(label, "s_scrlabel_white24l");
@@ -769,11 +749,11 @@ static int qm_open(const void *unused) {
                    : acts[i] == QA_NEXT_GROUP && playback_option(2) ? tr("Next Folder")
                    : acts[i] == QA_PREV_GROUP && playback_option(2) ? tr("Previous Folder")
                                                                     : tr(rows[acts[i] - 1]));
-        if (painted) hold_label(item, label);
+        hold_label(item, label);
         widget_on(item, EVT_CLICK, qm_pick, (void *)(long)acts[i]);
     }
     widget_set_prop_int(view, "virtual_h", n * pitch);
-    if (painted) hold_open(dialog, n);
+    hold_open(dialog, n);
     st.qm_dialog = dialog;
     return 0;
 }
@@ -844,22 +824,7 @@ int qm_open_top(widget_t *top) {
         (!playing && !allowed_top(top)) || window_manager_is_animating(wm) || pointer_down() ||
         airplayGetFlag() == 2 || g_navbar_status)
         return 0;
-    if (playing) {
-        if (neo_theme()) return np_options_open();
-        unsigned at, n, type = (unsigned)MCL(MCL_TYPE);
-        void *r = queue_now(&at, &n), *q = P(mcl_pdeqplaylist, 0);
-        if (!r || (type != 1 && (type & 0xf000) != 0xf000) ||
-            !(qm.qm_timer = timer_add(qm_open, 0, 0)))
-            return 0;
-        qm.qm_kind = QM_PLAYING;
-        qm.qm_cls = 0xf001;
-        qm.qm_queue = q;
-        st.qm_idx = at;
-        st.qm_rows = n;
-        qm.qm_hash = rec_hash(r);
-        qm.qm_queue_hash = queue_hash(q);
-        return 1;
-    }
+    if (playing) return np_options_open();
     int kind = contexts[context_id(name)].kind;
     void *album = coverflow_album(top), *cover = coverflow_playlist(top);
     if (cover) {

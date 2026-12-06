@@ -34,8 +34,9 @@ PLAYLIST_PICK, PLAYLIST_KEYUP = 0x4b4840, 0x4f2394  # playlists.c's stock handle
 PL_SELECT_ALL, PL_NEW, PL_EDIT, PL_IMPORT, PL_EXPORT, PL_DELETE, PL_DONE = range(7)
 PL_STOCK = [0x4b46a4, 0x4b45a4, 0x4b44d4, 0x4b5e18, 0x4b5c70, 0x4b5b08, 0x4b45ec]  # pl_stock[]: stock's own handlers
 PL_MARK_X = 333
-SETS = host.tools_theme.geometry_sets(host.tools_theme.builtins())
-THEMES = host.tools_theme.builtins()
+import ipod as tools_ipod
+SETS = [tools_ipod.SET0]
+THEMES: list[dict] = [{'name': 'Neo', 'id': 'neo', 'index': 0}]
 
 
 def cstr(address):
@@ -443,15 +444,13 @@ def stock_globals():
         C.memmove(a, data, 4)
 
 
-def use_set(st, name):
-    """The theme whose geometry set is name, as theme_boot leaves st.geom and st.theme."""
-    at = [g.name for g in SETS].index(name)
-    st('theme').value = next(i for i, t in enumerate(THEMES) if SETS.index(host.tools_theme.geometry(t)) == at)
-    st('geom').value, st('settings_read').value = at, 1  # read: the config's THEME would set it again
-    return SETS[at]
+def use_set(st, name='neo'):
+    """Mark settings read for Neo (SET0)."""
+    st('settings_read').value = 1
+    return tools_ipod.SET0
 
 
-CLASSIC, MINIMAL = 'classic-light', 'ipod'
+CLASSIC, MINIMAL = 'neo', 'neo'
 
 
 class Table:
@@ -1002,7 +1001,7 @@ class More:
 
 
 def pitch(st):
-    return host.tools_theme.immediate_values(SETS[st('geom').value])['pitch']
+    return tools_ipod.SET0.pitch
 
 
 def test_more_adds_edit_playlist_after_delete_at_the_same_spacing(fw, ui, st):

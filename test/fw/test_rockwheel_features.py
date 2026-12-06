@@ -345,7 +345,6 @@ def test_neo_default_theme_hsl_multicolor_and_tint(fw, st):
     ui = Ui(fw)
     Config(fw, LIGHT=b'0')
     assert fw.fn('accent', C.c_int)() >= 0
-    assert st('theme').value == 2  # Fresh installs default to Neo (index 2)
     # Integer HSL->RGB sanity: red (0 deg), green (120 deg), blue (240 deg), white, black
     hsl = fw.fn('neo_hsl_rgb', C.c_uint, C.c_int, C.c_int, C.c_int)
     assert hsl(0, 1000, 500) == 0xff0000
@@ -634,7 +633,7 @@ def test_neo_battery_icon_mode_paints_rounded_capsule_without_digits(fw):
     """Neo Battery: Icon (n=0) draws the rounded capsule + detached D-nub without digits, while
     Percent Inside (n>0) also renders centered knockout digits."""
     ui = Ui(fw)
-    Config(fw, THEME=b'2', LIGHT=b'0', BATTERY=b'0')
+    Config(fw, LIGHT=b'0', BATTERY=b'0')
     assert fw.fn('accent', C.c_int)() >= 0
     ui.window('home_page')
     lcd = C.create_string_buffer(0x80)
@@ -660,7 +659,7 @@ def test_neo_battery_icon_mode_paints_rounded_capsule_without_digits(fw):
 
 def test_np_options_reopens_when_buried_under_another_page(fw):
     ui = Ui(fw)
-    Config(fw, THEME=b'2')
+    Config(fw)
     ui.window('playing_page')
     opened, closed = [], []
     fw.mock('window_create', lambda p, x, y, w, h, *_: opened.append(ui.window('')) or opened[-1].addr)
@@ -675,7 +674,7 @@ def test_np_options_reopens_when_buried_under_another_page(fw):
 
 def test_np_mode_single_cb_guards_offscreen_and_reconciles_scrub_expiry(fw, st):
     ui = Ui(fw)
-    Config(fw, THEME=b'2')
+    Config(fw)
     set_lit(fw, 1)
     assert fw.fn('accent', C.c_int)() >= 0
     np_win = ui.window('playing_page')
@@ -928,7 +927,7 @@ def test_library_menu_removes_era_longsongs_hires_and_hide_hires_setting(fw):
 
 def test_power_idle_mode_hides_inactive_rows_prompts_and_cycles_shutdown_timer(fw):
     ui = Ui(fw)
-    Config(fw, THEME=b'0', CHARGELIMIT=b'1', STANDBYLIMIT=b'2')
+    Config(fw, CHARGELIMIT=b'1', STANDBYLIMIT=b'2')
     fw.mock('fw_access', lambda *_: -1)
     fw.mock('stock_power_trampoline', lambda *_: 0)
     resets = []
@@ -957,16 +956,18 @@ def test_power_idle_mode_hides_inactive_rows_prompts_and_cycles_shutdown_timer(f
         for r in view.children:
             for l in r.labels():
                 if l.text.startswith(prefix):
-                    return r, l, bool(r.visible)
+                    val = r.find('_setting_value')
+                    text = f'{l.text}: {val.text}' if val and val.text else l.text
+                    return r, l, bool(r.visible), text
         raise AssertionError(f'missing row {prefix}')
 
     # Stock's old Standby row is hidden; Off hides both Shutdown Timer and Standby Shutdown
     assert not view.children[2].visible  # index 2 because Sleep & Standby bucket header is at 0
-    _, mode_lbl, mode_vis = row_vis('Idle Mode')
-    _, timer_lbl, timer_vis = row_vis('Shutdown Timer')
-    _, sb_lbl, sb_vis = row_vis('Standby Shutdown')
+    _, mode_lbl, mode_vis, mode_text = row_vis('Idle Mode')
+    _, timer_lbl, timer_vis, _ = row_vis('Shutdown Timer')
+    _, sb_lbl, sb_vis, _ = row_vis('Standby Shutdown')
     assert mode_vis and not timer_vis and not sb_vis
-    assert mode_lbl.text == 'Idle Mode: Off'
+    assert mode_text == 'Idle Mode: Off'
 
     # Enabling Auto-Shutdown with Charge Limit ON prompts; Cancel keeps Off, Accept switches to Auto-Shutdown
     prompts = []
@@ -980,9 +981,9 @@ def test_power_idle_mode_hides_inactive_rows_prompts_and_cycles_shutdown_timer(f
 
     answer[0] = 10  # Accept
     assert set_idle(1) == 1 and save_mode.value == 1 and standby_flag.value == 0
-    assert row_vis('Idle Mode')[1].text == 'Idle Mode: Auto-Shutdown'
+    assert row_vis('Idle Mode')[3] == 'Idle Mode: Auto-Shutdown'
     assert row_vis('Shutdown Timer')[2] is True and row_vis('Standby Shutdown')[2] is False
-    assert row_vis('Shutdown Timer')[1].text == 'Shutdown Timer: 10 min'
+    assert row_vis('Shutdown Timer')[3] == 'Shutdown Timer: 10 min'
 
     # Clicking Shutdown Timer rotates inline sequentially: 10 min -> 30 min -> 1 hour -> 2 hours -> 10 min
     timer_btn = ui.at[timer_lbl.parent.addr]
@@ -998,7 +999,7 @@ def test_power_idle_mode_hides_inactive_rows_prompts_and_cycles_shutdown_timer(f
             ui.click(timer_btn)
             break
         ui.click(timer_btn)
-        assert save_mode.value == want_mode and row_vis('Shutdown Timer')[1].text == want_text
+        assert save_mode.value == want_mode and row_vis('Shutdown Timer')[3] == want_text
     assert save_mode.value == 3  # 1 hour
 
     # Switching to Auto-Standby always prompts; Cancel keeps Auto-Shutdown, Accept switches & swaps visible row
@@ -1007,12 +1008,12 @@ def test_power_idle_mode_hides_inactive_rows_prompts_and_cycles_shutdown_timer(f
     assert b'unresponsive' in prompts[-1][0]
     answer[0] = 10
     assert set_idle(2) == 1 and standby_flag.value == 1 and save_mode.value == 0
-    assert row_vis('Idle Mode')[1].text == 'Idle Mode: Auto-Standby'
+    assert row_vis('Idle Mode')[3] == 'Idle Mode: Auto-Standby'
     assert row_vis('Shutdown Timer')[2] is False and row_vis('Standby Shutdown')[2] is True
 
     # Switching back to Auto-Shutdown remembers the previous duration (1 hour)
     assert set_idle(1) == 1 and save_mode.value == 3 and standby_flag.value == 0
-    assert row_vis('Shutdown Timer')[1].text == 'Shutdown Timer: 1 hour'
+    assert row_vis('Shutdown Timer')[3] == 'Shutdown Timer: 1 hour'
 
     # Switching to Off requires no prompt and hides both timer rows
     before = len(prompts)

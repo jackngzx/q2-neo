@@ -12,7 +12,7 @@ import struct
 import pytest
 
 from conftest import O
-from test_nav_painters import CLASSIC, MODERN, Ui, g, theme
+from test_nav_painters import MODERN, Ui, g, theme
 
 NP_MODE_NORMAL, NP_MODE_SCRUB, NP_MODE_SPEED, NP_MODE_BIGCOVER, NP_MODE_LYRICS = 0, 1, 2, 3, 4
 STOP = 11  # RET_STOP
@@ -112,17 +112,12 @@ def test_np_mode_speed_wheel_for_spoken_vs_music_and_return(fw, st):
     assert mode_key(np_win.addr, KEY_RETURN) == 0
 
 
-def test_np_mode_key_guards_non_neo_and_double_center_screen_off(fw, st):
-    theme(fw, CLASSIC)
+def test_np_mode_key_double_center_screen_off(fw):
+    theme(fw, MODERN)
     ui = Ui(fw)
     g(fw, 'g_backlight_status', 1)
     np_win = ui.window('playing_page')
     mode_key = fw.fn('np_mode_key', C.c_int, C.c_void_p, C.c_uint)
-    assert mode_key(np_win.addr, KEY_CENTER) == 0  # Classic does not use Neo NP mode cycling
-
-    # Switch to Neo: double-press Centre within DOUBLE_CLICK_MS turns screen off
-    st('settings_read').value = 0
-    theme(fw, MODERN)
     fw.mock('timer_add', lambda *_: 1)
     now = [1000]
     fw.mock('time_now_ms', lambda *_: now[0])

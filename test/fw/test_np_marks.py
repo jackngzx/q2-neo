@@ -6,7 +6,7 @@ import struct
 import pytest
 
 from conftest import O
-from test_nav_playing import CLASSIC, MINIMAL, MODERN, Now, theme, ui, st  # noqa: F401 (fixtures)
+from test_nav_playing import MODERN, Now, theme, ui, st  # noqa: F401 (fixtures)
 
 MARKS = ('img_more', 'img_playmode', 'img_fav')
 GLYPHS = {'play_more': 'np_more', 'play_moredown': 'np_more_q', 'play_fav': 'np_heart_on', 'play_unfav': 'np_heart_off',
@@ -91,19 +91,6 @@ def test_only_the_page_s_own_paint_draws_them(fw, ui, mcl, st):
     assert page.paint(page.now.slider) == ([], [])
 
 
-@pytest.mark.parametrize('t', [CLASSIC, MINIMAL], ids=['Classic', 'Minimal'])
-def test_classic_and_minimal_keep_stock_s_marks(fw, ui, mcl, st, t):
-    page = Page(fw, ui, mcl, st, t)
-    assert not page.opacity.keys() & set(page.marks) and page.paint() == ([], [])
-
-
-def test_another_theme_picked_with_the_page_open_gives_stock_its_images_back(fw, ui, mcl, st):
-    page = Page(fw, ui, mcl, st, MODERN)
-    theme(fw, st, CLASSIC)
-    assert page.paint() == ([], []) and [page.opacity[w] for w in page.marks] == [255, 255, 255]
-    assert page.paint() == ([], [])
-
-
 def add(fw, *images):
     """np_mark_add on these widgets, as one page's."""
     arr = (C.c_void_p * len(images))(*images)
@@ -137,16 +124,6 @@ def test_a_page_s_marks_go_with_it_and_free_their_room(fw, ui, mcl, st):
         ui.emit(w, O['EVT_DESTROY'], 0)
     add(fw, *late)
     assert [opacity.get(w) for w in late] == [0, 0, 0]
-
-
-@pytest.mark.parametrize('was, now', [(MINIMAL, MODERN), (CLASSIC, MODERN)], ids=['Minimal to Neo', 'Classic to Neo'])
-def test_a_flat_theme_picked_with_the_page_open_takes_its_marks(fw, ui, mcl, st, was, now):
-    """np_theme, which a theme change runs, hands the open page's marks over: no wait for the page to reopen."""
-    page = Page(fw, ui, mcl, st, was)
-    assert not page.opacity.keys() & set(page.marks)
-    theme(fw, st, now)
-    fw.fn('np_theme', None)()
-    assert [page.opacity.get(w) for w in page.marks] == [0, 0, 0] and len(page.paint()[1]) == 3
 
 
 @pytest.mark.parametrize('held', [5, 6])

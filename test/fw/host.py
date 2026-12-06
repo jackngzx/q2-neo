@@ -1,7 +1,7 @@
 """Build the firmware's C for this machine, with no stock firmware: its real device code, not stand-ins.
 
 tools/build.py's NAVIGATION and tools/peq.py's UI_SOURCES compile as they do for the Q2, without PEQ_HOST, against the
-stock.h and themes.inc tools/build.py writes and a peq_platform.h laid out as tools/peq.py's: each stock
+stock.h tools/build.py writes and a peq_platform.h laid out as tools/peq.py's: each stock
 function a macro calling its address, here a stub's. A stock call or a libc call with effects outside the
 process (system, unlink, fork...) reaches a stub that records the call and returns 0 (errno's the address
 of fw_errno), or what a test's mock returns; only PURE libc is real. So a test can't touch the card, the network or this machine.
@@ -25,7 +25,6 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'tools'))
 import build as tools_build  # noqa: E402
 import peq as tools_peq  # noqa: E402
-import theme as tools_theme  # noqa: E402
 
 PURE = set('memset memcpy memcmp memmove strcmp strncmp strlen strcasecmp strncasecmp strrchr strstr strcasestr strdup '
            'calloc realloc free snprintf __isoc99_sscanf qsort pow cos sin cosf sinf log sqrt atoi strtol '
@@ -64,17 +63,16 @@ def platform_header():
     return '\n'.join(lines) + '\n'
 
 
-def stock_header(themes):
+def stock_header():
     lines = [f'extern unsigned char fw_ctx_{name}[{size}];' for name, size in CONTEXT.items()]
     ranges = [
         tools_build.bold_font()[1],
         tools_build.classic_light_font()[1],
-        tools_build.inter_sb_font()[1],
         tools_build.inter_med_font()[1],
         tools_build.GLYPH_FALLBACK_MACRO,
     ]
     context = {name: f'fw_ctx_{name}' for name in tools_build.CONTEXT_DATA}
-    return '\n'.join(lines) + '\n' + tools_build.stock_header(context, ranges, themes, repo='owner/repo')
+    return '\n'.join(lines) + '\n' + tools_build.stock_header(context, ranges, repo='owner/repo')
 
 
 def nm(path, *flags):
@@ -128,10 +126,8 @@ def compile_one(source, out, extra):
 def headers(out):
     """The headers SOURCES compile against into out (tools/tidy.sh's too)."""
     out.mkdir(parents=True, exist_ok=True)
-    themes = tools_theme.builtins()
     (out/'peq_platform.h').write_text(platform_header())
-    (out/'stock.h').write_text(stock_header(themes))
-    tools_theme.emit(themes, out)
+    (out/'stock.h').write_text(stock_header())
 
 
 def globalize(obj):

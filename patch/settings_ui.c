@@ -120,23 +120,15 @@ int settings_bucket_paint(widget_t *w, canvas_t *canvas) {
     void *lcd = P(canvas, CANVAS_LCD);
     unsigned fill = (unsigned)I(lcd, LCD_FILL_COLOR);
     unsigned text = (unsigned)I(lcd, LCD_TEXT_COLOR);
-    int light = ipod_light(), rw = I(w, W_W), rh = I(w, W_H);
-    unsigned bg = light ? RGBA(0xe8eaee) : RGBA(0x1e2024);
-    unsigned line = light ? RGBA(0xd4d7dd) : RGBA(0x2c2f36);
-    unsigned ink = light ? RGBA(0x5c626d) : RGBA(0x9a9fa8);
-    if (neo_band_colors(&bg, &line, &ink)) {
-        neo_paint_band(canvas, rw, rh);
-    } else {
-        stock_canvas_set_fill_color(canvas, bg);
-        canvas_fill_rect(canvas, 0, 0, rw, rh);
-        stock_canvas_set_fill_color(canvas, line);
-        canvas_fill_rect(canvas, 0, rh - 1, rw, 1);
-    }
+    int rw = I(w, W_W), rh = I(w, W_H);
+    unsigned bg = 0, line = 0, ink = 0;
+    neo_band_colors(&bg, &line, &ink);
+    neo_paint_band(canvas, rw, rh);
     widget_t *lbl = widget_count_children(w) ? widget_get_child(w, 0) : (void *)0;
     const unsigned *ws = lbl ? widget_get_text(lbl) : (void *)0;
     unsigned len = ws ? wide_len(ws) : 0;
     if (len) {
-        int px = neo_theme() ? 17 : DESC_PX;
+        int px = 17;
         const char *face = theme_face(ws, (int)len, &px);
         int tx = geom_val(V_TEXT_X);
         if (!tx) tx = 18;
@@ -256,8 +248,8 @@ static const struct {
     { "Audio & Output",
       "Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio." },
     { "Library", "Update Library, configure Artists tag mode, Scan Song Durations and Folders." },
-    { "Appearance",
-      "Customize theme, colours, Dark Theme, Now Playing, Home layout and Settings Guide." },
+    { "Look & Feel",
+      "Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide." },
     { "Display & Lock", "Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock "
                         "Screen." },
     { "Controls", "Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake." },
@@ -300,6 +292,8 @@ static const struct {
       "Play a soft click through the internal speaker as you scroll or press buttons." },
     { "Click With Headphones",
       "Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected." },
+    { "Search",
+      "Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch)." },
     { "Buttons Lock", "Choose which hardware buttons stay active while the screen is turned off." },
     { "system_keylock",
       "Choose which hardware buttons stay active while the screen is turned off." },
@@ -311,7 +305,8 @@ static const struct {
     { "Backlight Time", "How long the screen stays lit before turning off automatically." },
     { "Smart Awake", "Keep the screen awake longer while music is actively playing." },
     { "Night Shift", "Warm the display colour temperature in the evening to reduce glare." },
-    { "Lock Screen", "Choose lock screen layout, wallpaper, clock style and unlock gestures." },
+    { "Lock Screen",
+      "Choose lock screen wallpaper, background style, slider and unlock gestures." },
     { "Now Playing", "Customize Cover Colors, Angled Cover, Enlarged Art and Format badge." },
     { "Home & Status Bar",
       "Configure Home layout, Shortcut, Status Bar indicators and hidden menu items." },
@@ -327,11 +322,8 @@ static const struct {
       "Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing." },
     { "Cover Flow",
       "Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding." },
-    { "Theme", "Switch between Neo, Minimal and Classic visual themes." },
     { "Dark Theme", "Switch between Dark, Light or automatic sunrise/sunset schedule." },
-    { "Accent", "Choose the highlight accent colour used for selection bars and controls." },
     { "Rounded Corners", "Round selection highlights and cards to match the Q2 screen corners." },
-    { "Row Art", "Show 52 px album thumbnails in Classic lists or compact 32 px text rows." },
     { "Home", "Choose Split (menu + cover art), Full list or Carousel Home layout." },
     { "Shortcut", "Pick the quick-access item shown on the Home menu." },
     { "Library on Home", "Slide Library directly into Home's left pane in Split layout." },
@@ -341,7 +333,6 @@ static const struct {
       "Show this description overlay after lingering 1.5 seconds on a settings option." },
     { "Battery", "Choose how battery charge is shown in the status bar." },
     { "Time in Title", "Show the current clock time in the status bar title area." },
-    { "Centred Now Playing", "Centre the album artwork and track info on the Now Playing screen." },
     { "Hide", "Hide unused sections such as Streaming or Folder." },
     /* Cover Flow */
     { "Artist View", "Choose Grid, Cover Flow or List layout when viewing an artist's albums." },
@@ -428,12 +419,10 @@ static const struct {
     { "Control Device Volume",
       "Sync the Q2's volume directly with connected Bluetooth headphones." },
     { "Receive Audio", "Use the Q2 as a Bluetooth DAC receiver for your phone or computer." },
-    { "Layout", "Choose Default lock screen or At a Glance artwork and controls." },
-    { "Background", "Choose Cover Colour, Plain or Blurred Cover for At a Glance." },
+    { "Background", "Choose Cover Colour, Plain or Blurred Cover for the lock screen." },
     { "Classic Slider", "Use the classic glossy unlock slider on the lock screen." },
     { "Return Unlocks", "Allow pressing Return to dismiss the lock screen." },
     { "Wheel Unlocks", "Spin the wheel to slide the lock knob instead of adjusting volume." },
-    { "Clock", "Switch between Standard and Large clock on the lock screen." },
     { "Update Notifications",
       "Check daily over Wi-Fi and notify when a new release is available." },
     { "Hide Streaming", "Hide the Streaming entry from the Home menu." },

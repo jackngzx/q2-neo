@@ -466,33 +466,6 @@ def written(q2, g):
 def client(q2):
     """The app window's height under the status bar, which the payload's own pages fill (client_h)."""
     return q2.fw.fn('client_h', C.c_int)()
-
-
-@in_fork
-def test_classic_asks_to_restart_and_boots_into_its_own_geometry(fw, library, tmp_path):
-    q2 = Q2(fw, library, tmp_path)
-    themes = [t['name'] for t in host.tools_theme.builtins()]  # by index: IPOD THEME
-    names, values, sites = boot(q2)
-    assert q2.protect == [] and written(q2, 0) == []  # Minimal is SET0, what stock's text holds
-    minimal = client(q2)
-    appearance(q2)
-    q2.screen.click('Theme')
-    assert sorted(q2.screen.rows()) == sorted(themes)  # a row for each theme in assets/themes
-    q2.confirm = 0  # Cancel
-    q2.screen.click('Classic')
-    assert q2.dialogs == ['dialog/confirminfo_dialog'] and q2.flash.get('IPOD', 'THEME') == '0'
-    assert not q2.fw.calls('stock_reboot_trampoline')
-    q2.confirm = 10
-    q2.screen.click('Classic')
-    assert q2.flash.get('IPOD', 'THEME') == str(themes.index('Classic'))
-    assert len(q2.fw.calls('stock_reboot_trampoline')) == 1
-    assert q2.flash.get('IPOD', 'LIGHT') == '1'  # with its presets: Classic is light (its theme.xml)
-    appearance(q2)
-    assert q2.screen.row('Theme') == 'Theme: Minimal'  # until the restart, the booted theme runs
-    q2.power_on()
-    boot(q2)
-    assert written(q2, names.index('classic-light'))  # Row Art on, Classic's preset
-    assert minimal != client(q2) < 320  # Classic's own bar over the window, not Minimal's
     appearance(q2)
     assert q2.screen.row('Theme') == 'Theme: Classic' and q2.screen.row('Dark Theme') == 'Dark Theme: Off'
     q2.close()

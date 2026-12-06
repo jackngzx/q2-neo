@@ -2683,20 +2683,19 @@ def test_a_tap_in_the_flat_fallback_opens_the_centre_cover_alone(fw):
 
 # Stock's widgets, for the pages and Home
 
-THEMES = host.tools_theme.builtins()
-MINIMAL, CLASSIC, MODERN = range(3)
+MINIMAL, CLASSIC, MODERN = 0, 0, 0
 EVT_CLICK, EVT_WINDOW_FOREGROUND = O['EVT_CLICK'], O['EVT_WINDOW_FOREGROUND']
 PANE_NOW, PANE_LIBRARY, PANE_SHUFFLE, PANE_COVERFLOW, PANE_FOLDER, PANE_GAMES, PANE_ROCKBOX, PANE_STREAM, PANE_SETTINGS, \
     PANE_SERVICE = range(10)
 SPLIT_W, BACK_W = 187, 294
 
 
-def themed(fw, theme, **keys):
-    """config.ini's [IPOD] keys as navigation.c reads them at its first theme(): Theme, and any others."""
-    Config(fw, THEME=theme, **keys)
+def themed(fw, theme=0, **keys):
+    """config.ini's [IPOD] keys for Neo."""
+    Config(fw, **keys)
     fw.mock('fw___xstat', lambda *_: -1)  # no Rockbox on the card
     fw.mock('tk_str_start_with', lambda s, prefix, *_: C.string_at(s).startswith(C.string_at(prefix)))
-    return THEMES[theme]
+    return {'name': 'Neo', 'id': 'neo', 'index': 0}
 
 
 def address(fw, name):

@@ -45,19 +45,6 @@ static void tz_now(unsigned char *rows) {
     }
 }
 
-/* Stock's Time Zone caption, between rows 0 and 1, sits 20 px down its item and over row 1: Classic
- * gives it the item, the set's row. */
-static void zone_caption(widget_t *item) {
-    if (!classic_pages()) return;
-    widget_t *list = P(item, W_PARENT); /* item is its last child, the caption's the one before */
-    int n = list ? widget_count_children(list) : 0;
-    widget_t *cap = n > 1 ? widget_get_child(list, n - 2) : (void *)0;
-    cap = cap && widget_count_children(cap) ? widget_get_child(cap, 0) : (void *)0;
-    if (cap && !tk_strcmp(widget_get_type(cap), "hscroll_label")) {
-        widget_move_resize(cap, 0, 0, 375, geom_val(V_SET_ROW));
-        theme_font(cap, ROLE_INFO, FONT_ROW);
-    }
-}
 /* Row i > 0 shows zone rows[i - 1] as "GMT-4 New York", the offset it has now, so a zone on
  * daylight saving reads as its clocks do; stock names, ticks and clicks by the index it is given.
  * Focus-only, a label too long for the row keeps its ellipsis instead of scrolling once as the
@@ -68,7 +55,6 @@ void ringnav_timezone_row(widget_t *item, int i) {
     if (i == 1) tz_now(rows); /* stock builds rows 0, 1, 2, ... */
     int zone = i > 0 && i <= (int)TZ_COUNT ? rows[i - 1] : -1;
     stock_timezone_row_trampoline(item, zone < 0 ? i : zone + 1);
-    if (i == 1) zone_caption(item);
     widget_t *row = widget_get_child(item, widget_count_children(item) - 1); /* stock's button */
     for (unsigned c = 0; row && c < widget_count_children(row); ++c) {
         widget_t *label = widget_get_child(row, c);
@@ -149,56 +135,45 @@ int time_click(widget_t *target, event_t *event) {
     return result;
 }
 
-/* The own pages' Set Date and Set Time, either look's: no OK stop, and AM/PM a field in 12-hour. */
+/* Flat Set Date and Set Time form: no OK stop, and AM/PM a field in 12-hour. */
 int time_form(widget_t *top) {
-    return top && own_pages() &&
-           !tk_strcmp(widget_get_prop_str(top, "name", ""), "manualtime_page");
+    return top && !tk_strcmp(widget_get_prop_str(top, "name", ""), "manualtime_page");
 }
 
-/* Classic's Set Date and Set Time, on stock's page. Its selectors stay the truth, at opacity
- * 0 over the cells this paints, so a drag still changes them and stock still saves them; the hour's
- * always 0..23, and the 12-hour form only shows it otherwise. AM/PM has no widget of its own: it's
- * the hour's half. Each image reaches past its box by its TIME_*_PAD (tools/art.py). */
+/* Flat Set Date and Set Time, on stock's page. Its selectors stay the truth, at opacity 0 over the
+ * cells this paints, so a drag still changes them and stock still saves them; the hour's always
+ * 0..23, and the 12-hour form only shows it otherwise. AM/PM has no widget of its own. */
 #define TIME_CELL_Y 107
 #define TIME_CELL_H 42
-#define TIME_TRAY_Y 104
-#define TIME_TRAY_PAD 7
-#define TIME_CELL_PAD 4
 #define TIME_TILE_X 40
 #define TIME_TILE_Y 78
 #define TIME_TILE_W 118
-#define TIME_TILE_PAD 6
 #define TIME_YEAR_W 60
 #define TIME_CELL_W 45
 #define TIME_AMPM 5
-/* the flat look's tile, and Save's pill: the prompts' button, on their row */
 #define TIME_TILE_H 100
 #define TIME_SAVE_X 127
 #define TIME_SAVE_Y 224
 #define TIME_SAVE_W 121
 #define TIME_SAVE_H 36
 typedef struct {
-    const char *tray;
-    short tray_x, sep_x; /* no separator at 0 */
+    short sep_x; /* no separator at 0 */
     unsigned char first, n;
     short x[3];
 } time_row_t;
 static const time_row_t time_rows[] = {
-    { "classic_light_tray_164", 183, 0, 0, 3, { 186, 250, 299 } },
-    { "classic_light_tray_108", 211, 259, 3, 2, { 214, 271 } },
-    { "classic_light_tray_165", 183, 231, 3, 3, { 186, 243, 300 } },
+    { 0, 0, 3, { 186, 250, 299 } },
+    { 259, 3, 2, { 214, 271 } },
+    { 231, 3, 3, { 186, 243, 300 } },
 };
 const char time_months[12][4] = {
     N_("Jan"), N_("Feb"), N_("Mar"), N_("Apr"), N_("May"), N_("Jun"),
     N_("Jul"), N_("Aug"), N_("Sep"), N_("Oct"), N_("Nov"), N_("Dec")
 };
-/* The open form's selectors, by field, AM/PM's none, and its slide view: found after stock's init,
- * so a paint needs no lookup. */
 static struct {
     widget_t *sel[6], *slide;
-    int was[5]; /* each selector's index as last seen: time_changed, a drag's change */
+    int was[5];
 } tf;
-/* What option 0 of each stock selector means. */
 static int time_value(int f) {
     static const unsigned short first[] = { 2022, 1, 1, 0, 0 };
     return f <= 4 && tf.sel[f] ? I(tf.sel[f], SELECTOR_INDEX) + first[f] : 0;
@@ -206,10 +181,8 @@ static int time_value(int f) {
 static const time_row_t *time_row(int time) {
     return &time_rows[time ? 1 + !g_time24h_flag : 0]; /* 24 or 12-hour */
 }
-/* A field's x: its row's; on the date's row under a theme's gap (the flat look's date.gap) the day
- * stays and the month and year step left by it. */
 static int field_x(const time_row_t *row, int i) {
-    int gap = row == time_rows ? theme()->date_gap : 0;
+    int gap = row == time_rows ? NEO_DATE_GAP : 0;
     return !gap ? row->x[i] : row->x[2] - (2 - i) * gap - (i < 2) * TIME_CELL_W - !i * TIME_YEAR_W;
 }
 static const char *time_month(void) {
@@ -300,10 +273,7 @@ void time_open(widget_t *win) {
     }
     if (ok) { /* Save, past the page's stock height: painted, its box the touch */
         widget_move_resize(P(ok, W_PARENT), 0, 0, 375, 294);
-        if (flat_pages())
-            widget_move_resize(ok, TIME_SAVE_X, TIME_SAVE_Y, TIME_SAVE_W, TIME_SAVE_H);
-        else
-            widget_move_resize(ok, 0, 244, 375, 26);
+        widget_move_resize(ok, TIME_SAVE_X, TIME_SAVE_Y, TIME_SAVE_W, TIME_SAVE_H);
         widget_set_text_utf8(ok, tr("Save"));
         widget_set_opacity(ok, 0);
     }
@@ -436,7 +406,6 @@ static void time_text(canvas_t *canvas, const char *s, const rect_t *r, unsigned
         { ink, 37, 0, 0, { { 0 } } }, /* r 3, stroked 1.3 */                                       \
         { face, 24, 0, 0, { { 0 } } },                                                             \
     }
-static const clock_part_t time_clock[] = TIME_HANDS(0x161b22, 0xffffff);
 static const clock_part_t time_clock_flat[2][4] = { TIME_HANDS(0xffffff, 0x2c2c2e),
                                                     TIME_HANDS(0x1c1c1e, 0xe9e9ec) };
 /* A cell's text: AM or PM, the 12-hour hour, or the field's number in b (cap bytes). */
@@ -448,9 +417,9 @@ static const char *cell_text(char *b, unsigned cap, const time_row_t *row, int f
         tk_snprintf(b, cap, f ? "%02d" : "%d", time_value(f));
     return b;
 }
-/* time_paint's, flat: grey boxes at rest, the cell that holds in what is on, the clock's flat face
- * or the date's tile with its month in what is on, and Save's pill. */
-static void time_paint_flat(widget_t *w, canvas_t *canvas) {
+/* Flat Set Date & Time painter: grey boxes at rest, active field in flat_on(), flat analog clock
+ * or calendar tile, and Save pill. */
+void time_paint(widget_t *w, canvas_t *canvas) {
     rect_t tile = { TIME_TILE_X, TIME_TILE_Y, TIME_TILE_W, TIME_TILE_H },
            pill = { TIME_SAVE_X, TIME_SAVE_Y, TIME_SAVE_W, TIME_SAVE_H };
     void *lcd = P(canvas, CANVAS_LCD);
@@ -489,55 +458,5 @@ static void time_paint_flat(widget_t *w, canvas_t *canvas) {
     }
     flat_box(canvas, &pill, RGBA(rest), 18);
     time_text(canvas, tr("Save"), &pill, CONFIRM_FLAT_PX, ink, 255);
-    stock_canvas_set_fill_color(canvas, fill);
-}
-/* The page, in the window's coordinates, under its children. */
-void time_paint(widget_t *w, canvas_t *canvas) {
-    if (flat_pages()) {
-        time_paint_flat(w, canvas);
-        return;
-    }
-    static const char *const cells[2][2] = {
-        { "classic_light_cell_45", "classic_light_cell_lit_45" },
-        { "classic_light_cell_60", "classic_light_cell_lit_60" },
-    };
-    void *lcd = P(canvas, CANVAS_LCD);
-    if (!lcd) return;
-    unsigned fill = (unsigned)I(lcd, LCD_FILL_COLOR);
-    int time = tf.slide && widget_get_prop_int(tf.slide, "value", 0) == 1;
-    int at = field_on_page(widget_get_prop_int(w, "_edit_field", 0), time);
-    int hour = time_value(3), minute = time_value(4);
-    const time_row_t *row = time_row(time);
-    char b[6];
-    paint_page(w, canvas, 0);
-    if (time) {
-        paint_art(w, canvas, "classic_light_clock_shadow", 58, 166);
-        paint_clock(w, canvas, 46, 73, 110, "classic_light_clock_chrome", hour, minute, time_clock,
-                    sizeof time_clock / sizeof *time_clock);
-    } else {
-        /* each box holds its font, reaching past the header and the page as CSS's line boxes do */
-        rect_t head = { TIME_TILE_X, TIME_TILE_Y - 2, TIME_TILE_W, 30 },
-               day = { TIME_TILE_X, TIME_TILE_Y + 20, TIME_TILE_W, 82 };
-        paint_art(w, canvas, "classic_light_tile", TIME_TILE_X - TIME_TILE_PAD,
-                  TIME_TILE_Y - TIME_TILE_PAD);
-        time_text(canvas, time_month(), &head, 28, 0xffffff, 255);
-        tk_snprintf(b, sizeof b, "%02d", time_value(2));
-        time_text(canvas, b, &day, 79, 0x1b2030, 255);
-    }
-    paint_art(w, canvas, row->tray, row->tray_x - TIME_TRAY_PAD, TIME_TRAY_Y - TIME_TRAY_PAD);
-    for (int i = 0; i < row->n; ++i) {
-        int f = row->first + i, cw = f ? TIME_CELL_W : TIME_YEAR_W;
-        rect_t r = { row->x[i], TIME_CELL_Y, cw, TIME_CELL_H };
-        paint_art(w, canvas, cells[!f][f == at], r.x - TIME_CELL_PAD, r.y - TIME_CELL_PAD);
-        const char *t = cell_text(b, sizeof b, row, f, hour);
-        time_text(canvas, t, &r, f == TIME_AMPM ? 30 : 35, 0xffffff, 255);
-    }
-    if (row->sep_x) {
-        rect_t r = { row->sep_x, TIME_CELL_Y, 12, TIME_CELL_H };
-        time_text(canvas, ":", &r, 32, 0xffffff, 255);
-    }
-    rect_t label = { 0, 244, 375, 26 }, under = { 0, 245, 375, 26 };
-    time_text(canvas, tr("Save"), &under, 24, 0, 0x59);
-    time_text(canvas, tr("Save"), &label, 24, 0xffffff, 0xb8);
     stock_canvas_set_fill_color(canvas, fill);
 }

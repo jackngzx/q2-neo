@@ -237,11 +237,11 @@ logo_check()
 def validate_assets(directory):
     import functools, json, re, struct, subprocess
     from build import sha, run, fileoff, symbols, BLUEALSA, AAC_44K1, GRADIENT_LEAF, WM_PAINT_LEAF, QUEUE_LEAF, HELPER, HELPER_LIKE, BOOT_HOOK, REMOTE, REMOTE_HOOK, LOG_HOOK, WHEEL_LOG_HOOK, S90PLAY, S11LOGO, LOGO_HOOK, LOGO_LIGHT, BLUEALSA2, BT_KEEPALIVE, BLUETOOTHD, BT_GRACE, RTC_WRITE, WIFI_LPS, HOOKS, LOCK_CLOCK_12H, WATCHDOG, WATCHDOG_SLEEP, DROP_CACHES, STREAM_POLL_CALLS, DARK_POLLS, WHEEL_TS_READ, PDR
-    from ipod import (ART_PLACEHOLDERS, sized_art, AUDIT, TOOLBAR_SWITCHES, BOTTOM, CONFIRM, VOLUME, BIGCOVER, BC_ART, BC_TITLE_PAD, QUICK_SETTINGS, QS_TOP, QS_LABEL_GAP, QS_LABEL_H,
+    from ipod import (ART_PLACEHOLDERS, sized_art, AUDIT, TOOLBAR_SWITCHES, KEEP_TOOLBAR, SLEEP_TIMER, STOCK_ROWS, HOME_LISTED, BOTTOM, CONFIRM, VOLUME, BIGCOVER, BC_ART, BC_TITLE_PAD, QUICK_SETTINGS, QS_TOP, QS_LABEL_GAP, QS_LABEL_H,
                       QS_LABEL_W, QS_ROW_GAP, QS_PITCH, QS_BAR, QS_TOUCH, QS_EDGE, QS_SUN, HOME_LABEL_END, HOME_LIST_W, HOME_TEXT_X, HOME_TOP, PITCH, ARTIST_PAGE, HOME_OURS, HOME_PAGE, HOME_ROWS, NAVBAR_ONLY, PLAYING_PAGE, SET_ROW, SET_ROWS, SET_TOP, UI_ASSETS,
-                      NP_BAR, NP_TOUCH, NP_MARGIN, NP_POS_X, NP_TOP, STATUS_BAR, STATUS_HIDDEN, STATUS_LEFT, STATUS_MARGIN, STATUS_RIGHT, STATUS_RIGHT_CLASSIC_LIGHT, CLOCK_MIN, CLOCK_TEXT, corner_inset, corner_x,
+                      NP_BAR, NP_FILL, NP_TOUCH, NP_MARGIN, NP_POS_X, NP_TOP, STATUS_BAR, STATUS_HIDDEN, STATUS_LEFT, STATUS_MARGIN, STATUS_RIGHT, STATUS_RIGHT_CLASSIC_LIGHT, CLOCK_MIN, CLOCK_TEXT, corner_inset, corner_x,
                       STATUS_ICONS, status_icon, QUIET_ICONS, quiet_icon, SET_ICON, SET_STOCK_ICON, SETTINGS_ICONS, SETTINGS_SLIDERS, decode, slider_plain, imagemagick, inc, png_header, settings_icon, walk,
-                      patch_asset, patch_code, patch_style, style_props, SLIDE, SET0, status_metrics, CLASSIC_LIGHT_FONT_SRC, NP_IPOD_TIME_WS)
+                      patch_asset, patch_code, patch_style, style_props, SLIDE, SET0, status_metrics, CLASSIC_LIGHT_FONT_SRC)
     manifest = json.loads((directory/'manifest.json').read_text())
     stock = (directory/'stock-demo').read_bytes()
     demo = (directory/'demo').read_bytes()
@@ -314,7 +314,7 @@ def validate_assets(directory):
     kb_root = decode(read('rootfs.squashfs', ui+'kb_default_t9.bin'))
     upper = next(n for n in walk(kb_root) if n[2].get('name') == 'upper')
     assert any(n[2].get('name') == 'page:lower' for n in walk(upper)) and any(n[2].get('name') == 'Q' for n in walk(upper))
-    patched_ui = set(UI_ASSETS)
+    patched_ui = set(UI_ASSETS) | set(STOCK_ROWS)
     assert set(changed) == {ui+p for p in patched_ui | chinese} | {
         'release/assets/default/raw/styles/'+p for p in AUDIT['styles']} | {
         xx+n for n in SETTINGS_ICONS | QUIET_ICONS | STATUS_ICONS | ART_PLACEHOLDERS} | {'release/assets/default/raw/strings/en_US.bin', FONT, TAG_C, *WEB} | {
@@ -446,15 +446,6 @@ def validate_assets(directory):
     assert read('rootfs.squashfs', CLASSIC_LIGHT_TTF) == subset_font(ROOT/'assets/fonts/texgyreheros-bold.otf', 'Q2 Neo Classic Light', 'CLASSIC_LIGHT_RANGES', CLASSIC_LIGHT_NOTICE)[0]
     for name in FONT_NOTICES:
         assert read('rootfs.squashfs', 'release/assets/default/raw/fonts/' + name) == (ROOT/'assets/fonts'/name).read_bytes()
-    # Centred Now Playing's page is English, as the iPod page is (english_ui)
-    from build import CJK
-    from ipod import PLAYING_STOCK
-    stock_page = decode(read('rootfs.squashfs', 'release/assets/default/raw/ui/' + PLAYING_STOCK))
-    assert not any(CJK.search(n[2].get('text', '')) for n in walk(stock_page))
-    # its lyrics page follows the page's size, for full-screen lyrics (np_lyrics.c np_full)
-    named = {n[2].get('name'): n[2] for n in walk(stock_page)}
-    assert named['view_lrc']['self_layout'] == 'default(x=0,y=0,w=100%,h=-20)'
-    assert named['label_lyricmsg']['self_layout'] == 'default(x=0,y=73,w=100%,h=28)'
     # Curly quotes draw the straight glyphs, ♡ takes ♥'s box and advance, and the letters stock lacks are
     # added (font_letters); other tables keep their stock bytes (head: its checksum), but for the added
     # glyphs' counts in hhea and maxp, and post, which keeps no names.
@@ -605,6 +596,7 @@ def validate_assets(directory):
     def corners(short, n, x0, y0, window, slot=None):
         kind, (x, y, w, h), props, children = n
         if props.get('visible') == 'false' or kind in ('list_item', 'table_row'): return  # hidden, or rows that scroll
+        if short == STATUS_BAR and props.get('name') in ('label_clock', 'label_title'): return  # cap-height clearance verified via status_metrics below
         x, y, w, h = slot or (x, y, w, h)
         if at := re.match(r'default\(x=(-?\d+),y=(-?\d+),', props.get('self_layout', '')):
             x, y = int(at[1]), int(at[2])
@@ -686,7 +678,7 @@ def validate_assets(directory):
                     assert props['style'] == 's_ipod_progress'
                     for state in ('normal', 'pressed', 'over', 'disable', 'focused'):
                         assert props[f'style:{state}:bg_color'] == '#1c1c1c'
-                        assert props[f'style:{state}:fg_color'] == '#6e6e6e'
+                        assert props[f'style:{state}:fg_color'] == NP_FILL
                         assert props[f'style:{state}:round_radius'] == '4'
                         assert props[f'style:{state}:border_color'] == '#00000000'
                     assert {k: v for k, v in props.items() if not k.startswith('style') and k != 'bar_size'} == {
@@ -700,13 +692,20 @@ def validate_assets(directory):
             for child in plain[3]: child[2]['visible'] = 'false'
             assert root == plain
             continue
-        # Browsing, settings and the PEQ editor slide; Home, Now Playing, the bar and dialogs don't.
-        slides = short not in (HOME_PAGE, STATUS_BAR, PLAYING_PAGE, QUICK_SETTINGS, CONFIRM, BIGCOVER)
+        # Browsing, settings and the PEQ editor slide; Home, Now Playing, the bar, dialogs and STOCK_ROWS don't.
+        slides = short not in (HOME_PAGE, STATUS_BAR, PLAYING_PAGE, QUICK_SETTINGS, CONFIRM, BIGCOVER) and short not in STOCK_ROWS
         assert root[2].get('anim_hint') == (SLIDE if slides else None), short
         # screen coordinates: the bar, full-screen dialogs (quick settings slides down from -320), windows
         origin, window = {STATUS_BAR: (0, (0, SET0.bar)), QUICK_SETTINGS: (320, (0, 320)), CONFIRM: (0, (0, 320)),
                           BIGCOVER: (0, (0, 320))}.get(short, (SET0.bar, (SET0.bar, 320)))
         corners(short, root, 0, origin, window)
+        if short in STOCK_ROWS:
+            nav = next(n for n in root[3] if n[2].get('name') == 'view_navbar')
+            if short in KEEP_TOOLBAR:
+                assert nav[2].get('visible') != 'false', short
+            else:
+                assert nav[2]['visible'] == 'false' and nav[2]['enable'] == 'false', short
+            continue
         if short == QUICK_SETTINGS:  # iPod only: the stock 4x2 grid, even label areas, a slim brightness track
             menu, light = root[3]
             icons = [n for n in menu[3] if n[0] == 'image']; labels = [n for n in menu[3] if n[0] == 'label']
@@ -744,8 +743,9 @@ def validate_assets(directory):
             assert title[1] == [x + BC_TITLE_PAD, y + BC_ART - 50 + 11, BC_ART - 2 * BC_TITLE_PAD, 28] and title[2] == decode(original)[3][2][2]
             continue
         if short == HOME_PAGE:  # seven rows with the stock names, beside the art; bytes equal patch_asset above
-            art, (lv, lg, _, [sv]), (sl, sg, sp, [ss]), *carousel = root[3]
+            art, (lv, lg, _, [sv]), (sl, sg, sp, [ss]), homelib, homestream, *carousel = root[3]
             assert lv == 'list_view' and sv[0] == 'scroll_view' and art[2]['name'] == 'img_homeart'
+            assert homelib[2]['name'] == 'list_view_homelib' and homestream[2]['name'] == 'list_view_homestream'
             # The Settings list: stock's Playback and System setting rows (stock binds them; their
             # labels are literal), hidden in the list's place until Home's Settings row slides it in.
             assert sl == 'list_view' and sp['name'] == 'list_view_homeset' and sp['visible'] == 'false'
@@ -758,7 +758,7 @@ def validate_assets(directory):
             for name, (_, _, _, (label, image)) in zip(HOME_ROWS, sv[3]):
                 ours = HOME_OURS.get(name, name)  # stock V1.36 binds img_coverflow and translates label_coverflow: ours are named apart
                 assert label[2]['name'] == ('label_library' if name == 'localmusic' else 'label_'+ours)
-                assert image[2] == {'name': 'img_'+ours, 'clickable': 'true'}
+                assert image[2] == {'name': HOME_LISTED.get(name, 'img_'+ours), 'clickable': 'true'}
                 # Labels end before the chevron's glyph; longer ones scroll (only_focus) or end in an ellipsis.
                 assert label[1][0] + label[1][2] == image[1][2] - HOME_LABEL_END and label[1][2] >= 100
                 assert label[2]['only_focus'] == 'true' and label[2]['ellipses'] == 'true'
@@ -795,17 +795,19 @@ def validate_assets(directory):
             continue
         if short == STATUS_BAR:  # clock left, title centred, icons (including play state) right
             left, right, *rest = root[3]
+            m = status_metrics(SET0, CLASSIC_LIGHT_FONT_SRC)
             assert all(root[2][f'style:{s}:border_color'] == '#00000000' for s in ('normal', 'disable', 'focused'))  # Light Mode: no paper line
             assert left[3] == [] and [n[2]['name'] for n in right[3]] == [*STATUS_RIGHT_CLASSIC_LIGHT, 'label_eq']
             title = rest.pop()
             clock = rest.pop()
-            assert title[0] == 'hscroll_label' and title[2]['name'] == 'label_title'
-            assert clock[0] == 'hscroll_label' and clock[2]['name'] == 'label_clock'
+            assert title[0] == 'hscroll_label' and title[2]['name'] == 'label_title' and title[1] == m['title']
+            assert clock[0] == 'hscroll_label' and clock[2]['name'] == 'label_clock' and clock[1] == m['clock']
             x, _, w, _ = title[1]
             assert x + w/2 == 375/2 and w >= CLOCK_MIN  # centred on the screen, clear of both groups
-            assert clock[1][0] + 2 == STATUS_MARGIN and clock[1][0] + clock[1][2] < x
-            assert title[2]['style:normal:font_size'] == '16' and clock[2]['style:normal:font_size'] == '16'
-            assert all(v[2]['children_layout'].endswith(f'xm={STATUS_MARGIN},s={inc("STATUS_GAP")})') for v in (left, right))
+            assert clock[1][0] + 2 == m['inset'] and clock[1][0] + clock[1][2] < x
+            assert title[2]['style:normal:font_size'] == str(SET0.bar_px) and clock[2]['style:normal:font_size'] == str(SET0.bar_px)
+            assert left[2]['children_layout'].endswith(f'xm={m["inset"]},s={inc("STATUS_GAP")})')
+            assert right[2]['children_layout'].endswith(f'xm={SET0.bar_right},s={inc("STATUS_GAP")})')
             assert [n[2]['name'] for n in rest] == STATUS_HIDDEN and all(n[1][0] + n[1][2] < 0 for n in rest)
             # The Battery setting's percentage and payload battery start hidden (navigation.c bar_sync).
             pct, slot = right[3][3:5]
@@ -829,7 +831,7 @@ def validate_assets(directory):
             # Order and favourite glyphs level with the art's foot (frames NP_ICON_PAD lower); favourite centred below More. The art's gap to
             # the dots below (y 182) matches its gap to "3 of 12"'s text above.
             assert [n[1] for n in album] == [[16, 2, 166, 166], [39, 25, 120, 120], [194, 18, 165, 28], [194, 52, 165, 22], [194, 80, 165, 22],
-                                             [247, 133, 50, 50], [303, 133, 50, 50]]
+                                             [244, 133, 50, 50], [300, 133, 50, 50]]
             assert album[-1][1][0] == named['img_more'][1][0] and album[-1][1][2] == named['img_more'][1][2] == 50
             assert album[-1][1][0] - (album[-2][1][0] + album[-2][1][2]) == 6 and 80 + 22 < 118 + 13
             assert album[1][2]['opacity'] == '0'  # playback gestures retain their original target
@@ -856,7 +858,7 @@ def validate_assets(directory):
             assert slider[1][1] + (slider[1][3] - int(slider[2]['bar_size'])) // 2 == NP_BAR[1]
             assert NP_TOP + dots[1] + dots[3] < slider[1][1]  # page swipes and seeking have separate targets
             assert not [k for k in slider[2] if k.endswith((':bg_image', ':fg_image', ':icon'))]
-            assert {v for k, v in slider[2].items() if k.endswith('_color')} == {'#1c1c1c', '#6e6e6e', '#00000000'}
+            assert {v for k, v in slider[2].items() if k.endswith('_color')} == {'#1c1c1c', NP_FILL, '#00000000'}
             assert all(slider[2][f'style:{s}:border_color'] == '#00000000' for s in ('normal','pressed','over','disable','focused'))
             assert {v for k, v in slider[2].items() if k.endswith(':round_radius')} == {'2'}  # a slim line
             # No theme style of that name, so no thumb icon: stock fills exactly to the value.
@@ -871,7 +873,7 @@ def validate_assets(directory):
             continue
         if short == ARTIST_PAGE:
             assert [n[2]['value'] for n in walk(root) if n[0] == 'pages'] == ['1'], 'Artist page must show Albums'
-        if short in AUDIT['slide_only'] or short in TOOLBAR_SWITCHES:
+        if short in AUDIT['slide_only'] or (short in TOOLBAR_SWITCHES and short in KEEP_TOOLBAR):
             # Only the hint and settings slider styling change.
             root[2].pop('anim_hint')
             kept = decode(original)
@@ -879,23 +881,17 @@ def validate_assets(directory):
             assert root == kept, short
             continue
         nav = next(n for n in root[3] if n[2].get('name') == 'view_navbar')
-        if short in NAVBAR_ONLY:  # content moves up 50; lists hold four whole SET_ROW rows from SET_TOP
+        if short in NAVBAR_ONLY:  # content moves up 50 (or less SLEEP_TIMER's switch row); lists fill the window
             for old, node in zip(decode(original)[3], root[3]):
                 if node is nav: continue
                 if node[0] == 'list_view':
-                    assert node[1] == [0, SET_TOP, 375, SET_ROWS * SET_ROW] and SET_TOP + SET_ROWS * SET_ROW <= BOTTOM, short
-                    assert node[2] == {**old[2], 'default_item_height': str(SET_ROW)} and node[3] == old[3], short
+                    row = SET0.stream_row if short == 'stream_page.bin' else SET0.set_row
+                    assert node[1] == [0, SET0.set_top, 375, BOTTOM - SET0.set_top], short
+                    assert node[2] == {**old[2], 'default_item_height': str(row)} and node[3] == old[3], short
                     continue
-                assert node[1][1] == old[1][1] - 50 and node[1][3] == old[1][3] and node[2] == old[2], short
-        if short == 'localmusic/playlist_page.bin':
-            old_nav = next(n for n in decode(original)[3] if n[2].get('name') == 'view_navbar')
-            gif, old = (next(n for n in p[3] if n[2].get('name') == 'gif_returnplay') for p in (nav, old_nav))
-            assert gif[1] == [375 - corner_x(SET0.bar, old[1][3]) - old[1][2], *old[1][1:]]
-            assert nav[2].get('visible') != 'false' and nav[2].get('enable') != 'false'
-            gif[1][0] = old[1][0]
-            assert nav == old_nav, 'only the right button keeps clear of the glass'
-        else:
-            assert nav[2]['visible'] == 'false' and nav[2]['enable'] == 'false'
+                shift = 50 - (SET0.set_row if short == SLEEP_TIMER else 0)
+                assert node[1][1] == old[1][1] - shift and node[1][3] == old[1][3] and node[2] == old[2], short
+        assert nav[2]['visible'] == 'false' and nav[2]['enable'] == 'false'
         assert not [v for n in walk(root) if n[0] in ('button', 'list_item', 'table_row')
                     for k, v in n[2].items() if k.endswith(':bg_color') and v == '#000000'], 'Opaque inline row background'
         old_nodes, new_nodes = list(walk(decode(original))), list(walk(root))
@@ -907,136 +903,53 @@ def validate_assets(directory):
                 if 'font' in key or key == 'style': assert node[2][key] == value
         if short in ('folder_page.bin', 'localmusic_page.bin', 'localmusic/localclass_page.bin', 'localmusic/playlist_page.bin'):
             surface = next(n for n in root[3] if n[0] in ('list_view', 'table_view'))
-            top = 50 if short == 'localmusic/playlist_page.bin' else 0
-            assert surface[1][1:] == [top, 375, BOTTOM-top], 'Lists must fill the client area'
+            assert surface[1][1:] == [0, 375, BOTTOM], 'Lists must fill the client area'
             assert 4*PITCH <= BOTTOM, 'Four complete rows must fit'
         # Corrupt inputs must be rejected, never silently patched.
         try: patch_asset(short, original[:-1]+b'x')
         except ValueError: pass
         else: raise AssertionError('Accepted a changed asset')
-    # Every geometry set's built list windows take the row height of the page's pitch
-    # immediates (art pages take art_pitch), and its rows fit.
-    from theme import builtins, geometry_sets, SCHEMA
-    from ipod import CLASSIC_LIGHT_FONT_SRC, PAGE_KIND as page_kind, page_rows
-    built = set(run('unsquashfs', '-l', directory/'rootfs.squashfs').split())
-    # Classic's Playlists rows (pl_row) are the theme's page_detail high in a list pitched at song_pitch: one height.
-    for t in builtins():
-        for g in geometry_sets([t]):
-            if not g.toolbar: assert g.song_pitch == t['page_detail'], (t['name'], g.name)
-    for g in geometry_sets(builtins()):
-        assert g.body <= g.pitch and g.art_body <= g.art_pitch and g.song_body <= g.song_pitch, g.name
-        assert g.art + 2*g.art_inset <= g.art_body, g.name
-        assert g.text_art + 2*g.text_art_inset <= g.body or not g.text_art, g.name   # text rows' artwork fits, or none
-        for y, h, body in ((g.title24_y, 24, g.body), (g.title_y, 20, g.body), (g.meta_y, 16, g.body), (g.count_y, 16, g.body),
-                           (g.art_title24_y, 24, g.art_body), (g.art_meta_y, 16, g.art_body),
-                           (g.song_title24_y, 24, g.song_body), (g.song_meta_y, 16, g.song_body)):
-            assert 0 <= y and y + h <= body, (g.name, y, h, body)                    # every stock row label inside its body
-        checked = set()
-        for short, kind in page_kind.items():
-            folder, _, base = short.rpartition('/')
-            mine = ui + (folder and folder + '/') + f'{g.name}_{base}'
-            new = decode(read('rootfs.squashfs', mine if 'squashfs-root/' + mine in built else ui + short))
-            old = {n[2].get('name'): n[2] for n in walk(decode(read('stock.squashfs', ui + short)))}
-            for n in walk(new):
-                for prop in ('row_height', 'default_item_height'):
-                    if old.get(n[2].get('name'), {}).get(prop) == '78':
-                        assert n[2][prop] == str(page_rows(g, kind)[0]), (g.name, short, prop)
-                        checked.add(short)
-        assert checked == set(page_kind) - {'localmusic/album_page.bin'}, checked  # album_page's grid keeps 160
-        # A set without toolbars: Playlists' toolbar hides, stock's widgets alive for its rows' clicks, its list takes the
-        # bar's room with rows of their own heights (no item_height forces them); More's rows start at the top.
-        if not g.toolbar:
-            for short in ('localmusic/playlist_page.bin', 'localmusic/playlistsmore_page.bin'):
-                folder, _, base = short.rpartition('/')
-                new = decode(read('rootfs.squashfs', ui + f'{folder}/{g.name}_{base}'))
-                nav = next(n for n in new[3] if n[2].get('name') == 'view_navbar')
-                assert nav[2]['visible'] == 'false' and nav[2]['enable'] == 'false', short
-                if short == 'localmusic/playlist_page.bin':
-                    surface = next(n for n in new[3] if n[0] == 'list_view')
-                    assert surface[1][1] == 0 and surface[2]['default_item_height'] == str(g.song_pitch) and 'item_height' not in surface[2]
-                else:
-                    assert [n[1][1] for n in new[3] if n[0] == 'list_item'] == [0, g.pitch]
-        assert g.set_top + g.set_rows*g.set_row <= 320 - g.bar, g.name
-        # Home's rows are the set's and fit; a theme with Home's chevron ends its labels short of the
-        # glyph (x 20 of list_into) in both widths, as Classic's below.
-        mine = ui + f'{g.name}_{HOME_PAGE}'
-        listed = {n[2].get('name'): n for n in walk(decode(read('rootfs.squashfs', mine if 'squashfs-root/' + mine in built else ui + HOME_PAGE)))}['list_view_home']
-        assert listed[2]['item_height'] == str(g.home_row) and HOME_TOP + 7*g.home_row <= 320 - g.bar, g.name
-        for t in builtins():
-            if g in geometry_sets([t]) and t['chevron_home']:
-                # a theme's own chevron in Split: the label ends at it
-                assert t['home_label_end[0]'] >= (inc('HOME_SPLIT_W') - t['home_chevron_x'] if t['home_chevron_x']
-                                                  else inc('CHEVRON_W') - inc('HOME_CHEVRON_SHIFT') - 15), t['id']
-                assert t['home_label_end[1]'] >= inc('CHEVRON_W') - inc('HOME_FULL_CHEVRON_SHIFT') - 15, t['id']
-        for rel in UI_ASSETS:
-            folder, _, base = rel.rpartition('/')
-            mine = ui + (folder and folder + '/') + f'{g.name}_{base}'
-            if 'squashfs-root/' + mine not in built: continue
-            for n in walk(decode(read('rootfs.squashfs', mine))):
-                if n[0] != 'list_view' or n[2].get('default_item_height') != str(g.set_row): continue
-                if rel in NAVBAR_ONLY:  # settings lists: the set's rows from its top
-                    h = 320 - g.bar - g.set_top if g.list_end else g.set_rows*g.set_row
-                    assert n[1] == [0, g.set_top, 375, h] and 'item_height' not in n[2], (g.name, rel)
-                else:                   # any other list with that row height is not one (settings_list)
-                    assert n[2].get('item_height') == str(g.set_row), (g.name, rel)
-        if g.text_x:  # text from text_x clears the glass at the first row and at list_end's last; the lists take the window
-            assert g.text_x >= corner_x(g.bar + 6, g.pitch - 12) and g.list_end % g.pitch == 0, g.name
-            assert corner_x(g.bar + g.list_end - g.pitch + 6, g.pitch - 12) <= g.text_x < corner_x(g.bar + g.list_end + 6, g.pitch - 12), g.name
-            ends = {}
-            for rel in UI_ASSETS:  # every list box the transform resizes ends at the window's end
-                folder, _, base = rel.rpartition('/')
-                mine = ui + (folder and folder + '/') + f'{g.name}_{base}'
-                if 'squashfs-root/' + mine not in built or rel in NAVBAR_ONLY: continue
-                was = {n[2].get('name'): n[1] for n in decode(read('stock.squashfs', ui + rel))[3]}
-                for n in decode(read('rootfs.squashfs', mine))[3]:
-                    old = was.get(n[2].get('name'))
-                    if n[0] in ('list_view', 'table_view') and old and old[1] in (50, 100) and n[1] != old:
-                        ends[rel] = n[1][1] + n[1][3]
-            assert ends and set(ends.values()) == {320 - g.bar}, (g.name, ends)
-        if g.bar_px:  # Classic's and Neo's bar: one cap centre, the title clear of the glass, the clock centred, no idle mark
-            m = status_metrics(g, CLASSIC_LIGHT_FONT_SRC)
-            bar = {n[2].get('name'): n for n in walk(decode(read('rootfs.squashfs', ui + f'{g.name}_system_bar.bin')))}
-            assert bar['label_title'][1] == m['title'] and bar['label_title'][2]['ellipses'] == 'true' and bar['label_clock'][1] == m['clock'] and 'label_idle' not in bar, g.name
-            assert 2 * m['cap_top'] + m['cap'] in (g.bar - 3, g.bar - 2) and m['inset'] >= corner_inset(m['cap_top']), g.name
-            assert 2 * m['title'][0] + m['title'][2] == 375 and m['clock'][0] + m['clock'][2] < m['title'][0], g.name
-            # the battery's nub ends clear of the glass, at its top row, above the bar's two lines
-            xm = g.bar_right
-            assert xm >= corner_inset((g.bar - 2 - g.batt_h) // 2) and g.batt_h <= g.bar - 1 and bar['view_right'][2]['children_layout'].endswith(f'xm={xm},s={inc("STATUS_GAP")})'), g.name
-            size = SCHEMA['bar.title.font_size'].field
-            assert {t[size] for t in builtins() if g in geometry_sets([t])} == {g.bar_px}, g.name  # the theme's bar text is the set's
-        if g.np_ipod:  # Classic's Now Playing: its text fits, in status_metrics' model (stb scales ascent - descent to the size)
-            from fontTools.ttLib import TTFont
-            face = TTFont(CLASSIC_LIGHT_FONT_SRC, lazy=True)
-            cmap = face.getBestCmap()
-            ink = lambda text, px: math.ceil(sum(face['hmtx'][cmap[ord(c)]][0] for c in text) * px / (face['hhea'].ascent - face['hhea'].descent))
-            page = {n[2].get('name'): n for n in walk(decode(read('rootfs.squashfs', ui + f'{g.name}_{PLAYING_PAGE}')))}
-            # the times beside the bar in "-9:59"'s boxes (the build's class, the widest bar) hold their font's line, their outer
-            # edges and the bar's ends clear of the glass; so in every length class np_bar.c ipod_times fits them to: each class's longest times, any digit, the outer
-            # edges where the build put them, the gap kept, the bar between
-            for name in ('label_playtime', 'label_ipod_remain'):
-                x, y, w, h = page[name][1]
-                assert w == NP_IPOD_TIME_WS[0] and inc('NP_IPOD_TIME_PX') <= h, (g.name, name)
-                assert min(x, 375 - x - w) >= corner_x(g.bar + y, h), (g.name, name)
-            (ex, ey, _, eh), (sx, sy, _, sh) = page['label_playtime'][1], page['slider_play'][1]
-            for tw, longest in zip(NP_IPOD_TIME_WS, ('9:59', '59:59', '9:59:59')):
-                bx = ex + tw + inc('NP_IPOD_TIME_GAP')
-                for d in '0123456789':
-                    assert ink('-' + re.sub(r'\d', d, longest), inc('NP_IPOD_TIME_PX')) <= tw, (g.name, tw, d)
-                top = sy + (sh - inc('NP_BAR_IPOD')) // 2
-                assert bx - inc('NP_IPOD_TIME_GAP') - tw == ex and bx >= corner_x(g.bar + top, inc('NP_BAR_IPOD') + inc('SCRUB_REFLECT_ROWS')), (g.name, tw)
-                assert 375 - 2 * bx < page['slider_play'][1][2] or tw == NP_IPOD_TIME_WS[0], (g.name, tw)
-            # the info page's rows (navigation.c ringnav_np_info): each holds the info role's size, its name fits, the rows end above
-            # the dots and both columns clear the glass
-            px = {t['font_px[ROLE_INFO]'] for t in builtins() if g in geometry_sets([t])}
-            assert len(px) == 1, g.name
-            px = px.pop()
-            info = page['view_info'][3]
-            dy = g.bar + page['slide_view_view'][1][1]
-            for key, n in zip((b'album', b'genre', b'player_filesize', b'player_era', b'player_encoding', b'player_bitdepth', b'player_bitrate', b'player_samplerate', b'player_location'), info):
-                value = page[n[2]['name'] + '_value']
-                assert n[1][3] == value[1][3] >= px and ink(table[key].decode(), px) <= n[1][2] and value[1][0] == n[1][0] + n[1][2], (g.name, table[key])
-                assert min(n[1][0], 375 - value[1][0] - value[1][2]) >= corner_x(dy + n[1][1], n[1][3]), (g.name, table[key])
-            assert len(info) == 18 and info[8][1][1] + info[8][1][3] <= page['slide_indicator1'][1][1], g.name
+    # Neo (SET0) baked geometry invariants.
+    from ipod import PAGE_KIND as page_kind, page_rows
+    g = SET0
+    assert g.body <= g.pitch and g.art_body <= g.art_pitch and g.song_body <= g.song_pitch
+    assert g.art + 2*g.art_inset <= g.art_body
+    assert g.text_art + 2*g.text_art_inset <= g.body or not g.text_art
+    for y, h, body in ((g.title24_y, 24, g.body), (g.title_y, 20, g.body), (g.meta_y, 16, g.body), (g.count_y, 16, g.body),
+                       (g.art_title24_y, 24, g.art_body), (g.art_meta_y, 16, g.art_body),
+                       (g.song_title24_y, 24, g.song_body), (g.song_meta_y, 16, g.song_body)):
+        assert 0 <= y and y + h <= body, (y, h, body)
+    checked = set()
+    for short, kind in page_kind.items():
+        new = decode(read('rootfs.squashfs', ui + short))
+        old = {n[2].get('name'): n[2] for n in walk(decode(read('stock.squashfs', ui + short)))}
+        for n in walk(new):
+            for prop in ('row_height', 'default_item_height'):
+                if old.get(n[2].get('name'), {}).get(prop) == '78':
+                    assert n[2][prop] == str(page_rows(g, kind)[0]), (short, prop)
+                    checked.add(short)
+    assert checked == set(page_kind) - {'localmusic/album_page.bin'}, checked
+    for short in ('localmusic/playlist_page.bin', 'localmusic/playlistsmore_page.bin'):
+        new = decode(read('rootfs.squashfs', ui + short))
+        nav = next(n for n in new[3] if n[2].get('name') == 'view_navbar')
+        assert nav[2]['visible'] == 'false' and nav[2]['enable'] == 'false', short
+        if short == 'localmusic/playlist_page.bin':
+            surface = next(n for n in new[3] if n[0] == 'list_view')
+            assert surface[1][1] == 0 and surface[2]['default_item_height'] == str(g.song_pitch) and 'item_height' not in surface[2]
+        else:
+            assert [n[1][1] for n in new[3] if n[0] == 'list_item'] == [0, g.pitch]
+    assert g.set_top + g.set_rows*g.set_row <= 320 - g.bar
+    listed = {n[2].get('name'): n for n in walk(decode(read('rootfs.squashfs', ui + HOME_PAGE)))}['list_view_home']
+    assert listed[2]['item_height'] == str(g.home_row) and HOME_TOP + 7*g.home_row <= 320 - g.bar
+    assert g.text_x >= corner_x(g.bar + 6, g.pitch - 12) and g.list_end % g.pitch == 0
+    assert corner_x(g.bar + g.list_end - g.pitch + 6, g.pitch - 12) <= g.text_x < corner_x(g.bar + g.list_end + 6, g.pitch - 12)
+    m = status_metrics(g, CLASSIC_LIGHT_FONT_SRC)
+    bar = {n[2].get('name'): n for n in walk(decode(read('rootfs.squashfs', ui + STATUS_BAR)))}
+    assert bar['label_title'][1] == m['title'] and bar['label_title'][2]['ellipses'] == 'true' and bar['label_clock'][1] == m['clock'] and 'label_idle' not in bar
+    assert 2 * m['cap_top'] + m['cap'] in (g.bar - 3, g.bar - 2) and m['inset'] >= corner_inset(m['cap_top'])
+    assert 2 * m['title'][0] + m['title'][2] == 375 and m['clock'][0] + m['clock'][2] < m['title'][0]
+    xm = g.bar_right
+    assert xm >= corner_inset((g.bar - 2 - g.batt_h) // 2) and g.batt_h <= g.bar - 1 and bar['view_right'][2]['children_layout'].endswith(f'xm={xm},s={inc("STATUS_GAP")})')
     payload_symbols = symbols(directory/'patch.elf')
     for address in [AUDIT['immediates'][0]['sites'][0][0], '0x532d3c', '0x534cf8', '0x4b5874', AUDIT['row_layout_calls']['sites'][0][0],
                     hex(inc('LIST_VIEW_LAYOUT_SLOT'))]:

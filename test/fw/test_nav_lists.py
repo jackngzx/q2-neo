@@ -2240,56 +2240,10 @@ def test_a_tick_wakes_the_lists_own_scroll_bar_where_it_has_one(fw, ui, rows, pa
     assert seen == ([(bar.at, 123)] if woken else [])  # its own value: the thumb stays stock's
 
 
-def test_setting_keys_name_each_option_in_config(fw):
-    theme(fw, 0)
-    key_of = fw.fn('option_key', C.c_char_p, C.c_void_p, C.c_int)
-    T = fw.fn('theme', C.c_void_p)()
-    own = list(host.tools_theme.theme_keys(host.tools_theme.builtins()))
-    assert [key_of(T, s) for s in (1, 3, 11)] == [b'HOME', b'THEME', b'TIMETITLE']
-    assert [key_of(T, 12 + k).decode() for k in range(len(own))] == own
-    assert key_of(T, 0) == b'MINIMAL_ACCENT'  # each theme keeps its own accent
-
-
-def test_classics_accent_is_its_own_key(fw):
-    theme(fw, 1)
-    assert fw.fn('option_key', C.c_char_p, C.c_void_p, C.c_int)(fw.fn('theme', C.c_void_p)(), 0) == b'CLASSIC_LIGHT_ACCENT'
-
-
-@pytest.mark.parametrize('index', [0, 1, 2])
-def test_a_window_takes_its_themes_motion_as_it_loads(fw, ui, index):
-    theme(fw, index)
-    fields = dict(host.tools_theme.motion_fields(host.tools_theme.builtins()[index]))
-    def hint(kind):
-        """The theme's window motion for kind, as theme.xml gives it; None: the window keeps its own."""
-        value = fields[f'motion[MOTION_{kind}].hint']
-        return json.loads(value).encode() if value else None
-    sliding = ui.widget('window', ui.wm, name='allmusic_page')
-    sliding.props[b'anim_hint'] = b'htranslate'  # a page that opens with stock's slide
-    still = ui.widget('window', ui.wm, name='allmusic_page')
-    playing = ui.widget('window', ui.wm, name='playing_page')
-    load = fw.fn('navigation__motion_load', None, C.c_void_p, C.c_int)
-    for win, np in ((sliding, 0), (still, 0), (playing, 1)):
-        load(win.at, np)
-    assert sliding.props[b'anim_hint'] == (hint('PAGE') or b'htranslate')
-    assert b'anim_hint' not in still.props  # a page that does not slide is not made to
-    assert playing.props.get(b'close_anim_hint') == hint('PLAYING') and b'anim_hint' not in playing.props  # it opens at once
-
-
-@pytest.mark.parametrize('keys, layout', [({}, 0), ({'NPCENTRED': 1}, 1)])
-def test_centred_now_playing_forces_the_centred_layout(fw, keys, layout):
-    theme(fw, 0, **keys)
-    assert fw.fn('np_layout', C.c_int)() == layout  # NP_IPOD, NP_CENTRED
-
-
 def test_a_set_with_a_list_end_keeps_the_selected_row_above_it(fw, ui, st):
-    names = host.tools_theme.GEOM_VALS
-    size = fw.sizes['theme_engine__geom_vals'] // 2
-    table = fw.var('theme_engine__geom_vals', C.c_short * size)
-    sets = [table[i:i + len(names)] for i in range(0, size, len(names))]
-    found = [(i, s[names.index('list_end')]) for i, s in enumerate(sets) if s[names.index('list_end')] > 0]
-    assert found, 'no geometry set has a list end'
-    index, end = found[0]
-    st('geom').value = index
+    import ipod as tools_ipod
+    end = tools_ipod.SET0.list_end
+    assert end > 0
     page = Page(ui, titles(60), height=end + 3 * ROW_H)
     paint(fw, page)
     bottoms = []

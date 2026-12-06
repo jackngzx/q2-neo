@@ -260,25 +260,9 @@ typedef struct {
 /* The payload's shared helpers: coverflow.c's pages, hashes and worker, photos.c's, navigation.c's.
  */
 widget_t *text(widget_t *parent, int x, int y, int w, int h);
-/* coverflow.c's flip panel, which navigation.c's hold menu wears under Classic */
-#define PANEL_X 40 /* the panel's first column: Cover Flow's axis less half of it */
-#define BACK_W 294 /* its width and its rows' */
-void coverflow_panel_paint(canvas_t *canvas, int x, int y, int head, int h, int over);
-/* The landing's path (coverflow_land.c): the cubic ease-out, and the face's four corners. */
-float land_ease(float x);
-void land_quad(const int from[4], const int to[3], int ms, int len, int travel, float q[8],
-               float *deg);
-/* Classic's landing, the panel turning into Now Playing's art: what a frame of it is drawn from
- * (coverflow_land.c land_frame). from is the panel's box (x, y, w, h), to the art's (x, y, side),
- * in the frame's coordinates; the ms are the motion's, the covers' fade's and Now Playing's. The
- * pixels are the screen's BGRA: shelf the side covers' frame (CF_VIEW_W wide, or 0), back BACK_W x
- * BACK_H (0 once face up), front ART_SIZE square, by rows. */
-typedef struct {
-    int from[4], to[3], len, travel, out_at, out_ms, np_at, np_ms;
-    const unsigned *shelf, *back, *front;
-    unsigned paper; /* opaque */
-} land_t;
-int land_frame(unsigned *d, int pitch, int ms, const land_t *L, int box[4], int *veil);
+/* coverflow.c's flip card & queue_menu.c's hold card geometry */
+#define PANEL_X 40 /* Cover Flow's axis less half of BACK_W */
+#define BACK_W 294 /* card width and its rows' width */
 void panel_font(widget_t *label, int px, int bold);
 widget_t *page_open(const char *name, int (*closed)(void *, event_t *),
                     int (*keyup)(void *, event_t *));
@@ -343,7 +327,6 @@ enum {
     POD_YEAR_OLD,
     POD_ARTISTS,
     POD_RESUME,
-    POD_LOCKCLOCK, /* 1 Large, else Standard */
     POD_ARTIST_AZ,
     POD_VOL_GUARD,
     POD_HOLD_HOME,
@@ -376,7 +359,6 @@ enum {
      * coverflow_cover_tracks */
     POD_CF_DUP_ALBUMS,
     POD_CF_DUP_SONGS,
-    POD_LOCKLAYOUT, /* the Lock Screen's Layout: 1 At a Glance (lock_glance.c), else Default */
     POD_LOCKGROUND, /* At a Glance's Background: 0 Cover Colour, 1 Plain, 2 Blurred Cover */
     POD_LOCKSLIDER, /* At a Glance's Classic Slider: 1 the grey slider and its shine, 0 (default)
                        flat */
@@ -387,6 +369,7 @@ enum {
     POD_NP_HOLD_CENTER, /* Now Playing Hold Centre: 1 Options (default), 0 Shut Down */
     POD_NP_HOLD_PLAY,   /* Now Playing Hold Play: 1 Lock Screen (default), 0 Options */
     POD_SETTINGS_GUIDE, /* Settings buckets and bottom description footer: 1 On (default), 0 Off */
+    POD_ROTARY_SEARCH,  /* Library Search style: 1 Rotary (default), 0 QWERTY */
     POD_COUNT
 };
 int pod_value(int i);
@@ -553,8 +536,6 @@ int radio_start(const char *url); /* radio.c */
  * keyboard is up. */
 #define EDIT_NAME "q2_edit"
 widget_t *edit_create(widget_t *item, const char *input_type, int y, int h);
-void t9_box(widget_t *page, widget_t *edit,
-            const char *tips);        /* classic_pages.c: a search box and its hint */
 const char *output_device(char *vol); /* radio.c */
 void dac_take(void);                  /* radio.c */
 /* navigation.c: the theme's font for role on w, or stock's */
@@ -600,19 +581,10 @@ static inline unsigned script_upper(unsigned c) {
         return (c - 1) | 1; /* pairs, the capital odd */
     return c == 0x4cf ? 0x4c0 : c;
 }
-void bar_title_sync(widget_t *win); /* navigation.c: Classic's bar title names win */
+void bar_title_sync(widget_t *win); /* navigation.c: bar title names win */
 void bar_title_name(widget_t *win); /* navigation.c: names win by its name, on top or not */
-void np_mark_add(widget_t *const *image, unsigned n); /* np_marks.c: the flat look takes them */
-/* navigation.c: Classic's Spotify and Internet Radio Now Playing, laid out as the local page, 0
- * under the other themes; Classic's bar on a canvas (its scrub cue with mark), 0 where none. */
-int stream_ipod(widget_t *art, widget_t *const text[4], widget_t *elapsed, widget_t *remain,
-                widget_t *bar, widget_t *heart);
-/* navigation.c: Classic's times and bar fitted to a track sec long (the bar 0: the radio's); 1 when
- * they moved. Not in a paint. */
-int ipod_times(widget_t *elapsed, widget_t *remain, widget_t *bar, int sec);
-int ipod_bar(canvas_t *canvas, int x, int y, int bw, int on, int mark);
-/* navigation.c's and clock.c's painters for Classic's info screen (lockscreen.c); colours are
- * final. */
+void np_mark_add(widget_t *const *image, unsigned n); /* np_marks.c */
+/* clock.c's analog clock painter (flat Set Time); colours are final. */
 typedef struct {
     unsigned rgb;       /* 0xRRGGBB */
     short r;            /* a disc's radius in tenths of the -50..50 box; 0: pts */
@@ -622,15 +594,10 @@ typedef struct {
 } clock_part_t;
 void paint_clock(widget_t *w, canvas_t *canvas, int x, int y, int size, const char *art, int h,
                  int m, const clock_part_t *parts, int n);
-void paint_page(widget_t *w, canvas_t *canvas, int y);
 void paint_art(widget_t *w, canvas_t *canvas, const char *name, int x, int y);
-void paint_bar(widget_t *w,
-               canvas_t *canvas); /* classic_pages.c: the status bar, on a window over it */
+void paint_bar(widget_t *w, canvas_t *canvas); /* flat.c: status bar on full-screen windows */
 int bar_title_x(void);
 int bar_title_y(void);
-void paint_tray(canvas_t *canvas, int x, int y, int w, int h);
-void text_shadow(canvas_t *canvas, const char *face, const unsigned *s, const void *r, unsigned px,
-                 unsigned alpha);
 void final_text(canvas_t *canvas, const char *face, const unsigned *s, const void *r, unsigned px,
                 unsigned color);
 unsigned bar_battery_key(void);
@@ -646,12 +613,9 @@ int np_options_take(widget_t *host);
 /* lockscreen.c: ringnav_input's lock screen events, 1 taken; Layout's row was clicked; a label's
  * face (0 the system font) at px, set again only when it changes */
 int lockscreen_input(widget_t *wm, event_t *e);
-void lockscreen_layout_turned(widget_t *win);
 void lock_face(widget_t *w, const char *face, int px);
-/* navigation.c: the playing track and its cover file, 0 none; a row lit again after its list was
- * rebuilt */
+/* navigation.c: the playing track and its cover file, 0 none */
 unsigned np_art_key(void);
-void ringnav_keep_row(widget_t *row);
 /* lock_glance.c: At a Glance's lock window, from lockscreen.c; a wheel tick with Wheel Unlocks on
  */
 void glance_init(widget_t *win, widget_t *img, int picture, void *full);
@@ -726,6 +690,7 @@ int text_at(canvas_t *canvas, const char *s, int x, int y, int h, unsigned px, u
 enum { LEFT, MID, RIGHT };    /* text_at's align */
 void album_lyrics_stop(void); /* onlinematch.c: Download Album Lyrics before USB storage */
 
+int client_h(void); /* theme_engine.c: 320 - V_BAR (Neo client area height) */
 int lib_db_open(void **db, const char *pragmas); /* playlists.c: open the library database */
 /* mp3_gapless.c: MPEG tables and a Layer III frame's bytes, shared with peq_player.c's frame checks
  */

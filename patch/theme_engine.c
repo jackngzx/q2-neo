@@ -1,5 +1,4 @@
-/* The theme engine: Light Mode's flip, the themes table, the settings it reads, accent(), theme(),
- * scheme() and the accent's tones. */
+/* Neo settings, INI reader, Light Mode flip, scheme(), and accent color mapping. */
 #include "navigation.h"
 
 /* A setting under section in the stock config.ini, a decimal 0 to n - 1 (write_int_config writes
@@ -118,10 +117,9 @@ int ini_buf_value(const ini_buf_t *ini, const char *section, const char *key, in
     return i && i == vlen && v < n ? v : def;
 }
 
-/* Light Mode (docs/ipod.md#light-mode): a neutral colour, its channels within LIGHT_SPREAD, flipped
- * per channel from black to the light half's paper and white to its ink (LIGHT_PAPER and LIGHT_INK
- * unless the scheme sets them), each channel to the paper's own; any other hue, and the alpha byte,
- * as they are. flip takes a color_t, flip_rgb a 0xRRGGBB. */
+/* Light Mode: a neutral colour, its channels within LIGHT_SPREAD, flipped per channel from black
+ * to the light half's paper and white to its ink, each channel to the paper's own; any other hue,
+ * and the alpha byte, as they are. flip takes a color_t, flip_rgb a 0xRRGGBB. */
 int neutral(unsigned c) {
     unsigned hi = 0, lo = 255;
     for (int s = 0; s < 24; s += 8) {
@@ -161,8 +159,8 @@ unsigned unflip(unsigned v) {
 }
 
 /* Every colour the payload draws passes here (peq.h wraps the canvas setters), as stock's pass
- * the style and image hooks: flipped in Light Mode. A clear colour stays 0: stock tests for it
- * (Now Playing's slider draws no dragger under a #00000000 border). */
+ * the style and image hooks: flipped in Light Mode, or mapped to Neo's dark surface palette. A
+ * clear colour stays 0: stock tests for it. */
 unsigned ui_ink(unsigned c) {
     if (st.raw_ink || !(c >> 24)) return c;
     if (ipod_paper()) return flip(c);
@@ -183,72 +181,64 @@ unsigned mix(unsigned from, unsigned to, int j, int n) {
     return c;
 }
 
-/* The Accent, Home, Battery and Theme settings; each theme keeps its own accent
- * (docs/ipod.md#display-settings). */
-static const unsigned accents[][5] = { ACCENTS };
-_Static_assert(sizeof accents / sizeof *accents == ACCENT_N, "one accent per ACCENTS row");
-const char *const accent_names[] = { N_("Accent: Graphite"), N_("Accent: Crimson"),
-                                     N_("Accent: Tidal"),    N_("Accent: Champagne"),
-                                     N_("Accent: Cobalt"),   N_("Accent: Tangerine"),
-                                     N_("Accent: Plum"),     N_("Accent: Ivory"),
-                                     N_("Accent: Green") };
-_Static_assert(sizeof accent_names / sizeof *accent_names == ACCENT_N, "one name per ACCENTS row");
-_Static_assert(sizeof st.setting_label / sizeof *st.setting_label == SETTING_OWN + THEME_KEYS,
+/* Neo typography roles (classic-light.ttf bold headers/rows, inter-med.ttf metadata/info). */
+const unsigned char neo_role_font[ROLE_N] = {
+    [ROLE_TITLE] = FONT_CLASSIC_LIGHT, [ROLE_META] = FONT_INTER_MED,
+    [ROLE_BAR] = FONT_CLASSIC_LIGHT,   [ROLE_NP] = FONT_CLASSIC_LIGHT,
+    [ROLE_TALL] = FONT_CLASSIC_LIGHT,  [ROLE_HOME] = FONT_CLASSIC_LIGHT,
+    [ROLE_INFO] = FONT_INTER_MED,
+};
+const unsigned char neo_role_px[ROLE_N] = {
+    [ROLE_TITLE] = 25, [ROLE_META] = 17, [ROLE_BAR] = 20,  [ROLE_NP] = 25,
+    [ROLE_TALL] = 26,  [ROLE_HOME] = 25, [ROLE_INFO] = 17,
+};
+
+/* Neo's own [IPOD] options, read into st.own[] in table order. */
+static const char *const opt_off_on[] = { N_("Off"), N_("On") };
+static const char *const opt_colors[] = { N_("Multicolor"), N_("Red"),     N_("Yellow"),
+                                          N_("Green"),      N_("Teal"),    N_("Blue"),
+                                          N_("Purple"),     N_("Pink"),    N_("Orange"),
+                                          N_("Desert"),     N_("Olive"),   N_("Glacier"),
+                                          N_("Deep Blue"),  N_("Burgundy") };
+static const char *const opt_cover_colors[] = { N_("Off"), N_("Accent Only"), N_("Whole Screen"),
+                                                N_("Fill") };
+const neo_opt_t neo_opts[OWN_N] = {
+    [OWN_SHOWQ2POD] = { "SHOWQ2POD", N_("Show Wordmark"), opt_off_on, 2, 1 },
+    [OWN_NEO_COLOR] = { "NEO_COLOR", N_("Colour"), opt_colors, 14, 0 },
+    [OWN_NEO_TINT] = { "NEO_TINT", N_("Tinted Background"), opt_off_on, 2, 0 },
+    [OWN_COVER_COLORS] = { "COVER_COLORS", N_("Cover Colors"), opt_cover_colors, 4, 2 },
+    [OWN_ANGLED_COVER] = { "ANGLED_COVER", N_("Angled Cover"), opt_off_on, 2, 0 },
+    [OWN_NP_FORMAT] = { "NP_FORMAT", N_("Format & Bitrate"), opt_off_on, 2, 1 },
+    [OWN_HOMELIB] = { "HOMELIB", N_("Library on Home"), opt_off_on, 2, 1 },
+    [OWN_ROWPREVIEW] = { "ROWPREVIEW", N_("Row Preview"), opt_off_on, 2, 1 },
+};
+
+_Static_assert(sizeof st.setting_label / sizeof *st.setting_label == SETTING_OWN + OWN_N,
                "one label per Display row");
-#include "themes.inc" /* tools/theme.py, from assets/themes/<id>/theme.xml */
 _Static_assert(DRIFT_TEXELS >= 4 * (375 - HOME_SPLIT_W) * CLIENT_H_MAX,
-               "Home drift frame fits every set");
-#if __SIZEOF_POINTER__ == 4 /* the Q2's layout; test/fw's 64-bit build has its own */
-_Static_assert(__builtin_offsetof(theme_t, geom) == THEME_GEOM_OFF, "test/patch.py's set_geom");
-_Static_assert(__builtin_offsetof(theme_t, motion) == THEME_MOTION_OFF && sizeof(motion_t) == 8 &&
-                   __builtin_offsetof(theme_t, recall_ms) == THEME_MOTION_OFF + MOTION_N * 8 &&
-                   __builtin_offsetof(theme_t, bump_px) == THEME_MOTION_OFF + MOTION_N * 8 + 2,
-               "test/patch.py's set_motion, set_recall and set_bump");
-_Static_assert(__builtin_offsetof(scheme_t, mode) == SCHEME_MODE_OFF, "test/patch.py patches it");
-#endif
-/* A value of the set theme_boot wrote (st.geom), never the live theme's: V_BAR, ... */
-int geom_val(int v) { return geom_vals[st.geom][v]; }
-int client_h(void) { return 320 - geom_val(V_BAR); }
-/* The Display rows' settings, by ringnav_display's index: 0 Accent, 1 Home (0 Split, 1 Full,
- * 2 Carousel), 2 Battery, 3 Theme, 4 Shortcut, 5 Corners, 6 Light Mode, 7 Smart Awake, 8 Centred
- * Now Playing, 9 Click With Headphones (Controls, under Key Tone), 10 Single Press Scrub, 11 Time
- * in Title; 12 on: a theme's own options, SETTING_OWN + k for theme_keys[k]. */
-static const char *const setting_keys[] = { "ACCENT",    "HOME",      "BATTERY",     "THEME",
-                                            "SHORTCUT",  "ROUNDED",   "LIGHT",       "KEEPLIT",
-                                            "NPCENTRED", "KEYTONEHP", "SCRUBSINGLE", "TIMETITLE" };
-const int setting_counts[] = { SETTING_N_ACCENT,
-                               SETTING_N_HOME,
-                               SETTING_N_BATTERY,
-                               THEME_N,
-                               SETTING_N_SHORTCUT,
-                               SETTING_N_CORNERS,
-                               SETTING_N_LIGHT,
-                               2,
-                               SETTING_N_NP_LAYOUT,
-                               2,
-                               2,
-                               2 };
-int *const setting_values[] = { &st.accent,     &st.home,       &st.battery,      &st.theme,
-                                &st.shortcut,   &st.rounded,    &st.light,        &st.keep_lit,
-                                &st.np_centred, &st.keytone_hp, &st.scrub_single, &st.time_title };
-/* An option's value and config key: the accent's are the theme's own, an own option's st.own[] and
- * theme_keys[], the rest setting_values'. */
-int *option_slot(const theme_t *T, int setting) {
-    return setting == SETTING_ACCENT ? T->accent_slot
-           : setting >= SETTING_OWN  ? &st.own[setting - SETTING_OWN]
-                                     : setting_values[setting];
-}
-const char *option_key(const theme_t *T, int setting) {
-    return setting == SETTING_ACCENT ? T->accent_key
-           : setting >= SETTING_OWN  ? theme_keys[setting - SETTING_OWN].key
-                                     : setting_keys[setting];
-}
-/* The option bound to setting, or NULL. */
-const option_t *option_of(const theme_t *T, int setting) {
-    for (int k = 0; k < T->n_opts; ++k)
-        if (T->opts[k].setting == setting) return &T->opts[k];
-    return (void *)0;
-}
+               "Home drift frame fits Neo client area");
+
+int client_h(void) { return 320 - V_BAR; }
+
+/* The [IPOD] payload settings indexed by SETTING_*: 0 Home, 1 Battery, 2 Shortcut, 3 Corners,
+ * 4 Light Mode, 5 Smart Awake, 6 Click With Headphones, 7 Single Press Scrub, 8 Time in Title;
+ * SETTING_OWN + k for neo_opts[k]. */
+const char *const setting_keys[SETTING_OWN] = { "HOME",      "BATTERY",     "SHORTCUT",
+                                                "ROUNDED",   "LIGHT",       "KEEPLIT",
+                                                "KEYTONEHP", "SCRUBSINGLE", "TIMETITLE" };
+const int setting_counts[SETTING_OWN] = { SETTING_N_HOME,
+                                          SETTING_N_BATTERY,
+                                          SETTING_N_SHORTCUT,
+                                          SETTING_N_CORNERS,
+                                          SETTING_N_LIGHT,
+                                          2,
+                                          2,
+                                          2,
+                                          2 };
+int *const setting_values[SETTING_OWN] = { &st.home,       &st.battery,      &st.shortcut,
+                                           &st.rounded,    &st.light,        &st.keep_lit,
+                                           &st.keytone_hp, &st.scrub_single, &st.time_title };
+
 /* The local time now into buf (struct tm: tm_sec @0, tm_min @4, tm_hour @8), or 0 when the clock
  * cannot be read. */
 const int *clock_now(int *buf) {
@@ -277,117 +267,60 @@ void light_apply(const int *tm) {
     image_manager_unload_all(image_manager());
     widget_invalidate_force(window_manager(), (void *)0);
 }
-/* accent()'s first call: the [IPOD] keys. Its own function, so accent()'s every later call (each
- * colour Light Mode flips asks twice: ipod_light(), scheme()) skips this frame. */
+
+/* First settings read: all [IPOD] payload keys and Neo's own options in a single INI pass. */
 __attribute__((noinline)) static void settings_read(void) {
+    static const unsigned char defs[SETTING_OWN] = {
+        [SETTING_HOME] = 0,      [SETTING_BATTERY] = 3,     [SETTING_SHORTCUT] = SETTING_N_SHORTCUT,
+        [SETTING_ROUNDED] = 1,   [SETTING_LIGHT] = 0,       [SETTING_KEEPLIT] = 0,
+        [SETTING_KEYTONEHP] = 0, [SETTING_SCRUBSINGLE] = 0, [SETTING_TIMETITLE] = 1,
+    };
     ini_buf_t ini;
     ini_buf_open(&ini, "/mnt/data/config.ini");
-    /* Shortcut has no key, its default is none (see shortcut()); Rounded's is Round under Minimal;
-     * Light's is dark, 2 Auto; Time in Title's is the clock; the rest are off unless chosen. */
     for (int i = 0; i < SETTING_OWN; ++i)
-        *setting_values[i] = ini_buf_value(&ini, "IPOD", setting_keys[i], setting_counts[i],
-                                           i == 3   ? 2
-                                           : i == 4 ? SETTING_N_SHORTCUT
-                                           : i == 5 ? !st.theme
-                                                    : i == 11);
-    st.minimal_accent =
-        ini_buf_value(&ini, "IPOD", "MINIMAL_ACCENT", ACCENT_N, 0); /* Graphite, its preset */
-    /* the themes' own keys, after the thirteen, in table order */
-    for (int k = 0; k < THEME_KEYS; ++k)
-        st.own[k] =
-            ini_buf_value(&ini, "IPOD", theme_keys[k].key, theme_keys[k].n, theme_keys[k].def);
+        *setting_values[i] =
+            ini_buf_value(&ini, "IPOD", setting_keys[i], setting_counts[i], defs[i]);
+    if (st.battery == 2) st.battery = 3; /* Neo offers Icon (0), Percent (1), Percent Inside (3) */
+    for (int k = 0; k < OWN_N; ++k)
+        st.own[k] = ini_buf_value(&ini, "IPOD", neo_opts[k].key, neo_opts[k].n, neo_opts[k].def);
     ini_buf_close(&ini);
-    /* A stored value outside an option's values reads as its default (Classic's Ivory: Classic
-     * Blue), the key untouched. A payload key is every theme's: only the live theme's reading
-     * counts. */
-    for (int t = 0; t < THEME_N; ++t)
-        for (int k = 0; k < themes[t].n_opts; ++k) {
-            const option_t *o = &themes[t].opts[k];
-            int *v = option_slot(&themes[t], o->setting);
-            if (o->values && o->def >= 0 && !(o->values >> *v & 1) &&
-                (t == st.theme || o->setting == SETTING_ACCENT))
-                /* NOLINTNEXTLINE(bugprone-signed-char-misuse): def >= 0 is tested */
-                *v = o->def;
-        }
     int buf[11];
     st.light_day = light_day(clock_now(buf));
     st.settings_read = 1;
 }
 int accent(void) {
     if (!st.settings_read) settings_read();
-    return *themes[st.theme].accent_slot;
+    return st.own[OWN_NEO_COLOR];
 }
-const theme_t *theme(void) {
-    accent();
-    return &themes[st.theme];
-}
-/* 1 for scheme v's light half: its mode, else Light Mode (Auto: light_day), which reads 0 where
- * the theme does not declare it (setting()'s rule). The dark row's mode: both carry it. */
-static int light_on(const theme_t *T, int v) {
-    int m = T->schemes[v].mode;
-    return m == SCHEME_LIGHT || (m == SCHEME_DERIVE && !(T->undeclared >> SETTING_LIGHT & 1) &&
-                                 (st.light == 2 ? st.light_day : st.light));
-}
-/* The half Light Mode picks; Minimal's two halves are one row. */
 const scheme_t *scheme(void) {
-    int v = accent();
-    const theme_t *T = &themes[st.theme];
-    const scheme_t *s = &(light_on(T, v) ? T->light : T->schemes)[v];
-    if (T->painter[PAINT_SELECTION] == SEL_NEO) s = neo_scheme_row(s);
-    return s;
+    accent();
+    return neo_scheme_row();
 }
-/* scheme() for code that runs only where the flip is on (flip, red_map's light term), so after
- * ipod_light()'s accent(): the light row without a second accent() and light_on() on these
- * per-colour paths (a Classic folder paint sets ~470 colours). */
+/* scheme() for Light Mode's flip and red_map's light term; falls back to Neo's default light
+ * paper/ink if called while Dark Mode is active. */
 static const scheme_t *light_row(void) {
-    const theme_t *T = &themes[st.theme];
-    const scheme_t *s = &T->light[*T->accent_slot];
-    if (T->painter[PAINT_SELECTION] == SEL_NEO) s = neo_scheme_row(s);
-    return s;
+    static const scheme_t fallback = { .paper = 0xffffffu, .ink = 0x141414u };
+    return ipod_light() ? neo_scheme_row() : &fallback;
 }
-/* An option the theme does not declare reads 0, its stored key untouched (ponytail: 0 is every
- * hidden option's value today; a theme hiding Home or Battery needs a value per bit). */
 int setting(int i) {
     accent();
-    return themes[st.theme].undeclared >> i & 1 ? 0 : *setting_values[i];
+    return *setting_values[i];
 }
-/* A theme's own choice (OWN_*): its stored value while the theme offers it, else 0.
- * Bitmask cached per theme so hot paint paths skip the 16-entry option_of() scan. */
-static struct {
-    int theme_p1;
-    unsigned mask;
-} own_cache __attribute__((section(".scratch")));
-static int theme_own(int k) {
-    const theme_t *T = theme();
-    if (own_cache.theme_p1 != st.theme + 1) {
-        unsigned m = 0;
-        for (int i = 0; i < T->n_opts; ++i)
-            if (T->opts[i].setting >= SETTING_OWN && T->opts[i].setting - SETTING_OWN < 32)
-                m |= 1u << (T->opts[i].setting - SETTING_OWN);
-        own_cache.mask = m;
-        own_cache.theme_p1 = st.theme + 1;
-    }
-    return (unsigned)k < 32 && (own_cache.mask >> k & 1u) ? st.own[k] : 0;
+static int neo_own(int k) {
+    accent();
+    return st.own[k];
 }
-/* Classic's Home in Split (coverflow.c): Library on Home and Row Preview */
-int home_lib_on(void) { return theme_own(OWN_HOMELIB); }
-int row_preview_on(void) { return theme_own(OWN_ROWPREVIEW); }
-/* Show Wordmark: Home's title in Classic's bar, on unless chosen (coverflow_home_title) */
-int show_q2pod(void) { return theme_own(OWN_SHOWQ2POD); }
-/* RockWheel Neo options (assets/themes/neo/theme.xml) */
-int neo_color(void) { return theme_own(OWN_NEO_COLOR); }
-int neo_tint(void) { return theme_own(OWN_NEO_TINT); }
-int cover_colors_mode(void) { return theme_own(OWN_COVER_COLORS); }
-int angled_cover_on(void) { return theme_own(OWN_ANGLED_COVER); }
-int np_format_on(void) { return theme_own(OWN_NP_FORMAT); }
-const char *const np_pages[] = { "playing_page", "playing_page_stock" }; /* [NP_*] */
-_Static_assert(sizeof np_pages / sizeof *np_pages == NP_N, "one page per NP_* layout");
-/* The Now Playing page: the theme's layout, which Centred Now Playing forces to NP_CENTRED. */
-int np_layout(void) { return setting(SETTING_NPCENTRED) ? NP_CENTRED : theme()->np_layout; }
-/* Shortcut with no key (or a value this build does not know, such as an old build's reading of a
- * newer one, or a stripped target) is Favourites. SHORTCUT_NONE is read as it is: the picker and
- * Home's row ask for it (ipod_home_shown); the carousel's card, which cannot leave, takes the
- * default (shortcut_target). */
+int home_lib_on(void) { return neo_own(OWN_HOMELIB); }
+int row_preview_on(void) { return neo_own(OWN_ROWPREVIEW); }
+int show_q2pod(void) { return neo_own(OWN_SHOWQ2POD); }
+int neo_color(void) { return neo_own(OWN_NEO_COLOR); }
+int neo_tint(void) { return neo_own(OWN_NEO_TINT); }
+int cover_colors_mode(void) { return neo_own(OWN_COVER_COLORS); }
+int angled_cover_on(void) { return neo_own(OWN_ANGLED_COVER); }
+int np_format_on(void) { return neo_own(OWN_NP_FORMAT); }
+
+/* Shortcut with no key (or an unknown/stripped target) defaults to Favourites (3). SHORTCUT_NONE
+ * is returned as-is for ipod_home_shown(); shortcut_target() maps None to 3 for Carousel. */
 int shortcut(void) {
     accent();
     int s = st.shortcut;
@@ -396,14 +329,10 @@ int shortcut(void) {
                ? s
                : 3;
 }
-/* The picker's choice: v, saved. */
 void shortcut_set(int v) {
     accent();
     write_int_config(st.shortcut = v, "IPOD", "SHORTCUT");
 }
-/* What the Shortcut opens and names: None's card, in Carousel, is the default's.
- * ponytail: Carousel keeps the card (home_card clones in stock's slide_menu, which lays out hidden
- * cards too); a card left out would need re-adding with the setting. */
 static int shortcut_target(void) {
     int s = shortcut();
     return s == SHORTCUT_NONE ? 3 : s;
@@ -413,24 +342,14 @@ int ipod_home(void) {
     return st.home;
 }
 int ipod_light(void) {
-    int v = accent();
-    return light_on(&themes[st.theme], v);
+    accent();
+    return st.light == 2 ? st.light_day : st.light;
 }
-/* The Theme picker's rows, by stored THEME: Minimal, Classic, Neo. */
-const unsigned char theme_rows[] = { 0, 1, 2 };
-_Static_assert(sizeof theme_rows == THEME_N, "a row per theme");
-/* Status Bar's look is locked to the active theme. */
-const theme_t *bar_theme(void) { return theme(); }
-/* Its row for the active theme's stored accent, in the active Light/Dark half. */
-const scheme_t *bar_scheme(void) { return scheme(); }
-int bar_geom_val(int v) { return geom_val(v); }
 int ipod_battery(void) {
     accent();
     return st.battery;
-} /* lockscreen.c's Large clock */
-/* 1 when Home shows its Shortcut row (coverflow_home_layout): any target but None. */
+}
 int ipod_home_shown(void) { return shortcut() != SHORTCUT_NONE; }
-/* The Shortcut's values' names, in English. */
 const char *const shortcut_names[SETTING_N_SHORTCUT] = {
     [1] = N_("Artists"), N_("Albums"),     N_("Favourites"),
     N_("Rated Albums"),  N_("Shuffle"),    [7] = N_("Playlists"),
@@ -438,19 +357,13 @@ const char *const shortcut_names[SETTING_N_SHORTCUT] = {
     N_("Rated Artists")
 };
 _Static_assert(SHORTCUT_RATED_ARTISTS + 1 == SETTING_N_SHORTCUT, "Rated Artists is the last");
-/* The Shortcut's name: coverflow.c's pane compares it, and tr() shows it. */
 const char *ipod_home_shortcut(void) { return shortcut_names[shortcut_target()]; }
-/* Podcasts and Audiobooks (docs/internals.md#podcasts-and-audiobooks): the card's top-level
- * folders of these names, case aside, browsed in folder_page from there.
- * The Library's rows (home.c) show them translated. */
 const char *const MEDIA[MEDIA_N] = { N_("Podcasts"), N_("Audiobooks") };
 int home_shortcut_open(void *ctx, event_t *event) {
     int s = shortcut_target();
     if (s == 5) return shuffle_menu(ctx, event);
     if (s == 8 || s == 9) return media_click((void *)(long)(s == 8 ? PODCASTS : AUDIOBOOKS), event);
-    if (s == 7)
-        return navigator_to_with_context("localmusic/playlist_page",
-                                         (void *)0); /* as stock's Home */
+    if (s == 7) return navigator_to_with_context("localmusic/playlist_page", (void *)0);
     if (s == 2) {
         struct {
             int cls;
@@ -462,25 +375,14 @@ int home_shortcut_open(void *ctx, event_t *event) {
                                             : "localmusic/allmusic_page",
                                      (void *)(long)(s == 1 ? 0xf004 : 0xf00a));
 }
-/* Light Mode keeps a coloured accent's tones; a neutral one (Graphite, Ivory) takes its silver red
- * tone for both, which flips dark. Before flip. */
 unsigned tone_of(const unsigned *a, int tone) {
     return ipod_light() && neutral(a[0]) ? a[TONE_RED] : a[tone];
 }
-unsigned accent_tone(int tone) {
-    const scheme_t *S = scheme();
-    return tone == TONE_LIGHT && S->flags & SCHEME_CARD ? S->fill : tone_of(S->tones, tone);
-}
+unsigned accent_tone(int tone) { return tone_of(scheme()->tones, tone); }
 
 /* A color_t (bytes r, g, b, a) that is stock red blended with a neutral, t * red + k * white per
- * channel within RED_TOLERANCE, becomes the same blend of one of the preset's tones (TONE_RED for
- * text and images, TONE_LIGHT for every other color): flat reds,
- * pressed tints and anti-aliased edges follow the accent, alpha is kept, and greys and other hues
- * are unchanged. t comes from least squares against red with the mean removed, in 1/4096. The white
- * part (k) becomes that share of glyph: white keeps a blend's light part as it is. With another
- * glyph, neutral pixels (the glyph itself) map too, so pass it only for an image that holds red.
- * Crimson is the identity. Light Mode (light) puts the red share over paper instead: a tint over
- * black becomes the same tint of tone over the light half's paper, its grey part flipped. */
+ * channel within RED_TOLERANCE, becomes the same blend of tone. Light Mode puts the red share over
+ * paper instead, its grey part flipped. */
 unsigned red_map(unsigned c, unsigned tone, unsigned glyph, int light) {
     const scheme_t *lr = light ? light_row() : (void *)0;
     unsigned paper = lr ? lr->paper : 0;
@@ -511,21 +413,15 @@ unsigned red_map(unsigned c, unsigned tone, unsigned glyph, int light) {
     }
     return out;
 }
-unsigned accent_map(unsigned c, int preset, int tone) {
-    const theme_t *T = theme(); /* once: this runs per colour */
-    const scheme_t *S = T->painter[PAINT_SELECTION] == SEL_NEO ? neo_scheme_row(&T->schemes[preset])
-                                                               : &T->schemes[preset];
+unsigned accent_map(unsigned c, int tone) {
+    const scheme_t *S = scheme();
     const unsigned *a = S->tones;
     int light = ipod_paper();
     if (light && (!(c >> 24) || neutral(c))) return ui_ink(c);
-    if (!light && T->painter[PAINT_SELECTION] == SEL_NEO && (c >> 24)) {
+    if (!light && (c >> 24)) {
         unsigned mapped = neo_dark_map(c);
         if (mapped != c) return mapped;
     }
     unsigned to = light ? flip_rgb(tone_of(a, tone)) : a[tone];
-    /* Crimson's reds; a card accent's own tone, itself a blend of stock red, stays */
-    if ((!light && S->flags & SCHEME_RAW_RED) ||
-        (a != T->schemes[preset].tones && !((c ^ RGBA(to)) & 0xffffff)))
-        return c;
     return red_map(c, to, 0xffffff, light);
 }

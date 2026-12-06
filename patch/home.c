@@ -28,27 +28,21 @@ enum {
     L_STOCK
 };
 
-/* Every Library row, stock's and the added ones: its label takes the list titles' role. In a set
- * without Library icons (Classic) it also drops its icon and starts its label at the set's
- * text inset on screen, its right edge kept. */
+/* Every Library row, stock's and the added ones: its label takes Neo's list title role, drops its
+ * icon (V_LIB_ART == 0), and starts at V_TEXT_X on screen. */
 static void library_look(widget_t *view) {
-    const theme_t *T = theme();
-    int bare = !geom_val(V_LIB_ART);
-    if (!bare && !T->font[ROLE_TITLE] && !T->font_px[ROLE_TITLE]) return;
     for (unsigned i = 0, n = widget_count_children(view); i < n; ++i) {
         widget_t *row = widget_get_child(view, i);
         widget_t *button = widget_count_children(row) ? widget_get_child(row, 0) : (void *)0;
         for (unsigned j = 0, k = button ? widget_count_children(button) : 0; j < k; ++j) {
             widget_t *c = widget_get_child(button, j);
             if (tk_strcmp(widget_get_type(c), "hscroll_label")) {
-                if (bare) widget_set_visible(c, 0, 0);
+                widget_set_visible(c, 0, 0);
                 continue;
             }
             theme_font(c, ROLE_TITLE, FONT_ROW);
-            if (bare) {
-                int x = geom_val(V_TEXT_X) - I(button, W_X);
-                widget_move_resize(c, x, I(c, W_Y), I(c, W_W) + I(c, W_X) - x, I(c, W_H));
-            }
+            int x = geom_val(V_TEXT_X) - I(button, W_X);
+            widget_move_resize(c, x, I(c, W_Y), I(c, W_W) + I(c, W_X) - x, I(c, W_H));
             break;
         }
     }
@@ -74,7 +68,7 @@ int ringnav_localmusic(widget_t *win, void *ctx) {
     for (int i = 0; i < L_STOCK; i++) stock[i] = widget_get_child(view, i);
     unsigned n = 0; /* each row moves to n as it comes, so Update Library, left, ends last */
     if (library_search())
-        widget_restack(library_row(view, (void *)0, stock_search, 0, tr("Search"), 1), n++);
+        widget_restack(library_row(view, (void *)0, library_search_open, 0, tr("Search"), 1), n++);
     widget_restack(library_row(view, "local_shuffle", shuffle_menu, 0, tr("Shuffle"), 1), n++);
     static const unsigned char middle[] = { L_ARTISTS,   L_ALBUMS, L_SONGS, L_GENRES,
                                             L_PLAYLISTS, L_FAV,    L_ADDED, L_RECENT };

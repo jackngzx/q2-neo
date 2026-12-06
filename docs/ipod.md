@@ -862,74 +862,13 @@ remain unchanged by the live accent mapper. See [internals.md](internals.md#acce
 
 Now Playing uses 24 px monochrome control glyphs on 28 px canvases inside the existing touch targets. Favourite keeps its outline/filled states; inactive dots are muted. Artwork, scrolling metadata and playback controls retain their existing behavior.
 
-### Theme
+### Look & Feel (Neo)
 
-The Theme list shows Minimal, Modern, Classic, Classic Modern (`theme_rows`), whatever their stored numbers.
-**Theme: Minimal** (`THEME=0`, the default) is the look described above. **Theme: Classic**
-(`1`) is a light iPod look with a dark half, on its own layout (below). **Theme: Modern** (`2`)
-is 1.6.5's Classic on Minimal's layout (below). **Theme: Classic Modern** (`3`) is Classic with
-Modern's flat screens (below). A stored `THEME=4` or past reads as Minimal.
-Choosing Classic or Classic Modern from Minimal or Modern, or the other way, asks "Restart to apply?", because Classic lays its rows out
-from its own geometry sets ([internals.md](internals.md#themes)): Cancel changes nothing; OK
-saves the theme and its preset ([Display settings](#display-settings)) and restarts the Q2.
-Classic and Classic Modern share their sets, so a change between them applies at once, as between Minimal and Modern. Status Bar's values stay Theme, Minimal, Modern and Classic.
+Q2 Neo uses a single native design (**Neo**), baked directly at build time as `SET0` with no runtime theme switcher or XML theme engine:
 
-Corners is Minimal's and Modern's setting, Square until chosen; Classic's covers are always square. Every theme insets an album grid's cover inside the tile (`album_children`), so the selection card frames it; Classic's and Modern's card is in the accent's colour, Classic's square.
-
-Each theme keeps its own accent, and the Accent row follows Theme in each. Minimal's
-(`MINIMAL_ACCENT`) cycles Ivory, Graphite, Crimson, Tidal, Champagne, Cobalt, Tangerine, Plum, Green;
-its default is Graphite, as its preset, and Rounded Corners is on until chosen off; Ivory draws Graphite's greys with its own fills (the progress bars, Spotify's, the
-PEQ curve and the visualizer) in `MINIMAL_FILL`, white on the dark track; a scrub's fill is pure
-white. Another accent colours the selection card, those fills and every mapped red, as in Classic,
-and the card keeps the rows' own ink and stock's `#AAAAAA` metadata. Minimal's grey icons and
-codec badges stay grey, but `list_into`, the Bluetooth marks and `list_delete` stay white, as
-their grey copies were only for the off-white card; the edit pages' OK stays off-white in every
-theme. Classic's (`CLASSIC_LIGHT_ACCENT`) is Classic Blue, its own scheme and the default, then
-Graphite, Crimson, Tidal, Champagne, Cobalt, Tangerine, Plum and Green, each a gloss band turned to
-the accent's colour; Ivory is Minimal's only. Modern's (`ACCENT`, 1.6.5's Classic's key) skips
-Ivory too, and choosing Modern starts it on Cobalt. Now Playing's bar has no thumb:
-stock draws its dragger (a box and knob, the stock theme's blue) unless `border_color` is clear
-and the style has no `icon`, so `playing_page` clears the first in every state and `slider_knobless`
-the second, which stock's default slider style would otherwise supply. 1.3.9 first painted it white, which drew the box at rest.
-
-#### Modern
-
-**Theme: Modern** is the iPod look 1.0.1 to 1.6.5 called Classic, drawn at runtime over Minimal's
-layout and assets: the accent's full-width selection bar under white text (an inset pill under
-Rounded Corners), with Home's chevron on its bar, coloured settings icons and the stock
-`list_into`, Home's menu in the stock font, a bold Now Playing title, and Now Playing's 8-pixel capsule and play/pause glyph.
-Its battery is Minimal's, and so is its status bar, but in Light Mode the bar is an iPod's flat grey (`LIGHT_BAR`).
-
-Its own screens are flat ([Quick settings](#quick-settings)): Quick Settings, the slider pages (Brightness, Max Volume, Balance and Default Volume), Update Library and USB mode, Set Date and Set Time, and the confirm prompts, on the half's paper, with what is on in the selection bar's colour and the rest a flat grey. The slider pages draw the 36 px bar with the suns or speakers in its ends, the number over it (L and R at Balance's ends) and "Press Centre When Finished" under it; Default Volume's Off and On are one pill. Update Library and USB mode show a flat note or USB mark over a bold heading and a quiet line, the scan with a thin bar and Cancel's pill, and say Connected over "Eject before disconnecting" (USB Storage's; USB Audio and DAC have no line), then OK to Disconnect, as Classic's do, in place of stock's USB Connected. Set Date and Set Time and Update Library have no clock in the status bar, as under Classic. Set Date and Set Time take Classic's fields (no OK stop, AM/PM a field, Save a pill under them) as grey boxes, the one being set lit, over a flat clock face or a date tile. A prompt's two buttons are pills 8 px apart, the one that holds lit; a row action's (Delete) sit on a dark box. The hold menu is a round card on the half's paper, four rows showing and the rest a wheel away. The volume over any page but Now Playing and Quick Settings is a dark box with a thin white bar between two speakers, and no number. Split's Home, where no cover shows, has a flat pane with the note and the queue's count. Now Playing's More, play mode and heart are flat glyphs in the page's ink. The toast and the small dialogs stay stock's.
-
-Minimal and Modern share a geometry set, so a change between them applies at once, as Accent
-does: the image cache is dropped and the screen repaints (icons and chevrons reload in the new
-theme's colours), Home re-lays its menus and art, and all open settings lists (including cached
-pages behind Display) take the new top inset. The Accent row shows the new theme's accent, the
-selection staying on Theme.
-
-#### Classic
-
-**Theme: Classic** takes its rows from its own geometry sets, so its lists, settings, Home and
-status bar have their own layout, and it has its own Now Playing, Cover Flow shelf, Quick Settings and
-dialogs. A screen it does not theme yet (Tidal's pages, which keep their navbars, its dialogs, and the games and
-photo pages' own drawing) keeps Minimal's layout under this theme's colours and font.
-
-- **The bar.** A gloss bar (the dark half's flat `#1c1c1c` over a hairline) with the page's title on the left, the clock centred, and Bluetooth, Wi-Fi, the play state and the battery on the right (no EQ mark), on every page, Home's own list included. The title and clock are 21 px, three quarters of a row's caps; the title has 105 px of text beside the clock, so the Library's Update Library page shows whole. Under this bar **Time in Title** decides the clock alone (on unless chosen, and choosing Classic turns it on): off, the clock makes way while the page has a title, so the bar names the page once, and the title takes the clock's room; on Home it makes way with Show Wordmark off too, though the title is then empty, and a pop-up over Home keeps that. The play state is a blue gloss triangle or pair of bars with a dark edge and no halo, as an iPod's. The battery has five states: low (a red sliver), part full, full, charging (a bolt) and full on power (a plug). **Battery** is Icon, Percent or Percent Inside (Icon by default); a stored Icon + Percent reads as Percent Inside.
-- **Lists.** 32 px rows, eight to a screen, the values on the right, the white chevron on the selected row only, no settings or Library icons; other icons keep their colours. The selection is the accent's gloss band, square and full width, over the whole row on a taller one; its light 1 px top line is the light half's, and on black the band starts on its first stop. Stock's grey placeholder tiles, Folder view's folders and songs (`list_folder`, `list_song`; Album info's rows use `list_song` too, so theirs is 38 px as well), are drawn 38 px in the middle of their 52 px row (`list.art.placeholder`, by the image hook), so they have room above and below; a real cover keeps the row's size. A long title on the selected row scrolls, as in Minimal. Songs are two lines at 52 px, title and artist; Play All and Sort are a plain row at the top of Songs, and Play All at the top of an album's songs, reached by touch, not the wheel.
-- **Row Art.** It decides album covers only, in 52 px rows, and they are square: the Library is always 32 px text. A change restarts the Q2.
-- **Now Playing.** An iPod classic's: the art, 178 px, up beside More and turned in perspective over its reflection, with no play/pause glyph on it; "3 of 12" under the album, 2 px in from the scrolling labels' boxes as their own text is; the title in Classic's face and the album line as a label; and a 20-pixel bar, the accent's gloss over a near-white track with a faint reflection, the elapsed and remaining times beside it in Classic's face at 21 px, in boxes sized to the track's length, so the bar is as wide as the times allow, opening at its widest and narrowing only for a long track: 35 px boxes under ten minutes (the bar 66 to 309, 243 px), 43 px under an hour (74 to 301, 227 px) and 56 px from an hour, which hold "-1:02:03" (87 to 288, 201 px), the outer edges and the 8 px gap the same in each; Internet Radio's running time takes the under-an-hour boxes until it has played an hour; while you scrub, a diamond in the ink marks the point on the bar ([Now Playing](#now-playing), [internals.md](internals.md#slanted-art)). Turning the volume shows it on that bar, a speaker in each time's place and no number ([internals.md](internals.md#now-playing-ipod), Volume).
-- **Appearance's rows.** Theme, Status Bar, Time in Title, Show Wordmark, Light Mode, Accent, Home, Shortcut, Battery, Library on Home, Row Preview and Row Art, then every theme's Hide last, a page of Hide Streaming, Hide Folder, Hide Apps, Hide Games, Hide App Store and Hide Hi-Res. Rounded Corners and Centred Now Playing are Minimal's and Modern's only, and their stored values stay for them. Light Mode Off is Classic's dark half; choosing Classic turns Light Mode on unless it is on Auto.
-- **Home.** 32 px rows in Classic's face, the gloss band and the white chevron on the selected row. In Split, with **Library on Home** on, Library is a list on Home's left with the pane beside it (off, Library opens its page). With **Row Preview** on, the pane shows the highlighted row (off, it shows Now Playing's art on every row, and Home reads no counts). Both are Classic's own switches (`IPOD HOMELIB`, `IPOD ROWPREVIEW`, on unless chosen), saved at once with no restart, and choosing Classic turns them on. With both on: Now Playing and the Library's rows the current cover, Shuffle the note and the song count, Cover Flow the album count, Folder its icon, Games the game count, Streaming the services, Settings the card's free space.
-- **Library's Search row.** The Library, its page and Home's list, leads with **Search** (`library_search`, a set without Library icons), the pull-down's stock search: Home's list hides the pull. Its pane is the Library's, and Shuffle's note moves to the row after it.
-- **Update Library and USB mode.** A round icon on the page, not stock's screens. While the library updates the line reads "312 of 704 songs" over a progress bar, against the songs it had before, with Cancel by touch; a first scan or a folder's shows stock's text and no bar. Connected says to eject before disconnecting under USB Storage; USB Audio and DAC have no line. Classic's status bar stays over USB mode's page, as over every other page, with no title (no Q2 Pod) and no clock. Update Library's dialog covers the bar, so it paints the same bar itself, titled Update Library with no clock. The slider pages, Set Time and the lock screen have it too: Set Time's reads the date being set with no clock, and the lock screen's has the date at its left, where a title is, with no clock. Once the computer ejects the card, USB Storage's page says OK to Disconnect, in every theme. See [internals.md](internals.md#themes).
-- **Streaming's Now Playing.** Spotify and Internet Radio take local Now Playing's places: the 178 px art at x 16, y 22, turned over its reflection; the title, artist and album at x 206 from y 38 (34 and 62 under it); the 20-pixel bar from x 66 to 309 at y 245 with the 21 px times beside it, narrowed as local Now Playing's for a long track. Spotify's bar shows its position and the scrub's diamond; the page's name and play state are in the title bar. Internet Radio plays as an album: a generated station cover, the station, artist and song, the stream where "3 of 12" sits, the heart at x 300, y 165, and a bar that is always full with the running time on its left; the wheel stays the volume.
-- **Info.** Now Playing's third page is a list of nine rows in Classic's face, each name on the left and its value on the right in grey, a long value ending in an ellipsis: 20 px rows from under the top row to the page dots, names 100 px wide from x 20, values to x 355.
-- **Its font.** The face is a subset of TeX Gyre Heros Bold (`assets/fonts`, GUST Font License), a play mark added at U+25B6 (View Queue's, [Queue menu](internals.md#queue-menu)), renamed and shipped as `fonts/classic-light.ttf`; `assets/fonts/README-classic-light.txt` says what changed and where the original is. Where it lacks a character, `fonts/bold.ttf` stands in ([Home](#home)).
-
-#### Classic Modern
-
-**Theme: Classic Modern** is Classic in everything, its rows, bar, Home, Now Playing, Cover Flow, accents (`CLASSIC_LIGHT_ACCENT`, Classic Blue first), options, lock screen, toast and the pop-up a card game is given, but for the screens Modern draws flat ([Modern](#modern)): Quick Settings, the slider pages (Brightness, Max Volume, Balance and Default Volume), Update Library and USB mode, the confirm prompts, Set Date and Set Time, the volume panel, the hold menu (a round card on Classic's rows, six before it scrolls) and Cover Flow's flip panel (the same card, six songs showing), Now Playing's More, play mode and heart, and Home's pane where no cover shows: a flat pale grey (`#f2f2f7`, `#1c1c1c` in the dark half) that still follows the rows, each row's icon flat in the half's ink, the caption smaller and grey. The lock screen's info page keeps Classic's colours. Those are Modern's flat screens on Classic's paper, with Classic's typeface for their words and what is on in the colour of Classic's lit Quick Settings tiles: `#207cde` under Classic Blue, another accent's red tone. In the light half Quick Settings' cards sit on a pale grey (`#f2f2f7`), and Set Date's year and month are 6 px apart left of the day. Max Volume's and Default Volume's speakers are Classic's: white on the fill, the far one Classic's grey until the fill reaches it.
+- **Appearance → Look & Feel.** **Dark Theme** (`LIGHT`: Off / On / Auto), **Rounded Corners** (`ROUNDED`: inset rounded selection pills vs full-width square bars), **Colour** (`NEO_COLOR`: 4-section Multicolor or 13 single tones with live preview), and **Tinted Background** (`NEO_TINT`: subtle accent-tinted surfaces vs clean dark/light paper).
+- **Appearance → Screens & Layout.** **Now Playing** (**Cover Colors**, **Angled Cover**, **Format & Bitrate**, **Cover Mode**), **Home & Status Bar** (**Home**, **Shortcut**, **Library on Home**, **Row Preview**, **Time in Title**, **Show Wordmark**, **Battery**, **Hide Streaming**, **Hide Folder**), and **Settings Guide**.
+- **Typography & Geometry.** 26 px hairline status bar over a 294 px client area, 36 px airy single-line rows, 56 px two-line/cover rows with 44 px rounded thumbnails, flat system dialogs and sliders (`flat.c`), and bundled subset fonts (`classic-light.ttf`, `bold.ttf`, `inter-med.ttf`). Existing `IPOD/THEME` values from earlier installs are ignored cleanly.
 
 ### Light Mode
 

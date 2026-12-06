@@ -30,7 +30,7 @@ def home_row(i, row, label):
     h, x = ipod.SET0.home_row, ipod.HOME_TEXT_X
     return ['view', [0, i * h, 375, h], {'name': 'btn_' + row}, [
         ['hscroll_label', [x, 0, 375 - x - ipod.HOME_LABEL_END, h], {**LABEL, **label}, []],
-        ['image', [0, 0, 375, h], {'name': label['name'].replace('label_', 'img_') if row == 'coverflow' else 'img_' + row, 'clickable': 'true'}, []]]]
+        ['image', [0, 0, 375, h], {'name': ipod.HOME_LISTED.get(row) or (label['name'].replace('label_', 'img_') if row == 'coverflow' else 'img_' + row), 'clickable': 'true'}, []]]]
 
 
 def test_home_list():

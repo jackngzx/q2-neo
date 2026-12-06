@@ -12,7 +12,6 @@ from test_language import COPY, lang, lines  # noqa: F401  (lang: the fixture)
 from test_nav_loop import Clock
 from test_nav_painters import style_ink
 
-THEMES = ['0', '1', '2', '3']  # THEME's stored values: Minimal, Classic, Modern, Classic Modern
 STOCK = ('img_screensaver', 'view_timeinfo', 'clock_time', 'clock_date', 'label_battery', 'img_battery', 'pgbar_battery',
          'view_shade', 'view_playinfo', 'img_playcover', 'scrlabel_title', 'scrlabel_artist', 'img_slide')
 HIDDEN = ('view_timeinfo', 'clock_time', 'clock_date', 'label_battery', 'img_battery', 'pgbar_battery', 'view_shade', 'img_slide')
@@ -40,10 +39,10 @@ class Glance:
     """At a Glance's lock window: stock's widgets by name (test_lockscreen's Window), the labels it adds named as
     ADDED, and the queue: `queue` songs, at `pos`, each on `album` (its record's own tag: the player has parsed no
     other file's)."""
-    def __init__(self, fw, mcl, picture=b'screensaver_default', theme='0', queue=0, pos=0, album=b'Blue Train',
+    def __init__(self, fw, mcl, picture=b'screensaver_default', queue=0, pos=0, album=b'Blue Train',
                  played=(65, 200), lit=1, info=1, **config):
         self.fw, self.mcl, self.low = fw, mcl, Low()
-        Config(fw, LOCKLAYOUT='1', THEME=theme, **config)
+        Config(fw, **config)
         fw.var('fw_ctx_g_screensaver_picture', C.c_char * 256).value = picture
         fw.var('g_backlight_status', C.c_ubyte).value = lit
         self.timers = Timers(fw)
@@ -174,17 +173,15 @@ WANT = {'view_playinfo': (0, 76, 375, 150), 'img_playcover': (36, 8, 124, 124), 
         'count': (249, 104, 90, 22), 'day': (169, 25, 170, 20), 'date': (169, 44, 170, 20), 'battery': (169, 44, 170, 20)}
 
 
-@pytest.mark.parametrize('theme', THEMES)
-def test_every_theme_lays_the_window_out_alike(fw, mcl, now, theme):
-    g = Glance(fw, mcl, theme=theme, queue=3, pos=1)
+def test_window_layout(fw, mcl, now):
+    g = Glance(fw, mcl, queue=3, pos=1)
     boxes = g.boxes()
     assert {k: boxes[k] for k in WANT} == WANT and boxes['time'][:2] == (36, 16)
     assert g.views['slider'] == (36, 234, 303)
 
 
-@pytest.mark.parametrize('theme', THEMES)
-def test_stock_s_clocks_battery_shade_and_hint_hide(fw, mcl, now, theme):
-    g = Glance(fw, mcl, theme=theme)
+def test_stock_s_clocks_battery_shade_and_hint_hide(fw, mcl, now):
+    g = Glance(fw, mcl)
     hidden = {name for name, args in g.win.calls('widget_set_visible') if args[0] == 0}
     assert set(HIDDEN) <= hidden and 'img_screensaver' not in hidden
 
@@ -283,19 +280,6 @@ def test_the_picture_s_end_forgets_the_window(fw, mcl, now):
     assert lcd.boxes == [] and tick(fw) == RET_OK
 
 
-@pytest.mark.parametrize('layout', [None, '0'])
-def test_default_adds_nothing(fw, layout):
-    """Layout Default (no LOCKLAYOUT, or 0) is stock's lock window as it was: nothing of At a Glance's, no touch."""
-    Config(fw, **({'LOCKLAYOUT': layout} if layout else {}))
-    fw.var('fw_ctx_g_screensaver_picture', C.c_char * 256).value = b'screensaver_default'
-    fw.mock('stock_saver_trampoline', lambda *_: 31)
-    Window(fw, STOCK)
-    fw.fn('lockscreen_init', C.c_int, C.c_void_p, C.c_void_p)(0x7700, 0x7800)
-    assert fw.calls('hscroll_label_create') == [] and fw.calls('widget_factory_create_widget') == []
-    fronted(fw)
-    assert touch(fw, DOWN, KNOB_X + 10, 250) == 0 and wheel(fw) == 0
-
-
 # The ground behind the song: Background.
 
 class Cover:
@@ -337,10 +321,9 @@ def ground(fw, g):
     return seen, lcd.boxes
 
 
-@pytest.mark.parametrize('theme', THEMES)
-def test_cover_colour_is_the_cover_s_average_darkened(fw, mcl, now, theme):
+def test_cover_colour_is_the_cover_s_average_darkened(fw, mcl, now):
     cover = Cover(fw)
-    bitmaps, g = cover_window(fw, mcl, cover, theme=theme)
+    bitmaps, g = cover_window(fw, mcl, cover)
     assert bitmaps.made == {} and (cover.loads, cover.unloads) == (1, 1)  # no blur bitmap made
     assert ground(fw, g) == ([], [((0, 0, 375, 320), DARK_TONE, 0)])
 
@@ -348,7 +331,7 @@ def test_cover_colour_is_the_cover_s_average_darkened(fw, mcl, now, theme):
 def test_plain_is_the_theme_s_own_ground(fw, mcl, now):
     cover = Cover(fw)
     _, g = cover_window(fw, mcl, cover, LOCKGROUND='1')
-    assert cover.loads == 0 and ground(fw, g) == ([], [((0, 0, 375, 320), rgba(0), 0)])
+    assert cover.loads == 0 and ground(fw, g) == ([], [((0, 0, 375, 320), rgba(fw.fn('flat_page', C.c_uint)()), 0)])
 
 
 def test_blurred_cover_makes_its_bitmap_only_then_and_frees_it_with_the_window(fw, mcl, now):
@@ -376,14 +359,13 @@ INKS = {'scrlabel_title': 255, 'scrlabel_artist': 255, 'album': 209, 'place': 20
         'day': 255, 'date': 255, 'battery': 209}  # each label's alpha beside the small clock
 
 
-@pytest.mark.parametrize('theme', THEMES)
 @pytest.mark.parametrize('background, queue', [('0', 1), ('1', 1), ('2', 1), ('1', 0)])
 @pytest.mark.parametrize('light', ['0', '1'])
-def test_every_label_is_the_slider_s_ink_and_reads_on_its_ground(fw, mcl, now, st, theme, background, queue, light):
+def test_every_label_is_the_slider_s_ink_and_reads_on_its_ground(fw, mcl, now, st, background, queue, light):
     """Each label's stored colour as stock's style lookup answers it while the label paints (ringnav_style_color):
-    white on the dark half's ground, the theme's own ink on Light Mode's pale one, on each of Background's grounds
+    white on the dark half's ground, Neo's ink on Light Mode's pale one, on each of Background's grounds
     behind the song and, with no queue, round the large clock."""
-    bitmaps, g = cover_window(fw, mcl, Cover(fw), theme=theme, queue=queue, LOCKGROUND=background, LIGHT=light)
+    bitmaps, g = cover_window(fw, mcl, Cover(fw), queue=queue, LOCKGROUND=background, LIGHT=light)
     seen, boxes = ground(fw, g)
     under = bitmaps.pixels(seen[0][0])[0][0] if seen else boxes[0][1]
     ink = fw.fn('flip_if', C.c_uint, C.c_int, C.c_uint)(int(light), 0xffffff)
@@ -429,7 +411,7 @@ def test_a_cover_that_can_t_be_read_is_the_plain_ground_and_not_read_again(fw, m
     _, g = cover_window(fw, mcl, cover)
     for _ in range(3):
         tick(fw)
-    assert cover.loads == 1 and ground(fw, g)[1] == [((0, 0, 375, 320), rgba(0), 0)]
+    assert cover.loads == 1 and ground(fw, g)[1] == [((0, 0, 375, 320), rgba(fw.fn('flat_page', C.c_uint)()), 0)]
 
 
 def test_the_ground_follows_the_playing_song_and_stock_s_new_cover(fw, mcl, now):
@@ -471,10 +453,9 @@ def test_a_picture_has_a_flat_band_behind_the_clock(fw, mcl, now, light):
 WORDS_X = 72 + (303 - 72 - 4 - 150) // 2  # right of the knob's rest, the words 150 px wide (canvas_measure_text)
 
 
-@pytest.mark.parametrize('theme', THEMES)
 @pytest.mark.parametrize('light', ['0', '1'])
-def test_the_slider_is_flat_in_the_theme_s_ink_and_on_colour(fw, mcl, now, theme, light):
-    g = Glance(fw, mcl, theme=theme, queue=1, LIGHT=light)
+def test_the_slider_is_flat_in_the_theme_s_ink_and_on_colour(fw, mcl, now, light):
+    g = Glance(fw, mcl, queue=1, LIGHT=light)
     ink = fw.fn('flip_if', C.c_uint, C.c_int, C.c_uint)(int(light), 0xffffff)
     on = fw.fn('flat_on', C.c_uint)()
     lcd = Lcd(fw)
@@ -485,17 +466,15 @@ def test_the_slider_is_flat_in_the_theme_s_ink_and_on_colour(fw, mcl, now, theme
     assert not fw.fn('ui_ink_raw', C.c_uint, C.c_uint)(0)  # put back after the paint
 
 
-@pytest.mark.parametrize('theme', THEMES)
 @pytest.mark.parametrize('saved', [None, '0', '1'])
-def test_classic_slider_is_off_until_set_and_alike_in_every_theme(fw, mcl, now, theme, saved):
-    g = Glance(fw, mcl, theme=theme, queue=1, **({} if saved is None else {'LOCKSLIDER': saved}))
+def test_classic_slider_is_off_until_set(fw, mcl, now, saved):
+    g = Glance(fw, mcl, queue=1, **({} if saved is None else {'LOCKSLIDER': saved}))
     assert len(g.timers.of(fw, 'shine')) == (saved == '1')
 
 
-@pytest.mark.parametrize('theme', THEMES)
 @pytest.mark.parametrize('light', ['0', '1'])
-def test_classic_slider_is_the_grey_slider_in_every_theme_and_half(fw, mcl, now, theme, light):
-    g = Glance(fw, mcl, theme=theme, queue=1, LIGHT=light, LOCKSLIDER='1')
+def test_classic_slider_is_the_grey_slider_in_both_halves(fw, mcl, now, light):
+    g = Glance(fw, mcl, queue=1, LIGHT=light, LOCKSLIDER='1')
     lcd = Lcd(fw)
     lcd.paint(fw, g['slider'])
     assert lcd.boxes[:6] == [((0, 0, 303, 48), rgba(0xffffff, 51), 11), ((1, 1, 301, 46), rgba(0, 48), 10),

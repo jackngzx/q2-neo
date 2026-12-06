@@ -7,7 +7,7 @@ import struct
 import pytest
 
 from conftest import Deques, O
-from test_nav_painters import CLASSIC, MINIMAL, MODERN, Canvas, Confirm, Ui, classic, library, theme
+from test_nav_painters import MODERN, Canvas, Confirm, Ui, library, theme
 
 SIG = (C.c_int, C.c_void_p, C.c_void_p)
 
@@ -45,8 +45,8 @@ def frame(fw, *lists):
 
 
 def marks(canvas):
-    """The y-centres of the chevrons drawn, one per row of a Minimal drill list."""
-    return [y for _, _, y in canvas.icons]
+    """The y-centres of the Neo chevrons drawn (apex 2x1 rect at button r.x=20 + NEO_CHEVRON_X + 5 = 373)."""
+    return [y for (x, y, w, h), _ in canvas.rects if x == 373 and w == 2 and h == 1]
 
 
 def middles(view, rows):
@@ -67,7 +67,7 @@ def walks(fw):
 
 
 def drill(fw, rows=4):
-    theme(fw, MINIMAL)
+    theme(fw, MODERN)
     ui = Ui(fw)
     fw.mock('timer_add', lambda *_: 1)
     return ui, *library(fw, ui, rows, name='playlist_page')
@@ -75,7 +75,9 @@ def drill(fw, rows=4):
 
 def table(fw, st, page='allmusic_page', cells=1):
     """A virtual table of four rows taller than the pitch, the first selected; cells tap targets a row."""
-    ui = classic(fw, st)
+    theme(fw, MODERN)
+    fw.var('g_backlight_status', C.c_ubyte).value = 1
+    ui = Ui(fw)
     fw.mock('timer_add', lambda *_: 1)
     client = ui.add('table_client', ui.window(page), (0, 26, 375, 294))
     h = 160 if cells > 1 else 68
@@ -94,25 +96,22 @@ def spin(st, w):
     st('wheel_surface', C.c_void_p).value = w.addr
 
 
-@pytest.mark.parametrize('kind', ['menu', 'neo', 'plain', 'drill', 'table', 'grid', 'prompt'])
+@pytest.mark.parametrize('kind', ['neo', 'plain', 'drill', 'table', 'grid', 'prompt'])
 @pytest.mark.parametrize('spun', [0, 1])  # the fast-scroll letter box shows
 def test_a_paint_walks_a_lists_rows_once(fw, st, walks, kind, spun):
-    if kind == 'menu':
-        classic(fw, st)
-        fw.mock('timer_add', lambda *_: 1)
-        w, _ = library(fw, Ui(fw))
-    elif kind == 'neo':
+    if kind == 'neo':
         theme(fw, MODERN)
         fw.mock('timer_add', lambda *_: 1)
         w, _ = library(fw, Ui(fw), name='playlist_page')
-    elif kind == 'plain':  # no chevrons, no separators
-        theme(fw, MINIMAL)
+    elif kind == 'plain':
+        theme(fw, MODERN)
         fw.mock('timer_add', lambda *_: 1)
         w, _ = library(fw, Ui(fw))
     elif kind == 'drill':
         _, w, _ = drill(fw)
     elif kind == 'prompt':
-        w = Confirm(fw, classic(fw, st)).win
+        theme(fw, MODERN)
+        w = Confirm(fw, Ui(fw)).win
         fw.mock('timer_add', lambda *_: 1)
     else:
         if kind == 'grid':
@@ -244,11 +243,11 @@ def test_a_list_painted_between_another_s_hooks_paints_its_own_rows(fw):
     assert marks(canvas) == middles(other, more) + middles(view, rows)
 
 
-def test_a_theme_changed_between_two_paints_is_painted_as_it_is(fw, st, walks):
+def test_light_mode_changed_between_two_paints_is_painted_as_it_is(fw, st, walks):
     _, view, rows = drill(fw)
-    for which in (MINIMAL, MODERN, CLASSIC, MINIMAL):
+    for light in (b'0', b'1', b'0'):
         st('settings_read').value = 0
-        theme(fw, which)
+        theme(fw, MODERN, LIGHT=light)
         assert walks(view, lambda: frame(fw, view)) == 1
     assert marks(frame(fw, view)) == middles(view, rows)
 

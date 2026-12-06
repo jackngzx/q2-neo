@@ -326,7 +326,7 @@ static void ple_search_show(void) {
     ple.view = 0;
     ple.edit = edit_create(ple.page, "text", 2, 26);
     widget_set_name(ple.edit, "search_edit");
-    t9_box(ple.page, ple.edit, tr("Search songs"));
+    widget_set_prop_str(ple.edit, "tips", tr("Search songs"));
     if (*ple.query) widget_set_text_utf8(ple.edit, ple.query);
     widget_on(ple.edit, EVT_IM_ACTION, ple_searched, 0);
     widget_set_focused(ple.edit, 1);
@@ -351,8 +351,7 @@ static void ple_show(void) {
                             : tr("Remove song?: %s"),
                 ple.name);
     /* a bar that holds captions has room for the task's name alone, and no first line for it */
-    ple.view = page_list(ple.page, ple.page, 0,
-                         mode == 1 && !theme()->page_title_h ? tr("Add Songs") : title, n, 48);
+    ple.view = page_list(ple.page, ple.page, 0, mode == 1 ? tr("Add Songs") : title, n, 48);
     static const char *const actions[] = { N_("Move Up"), N_("Move Down"),
                                            N_("Remove from Playlist") };
     if (mode == 1) {
@@ -750,12 +749,11 @@ static const unsigned pl_stock[PL_N] = { 0x4b46a4, 0x4b45a4, 0x4b44d4, 0x4b5e18,
  * whichever shows. With Row Art its art leads, in an album row's column, the text after it. */
 #define PL_MARK_X 333 /* the tick's column, the dots' hit */
 void pl_fit(widget_t *button) {
-    const theme_t *T = theme();
     widget_t *art = widget_lookup(button, PL_ART, 0);
-    int h = I(button, W_H), width = 289, x = T->page_x;
+    int h = I(button, W_H), width = 289, x = NEO_PAGE_X;
     if (art && widget_get_visible(art)) {
-        widget_move_resize(art, T->art_x, (h - geom(G_ART)) / 2, geom(G_ART), geom(G_ART));
-        x = T->art_text_x - 2; /* hscroll_label's margin */
+        widget_move_resize(art, NEO_ART_X, (h - geom(G_ART)) / 2, geom(G_ART), geom(G_ART));
+        x = NEO_ART_TEXT_X - 2; /* hscroll_label's margin */
     }
     for (unsigned i = 0, n = widget_count_children(button); i < n; ++i) {
         widget_t *c = widget_get_child(button, i);
@@ -765,28 +763,24 @@ void pl_fit(widget_t *button) {
         } else if (tk_str_start_with(name, "img_choice") && widget_get_visible(c)) {
             width = 309;
             widget_move_resize(c, PL_MARK_X, 0, 26, h);
-            /* stock's mark is a disc: as a picker's, for paint_radio's tick */
             if (!tk_strcmp(widget_get_prop_str(c, "image", ""), "mulselect"))
                 image_base_set_image(c, "select");
         }
     }
     widget_t *info = widget_lookup(button, "view_info", 0);
     if (!info || widget_count_children(info) < 2) return;
-    width -= x - T->page_x;
+    width -= x - NEO_PAGE_X;
     widget_move_resize(info, x, 0, width, h);
-    widget_move_resize(widget_get_child(info, 0), 0, T->page_cap_y, width, T->page_cap_h);
-    widget_move_resize(widget_get_child(info, 1), 0, T->page_det_y, width, T->page_det_h);
+    widget_move_resize(widget_get_child(info, 0), 0, NEO_PAGE_CAP_Y, width, NEO_PAGE_CAP_H);
+    widget_move_resize(widget_get_child(info, 1), 0, NEO_PAGE_DET_Y, width, NEO_PAGE_DET_H);
 }
 
-/* Stock's row, as the list's other two-line rows: its art stays under Row Art (not in the
- * picker), its count reads "N Songs". */
 static widget_t *pl_art_image(widget_t *button);
 static void pl_row(widget_t *item) {
-    const theme_t *T = theme();
     char count[64];
     widget_t *button = widget_get_child(item, 0), *info = widget_lookup(button, "view_info", 0);
     widget_t *art = pl_art_image(button);
-    int h = T->page_detail, add = widget_get_prop_int(window_of(item), PL_MODE, 0);
+    int h = NEO_PAGE_DETAIL, add = widget_get_prop_int(window_of(item), PL_MODE, 0);
     if (!info || widget_count_children(info) < 2) return;
     widget_set_name(item, PAGE_TALL);
     widget_set_prop_int(item, PL_ROW, 1);
@@ -868,7 +862,7 @@ static void pl_action(widget_t *view, const char *caption, int action, int into,
     widget_set_name(button, PL_ACTION);
     widget_set_prop_int(item, PL_ACT, action + 1);
     widget_on(button, EVT_CLICK, pl_click, (void *)(long)action);
-    widget_t *label = hscroll_label_create(button, theme()->page_x, 0, 289, h);
+    widget_t *label = hscroll_label_create(button, NEO_PAGE_X, 0, 289, h);
     widget_use_style(label, "s_scrlabel_white20l");
     set_hscroll_label_attribute(label);
     hscroll_label_set_only_focus(label, 1);

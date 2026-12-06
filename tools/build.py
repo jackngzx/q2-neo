@@ -8,7 +8,7 @@ from typing import TypeVar
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ZIP_SHA = '4e298cab6c12d86cfc55565645f7e3ae11d3fb44677a93ca13991e7184ecec4e'
 DEMO_SHA = 'e65d638d6e70332b4c3193af8ac2044941ec0157d20e41e40233aac5b0c2c59f'
-VERSION = '1.0.3'  # major.minor.patch, single digits, shown as is (About and release tag)
+VERSION = '1.1.0'  # major.minor.patch, single digits, shown as is (About and release tag)
 BETA = 0  # a pre-release's beta number (1-9), 0 for the release itself
 REPO = 'jackngzx/q2-neo'  # whose releases Network Update fetches (--update-repo) and release.py publishes
 # The updater's identity (firmware_v20.info and demo's version literal) must be 5 characters and
@@ -429,9 +429,6 @@ NP_INFO_CALL = 0x53d308
 # Now Playing's 250 ms timer (0x53d810): its call of the page update (0x53cf08), a bal, becomes jal ringnav_np_tick,
 # which skips it while the screen is off unless a flag the update consumes is set (navigation.c).
 NP_TICK = 0x53d840
-# Now Playing's A-B markers (0x53baa4): its three calls of their x (0x53b9d8), each a bal, become jal ringnav_ab_x,
-# which puts them on Classic's bar as ipod_times fitted it to the track.
-AB_X_CALLS = (0x53bb78, 0x53bbf4, 0x53bc04)
 # Songs' row bind (0x4ab208): a record with no artist gets stock's "Unknown Artist" through this getFormatString jalr,
 # which becomes jal ringnav_song_unknown.
 SONG_UNKNOWN_CALL = 0x4ab424
@@ -1248,7 +1245,6 @@ def bold_font():
 # Classic's font (navigation.c theme_font): TeX Gyre Heros Bold (GUST Font License, assets/fonts), the same cut.
 # The LPPL asks a modified font to say so itself, and where the original is: assets/fonts/README-classic-light.txt
 CLASSIC_LIGHT_TTF = 'release/assets/default/raw/fonts/classic-light.ttf'
-INTER_SB_TTF = 'release/assets/default/raw/fonts/inter-sb.ttf'
 INTER_MED_TTF = 'release/assets/default/raw/fonts/inter-med.ttf'
 # OFL 2 asks each copy to hold its licence, and the subsets' name tables don't: these ship beside the fonts
 FONT_NOTICES = ('LiberationSans-OFL.txt', 'GUST-FONT-LICENSE.txt', 'README-classic-light.txt', 'Inter-OFL.txt')
@@ -1257,9 +1253,6 @@ CLASSIC_LIGHT_NOTICE = ("Modified version of TeX Gyre Heros Bold 2.004: cut to p
 
 def classic_light_font():
     return subset_font(ROOT/'assets/fonts/texgyreheros-bold.otf', 'Q2 Neo Classic Light', 'CLASSIC_LIGHT_RANGES', CLASSIC_LIGHT_NOTICE)
-
-def inter_sb_font():
-    return subset_font(ROOT/'assets/fonts/Inter-SemiBold.ttf', 'Q2 Neo', 'INTER_SB_RANGES')
 
 def inter_med_font():
     return subset_font(ROOT/'assets/fonts/Inter-Medium.ttf', 'Q2 Neo', 'INTER_MED_RANGES')
@@ -1719,12 +1712,6 @@ FUNCTIONS = {
  'canvas_offline_end_draw': ('int', 'canvas_t *'),
  'canvas_offline_destroy': ('int', 'canvas_t *'),
  'canvas_translate': ('int', 'canvas_t *, int, int'),
- # A theme's anim="split" (window_split.c): stock's window animator factory, given one more animator, and the
- # snapshot blit its slides draw with (a canvas's lcd, a bitmap, rectf_t source and destination)
- 'window_animator_factory': ('window_animator_factory_t *', 'void'),
- 'window_animator_factory_register': ('int', 'window_animator_factory_t *, const char *, window_animator_t *(*)(int, void *)'),
- 'window_animator_create': ('window_animator_t *', 'int, const void *'),
- 'lcd_draw_image': ('int', 'void *, void *, const void *, const void *'),
  'widget_vtable_on_paint_self': ('int', 'widget_t *, canvas_t *'),  # native foreground for fallback weight
  'widget_on_paint_children': ('int', 'widget_t *, canvas_t *'),  # a wallpaper thumbnail's check badge (lockscreen.c)
  'slide_menu_set_spacer': ('int', 'widget_t *, int'),
@@ -1795,7 +1782,6 @@ FUNCTIONS = {
  'albumcoverinfo_init': ('int', 'void *'),  # a list's cover tasks, each a copy of its row's name and path
  'class_icon': ('int', 'widget_t *, int'),  # Artists, Composers and Genres rows' img_icon (CLASS_ICON)
  'np_info': ('int', 'widget_t *'),  # Now Playing's info page labels (ringnav_np_info)
- 'ab_x': ('int', 'int'),  # an A-B marker's x for a point (ringnav_ab_x)
  'getFormatString': ('int', 'const char *, char *, int'),  # a string's label in the language: key, out, size
  # Lyrics and cover search (onlinematch.c): demo's cJSON, a node's valuestring at +16
  'cJSON_Parse': ('void *', 'const char *'), 'cJSON_Delete': ('void', 'void *'),
@@ -1849,7 +1835,6 @@ PRIVATE_FUNCTIONS = {
     "saver_cover": HOOKS['saver_cover'][0],  # the lock window's img_playcover from the playing track
     "saver_unlock": 0x53ec68,  # the lock window's app_gesture slide (event 0x2004): ends its timer, window_close
     "np_info": 0x53bc78,  # Now Playing's info page labels, from the track (NP_INFO_CALL)
-    "ab_x": 0x53b9d8,  # an A-B marker's x, on the boot set's np_bar_x and np_bar_w (AB_X_CALLS)
     "fwupdate_tf": 0x4c7eb4,  # systemset_fwupdate_page's row 0 click (0x4c84cc): stock's TF card update
     # Smart Wi-Fi's held stock actions (smart_wifi.c smart_hold)
     "stream_row": HOOKS['stream_row'][0],  # Streaming's Tidal row: atoi of the button's name
@@ -1920,7 +1905,7 @@ CONTEXT_DATA = {'bt_showcoding': 4, 'g_memory_info': 3476, 'g_folder_path': 1024
                 'g_sleep_time': 4}  # the Sleep Timer's seconds left: OK sets it, check_to_poweroption counts it down
 # Windows the payload creates at runtime (window_create), so no rootfs asset names them.
 PAYLOAD_WINDOWS = {'playlistedit_page', 'chapters_page', 'coverflow_page', 'mostplayed_page', 'shuffle_page', 'upnext_page', 'albumdetail_page', 'np_options_page', 'era_page', 'era_albums_page', 'longsongs_page',
-                   'radio_page', 'radionp_page', 'streamconf_page', 'tidal_downloads', 'qrcode_page', 'battery_page'}
+                   'radio_page', 'radionp_page', 'streamconf_page', 'tidal_downloads', 'qrcode_page', 'battery_page', 'rotarysearch_page'}
 ICONS = ['menu_coverflow.png', 'menu_coverflowdown.png']
 # The stock EQ preset page and the images only it and the stock equalizer page show: the PEQ
 # editor clears that page's widgets on init and never binds the preset button, so none can load.
@@ -1956,10 +1941,10 @@ FLAGS = ['--target=mipsel-linux-gnu','-march=mips32r2','-mabi=32','-mfp64',
          '-Wshadow','-Wimplicit-int-conversion','-Wconditional-uninitialized','-Wmissing-variable-declarations',
          '-Wvla','-Wundef']
 # navigation.c and the files split out of it (patch/navigation.h), each its own object, linked in this order.
-NAVIGATION = ['navigation.c', 'theme_engine.c', 'playlists.c', 'classic_pages.c', 'home.c', 'np_bar.c', 'volume.c', 'smart_wifi.c', 'system.c', 'usb_charge.c', 'tags.c', 'scrobble_ui.c', 'lastfm_link.c', 'library_lists.c', 'durations.c', 'script.c', 'coverflow_position.c', 'scan_folders.c', 'folder_delete.c', 'battery.c', 'np_lyrics.c', 'quick_settings.c', 'flat.c', 'clock.c', 'queue_menu.c', 'np_marks.c', 'rotate.c', 'side_seek.c', 'language.c', 'bidi_text.c', 'sleep_row.c', 'shortcut_pick.c', 'name_sort.c', 'record_sort.c', 'window_split.c', 'bt_volume.c', 'btmeta.c', 'hold_custom.c', 'settings_ui.c', 'settings_pick.c', 'album_meta.c', 'neo.c', 'cover_colors.c', 'np_meta.c', 'np_modes.c', 'np_options.c', 'library_sort.c', 'album_detail.c', 'artists_ui.c', 'fast_scan.c']
+NAVIGATION = ['navigation.c', 'theme_engine.c', 'playlists.c', 'home.c', 'np_bar.c', 'volume.c', 'smart_wifi.c', 'system.c', 'usb_charge.c', 'tags.c', 'scrobble_ui.c', 'lastfm_link.c', 'library_lists.c', 'durations.c', 'script.c', 'coverflow_position.c', 'scan_folders.c', 'folder_delete.c', 'battery.c', 'np_lyrics.c', 'quick_settings.c', 'flat.c', 'clock.c', 'queue_menu.c', 'np_marks.c', 'rotate.c', 'side_seek.c', 'language.c', 'bidi_text.c', 'sleep_row.c', 'shortcut_pick.c', 'name_sort.c', 'record_sort.c', 'bt_volume.c', 'btmeta.c', 'hold_custom.c', 'settings_ui.c', 'settings_pick.c', 'album_meta.c', 'neo.c', 'cover_colors.c', 'np_meta.c', 'np_modes.c', 'np_options.c', 'library_sort.c', 'album_detail.c', 'artists_ui.c', 'fast_scan.c', 'kb_wheel.c', 'rotary_search.c']
 
 # Hot per-pixel rendering and flush units compiled with -O2 instead of -Oz (well within payload_room).
-HOT_SOURCES = {'rotate.c', 'nightshift.c', 'coverflow.c', 'coverflow_letters.c', 'coverflow_land.c'}
+HOT_SOURCES = {'rotate.c', 'nightshift.c', 'coverflow.c', 'coverflow_letters.c'}
 
 def compile_payload(out):  # pragma: no mutate block
     """Compile and link the payload."""
@@ -1993,7 +1978,7 @@ def compile_payload(out):  # pragma: no mutate block
         '--undefined=ringnav_gbk_tag', '--undefined=ringnav_cue_text', '--undefined=ringnav_dialog_close', '--undefined=ringnav_scan_dir',
         '--undefined=ringnav_standby_umount', *[f'--undefined={name}' for _, name in DARK_POLLS],
         '--undefined=ringnav_song_unknown', '--undefined=ringnav_table_load', '--undefined=ringnav_np_info', '--undefined=ringnav_np_tick',
-        '--undefined=ringnav_ab_x', '--undefined=ringnav_sort_key', *[f'--undefined={name}' for _, name in ALBUM_ART],
+        '--undefined=ringnav_sort_key', *[f'--undefined={name}' for _, name in ALBUM_ART],
         '--undefined=ringnav_cover_push', '--undefined=ringnav_class_icon', '--undefined=ringnav_cover_done',
         '--undefined=compact_set_row_layout', '--undefined=stock_set_row_layout', '--undefined=stock_row_text', '--undefined=stock_row_style',
         '--undefined=ipod_list_layout', '--undefined=ringnav_boot',
@@ -2099,13 +2084,12 @@ def patch_bluealsa(raw):
 
 STOCK_VERSION = 'V1.36'
 
-def stock_header(context, ranges, themes, dev=0, repo=REPO):
+def stock_header(context, ranges, dev=0, repo=REPO):
     """stock.h, which the payload's C includes: context maps each CONTEXT_DATA name to the C address of
     its data (demo's symbol on the Q2; test/fw/host.py's own array), ranges are the fonts' range macros
-    (subset_font) and themes theme.builtins()'s."""
-    from ipod import SETTINGS_ICONS
-    from theme import theme_keys
-    header = [f'#define RING_STEP {RING_STEP}', *ranges]
+    (subset_font)."""
+    from ipod import SETTINGS_ICONS, geom_header
+    header = [f'#define RING_STEP {RING_STEP}', *ranges, *geom_header()]
     header.append('#define TIMEZONE_NAMES {' + ','.join(json.dumps(zone) for _, zone in TIMEZONES) + '}')
     header.append('#define TIMEZONE_ORDER {' + ','.join(map(str, TIMEZONE_ORDER)) + '}')
     header.append('#define TIMEZONE_CITIES {' + ','.join(json.dumps(label.split(' ', 1)[1]) for label, _ in TIMEZONES) + '}')
@@ -2119,11 +2103,9 @@ def stock_header(context, ranges, themes, dev=0, repo=REPO):
                f'#define Q2POD_DEV {1 if dev else 0}',  # navigation.c stale_note
                f'#define Q2POD_REPO "{repo}"',  # netupdate.c: the repo whose latest release it fetches
                f'#define Q2POD_UA "Q2Neo/{VERSION} (https://github.com/jackngzx/q2-neo)"']  # onlinematch.c, as MusicBrainz asks
-    header.append(f'#define THEME_N {len(themes)}')  # theme_engine.c setting_counts[]
-    header.append(f'#define THEME_KEYS {len(theme_keys(themes))}')  # navigation.c st.own[], themes.inc theme_keys[]
     from art import corner_table, qs_lit
-    header.append(f'#define ROUND_COVER {corner_table()}')  # navigation.c paint_round_rows
-    header.append(f'#define QS_LIT "{qs_lit()}"')  # quick_settings.c quick_page: Classic's buttons that are on
+    header.append(f'#define ROUND_COVER {corner_table()}')  # navigation.c round_fill / round_ring
+    header.append(f'#define QS_LIT "{qs_lit()}"')  # quick_settings.c: buttons that are on
     return '\n'.join(header)+'\n'
 
 def build(zip_path, out, logo, dev=False, repo=REPO, stock_flac=False):  # pragma: no mutate block
@@ -2161,10 +2143,9 @@ def build(zip_path, out, logo, dev=False, repo=REPO, stock_flac=False):  # pragm
     # Every allowlisted context must be a window name. The runtime name is the root "name"
     # property of the UI asset, not the asset path, so check the stock rootfs assets directly:
     # a prefix-trimmed typo cannot silently disable a screen this way.
-    from ipod import (AUDIT, ARTIST_ALBUMS, SETTINGS_ICONS, inc, UI_ASSETS, patch_asset,
+    from ipod import (AUDIT, ARTIST_ALBUMS, SETTINGS_ICONS, STOCK_ROWS, inc, UI_ASSETS, patch_asset,
                       QUIET_ICONS, quiet_icon, imagemagick, patch_code, CLOSE_LOAD, DUMMY_LOAD, patch_style, patch_word, branch, settings_icon,
-                      STATUS_ICONS, status_icon, row_icon, pane_icon, ART_PLACEHOLDERS, sized_art, PLAYING_STOCK, PLAYING_PAGE, playing_stock,
-                      set_assets)
+                      STATUS_ICONS, status_icon, row_icon, pane_icon, ART_PLACEHOLDERS, sized_art)
     contexts = re.findall(r'"([^"]+)"', (ROOT/'patch/contexts.inc').read_text())
     check(contexts, 'No navigation contexts audited')
     windows, chinese = set(), set()  # chinese: the UI assets english_ui rewrites
@@ -2190,7 +2171,6 @@ def build(zip_path, out, logo, dev=False, repo=REPO, stock_flac=False):  # pragm
     syms.update(PRIVATE_FUNCTIONS)
     bold, bold_ranges = bold_font()
     classic_light, classic_light_ranges = classic_light_font()
-    inter_sb, inter_sb_ranges = inter_sb_font()
     inter_med, inter_med_ranges = inter_med_font()
     for name in GLOBALS:
         check(re.search(rf'\b1\s+OBJECT\s+GLOBAL\s+DEFAULT\s+\d+\s+{name}$',
@@ -2198,20 +2178,9 @@ def build(zip_path, out, logo, dev=False, repo=REPO, stock_flac=False):  # pragm
     for name, size in CONTEXT_DATA.items():
         check(re.search(rf'\b{size}\s+OBJECT\s+GLOBAL\s+DEFAULT\s+\d+\s+{name}$',
                         symbol_table, re.M), f'{name}: context data size mismatch')
-    from theme import builtins, emit, geometry_sets
-    themes = builtins()
     (out/'stock.h').write_text(stock_header({name: f'0x{syms[name]:x}u' for name in CONTEXT_DATA},
-                                            [bold_ranges, classic_light_ranges, inter_sb_ranges, inter_med_ranges, GLYPH_FALLBACK_MACRO], themes, dev, repo))
-    set_pages, redirects = {}, {}
+                                            [bold_ranges, classic_light_ranges, inter_med_ranges, GLYPH_FALLBACK_MACRO], dev, repo))
     ui = 'release/assets/default/raw/ui/'
-    for i, g in enumerate(geometry_sets(themes)[1:], 1):
-        for path, data in set_assets(cat, g).items():
-            folder, _, base = path.rpartition('/')
-            like = f'{folder}/{base.removeprefix(g.name + "_")}'
-            rel = like.removeprefix('release/assets/default/raw/ui/')
-            set_pages[path] = (like, english_ui(rel, data) if rel in chinese else data)
-            redirects[rel.removesuffix('.bin')] = redirects.get(rel.removesuffix('.bin'), 0) | 1 << i
-    emit(themes, out, redirects)
     ps = compile_payload(out)
     payload = (out/'patch.bin').read_bytes()
     check_layout(payload, ps)
@@ -2397,9 +2366,6 @@ def build(zip_path, out, logo, dev=False, repo=REPO, stock_flac=False):  # pragm
                jal(ps['ringnav_np_info']), "Now Playing's info lines")
     patch_word(patched, NP_TICK, branch(0x04110000, NP_TICK, 0x53cf08), jal(ps['ringnav_np_tick']),
                "Now Playing's update rests while dark")
-    for site in AB_X_CALLS:
-        patch_word(patched, site, branch(0x04110000, site, PRIVATE_FUNCTIONS['ab_x']),
-                   jal(ps['ringnav_ab_x']), "A-B markers on Classic's fitted bar")
     for address, old, new in LDAC_HQ:
         patch_word(patched, address, old, new, 'LDAC HQ sends 990 kbps')
     patch_word(patched, WHEEL_TS_READ[0], WHEEL_TS_READ[1], jal(ps['ringnav_ts_read']), 'wheel ticks')
@@ -2534,30 +2500,23 @@ def build(zip_path, out, logo, dev=False, repo=REPO, stock_flac=False):  # pragm
         shuffle='playset_playmode.png', scrobble='wifiset_wifi.png', podcasts='netservice_dlna.png',
         audiobooks='playset_foldercover.png',
         longsongs='system_time.png', era='local_genre.png').items()})
-    # Minimal's selected Wi-Fi and Bluetooth rows draw this grey copy over stock's white delete mark
-    icons['list_delete.png'] = ('navbar_delete.png', cat(xx+'navbar_delete.png'))
     for n in ('radio', 'config'):  # Streaming's Internet Radio and Configuration rows
         icons[f'stream_{n}.png'] = ('list_tidal.png', (ROOT/'assets/icons'/f'stream_{n}.png').read_bytes())
     art = (ROOT/'assets/icons/default_album_home.png').read_bytes()
-    # Streaming's rows draw them at SET_ICON; Home's placeholder at the art panel's 290px
-    from theme import builtins as builtin_themes
-    pane = max(t['pane_svc_px'] for t in builtin_themes())  # Home's pane on Streaming's list, 1:1 (coverflow.c pane_service)
+    # Streaming's rows draw them at SET_ICON; Home's pane draws them at 96 px (coverflow.c pane_service)
+    pane = 96
     for n in ('radio', 'config'):
         like, data = icons[f'stream_{n}.png']
-        icons[f'classic_light_stream_{n}.png'] = (like, pane_icon(data, pane))
+        icons[f'pane_stream_{n}.png'] = (like, pane_icon(data, pane))
         icons[f'stream_{n}.png'] = (like, row_icon(data, sharp=True))
-    icons['classic_light_list_tidal.png'] = ('list_tidal.png', pane_icon(cat(xx+'list_tidal.png'), pane))
+    icons['pane_list_tidal.png'] = ('list_tidal.png', pane_icon(cat(xx+'list_tidal.png'), pane))
     icons['default_album_home.png'] = ('default_album_big.png', art)
     icons['default_album_flow.png'] = ('default_album_big.png', sized_art(art, 160))
-    pages = {ui+PLAYING_STOCK: (ui+'playing_page.bin', english_ui(PLAYING_PAGE, playing_stock(cat(ui+'playing_page.bin')))), **set_pages}
     added = []
     changed_assets = {}
-    from art import images as theme_images
-    drawn = {}
-    for t in builtin_themes():  # a theme on another's art draws its names, as that one does
-        for n, d in theme_images(t).items():
-            check(drawn.setdefault(xx+n+'.png', (xx+'list_tidal.png', d))[1] == d, f'{t["id"]}: {n} is another theme\'s, drawn otherwise')
-    for path, (like, data) in {**{xx+n: (xx+l, d) for n, (l, d) in icons.items()}, **pages, **drawn,
+    from art import images as neo_images
+    drawn = {xx+n+'.png': (xx+'list_tidal.png', d) for n, d in neo_images().items()}
+    for path, (like, data) in {**{xx+n: (xx+l, d) for n, (l, d) in icons.items()}, **drawn,
                                'etc/init.d/S12usbcharge': ('etc/init.d/S20urandom', (ROOT/'patch/usb_charge.sh').read_bytes()),
                                HELPER: (HELPER_LIKE, compile_helper(out, cat, 'video', 'q2video', HELPER_LIBS)),
                                MPRIS: (HELPER_LIKE, compile_helper(out, cat, 'mpris', 'q2mpris', MPRIS_LIBS)),
@@ -2565,7 +2524,6 @@ def build(zip_path, out, logo, dev=False, repo=REPO, stock_flac=False):  # pragm
                                **({LOGO_LIGHT: (xx+'list_tidal.png', light)} if light else {}),  # the swapped logo.jpg has no stock inode left
                                BOLD_TTF: (FONT, bold),
                                CLASSIC_LIGHT_TTF: (FONT, classic_light),
-                               INTER_SB_TTF: (FONT, inter_sb),
                                INTER_MED_TTF: (FONT, inter_med),
                                **{'release/assets/default/raw/fonts/' + n: ('etc/hosts', (ROOT/'assets/fonts'/n).read_bytes()) for n in FONT_NOTICES},
                                **({REMOTE: (HELPER_LIKE, compile_helper(out, cat, 'remote', 'q2remote', HELPER_LIBS[:1]))} if dev else {})}.items():
@@ -2605,7 +2563,7 @@ def build(zip_path, out, logo, dev=False, repo=REPO, stock_flac=False):  # pragm
         path = 'usr/share/web/cgi-bin/%s.cgi' % n
         changed_assets[path] = dict(original_sha256=sha(cat(path)), sha256=sha(q2cgi))
         p = swap_inode(p, path.encode(), out/'q2cgi')
-    patched_ui = list(UI_ASSETS)
+    patched_ui = list(UI_ASSETS) + list(STOCK_ROWS)
     check(chinese, 'No Chinese UI text found')
     assets = ['ui/'+rel for rel in patched_ui + sorted(chinese - set(patched_ui))] + ['strings/en_US.bin']
     assets += ['styles/'+rel for rel in AUDIT['styles']]

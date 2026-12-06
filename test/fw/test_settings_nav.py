@@ -5,8 +5,6 @@ import pytest
 
 from conftest import O, Config, Files, pod_value
 from test_nav_display_library import (
-    CLASSIC,
-    MINIMAL,
     Display,
     Settings,
     Ui,
@@ -18,16 +16,14 @@ from test_nav_display_library import (
     writes,
 )
 
-NEO = 2
 DISPLAY_APPEARANCE = 1
 DISPLAY_COVERFLOW = 2
 DISPLAY_CONTROLS = 3
-DISPLAY_THEMES = 4
-DISPLAY_NOWPLAYING = 5
-DISPLAY_HOMEBAR = 6
-DISPLAY_SYSTEM = 7
-DISPLAY_SHORTCUT = 8
-DISPLAY_PICKER = 9
+DISPLAY_NOWPLAYING = 4
+DISPLAY_HOMEBAR = 5
+DISPLAY_SYSTEM = 6
+DISPLAY_SHORTCUT = 7
+DISPLAY_PICKER = 8
 
 
 def open_display_sub(fw, ui, sub, **config):
@@ -39,10 +35,9 @@ def open_display_sub(fw, ui, sub, **config):
     return page
 
 
-@pytest.mark.parametrize('theme_idx', [MINIMAL, CLASSIC, NEO])
-def test_unified_settings_hub_is_consistent_across_all_themes(fw, theme_idx):
+def test_unified_settings_hub(fw):
     ui = Ui(fw)
-    Config(fw, THEME=str(theme_idx).encode())
+    Config(fw)
     page = Settings(fw, ui)
     assert page.win.find('view_navbar').children[0].text == 'Settings'
     visible = [
@@ -61,16 +56,16 @@ def test_unified_settings_hub_is_consistent_across_all_themes(fw, theme_idx):
     assert all(item.visible for item in page.view.children if item.name == '_q2_bucket')
 
 
-def test_neo_appearance_splits_theme_now_playing_and_home_bar(fw):
+def test_neo_appearance_splits_now_playing_and_home_bar(fw):
     ui = Ui(fw)
-    page = open_display_sub(fw, ui, DISPLAY_APPEARANCE, THEME=b'2')
+    page = open_display_sub(fw, ui, DISPLAY_APPEARANCE)
     assert page.title() == 'Appearance'
     assert titles(page.view()) == [
-        'Theme', 'Dark Theme', 'Rounded Corners', 'Colour', 'Tinted Background',
+        'Dark Theme', 'Rounded Corners', 'Colour', 'Tinted Background',
         'Now Playing', 'Home & Status Bar', 'Settings Guide',
     ]
     buckets = [item.children[0].text for item in page.view().children if item.name == '_q2_bucket']
-    assert buckets == ['Theme & Look', 'Screens & Layout']
+    assert buckets == ['Look & Feel', 'Screens & Layout']
     # Now Playing subpage
     ui.click(button_of(page.view(), 'Now Playing'))
     assert page.title() == 'Now Playing'
@@ -78,7 +73,7 @@ def test_neo_appearance_splits_theme_now_playing_and_home_bar(fw):
         'Cover Colors', 'Angled Cover', 'Format & Bitrate', 'playset_covermode',
     ]
     # Home & Status Bar subpage (including inline Hide switches)
-    page2 = open_display_sub(fw, ui, DISPLAY_HOMEBAR, THEME=b'2')
+    page2 = open_display_sub(fw, ui, DISPLAY_HOMEBAR)
     assert page2.title() == 'Home & Status Bar'
     assert titles(page2.view()) == [
         'Home', 'Shortcut', 'Library on Home', 'Row Preview',
@@ -91,7 +86,7 @@ def test_neo_appearance_splits_theme_now_playing_and_home_bar(fw):
 
 def test_neo_colour_picker_stays_open_for_live_preview_and_marks_picker_view(fw):
     ui = Ui(fw)
-    page = open_display_sub(fw, ui, DISPLAY_APPEARANCE, THEME=b'2', NEO_COLOR=b'0')
+    page = open_display_sub(fw, ui, DISPLAY_APPEARANCE, NEO_COLOR=b'0')
     back = []
     fw.mock('navigator_back', lambda *_: back.append(1) or 0)
     ui.click(button_of(page.view(), 'Colour'))
@@ -112,7 +107,7 @@ def test_neo_colour_picker_stays_open_for_live_preview_and_marks_picker_view(fw)
 
 def test_cover_colors_picker_saves_and_auto_returns(fw):
     ui = Ui(fw)
-    page = open_display_sub(fw, ui, DISPLAY_NOWPLAYING, THEME=b'2', COVER_COLORS=b'2')
+    page = open_display_sub(fw, ui, DISPLAY_NOWPLAYING, COVER_COLORS=b'2')
     back = []
     fw.mock('navigator_back', lambda *_: back.append(1) or 0)
     ui.click(button_of(page.view(), 'Cover Colors'))
@@ -133,7 +128,7 @@ def test_standby_limit_picker_saves_and_auto_returns(fw):
     page = Display(fw, ui)
     back = []
     fw.mock('navigator_back', lambda *_: back.append(1) or 0)
-    fw.fn('settings_pick_open', C.c_int, C.c_int)(4)  # PICK_STANDBY
+    fw.fn('settings_pick_open', C.c_int, C.c_int)(3)  # PICK_STANDBY
     assert page.title() == 'Standby Shutdown'
     h1, h2, h3 = O['STANDBY_LIMIT_1'], O['STANDBY_LIMIT_2'], O['STANDBY_LIMIT_3']
     assert picks(page.view()) == [
@@ -148,7 +143,7 @@ def test_standby_limit_picker_saves_and_auto_returns(fw):
 def test_cover_flow_sort_picker_lists_all_six_sorts_and_auto_returns(fw):
     ui = Ui(fw)
     Files(fw)
-    page = open_display_sub(fw, ui, DISPLAY_COVERFLOW, THEME=b'2')
+    page = open_display_sub(fw, ui, DISPLAY_COVERFLOW)
     back = []
     fw.mock('navigator_back', lambda *_: back.append(1) or 0)
     ui.click(button_of(page.view(), 'Sort'))
@@ -164,23 +159,23 @@ def test_cover_flow_sort_picker_lists_all_six_sorts_and_auto_returns(fw):
 def test_neo_on_off_rows_use_switches_and_value_rows_right_align(fw):
     ui = Ui(fw)
     # Appearance in Neo: Rounded Corners, Tinted Background, Settings Guide use _setting_switch;
-    # Theme, Light Mode, Colour use right-aligned _setting_value.
-    page = open_display_sub(fw, ui, DISPLAY_APPEARANCE, THEME=b'2')
+    # Dark Theme, Colour use right-aligned _setting_value.
+    page = open_display_sub(fw, ui, DISPLAY_APPEARANCE)
     for title in ('Rounded Corners', 'Tinted Background', 'Settings Guide'):
         btn = button_of(page.view(), title)
         assert btn.find('_setting_switch') is not None and btn.find('_setting_value') is None, title
-    for title in ('Theme', 'Dark Theme', 'Colour'):
+    for title in ('Dark Theme', 'Colour'):
         btn = button_of(page.view(), title)
         assert btn.find('_setting_value') is not None and btn.find('_setting_switch') is None, title
     # Home & Status Bar: Library on Home, Row Preview, Time in Title, Show Wordmark, Hide toggles all use switches
-    hb_page = open_display_sub(fw, ui, DISPLAY_HOMEBAR, THEME=b'2')
+    hb_page = open_display_sub(fw, ui, DISPLAY_HOMEBAR)
     for title in ('Library on Home', 'Row Preview', 'Time in Title', 'Show Wordmark',
                   'Hide Streaming', 'Hide Folder'):
         btn = button_of(hb_page.view(), title)
         assert btn.find('_setting_switch') is not None and btn.find('_setting_value') is None, title
     # Controls: Hold Return, Hold Play, Hold Centre, Wake right-align their value,
     # and Wheel Sensitivity clears the list_into chevron; Key Tone / Volume Guard use switches.
-    ctrl_page = open_display_sub(fw, ui, DISPLAY_CONTROLS, THEME=b'2')
+    ctrl_page = open_display_sub(fw, ui, DISPLAY_CONTROLS)
     for title in ('Hold Return', 'Hold Play', 'Hold Centre', 'Wake', 'Wheel Sensitivity'):
         btn = button_of(ctrl_page.view(), title)
         val = btn.find('_setting_value')
@@ -195,7 +190,7 @@ def test_neo_on_off_rows_use_switches_and_value_rows_right_align(fw):
 
 def test_neo_colour_picker_paints_white_ringed_color_swatches(fw):
     ui = Ui(fw)
-    page = open_display_sub(fw, ui, DISPLAY_APPEARANCE, THEME=b'2', LIGHT=b'0', NEO_COLOR=b'0')
+    page = open_display_sub(fw, ui, DISPLAY_APPEARANCE, LIGHT=b'0', NEO_COLOR=b'0')
     ui.click(button_of(page.view(), 'Colour'))
     pview = page.view()
     canvas = (C.c_ubyte * 0x100)()

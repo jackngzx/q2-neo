@@ -32,7 +32,8 @@
     { "radio_page", CTX_DYNAMIC, 0 },      /* runtime window (patch/radio.c) */
     { "streamconf_page", CTX_DYNAMIC, 0 }, /* runtime window (patch/navigation.c) */
     { "tidal_downloads", CTX_DYNAMIC, 0 }, /* runtime window (patch/library_lists.c) */
-    { "battery_page", CTX_DYNAMIC, 0 },    /* runtime window (patch/battery.c) */
+    { "battery_page", CTX_DYNAMIC, 0 },      /* runtime window (patch/battery.c) */
+    { "rotarysearch_page", CTX_DYNAMIC, 0 }, /* runtime window (patch/rotary_search.c) */
     { "album_page", CTX_LOCAL, 0 }, { "albuminfo_page", CTX_LOCAL, 0 },
     { "allmusic_page", CTX_LOCAL, 0 }, { "artistinfo_page", CTX_LOCAL, 0 },
     { "localclass_page", CTX_LOCAL, 0 }, { "playlist_page", CTX_LOCAL, DRILL },

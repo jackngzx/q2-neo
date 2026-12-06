@@ -155,20 +155,13 @@ static const char *const walls[WALLS] = { "q2pod:aurora", "q2pod:sunrise", "q2po
 
 static struct {
     widget_t *img;
-    void *full; /* the lock window's picture and its wallpaper */
-    /* Classic's info screen (info_screen): its widgets while img is its picture; no picture
-     * (the page shows), Black and Large's clock; its timer and the state it last painted. */
-    widget_t *date, *card, *title, *artist, *hint;
-    int built_in, info, page, black, large; /* built_in: img is a built-in's, either theme */
-    unsigned timer, shown;
+    void *full;        /* the lock window's picture and its wallpaper */
+    int built_in;      /* img is a built-in wallpaper */
     unsigned full_key; /* full's id, width and height, kept between windows */
     widget_t *thumb[WALLS];
     void *small[WALLS]; /* the picker's built-in thumbnails and theirs */
 } lk __attribute__((section(".scratch")));
 
-#define INFO_DATE_PX (theme()->font_px[ROLE_BAR])
-#define INFO_TITLE_PX 27
-#define INFO_ARTIST_PX 21
 static int wall_id(const char *name) {
     for (int i = 0; name && i < WALLS; ++i)
         if (!strcmp(name, walls[i])) return i;
@@ -196,11 +189,7 @@ static void *wall_bitmap(int w, int h, int id) {
 /* A picture widget (ctx) goes: its pointer must never match a later widget at the same address. A
  * widget already replaced by a newer one matches nothing here. */
 static int forget(void *ctx, event_t *event) {
-    if (ctx == lk.img) { /* full stays for the next lock window */
-        lk.img = lk.date = lk.card = lk.title = lk.artist = lk.hint = 0;
-        lk.info = 0;
-        stop_timer(&lk.timer);
-    }
+    if (ctx == lk.img) lk.img = 0; /* full stays for the next lock window */
     for (int i = 0; i < WALLS; ++i)
         if (ctx == lk.thumb[i]) {
             if (lk.small[i]) bitmap_destroy(lk.small[i]);
@@ -232,68 +221,9 @@ int lockscreen_images(void) {
     return result;
 }
 
-/* The Large clock: the date (22 px) centred on a top line at y 14 with the battery percent at its
- * right end, wide enough for "100%", when the Battery setting shows a percentage (the icon hides;
- * stock never sets their visibility), the time (116 px)
- * across the screen under it, all above the now-playing card (y 190). */
-static void big_clock(widget_t *win) {
-    widget_t *info = widget_lookup(win, "view_timeinfo", 1),
-             *time = widget_lookup(win, "clock_time", 1),
-             *date = widget_lookup(win, "clock_date", 1),
-             *pct = widget_lookup(win, "label_battery", 1),
-             *batt = widget_lookup(win, "img_battery", 1);
-    if (!info || !time || !date || !pct || !batt) return;
-    widget_move_resize(info, 0, 14, 375, 150);
-    widget_move_resize(date, 0, 0, 375, 30);
-    widget_move_resize(time, 0, 26, 375, 124);
-    widget_move_resize(pct, 296, 3, 64, 24);
-    widget_set_visible(batt, 0, 0);
-    widget_set_visible(pct, ipod_battery() != 0, 0);
-    widget_set_prop_int(date, "style:normal:font_size", 22);
-    widget_set_prop_int(time, "style:normal:font_size", 116);
-    widget_set_prop_str(date, "style:normal:text_align_h", "center");
-    widget_set_prop_str(time, "style:normal:text_align_h", "center");
-}
-
-/* Classic's info screen: its hands, white on the dark face, and its pivot. */
-static const clock_part_t info_hands[] = {
-    { 0xffffff, 0, 5, 1, { { -15, 0 }, { -30, -70 }, { 0, -270 }, { 30, -70 }, { 15, 0 } } },
-    { 0xffffff, 0, 5, 2, { { -13, 0 }, { -24, -80 }, { 0, -360 }, { 24, -80 }, { 13, 0 } } },
-    { 0xffffff, 30, 0, 0, { { 0 } } },
-    { 0x0c0f15, 12, 0, 0, { { 0 } } },
-};
-/* What the screen shows that no stock widget repaints: the minute, and the bar's battery and play
- * state, watched here so they never wait on the bar's own invalidates reaching a full-screen
- * window.
- *
- * ponytail: Bluetooth's and Wi-Fi's icons are not watched; one the bar's invalidate doesn't bring
- * shows at the next minute. Add them here if that is ever seen. */
-static unsigned info_state(void) {
-    return (unsigned)(clock_minutes() + 1) << 12 | bar_battery_key() << 2 |
-           ((unsigned)bar_status() & 3);
-}
-/* Stock repaints its own labels. A look each second with the screen on, and a repaint only on a
- * change. With it off the timer stops, for the battery, and info_poll starts it again at the first
- * loop pass with it lit, the pass that repaints the whole screen. */
-static int info_tick(const void *info) {
-    if (!g_backlight_status) {
-        lk.timer = 0;
-        return 0; /* RET_OK: a timer's end */
-    }
-    unsigned now = lk.img ? info_state() : lk.shown;
-    if (now != lk.shown) widget_invalidate_force(lk.img, 0);
-    lk.shown = now;
-    return 8; /* RET_REPEAT */
-}
 /* screen_action(0)'s disable_fb (tools/build.py LOCK_DARK_CALL). With the lock screen on and no
- * lock window up, the framebuffer is cleared first: stock's wake unblanks the panel on whatever the
- * framebuffer holds and opens the lock window after, so the page left at screen-off showed until
- * the lock window was painted. Both pages go black, so that moment is black. Stock's wake order is
- * untouched. A wake that opens no lock window (awake_screen: a USB cable, a prompt or message, a
- * held Centre's Shut Down?) shows black until the first lit loop pass repaints the whole screen.
- * ponytail: a screen-off and such a wake in one loop pass leave no pass dark, so the black stays
- * until something repaints; clearing at the two lock wakes' enable_fb (0x4f3224, 0x502694)
- * instead would spare them. */
+ * lock window up, the framebuffer is cleared first so wake shows black until the lock window
+ * paints. */
 int lockscreen_dark(void) {
     int fd = g_screensaver_mode && !g_lockscreen_pageflag ? open("/dev/fb0", 2) : -1; /* O_RDWR */
     if (fd >= 0) {
@@ -331,12 +261,7 @@ int lockscreen_input(widget_t *wm, event_t *e) {
     return keyed && key == KEY_RETURN && !pod_value(POD_LOCKRETURN) && (vol || lock);
 }
 
-void info_poll(void) {
-    glance_poll();
-    if (!lk.info || lk.timer || !g_backlight_status) return;
-    lk.shown = info_state();
-    rearm(&lk.timer, info_tick, 1000);
-}
+void info_poll(void) { glance_poll(); }
 /* A label's face (0: the system font) and size, written again only when they change: stock writes
  * the text after the window loads, and the paint asks each time. Shared with lock_glance.c. */
 void lock_face(widget_t *w, const char *face, int px) {
@@ -348,127 +273,16 @@ void lock_face(widget_t *w, const char *face, int px) {
         widget_set_prop_int(w, "style:normal:font_size", px);
     }
 }
-/* A label's face and size for its text, in any script: px, unless theme_face sets another size
- * for the text. */
-static void info_face(widget_t *w, int px) {
-    const char *face = theme_face(w ? widget_get_text(w) : 0, -1, &px);
-    lock_face(w, face, px);
-}
-/* A label's box, face, size and colour, left unless it's centred. */
-static void info_label(widget_t *w, int x, int y, int ww, int h, int px, const char *align) {
-    if (!w) return;
-    slider_label(w, x, y, ww, h, px, "classic-light");
-    widget_set_prop_str(w, "style:normal:text_align_h", align);
-}
-/* Stock's window, stock's widgets, in screen pixels: over the picture or the page, the status bar
- * with the date, a tray with the clock, a tray with the song. A digit_clock formats itself each
- * second, so the date's format is all there is to set; both clocks keep stock's format otherwise.
- */
-static void info_screen(widget_t *win, widget_t *img, int id) {
-    int large = pod_value(POD_LOCKCLOCK);
-    widget_t *info = widget_lookup(win, "view_timeinfo", 1),
-             *time = widget_lookup(win, "clock_time", 1),
-             *date = widget_lookup(win, "clock_date", 1),
-             *pct = widget_lookup(win, "label_battery", 1),
-             *batt = widget_lookup(win, "img_battery", 1),
-             *bar = widget_lookup(win, "pgbar_battery", 1),
-             *shade = widget_lookup(win, "view_shade", 1),
-             *card = widget_lookup(win, "view_playinfo", 1),
-             *cover = widget_lookup(win, "img_playcover", 1),
-             *hint = widget_lookup(win, "img_slide", 1);
-    /* Large's clock box holds its font, over the card's top rows: stock's card is above it, and
-     * AWTK looks through the children from the last, so those taps stay the card's */
-    if (info) widget_move_resize(info, 0, 0, 375, large ? 192 : 172);
-    if (shade) widget_set_visible(shade, 0, 0);
-    /* the bar's title: in its place, as far as the bar's middle (centred, a date would reach the
-     * icons of a full bar), in its ink: white, which Light Mode's style hook flips */
-    if (date) {
-        info_label(date, bar_title_x(), bar_title_y(), 375 / 2 - bar_title_x(), 25, INFO_DATE_PX,
-                   "left");
-        widget_set_prop_int(date, "_final_n", 0);
-        widget_set_prop_int(date, "style:normal:text_color", (int)RGBA(0xffffff));
-        widget_set_prop_str(date, "format", "MMM D, Y");
-    }
-    if (time) {
-        if (large)
-            info_label(time, 16, 24, 343, 168, 166, "center");
-        else
-            info_label(time, 134, 44, 219, 116, 112, "center");
-    }
-    /* the bar has the battery. Hidden, not emptied: stock's battery timer (0x53ed54) writes its
-     * image again */
-    if (pct) widget_set_visible(pct, 0, 0);
-    if (batt) widget_set_visible(batt, 0, 0);
-    if (bar) widget_set_visible(bar, 0, 0);
-    if (card) { /* its box holds the tray's ring and the row under it, so a hidden card takes them
-                 */
-        widget_move_resize(card, 15, 185, 345, 87);
-        widget_set_prop_int(card, "style:normal:bg_color", 0);
-    }
-    if (cover) widget_move_resize(cover, 13, 13, 60, 60);
-    widget_t *title = widget_lookup(win, "scrlabel_title", 1),
-             *artist = widget_lookup(win, "scrlabel_artist", 1);
-    info_label(title, 85, 17, 245, 28, INFO_TITLE_PX, "left");
-    info_label(artist, 85, 44, 245, 22, INFO_ARTIST_PX, "left");
-    if (artist) text_ink(artist, 0xc8ffffffu, 1);
-    if (hint) { /* stock's 30 x 16 >>> flat, at 21 x 7, its white at 85% */
-        widget_move_resize(hint, 177, 288, 21, 7);
-        image_set_draw_type(hint, IMAGE_DRAW_FILL);
-        widget_set_opacity(hint, 216);
-    }
-    lk.date = date, lk.card = card, lk.title = title, lk.artist = artist;
-    lk.hint = hint;
-    lk.large = large;
-    lk.black = id == WALLS - 1;
-    lk.page = id < 0 && (!*PICTURE || !tk_strcmp(PICTURE, "screensaver_default"));
-    if (lk.page) image_base_set_image(img, ""); /* the page paints here */
-    lk.img = img;
-    if (id < 0) widget_on(img, EVT_DESTROY, forget, img);
-    lk.info = 1;
-    lk.shown = info_state();
-    rearm(&lk.timer, info_tick, 1000);
-}
-/* The screen's own paint, in img's border hook: under the clocks, the song and the hint. */
-static void info_paint(widget_t *w, canvas_t *canvas) {
-    void *lcd = P(canvas, CANVAS_LCD);
-    if (!lcd) return;
-    info_face(lk.title, INFO_TITLE_PX);
-    info_face(lk.artist, INFO_ARTIST_PX);
-    info_face(lk.date, INFO_DATE_PX);
-    unsigned fill = (unsigned)I(lcd, LCD_FILL_COLOR);
-    if (lk.page) paint_page(w, canvas, 26);
-    if (lk.black) { /* whichever half: the window's own black flips */
-        stock_canvas_set_fill_color(canvas, RGBA(0));
-        canvas_fill_rect(canvas, 0, 26, 375, 294);
-    }
-    paint_bar(w, canvas); /* a full-screen window has none: the real one, under the date */
-    stock_canvas_set_fill_color(canvas, fill);
-    paint_tray(canvas, 16, 44, 343, lk.large ? 128 : 116);
-    if (lk.card && widget_get_visible(lk.card)) paint_tray(canvas, 16, 186, 343, 84);
-    if (lk.hint && widget_get_visible(lk.hint)) /* its box's 177, 288 less the image's pad */
-        paint_art(w, canvas, "classic_light_hint_shadow", 173, 284);
-    if (!lk.large) {
-        int minutes = clock_minutes();
-        paint_clock(w, canvas, 29, 54, 96, "classic_light_clock_dark", minutes / 60, minutes % 60,
-                    info_hands, minutes < 0 ? 0 : (int)(sizeof info_hands / sizeof *info_hands));
-    }
-}
 
-/* saverscreen_page_init: stock builds the lock window; a built-in picture then paints in place of
- * stock's (lockscreen_paint), and Large lays the clock out again. At a Glance (Layout's other
- * choice) lays the window out itself, in every theme. */
+/* saverscreen_page_init: stock builds the lock window; At a Glance lays it out with any built-in
+ * or user wallpaper. */
 int lockscreen_init(widget_t *win, void *ctx) {
     int result = stock_saver_trampoline(win, ctx);
     widget_t *img = widget_lookup(win, "img_screensaver", 1);
     int id = wall_id(PICTURE);
-    int glance = img && pod_value(POD_LOCKLAYOUT);
-    int info = img && classic_pages() && !glance;
     lk.built_in = id >= 0;
     if (img && id >= 0) {
         image_base_set_image(img, ""); /* nothing to look up on every paint */
-        /* rendered once per picture and size, not per lock window: each screen-on shows one.
-         * ponytail: about 470 KB kept for the life of demo; drop it on the next pick if RAM is
-         * short. */
         unsigned key = (unsigned)id << 24 | (unsigned)I(img, W_W) << 12 | (unsigned)I(img, W_H);
         lk.img = img;
         if (!lk.full || lk.full_key != key) {
@@ -480,18 +294,12 @@ int lockscreen_init(widget_t *win, void *ctx) {
         }
         widget_on(img, EVT_DESTROY, forget, img);
     }
-    if (glance) {
-        /* a picture of the user's, or a built-in but Black; stock's default counts as none */
+    if (img) {
         int picture =
             id >= 0 ? id != WALLS - 1 : *PICTURE && tk_strcmp(PICTURE, "screensaver_default");
         if (id < 0 && !picture) image_base_set_image(img, ""); /* the clock on black */
         glance_init(win, img, picture, id >= 0 ? lk.full : (void *)0);
-        return result;
     }
-    if (info)
-        info_screen(win, img, id);
-    else if (pod_value(POD_LOCKCLOCK))
-        big_clock(win);
     return result;
 }
 
@@ -506,16 +314,8 @@ int lockscreen_cover(widget_t *win) {
     return result;
 }
 
-/* Layout's list item, and the page whose rows go again a loop pass after its click. */
-static widget_t *layout_row __attribute__((section(".scratch")));
-static widget_t *rows_win __attribute__((section(".scratch")));
-
-/* The Lock screen page's list (stock 0x4cff00), rebuilt whole when its switch turns: Time show and
- * About, then the picture grid with the switch on. Layout (navigation.c's POD_LOCKLAYOUT) follows
- * Time show, then Clock under Default, or Background and Classic Slider under At a Glance, then
- * Return Unlocks, and Wheel Unlocks under At a Glance, 78 high as stock's rows, and the built-ins'
- * thumbnails are found for lockscreen_paint.
- */
+/* The Lock screen page's list (stock 0x4cff00): Time show and About, then Background, Classic
+ * Slider, Return Unlocks, Wheel Unlocks, and the picture grid. */
 static widget_t *pod_row(widget_t *win, widget_t *view, int pod, int at) {
     static const char *const icons[] = { 0 };
     pod_rows(win, "scroll_view", pod, 1, icons);
@@ -527,16 +327,12 @@ static widget_t *pod_row(widget_t *win, widget_t *view, int pod, int at) {
 int lockscreen_rows(widget_t *win) {
     int result = stock_saverrows_trampoline(win);
     widget_t *view = widget_lookup(win, "scroll_view", 1);
-    layout_row = 0;
     if (!view || widget_count_children(view) < 2) return result;
     int at = 1;
-    layout_row = pod_row(win, view, POD_LOCKLAYOUT, at++);
-    if (!pod_value(POD_LOCKLAYOUT))
-        pod_row(win, view, POD_LOCKCLOCK, at++);
-    else
-        pod_row(win, view, POD_LOCKGROUND, at++), pod_row(win, view, POD_LOCKSLIDER, at++);
+    pod_row(win, view, POD_LOCKGROUND, at++);
+    pod_row(win, view, POD_LOCKSLIDER, at++);
     pod_row(win, view, POD_LOCKRETURN, at++);
-    if (pod_value(POD_LOCKLAYOUT)) pod_row(win, view, POD_LOCKWHEEL, at);
+    pod_row(win, view, POD_LOCKWHEEL, at);
     void *list = PICTURES;
     for (unsigned i = 0, n = list ? deque_size(list) : 0; i < n; ++i) {
         int id = wall_id(deque_at(list, i));
@@ -550,22 +346,6 @@ int lockscreen_rows(widget_t *win) {
     }
     switch_row(win, view);
     return result;
-}
-static int rows_again(const void *info) {
-    widget_t *win = rows_win;
-    (void)info;
-    rows_win = 0;
-    if (win && win == window_manager_get_top_window(window_manager())) {
-        lockscreen_rows(win);
-        ringnav_keep_row(layout_row); /* the wheel stays on Layout, not the top row */
-    }
-    return 0; /* RET_OK: a timer's end */
-}
-/* pod_click on Layout's row: the rows again with Clock's, or At a Glance's own, a loop pass
- * later, not inside the row's own click. */
-void lockscreen_layout_turned(widget_t *win) {
-    rows_win = win;
-    timer_add(rows_again, (void *)0, 0);
 }
 
 /* ringnav_paint (the border hook, after stock painted the widget) calls this for every widget:
@@ -584,6 +364,5 @@ void lockscreen_paint(widget_t *w, canvas_t *canvas) {
         canvas_draw_image(canvas, bm, r, r);
         widget_on_paint_children(w, canvas);
     }
-    if (w == lk.img && lk.info) info_paint(w, canvas);
 }
 #endif

@@ -4,12 +4,14 @@ bar title and Quick Settings, with volume.c's volume overlay and classic_pages.c
 and message screens."""
 import collections
 import ctypes as C
+import dataclasses
 import re
 import struct
 
 import pytest
 
 import host
+import ipod as tools_ipod
 from conftest import O, Files, block, in_fork, Config, rgba, st
 from test_nav_loop import LIBC, Clock, Flip, Land  # coverflow.c's cf_flip_t, fl; coverflow_land.c's land
 
@@ -32,10 +34,8 @@ OPAQUE, PREMULTI = 1, O['BITMAP_PREMULTI']
 _roles = re.search(r'enum \{ (ROLE_\w+(?:, ROLE_\w+)*) \}', (host.ROOT/'patch/theme.h').read_text())
 assert _roles
 ROLE_BAR = _roles[1].split(', ').index('ROLE_BAR')
-# Classic's own geometry set (its theme.xml), which tools/ipod.py bakes into stock's rows
-_set = re.search(r'<geometry name="classic-light" ([^>]*)/>', (host.ROOT/'assets/themes/classic-light/theme.xml').read_text())
-assert _set
-GEOMETRY = {k: int(v) for k, v in re.findall(r'(\w+)="(\d+)"', _set[1])}
+# Neo's baked geometry set (SET0 in tools/ipod.py)
+GEOMETRY = dataclasses.asdict(tools_ipod.SET0)
 
 
 def rgb_of(color):
@@ -2035,7 +2035,7 @@ def mark(x, y):
 # Each look of the volume but flat Quick Settings' (test_flat_pages.py): its theme, where volume() puts the dialog,
 # and its bar's x, width and first row under it. volume()'s Now Playing slider is 243 px from 66, 20 high from 245,
 # its bar the theme's (np_theme): Classic's NP_BAR_IPOD, Modern's NP_BAR_CLASSIC and Minimal's 4 px, centred.
-NP_BARS = {CLASSIC: O['NP_BAR_IPOD'], NEO: 4, MINIMAL: 4}
+NP_BARS = {CLASSIC: 20, NEO: 4, MINIMAL: 4}
 VOL_LOOKS = {'classic np': (CLASSIC, dict(under='playing_page', np=True, beside=True), (66, 243, 245 + 20)),
              'minimal np': (MINIMAL, dict(under='playing_page', np=True), (66, 243, 245 + 8 + 4)),
              'neo np': (NEO, dict(under='playing_page', np=True), (66, 243, 245 + 8 + 4)),

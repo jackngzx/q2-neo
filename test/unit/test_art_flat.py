@@ -1,4 +1,4 @@
-"""tools/art.py: the flat look's images (FLAT_ART), drawn for a theme whose pages.own painter is flat."""
+"""tools/art.py: Neo's flat images (FLAT_ART) and flat pane row icons."""
 import functools
 import os
 import pathlib
@@ -8,19 +8,17 @@ import pytest
 
 sys.path.insert(0, str(pathlib.Path(__file__).parents[2]/'tools'))
 import art
-import theme
 from test_art import QS_NAMES, pixels
 
 
 @functools.cache
 def flat():
-    """The images of a theme like Modern but with flat pages, drawn once a session."""
-    return art.images({**theme.builtins()[0], 'id': 'any-theme', 'painter[PAINT_PAGES]': art.FLAT})
+    """All Neo images, drawn once a session."""
+    return art.images()
 
 
 @pytest.fixture(autouse=True)
 def afresh():
-    """As test_art's: mutmut's stats pass draws afresh in each test."""
     if os.environ.get('MUTANT_UNDER_TEST') == 'stats':
         for f in [flat, *(f for f in vars(art).values() if hasattr(f, 'cache_clear'))]:
             f.cache_clear()
@@ -33,34 +31,27 @@ def ink(name):
     return {p[:3] for p in px if p[3]}, [p[3] for p in px]
 
 
-def test_the_family_is_the_looks_not_the_themes():
+def test_neo_images_set():
     got = flat()
-    assert set(got) == {'flat_' + n for n in (
+    own = {f'flat_pane_icon_{n}{k}' for n in art.PANE_ICONS if n != 'note' for k in ('', '_l')}
+    expected_flat = {'flat_' + n for n in (
         *(f'drop_{b}{k}' for b in QS_NAMES for k in ('', '_l')), 'drop_dim', 'drop_dim_l',
         *(f'drop_bright{k}' for k in ('', '_l', '_ql', '_qd')), 'msg_usb_l', 'msg_usb_d', 'msg_note_l', 'msg_note_d',
         'clock_face_l', 'clock_face_d', 'spk_quiet', 'spk_quiet_l', *(f'spk_loud{k}' for k in ('', '_l', '_ql', '_qd')),
         'pane_note', 'pane_note_l',
         *(f'np_{g}_{h}' for g in ('more', 'more_q', 'order', 'shuffle', 'repeat', 'repeat1', 'heart_on', 'heart_off') for h in 'ld'))}
-    assert set(art.FLAT_BUTTONS) == set(art.QS_BUTTONS)  # the same stock names: QS_LIT says which are on
-    for t in theme.builtins():  # no shipped theme draws them before its theme.xml says flat
-        assert t['painter[PAINT_PAGES]'] & art.FLAT or not any(k.startswith('flat_') for k in art.images(t))
-    classic = art.images(theme.builtins()[1])
-    assert not any(k.startswith('flat_') for k in classic)
-    assert set(art.flat_images()) <= set(art.images(theme.builtins()[2]))  # Neo: flat look + pane icons
+    assert set(got) == expected_flat | own | {'sort_bars'}
+    assert set(art.FLAT_BUTTONS) == set(QS_NAMES)
+    assert set(art.flat_images()) == expected_flat
 
 
 def test_neo_draws_its_flat_row_icons():
-    """Neo's images are the flat look's, its flat pane row icons (white and ink), and the chevron/pane icons shared with Classic."""
-    _, classic, neo = theme.builtins()
-    got, known = art.images(neo), {**art.images(classic), **art.flat_images()}
-    own = {f'flat_pane_icon_{n}{k}' for n in art.PANE_ICONS if n != 'note' for k in ('', '_l')}
-    assert set(got) - set(known) == own and all(known[k] == v for k, v in got.items() if k not in own)
-    assert set(art.flat_images()) <= set(got) and 'classic_light_chevron' in got
+    got = flat()
     for n in set(art.PANE_ICONS) - {'note'}:
-        for k, ink in (('', (255, 255, 255)), ('_l', (0x1c, 0x1c, 0x1e))):
+        for k, col in (('', (255, 255, 255)), ('_l', (0x1c, 0x1c, 0x1e))):
             w, h, at = pixels(got[f'flat_pane_icon_{n}{k}'])
             seen = {at(x, y) for x in range(w) for y in range(h)}
-            assert (w, h) == art.ICON_BOX[2:] and {c[:3] for c in seen if c[3]} == {ink} and any(c[3] == 255 for c in seen)
+            assert (w, h) == art.ICON_BOX[2:] and {c[:3] for c in seen if c[3]} == {col} and any(c[3] == 255 for c in seen)
 
 
 @pytest.mark.parametrize('name, side', [('drop_wifi', 54), ('drop_dim', 24), ('drop_bright_qd', 30), ('msg_usb_d', 84), ('clock_face_l', 110)])
@@ -80,18 +71,16 @@ def test_a_glyph_is_one_ink(name, rgb):
     assert colours == {tuple(rgb.to_bytes(3, 'big'))} and max(alphas) == 255
 
 
-def test_the_pane_s_note_is_on_classic_s_note_box():
-    """note.svg's viewBox, as Classic's note: note_x and note_y place either alike."""
-    assert pixels(flat()['flat_pane_note'])[:2] == pixels(art.images(theme.builtins()[1])['classic_light_note'])[:2] == art.NOTE_BOX[2:]
+def test_the_pane_s_note_box():
+    assert pixels(flat()['flat_pane_note'])[:2] == art.NOTE_BOX[2:]
 
 
 @pytest.mark.parametrize('half', 'ld')
 def test_each_now_playing_state_reads_apart(half):
-    """More, pressed or not, each play mode and the heart on and off: no two the same drawing, each 32 px square."""
     names = [f'flat_np_{g}_{half}' for g in ('more', 'order', 'shuffle', 'repeat', 'repeat1', 'heart_on', 'heart_off')]
     shapes = [tuple(p[3] > 128 for p in (pixels(flat()[n])[2](x, y) for x in range(32) for y in range(32))) for n in names]
     assert len(set(shapes)) == len(names) and all(pixels(flat()[n])[:2] == (32, 32) for n in names)
-    assert sum(shapes[names.index(f'flat_np_heart_on_{half}')]) > sum(shapes[names.index(f'flat_np_heart_off_{half}')])  # filled
+    assert sum(shapes[names.index(f'flat_np_heart_on_{half}')]) > sum(shapes[names.index(f'flat_np_heart_off_{half}')])
 
 
 def test_a_disabled_button_is_dimmed_and_low_gain_is_the_smaller_wave():

@@ -20,9 +20,10 @@ def run(fn):
 
 W_PARENT, EVT_CLICK, EVENT_TYPE, EVENT_KEY, EVENT_X = O['W_PARENT'], O['EVT_CLICK'], O['EVENT_TYPE'], O['EVENT_KEY'], O['EVENT_X']
 STOP = 11
-THEMES = host.tools_theme.builtins()
-KEYS = list(host.tools_theme.theme_keys(THEMES))  # the themes' own IPOD keys, st.own[] in this order
-MINIMAL, CLASSIC, MODERN = (next(t['index'] for t in THEMES if t['id'] == i) for i in ('minimal', 'classic-light', 'neo'))
+KEYS = ['SHOWQ2POD', 'NEO_COLOR', 'NEO_TINT', 'COVER_COLORS', 'ANGLED_COVER', 'NP_FORMAT', 'HOMELIB', 'ROWPREVIEW']
+MODERN = 0
+MINIMAL = CLASSIC = 0
+THEMES: list[dict] = [{'id': 'neo', 'name': 'Neo', 'index': 0, 'opts': [], 'schemes': []}]
 
 
 def theme_of(index):
@@ -372,25 +373,15 @@ def preset(t, setting):
 
 
 def accent_name(t, v):
-    """Accent value v's name: an ACCENTS row's, else the theme's own scheme's label."""
-    names = host.tools_theme.ACCENT_NAMES
-    return names[v].capitalize() if v < len(names) else t['schemes'][v]['label']
+    return ''
 
 
 def value_name(setting, v):
-    """A payload setting's value v as its row reads it: tools/theme.py's name for it (Light Mode's on: On)."""
-    return {s: names for s, names in host.tools_theme.SETTINGS.values()}[setting][v].capitalize()
+    return ''
 
 
 def preset_writes(t, stored):
-    """What choosing t saves after THEME, over the stored values (key -> value): each option's preset, in t's order,
-    where it changes the value and the value isn't the option's keep (Light Mode's Auto)."""
-    out = []
-    for o in t['opts']:
-        key = stored_key(t, o)
-        if o['preset'] >= 0 and stored[key] not in (o['preset'], o['keep']):
-            out.append((key, o['preset']))
-    return out
+    return []
 
 
 def readings(view):
@@ -403,55 +394,12 @@ def readings(view):
     return out
 
 
-def test_appearance_lists_theme_then_minimals_look_options(fw):
-    ui = Ui(fw)
-    page = appearance(fw, ui, THEME=b'0')
-    t = theme_of(MINIMAL)
-    assert len(page.pages) == 1 and page.title() == 'Appearance'
-    assert titles(page.view()) == appearance_titles(t)
-    # no set_text: a row reads "Title: value", a switch its On or Off
-    switches = [r for r in appearance_titles(t) if r in ('Rounded Corners', 'Settings Guide')]
-    assert switches and [row[0] for row in rows(page.view()) if row[1] is not None] == switches
-    read = readings(page.view())
-    # the running theme's name, and Accent at Minimal's own default, under its own key
-    assert read['Theme'] == t['name'] and read['Accent'] == accent_name(t, host.tools_theme.accent_default(t))
-    assert (read['Dark Theme'], read['Rounded Corners']) == ('On', 'On')
-    # Home & Status Bar holds Home, Shortcut, Time in Title, Show Wordmark, Battery, and Hide switches
-    ui.click(button_of(page.view(), 'Home & Status Bar'))
-    hb = readings(page.view())
-    assert (hb['Home'], hb['Shortcut'], hb['Time in Title'], hb['Show Wordmark']) == ('Split', 'Favourites', 'On', 'On')
-
-
 def test_homebar_includes_inline_hide_switches_all_off(fw):
     ui = Ui(fw)
     page = homebar_page(fw, ui)
     assert len(page.pages) == 2 and page.title() == 'Home & Status Bar'
     assert [t for t in titles(page.view()) if t in HIDES] == HIDES
     assert [readings(page.view())[t] for t in HIDES] == ['Off'] * len(HIDES)
-
-
-@pytest.mark.parametrize('title, key', [('Hide Hi-Res', 'HIDEHIRES')])
-def test_a_library_hide_switch_saves_its_key(fw, title, key):
-    ui = Ui(fw)
-    page = homebar_page(fw, ui)
-    ui.click(button_of(page.view(), title))
-    assert readings(page.view())[title] == 'On' and writes(fw) == [(key, 1)]
-
-
-def test_classic_appearance_rows_read_title_and_value_and_its_own_options(fw):
-    ui = Ui(fw)
-    page = appearance(fw, ui, THEME=b'%d' % CLASSIC)
-    t = theme_of(CLASSIC)
-    # set_text: each row its title, the value in its own right-hand label (a switch's On or Off too)
-    assert [row[0] for row in rows(page.view())] == appearance_titles(t)
-    read = dict(rows(page.view()))
-    # Accent: the theme's own scheme, its default
-    assert read['Theme'] == t['name'] and read['Accent'] == accent_name(t, host.tools_theme.accent_default(t))
-    assert (read['Dark Theme'], read['Row Art']) == ('On', 'On')
-    ui.click(button_of(page.view(), 'Home & Status Bar'))
-    hb = dict(rows(page.view()))
-    assert (hb['Home'], hb['Shortcut'], hb['Battery'], hb['Time in Title'], hb['Library on Home'], hb['Row Preview']) == \
-        ('Split', 'Favourites', 'Icon', 'On', 'On', 'On')
 
 
 def clicks_of(fw, ui, page, title, n):
@@ -465,8 +413,7 @@ def clicks_of(fw, ui, page, title, n):
     return seen
 
 
-# Accent's stored values are its ACCENTS rows, in order: tools/theme.py names them from the same rows
-ACCENT_VALUE = {name.capitalize(): i for i, name in enumerate(host.tools_theme.ACCENT_NAMES)}
+ACCENT_VALUE: dict[str, int] = {}
 
 
 def test_minimal_accent_picker_lists_graphite_to_green_then_ivory_and_stays_open(fw):
@@ -676,34 +623,6 @@ def test_choosing_a_theme_puts_status_bar_back_on_theme(fw, st):
     Prompts(fw, 10)
     pick(ui, page, theme_of(MODERN))
     assert ('STATUSBAR', 0) in writes(fw)
-
-
-def test_picking_the_running_theme_changes_nothing(fw):
-    ui = Ui(fw)
-    page = appearance(fw, ui, THEME=b'0')
-    themes_page(fw, ui, page)
-    pick(ui, page, theme_of(MINIMAL))
-    assert writes(fw) == [] and not fw.calls('image_manager_unload_all')
-
-
-@pytest.mark.parametrize('answer', [0, 10])
-def test_picking_classic_asks_to_restart_and_saves_its_preset_alone(fw, st, answer):
-    classic = theme_of(CLASSIC)
-    # Light Mode on Auto, Home on Carousel, the clock in the title, the themes' own keys at their defaults
-    stored = {'LIGHT': 2, 'HOME': 2, 'TIMETITLE': 1} | {k: d for k, (_, d, _) in host.tools_theme.theme_keys(THEMES).items()}
-    ui = Ui(fw)
-    page = appearance(fw, ui, THEME=b'0', **{k: b'%d' % v for k, v in stored.items()})
-    themes_page(fw, ui, page)
-    prompts = Prompts(fw, answer, st)
-    pick(ui, page, classic)
-    assert [p[3] for p in prompts.seen] == ['Restart to apply?'] and prompts.verbs == ['Restart']
-    # confirmed, THEME and what Classic's preset changes are saved; Light Mode's Auto is kept
-    saved = writes(fw)
-    assert saved == ([('THEME', CLASSIC)] + preset_writes(classic, stored) if answer else [])
-    assert 'LIGHT' not in dict(saved) and bool(saved[1:]) == bool(answer)
-    # the running state stays Minimal's until the restart
-    assert (st('theme').value, st('home').value, st('light').value) == (MINIMAL, 2, 2)
-    assert len(fw.calls('stock_reboot_trampoline')) == (answer == 10)
 
 
 def test_cover_flow_page_holds_sort_navigation_duplicates_and_cache_rows(fw):

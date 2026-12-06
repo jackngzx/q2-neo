@@ -634,7 +634,7 @@ static int al_gone(void *ctx, event_t *event) {
 extern int stock_playermore_trampoline(widget_t *win, void *ctx);
 int ringnav_playermore(widget_t *win, void *ctx) {
     int result = stock_playermore_trampoline(win, ctx);
-    if (win && neo_theme() && np_options_take(win)) return result;
+    if (win && np_options_take(win)) return result;
     if (win) stock_more_speed(win), stock_more_into(win);
     widget_t *view = win ? widget_lookup(win, "scroll_view_more", 1) : (void *)0;
     unsigned at = 0;

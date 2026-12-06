@@ -88,44 +88,12 @@
 #define LCD_LINE_LENGTH 0x124
 #define LCD_FORMAT 0x128
 #define LCD_BGRA8888 3
-/* window_animator_t, a window's open or close animation (window_animator_create @0x696578,
- * _prepare @0x696498, _update @0x6961f8), as window_split.c reads it */
-#define WA_PREV_WIN 0x14 /* the window underneath */
-#define WA_CURR_WIN 0x18 /* the window opening or closing */
-#define WA_PREV_IMG 0x1c /* bitmap_t: prepare's snapshot of the window underneath */
-#define WA_CURR_IMG 0x64 /* bitmap_t: and of the window opening or closing */
-#define WA_RATIO 0xb0    /* float: the lcd's pixel ratio */
-#define WA_PERCENT 0xb4  /* float: update's eased time, 0 to 1 opening, 1 to 0 closing */
-#define WA_CANVAS 0xb8
-#define WA_SIZE 0xc8 /* window_animator_create refuses a vtable whose size is less */
 #define CANVAS_ALIGN_V 0x30     /* canvas_set_text_align @0x64770c; middle = 1 */
 #define CANVAS_ALIGN_H 0x34     /* center = 1 */
 #define FONT_GET_GLYPH 0x24     /* font_t's get_glyph, font_get_glyph @0x6548e0 calls it */
-#define FILL_RGB 0x2b2b2b /* the stock dark surface, under the letter and volume overlays */
-/* iPod accents, in the order of the Accent setting (IPOD/ACCENT in config.ini; 0 is the default):
- * { selection top, bottom, light tone, red tone, highlight }, 0xRRGGBB. Equal stops keep
- * selection flat on the Q2 panel; retain the fine top highlight. White text holds
- * 4.5:1 on every top. The light tone, the top lightened 12% toward white (Graphite keeps #6E6E6E),
- * is the Now Playing progress fill (3:1 or more on TRACK_COLOR). The highlight is the bar's one-pixel
- * top edge: the light tone, except Graphite's restrained #555555 over its flat bar. The red tone is what stock red #FF1448 becomes (switches, ticks, red text and
- * buttons): Graphite's is silver, so a lit switch reads against the grey off state; the others
- * reuse the light tone, 3:1 or more under white.
- * Crimson keeps every stock color. */
-#define ACCENTS { 0x424242, 0x424242, 0x6e6e6e, 0xd8d8d8, 0x555555 }, /* Graphite */ \
-                { 0xe8123f, 0xe8123f, 0xeb2f56, 0xff1448, 0xeb2f56 }, /* Crimson */ \
-                { 0x13838d, 0x13838d, 0x30929b, 0x30929b, 0x30929b }, /* Tidal */ \
-                { 0x8c732c, 0x8c732c, 0x9a8446, 0x9a8446, 0x9a8446 }, /* Champagne */ \
-                { 0x2a6ad8, 0x2a6ad8, 0x447cdd, 0x447cdd, 0x447cdd }, /* Cobalt, the iPod's blue */ \
-                { 0xc45400, 0xc45400, 0xcb681e, 0xcb681e, 0xcb681e }, /* Tangerine, the orange Q2 */ \
-                { 0x903868, 0x903868, 0x9d4f7a, 0x9d4f7a, 0x9d4f7a }, /* Plum, the purple Q2 */ \
-                { 0x424242, 0x424242, 0x6e6e6e, 0xd8d8d8, 0x555555 }, /* Ivory: Graphite, MINIMAL_FILL fills */ \
-                { 0x647f34, 0x647f34, 0x778e4c, 0x778e4c, 0x778e4c }  /* Green, the green Q2 (#119: the shell's sage, darkened for white text); after Ivory so saved values keep */
-#define CRIMSON 1
-#define MINIMAL_ACCENT 7 /* Ivory: Minimal theme only */
+#define FILL_RGB 0x2b2b2b /* the stock dark surface, under the letter overlay */
 /* The confirm pop-up's stock red discs (confirm_ok, confirm_cancel and their pressed images) take
- * this dark surface under every accent, Crimson included, through the same red-blend mapping: the
- * OK disc becomes CONFIRM_SURFACE, Cancel's lighter tint a mid grey, and the near-white glyphs stay
- * near white (14.2:1 and 5.6:1). The wheel's focus is the accent tile behind the disc, framed white. */
+ * this dark surface through the red-blend mapping. */
 #define CONFIRM_SURFACE 0x2b2b2b
 #define CONFIRM_IMAGE "confirm_"
 /* Quick settings' active controls (drop_wifiopen, drop_btopen, drop_highgain, ...) are the same
@@ -155,46 +123,11 @@
 #define CONFIRM_TOP 208
 #define CONFIRM_PROMPT_PX 24
 #define NP_TIMES_PX 14 /* Now Playing's times, and the volume text in their place */
-#define VOL_PCT_PX 20 /* Classic's volume percentage, in the page dots' place */
 #define NP_ART_RADIUS 12 /* Now Playing's art corners (paint_cover), as stock's play_defaultcover scaled to the art */
-/* Classic's Now Playing, an iPod classic's (coverflow.c slant_render, np_bar.c paint_scrubber),
- * fitted to Apple's own 320 x 240 capture: the art's far edge SLANT_FAR/256 of its near one (118 of
- * 135 px); its reflection from SLANT_REFLECT_A/256 fading out over SLANT_REFLECT_PCT of the
- * column's height; the progress bar NP_BAR_IPOD high, mirrored under it from
- * SCRUB_REFLECT_A/256 over SCRUB_REFLECT_ROWS; the times beside it NP_IPOD_TIME_PX, the largest
- * whose line fits their NP_IPOD_TIME_H box, NP_IPOD_TIME_GAP from the bar, in
- * boxes fitted to the track (np_bar.c ipod_times): NP_IPOD_TIME_W1 holds "-9:59", the build's
- * layout, NP_IPOD_TIME_W2 "-59:59" and NP_IPOD_TIME_W "-9:59:59" (tools/ipod.py measures them).
- * The boxes' outer edges stay; the bar takes what they leave. */
+/* Angled Cover (coverflow.c slant_render): perspective art + reflection. */
 #define SLANT_FAR 224
 #define SLANT_REFLECT_A 84
 #define SLANT_REFLECT_PCT 22
-#define NP_BAR_IPOD 20
-#define SCRUB_REFLECT_A 38
-#define SCRUB_REFLECT_ROWS 6
-#define NP_IPOD_TIME_PX 21
-#define NP_IPOD_TIME_H 21 /* the times' box over the bar's rows, as near centred as an odd box goes */
-#define NP_IPOD_TIME_W1 35
-#define NP_IPOD_TIME_W2 43
-#define NP_IPOD_TIME_W 56
-#define NP_IPOD_TIME_GAP 8
-#define NP_SCRUB_MARK 8 /* the scrub's diamond: 17 rows, one in from the bar's top line, two from its foot */
-/* Classic's Spotify and Internet Radio Now Playing take the local page's np_ipod places, in the
- * window (navigation.c stream_ipod; tools/ipod.py playing_page checks them): the art NP_IPOD_ART
- * square at SPOT_ART_X, NP_IPOD_ART_Y, its box its reflection's room taller; the title's row at
- * NP_IPOD_TEXT_X, NP_IPOD_TEXT_Y, the artist's, album's and "3 of 12"'s 34, 62 and 90 under it; the
- * heart at NP_IPOD_FAV_X, _Y; the bar from NP_IPOD_BAR_X to the mirrored edge (the "-9:59" boxes';
- * ipod_times fits them to the track), its rows from NP_IPOD_BAR_Y, the times' NP_IPOD_TIME_H boxes
- * beside it, centred on its rows. */
-#define NP_IPOD_ART 178
-#define NP_IPOD_ART_Y 22
-#define NP_IPOD_ART_DROP 10 /* the local page's art this far under the first row clear of the glass */
-#define NP_IPOD_TEXT_X 206
-#define NP_IPOD_TEXT_Y 38
-#define NP_IPOD_FAV_X 300
-#define NP_IPOD_FAV_Y 165
-#define NP_IPOD_BAR_X 66
-#define NP_IPOD_BAR_Y 245
 /* A radius-r corner's arc at row y (0 the outermost): how far in it starts, in 1/16 pixels. */
 static inline int arc_out(int r, int y) {
     int d = 2 * (r - y) - 1, v = (4 * r * r - d * d) * 64, s = 0;
@@ -303,26 +236,16 @@ static inline int arc_out(int r, int y) {
 #define HOME_MODERN_LABEL_END 33
 #define NP_BAR_CLASSIC 8
 #define NP_BAR_MINIMAL 4
-#define MINIMAL_FILL 0xeeeeec
-#define MINIMAL_CHEVRON 0x777777
-/* iPod Light Mode (IPOD/LIGHT 1, docs/ipod.md#light-mode): every neutral colour (channels within
- * LIGHT_SPREAD) flips per channel, black to LIGHT_PAPER and white to LIGHT_INK; hues are kept.
- * Accents keep their colours, and ink on a coloured selection stays white. A theme image without
- * colour flips too when it is mostly glyph: under LIGHT_SURFACE (1/n of its area) opaque and darker
- * than LIGHT_GLYPH, so a grey or dark disc keeps its white glyph. */
-#define LIST_INTO_WHITE "file:///release/assets/default/raw/images/xx/list_into.png"
+/* Light Mode (IPOD/LIGHT 1): every neutral colour (channels within LIGHT_SPREAD) flips per channel,
+ * black to paper and white to ink; hues are kept. */
 #define LIGHT_PAPER 0xf4
 #define LIGHT_INK 0x16
 #define LIGHT_SPREAD 16
 #define LIGHT_CHROMA 40
 #define LIGHT_GLYPH 0xa0
 #define LIGHT_SURFACE 4
-#define LIGHT_BAR 0xdedede      /* Modern's flat bar in Light Mode, as an iPod's (scheme bar_light); Classic's gloss bar ignores it */
-/* Minimal's small capitals are SUDO_TRACK px apart (draw_spaced); secondary text is SUDO_MUTED. */
 #define SUDO_TRACK 2
 #define SUDO_MUTED 0x8c8c8c
-#define HOME_CAPS_PX 18 /* Minimal's Home labels */
-#define MARK_PX 14 /* and the status bar's idle Q2 */
 /* Minimal's selection is a card SEL_INSET px in from each side of the row, corners SEL_RADIUS. */
 #define SEL_INSET 6
 #define SEL_RADIUS 6
@@ -384,12 +307,12 @@ static inline int arc_out(int r, int y) {
 #define NP_ICON_PAD 15
 #define SPOT_TEXT_X 194
 #define SPOT_TEXT_W 165
-#define SPOT_BAR_X 21
+#define SPOT_BAR_X 18
 #define SPOT_BAR_Y 251
-#define SPOT_BAR_W 333
-#define SPOT_BAR_H 8 /* the bar's view; Minimal paints its 4px line at the top (theme_t.np_bar) */
+#define SPOT_BAR_W 339
+#define SPOT_BAR_H 8
 #define SPOT_TIMES_Y 265
-#define SPOT_TIME_X 46
+#define SPOT_TIME_X 39
 /* iPod settings rows (docs/ipod.md#settings): Minimal starts SET_TOP below the status bar, Classic
  * flush, and holds SET_ROWS complete SET_ROW rows. Stock builds each row as a list_item holding a
  * SET_STOCK_W x SET_STOCK_BODY button at x SET_STOCK_X with a SET_STOCK_ICON icon, a label and a

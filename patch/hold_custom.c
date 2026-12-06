@@ -82,7 +82,7 @@ int hold_center_np(void) {
     unsigned long long ts = k ? *(const unsigned long long *)(k + INPUT_KEY_TIME) : 0;
     if ((ts && hc.center_press == ts) || (!ts && hc.center_latched)) return 1;
     if (is_np) {
-        int opened = neo_theme() ? np_options_open() : qm_open_top(top);
+        int opened = np_options_open();
         if (!opened) return 0;
         hc.center_press = ts;
         hc.center_latched = !ts;

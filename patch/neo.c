@@ -125,8 +125,8 @@ widget_t *neo_active_page(void) {
  */
 static int neo_section_of(widget_t *top) {
     const char *name = top ? widget_get_prop_str(top, "name", "") : "";
-    if (!tk_strcmp(name, "playing_page") || !tk_strcmp(name, "playing_page_stock") ||
-        !tk_strcmp(name, "bigcover_page") || !tk_strcmp(name, "np_options_page")) {
+    if (!tk_strcmp(name, "playing_page") || !tk_strcmp(name, "bigcover_page") ||
+        !tk_strcmp(name, "np_options_page")) {
         unsigned at, n;
         void *r = queue_now(&at, &n);
         const char *path = r ? P(r, REC_PATH) : (const char *)0;
@@ -143,10 +143,11 @@ static int neo_section_of(widget_t *top) {
         !tk_strcmp(name, "localclass_page") || !tk_strcmp(name, "allmusic_page") ||
         !tk_strcmp(name, "artistinfo_page") || !tk_strcmp(name, "playlist_page") ||
         !tk_strcmp(name, "coverflow_page") || !tk_strcmp(name, "search_dialog") ||
-        !tk_strcmp(name, "upnext_page") || !tk_strcmp(name, "albumdetail_page") ||
-        !tk_strcmp(name, "mostplayed_page") || !tk_strcmp(name, "era_page") ||
-        !tk_strcmp(name, "era_albums_page") || !tk_strcmp(name, "longsongs_page") ||
-        !tk_strcmp(name, "shuffle_page") || !tk_strcmp(name, "chapters_page"))
+        !tk_strcmp(name, "rotarysearch_page") || !tk_strcmp(name, "upnext_page") ||
+        !tk_strcmp(name, "albumdetail_page") || !tk_strcmp(name, "mostplayed_page") ||
+        !tk_strcmp(name, "era_page") || !tk_strcmp(name, "era_albums_page") ||
+        !tk_strcmp(name, "longsongs_page") || !tk_strcmp(name, "shuffle_page") ||
+        !tk_strcmp(name, "chapters_page"))
         return NEO_SEC_MUSIC;
     return NEO_SEC_SYSTEM;
 }
@@ -155,7 +156,7 @@ int neo_section(void) { return neo_section_of(neo_active_page()); }
 static int clamp_l(int v) { return v < 40 ? 40 : v > 960 ? 960 : v; }
 
 /* Recompute cached Neo surfaces and synthetic scheme_t when inputs change. */
-static void neo_refresh(const scheme_t *base) {
+static void neo_refresh(void) {
     if (neo.frozen && neo.row.tones == neo.tones) return;
     int col = neo_color();
     int cc_on = cover_colors_mode();
@@ -201,9 +202,6 @@ static void neo_refresh(const scheme_t *base) {
     neo.tones[2] = acc;
     neo.tones[3] = acc;
     neo.tones[4] = mix(acc, 0xffffffu, 1, 5);
-    if (base) neo.row = *base;
-    neo.row.flags = 0;
-    neo.row.mode = SCHEME_DERIVE;
     neo.row.tones = neo.tones;
     neo.row.fill = acc;
     neo.row.chevron = acc;
@@ -218,63 +216,62 @@ static void neo_refresh(const scheme_t *base) {
  * hundreds of style_get_color() and widget paint hooks in that frame do not re-walk the window
  * tree or re-scan options. */
 void neo_frame_begin(void) {
-    if (!neo.frozen && neo_theme()) scheme();
+    if (!neo.frozen) scheme();
     ++neo.frozen;
 }
 void neo_frame_end(void) {
     if (neo.frozen > 0) --neo.frozen;
 }
 
-const scheme_t *neo_scheme_row(const scheme_t *base) {
-    if (!neo_theme()) return base;
-    neo_refresh(base);
+const scheme_t *neo_scheme_row(void) {
+    neo_refresh();
     return &neo.row;
 }
 
 unsigned neo_accent_rgb(void) {
-    neo_refresh((void *)0);
+    neo_refresh();
     return neo.accent;
 }
 
 unsigned neo_ground_rgb(void) {
-    neo_refresh((void *)0);
+    neo_refresh();
     return neo.ground;
 }
 
 unsigned neo_hairline_rgb(void) {
-    neo_refresh((void *)0);
+    neo_refresh();
     return neo.hairline;
 }
 
 unsigned neo_track_rgb(void) {
-    neo_refresh((void *)0);
+    neo_refresh();
     return neo.track;
 }
 
 unsigned neo_pane_rgb(void) {
-    neo_refresh((void *)0);
+    neo_refresh();
     return neo.pane;
 }
 
 /* Map pure black and neutral dark-surface greys in Dark Mode to Neo's tinted dark palette
  * (page ground, search/EQ panes, EQ grid hairlines, and slider/focus tracks). */
 unsigned neo_dark_map(unsigned c) {
-    if (!neo_theme() || ipod_light() || st.raw_ink || !(c >> 24)) return c;
+    if (ipod_light() || st.raw_ink || !(c >> 24)) return c;
     unsigned rgb = c & 0xffffffu;
     if (rgb == 0) {
-        neo_refresh((void *)0);
+        neo_refresh();
         return (c & 0xff000000u) | (RGBA(neo.ground) & 0xffffffu);
     }
     if (rgb == 0x2b2b2bu || rgb == 0x1a1a1au) {
-        neo_refresh((void *)0);
+        neo_refresh();
         return (c & 0xff000000u) | (RGBA(neo.pane) & 0xffffffu);
     }
     if (rgb == 0x262626u) {
-        neo_refresh((void *)0);
+        neo_refresh();
         return (c & 0xff000000u) | (RGBA(neo.hairline) & 0xffffffu);
     }
     if (rgb == 0x333333u || rgb == 0x4a4a4au) {
-        neo_refresh((void *)0);
+        neo_refresh();
         return (c & 0xff000000u) | (RGBA(neo.track) & 0xffffffu);
     }
     return c;
@@ -282,8 +279,7 @@ unsigned neo_dark_map(unsigned c) {
 
 /* Provide Neo's harmonized colors to settings_ui.c (bucket header bands & footer). */
 int neo_band_colors(unsigned *bg, unsigned *line, unsigned *ink) {
-    if (!neo_theme()) return 0;
-    neo_refresh((void *)0);
+    neo_refresh();
     if (bg) *bg = RGBA(neo.band);
     if (line) *line = RGBA(neo.hairline);
     if (ink) *ink = RGBA(neo.muted);
@@ -293,8 +289,8 @@ int neo_band_colors(unsigned *bg, unsigned *line, unsigned *ink) {
 /* Borderless Neo section header band: inset rounded pill when Rounded Corners is On, flush square
  * strip when Rounded Corners is Off (matching neo_paint_selection's horizontal inset). */
 void neo_paint_band(canvas_t *canvas, int w, int h) {
-    if (!neo_theme() || !canvas || w <= 0 || h <= 0) return;
-    neo_refresh((void *)0);
+    if (!canvas || w <= 0 || h <= 0) return;
+    neo_refresh();
     unsigned raw = ui_ink_raw(1);
     int rnd = setting(SETTING_ROUNDED);
     if (rnd) {
@@ -320,7 +316,7 @@ unsigned neo_swatch_rgb(int col, int quadrant) {
 /* Neo selection painter: inset rounded accent pill when Rounded Corners is On, flush square
  * accent bar when Rounded Corners is Off. */
 void neo_paint_selection(canvas_t *canvas, rect_t r, int tile) {
-    neo_refresh((void *)0);
+    neo_refresh();
     int rnd = setting(SETTING_ROUNDED);
     int ix = tile ? TILE_INSET : (rnd ? 8 : 0);
     int iy = tile || rnd ? TILE_INSET : 0;
@@ -375,13 +371,13 @@ void neo_paint_battery_at(canvas_t *canvas, int x, int y, int bw, int bh, unsign
 
 void neo_paint_battery(canvas_t *canvas, int y, int bw, int bh, unsigned key, const unsigned *s,
                        unsigned n) {
-    neo_refresh((void *)0);
+    neo_refresh();
     neo_paint_battery_at(canvas, 0, y, bw, bh, key, neo.ground, neo.ink, s, n);
 }
 
 /* Neo status bar painter: flat ground strip + crisp 1 px bottom hairline. */
 void neo_paint_bar(widget_t *bar, canvas_t *canvas) {
-    neo_refresh((void *)0);
+    neo_refresh();
     neo.bar_ground = neo.ground;
     neo.bar_painted = 1;
     int w = I(bar, W_W), h = I(bar, W_H);
@@ -394,15 +390,15 @@ void neo_paint_bar(widget_t *bar, canvas_t *canvas) {
 
 /* True when the active page's Neo ground differs from what the status bar last painted. */
 int neo_bar_stale(void) {
-    if (!neo_theme() || !neo.bar_painted) return 0;
-    neo_refresh((void *)0);
+    if (!neo.bar_painted) return 0;
+    neo_refresh();
     return neo.bar_ground != neo.ground;
 }
 
 /* Procedural crisp 6x11 chevron (>) for Neo rows: accent when unselected, white when selected. */
 void neo_paint_chevron(canvas_t *canvas, int x, int cy, int selected) {
     if (!canvas || !P(canvas, CANVAS_LCD)) return;
-    neo_refresh((void *)0);
+    neo_refresh();
     void *lcd = P(canvas, CANVAS_LCD);
     unsigned fill = (unsigned)I(lcd, LCD_FILL_COLOR);
     unsigned col = RGBA(selected ? 0xffffffu : neo.accent);
@@ -417,7 +413,7 @@ void neo_paint_chevron(canvas_t *canvas, int x, int cy, int selected) {
 /* Neo slim 3 px capsule scrollbar thumb in active accent color. */
 void neo_paint_scrollbar(canvas_t *canvas, rect_t r) {
     if (!canvas || !P(canvas, CANVAS_LCD) || r.w <= 0 || r.h <= 0) return;
-    neo_refresh((void *)0);
+    neo_refresh();
     unsigned raw = ui_ink_raw(1);
     fill_box(canvas, &r, RGBA(neo.accent), r.w / 2);
     ui_ink_raw(raw);
@@ -425,8 +421,8 @@ void neo_paint_scrollbar(canvas_t *canvas, rect_t r) {
 
 /* Neo 1 px vertical hairline divider between Home Split list and right cover pane. */
 void neo_home_divider(canvas_t *canvas, int x, int h) {
-    if (!neo_theme() || !canvas || !P(canvas, CANVAS_LCD) || h <= 0) return;
-    neo_refresh((void *)0);
+    if (!canvas || !P(canvas, CANVAS_LCD) || h <= 0) return;
+    neo_refresh();
     void *lcd = P(canvas, CANVAS_LCD);
     unsigned fill = (unsigned)I(lcd, LCD_FILL_COLOR);
     stock_canvas_set_fill_color(canvas, RGBA(neo.hairline));
@@ -439,7 +435,7 @@ void neo_home_divider(canvas_t *canvas, int x, int h) {
 void neo_paint_kb_key(widget_t *w, canvas_t *canvas) {
     void *lcd = P(canvas, CANVAS_LCD);
     if (!lcd) return;
-    neo_refresh((void *)0);
+    neo_refresh();
     unsigned saved_fill = (unsigned)I(lcd, LCD_FILL_COLOR);
     unsigned saved_text = (unsigned)I(lcd, LCD_TEXT_COLOR);
     unsigned raw = ui_ink_raw(1);
@@ -450,13 +446,22 @@ void neo_paint_kb_key(widget_t *w, canvas_t *canvas) {
         fn = tk_str_start_with(name, "page:") ||
              (tk_str_start_with(name, "key:") && !(label && *label));
     int kw = I(w, W_W), kh = I(w, W_H);
+    int foc = kb_wheel_is_focused(w);
+    int rad = setting(SETTING_ROUNDED) ? 6 : 0;
     rect_t r = { 0, 1, kw, kh - 2 };
-    unsigned bg = action ? neo.accent : fn ? neo.hairline : neo.pane;
-    fill_box(canvas, &r, RGBA(bg), setting(SETTING_ROUNDED) ? 6 : 0);
+    unsigned bg = (action || foc) ? neo.accent : fn ? neo.hairline : neo.pane;
+    fill_box(canvas, &r, RGBA(bg), rad);
+    if (action && foc && kw > 6 && kh > 6) {
+        unsigned ring_col = ipod_light() ? RGBA(neo.ink) : 0xffffffffu;
+        rect_t r0 = { -1, 0, kw + 2, kh };
+        rect_t r1 = { 0, 1, kw, kh - 2 };
+        round_ring(canvas, &r0, rad ? 7 : 0, ring_col);
+        round_ring(canvas, &r1, rad, ring_col);
+    }
     unsigned own[32];
     if (action || space) wide_text(own, 32, action ? tr("Done") : tr("space"));
     const unsigned *s = action || space ? own : label;
-    unsigned ink = action ? 0xffffffffu : space ? RGBA(neo.muted) : RGBA(neo.ink);
+    unsigned ink = (action || foc) ? 0xffffffffu : space ? RGBA(neo.muted) : RGBA(neo.ink);
     if (s && *s) {
         unsigned n = wide_len(s);
         int px = action || space ? 16 : kw < 48 ? (fn ? 14 : 19) : 18, fpx = px;
@@ -484,7 +489,7 @@ void neo_paint_kb_key(widget_t *w, canvas_t *canvas) {
     } else {
         /* Crisp procedural shift up-arrow centred in keycap (accent when upper page active). */
         int cx = kw / 2, cy = kh / 2, upper = !tk_strcmp(name, "page:lower");
-        unsigned col = upper ? RGBA(neo.accent) : ink;
+        unsigned col = foc ? 0xffffffffu : upper ? RGBA(neo.accent) : ink;
         stock_canvas_set_fill_color(canvas, col);
         for (int i = 0; i < 6; ++i) canvas_fill_rect(canvas, cx - i, cy - 6 + i, 2 * i + 1, 1);
         canvas_fill_rect(canvas, cx - 2, cy, 5, 6);

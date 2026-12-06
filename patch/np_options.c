@@ -110,7 +110,7 @@ static void npo_refresh(void) {
     }
     if (npo.lbl[NPO_COVER_COLORS]) {
         int cc = cover_colors_mode();
-        const theme_key_t *k = &theme_keys[OWN_COVER_COLORS];
+        const neo_opt_t *k = &neo_opts[OWN_COVER_COLORS];
         const char *v = cc >= 0 && cc < k->n ? tr(k->names[cc]) : tr("Off");
         list_value(npo.lbl[NPO_COVER_COLORS], tr("Cover Colors"), v);
     }

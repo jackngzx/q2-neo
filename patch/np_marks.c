@@ -24,7 +24,6 @@ static int np_held(const widget_t *image) {
 /* A page's images, n of them, all or none: those not held yet, if they all fit */
 void np_mark_add(widget_t *const *image, unsigned n) {
     unsigned fresh = 0;
-    if (!flat_pages()) return;
     for (unsigned k = 0; k < n; ++k) fresh += image[k] && !np_held(image[k]);
     if (!fresh || np_marked + fresh > NP_MARKS) return; /* no room: they stay stock's, seen */
     for (unsigned k = 0, i = 0; k < n; ++k) {
@@ -51,12 +50,6 @@ void np_marks(widget_t *w, canvas_t *canvas) {
         { "play_cycle", "np_repeat" }, { "play_cycle1", "np_repeat1" },
     };
     if (!np_marked || !w || !P(canvas, CANVAS_LCD)) return;
-    if (!flat_pages()) { /* another theme picked with the page open: stock's images again */
-        for (unsigned i = 0; i < NP_MARKS; ++i)
-            if (np_mark[i]) widget_set_opacity(np_mark[i], 255), np_mark[i] = (void *)0;
-        np_marked = 0;
-        return;
-    }
     for (unsigned i = 0; i < NP_MARKS; ++i) {
         widget_t *m = np_mark[i];
         if (!m || P(m, W_PARENT) != w || !widget_get_visible(m)) continue;

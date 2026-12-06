@@ -1,9 +1,9 @@
 #ifndef Q2_COVERFLOW_H
 #define Q2_COVERFLOW_H
-/* What coverflow.c shares with coverflow_thumb.c, coverflow_letters.c, coverflow_loader.c and
- * coverflow_land.c: the page's state, the depth renderer's and the flip's, which the thumb reads,
- * the thumb's follower, which the renderer reads, the poses and columns the letters draw with, the
- * texture pool the loader fills, and the flip's geometry, buffers and pixels the landing turns. */
+/* What coverflow.c shares with coverflow_thumb.c, coverflow_letters.c and coverflow_loader.c:
+ * the page's state, the depth renderer's and the flip's, which the thumb reads, the thumb's
+ * follower, which the renderer reads, the poses and columns the letters draw with, and the texture
+ * pool the loader fills. */
 #include "offsets.inc"
 #include "peq.h"
 #ifndef PEQ_HOST
@@ -264,19 +264,6 @@ void ld_take(int s, int i, int a);
 void ld_quit(void);
 void coverflow_halves(void);
 
-/* coverflow_land.c: Classic's landing */
-int coverflow_landing(void);
-int land_turning(void);
-int land_start(void *t, int row, unsigned t0);
-void land_paint(widget_t *w, canvas_t *canvas);
-void land_art(widget_t *w, canvas_t *canvas);
-void land_drop(void);
-int land_key(unsigned key);
-/* coverflow_land.c: the way back from Now Playing to the shelf */
-void back_arm(void);
-int back_frame(void);
-int back_pose(shelf_t *f, int t, pose_t *p, const unsigned *tex);
-extern int cf_lift_y, cf_lift_hz;
 void flip_done(void); /* coverflow.c: the panel's turn over; at rest, the panel shut */
 
 /* Optional browsing position, and its scrub by touch. */

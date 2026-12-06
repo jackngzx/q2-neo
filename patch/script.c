@@ -29,7 +29,6 @@ void font_weight_paint(widget_t *w, canvas_t *canvas) {
 
 static const unsigned short bold_ranges[] = BOLD_RANGES,
                             classic_light_ranges[] = CLASSIC_LIGHT_RANGES,
-                            inter_sb_ranges[] = INTER_SB_RANGES,
                             inter_med_ranges[] = INTER_MED_RANGES,
                             glyph_ranges[] = GLYPH_FALLBACK_RANGES;
 
@@ -48,8 +47,6 @@ static int face_has(int face, const unsigned *c, int n) {
     if (!c) return 0;
     if (face == FONT_CLASSIC_LIGHT)
         r = classic_light_ranges, k = sizeof classic_light_ranges / sizeof *classic_light_ranges;
-    else if (face == FONT_INTER_SB)
-        r = inter_sb_ranges, k = sizeof inter_sb_ranges / sizeof *inter_sb_ranges;
     else if (face == FONT_INTER_MED)
         r = inter_med_ranges, k = sizeof inter_med_ranges / sizeof *inter_med_ranges;
     else
@@ -121,7 +118,6 @@ static int subset_lacks(const font_t *font, unsigned chr) {
     const char *name = (const char *)font;
     return !face_has(!strcmp(name, "bold")            ? FONT_BOLD
                      : !strcmp(name, "classic-light") ? FONT_CLASSIC_LIGHT
-                     : !strcmp(name, "inter-sb")      ? FONT_INTER_SB
                      : !strcmp(name, "inter-med")     ? FONT_INTER_MED
                                                       : FONT_DEFAULT,
                      &chr, 1);
@@ -211,15 +207,11 @@ int script_face(int face, const unsigned *s, int n, int *px) {
     return face_has(FONT_BOLD, s, n) ? FONT_BOLD : FONT_DEFAULT; /* Cyrillic: still bold */
 }
 
-/* Canvas text in the theme's face where it has the characters, else bold.ttf where it has them
- * (still bold), else the system font, either at the fallback's px (draw_centred). A theme without
- * a face of its own draws the system font, as before. */
+/* Canvas text in Neo's title face where it has the characters, else bold.ttf where it has them
+ * (still bold), else the system font, either at the fallback's px (draw_centred). */
 const char *theme_face(const unsigned *s, int n, int *px) {
-    int want = theme()->font[ROLE_TITLE];
-    if (want != FONT_CLASSIC_LIGHT && want != FONT_INTER_SB) return (const char *)0;
-    int face = script_face(want, s, n, px);
+    int face = script_face(FONT_CLASSIC_LIGHT, s, n, px);
     return face == FONT_CLASSIC_LIGHT ? "classic-light"
-           : face == FONT_INTER_SB    ? "inter-sb"
            : face == FONT_BOLD        ? "bold"
                                       : (const char *)0;
 }

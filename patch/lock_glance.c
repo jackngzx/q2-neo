@@ -107,17 +107,16 @@ static int forget(void *ctx, event_t *event) {
 /* A face's name for script_face's FONT_*, 0 the system font */
 static const char *face_name(int f) {
     return f == FONT_CLASSIC_LIGHT ? "classic-light"
-           : f == FONT_INTER_SB    ? "inter-sb"
            : f == FONT_INTER_MED   ? "inter-med"
            : f == FONT_BOLD        ? "bold"
                                    : (const char *)0;
 }
-/* A label's face: the theme's for its role (ROLE_NP, ROLE_INFO) at px, else bold, else the system
- * font, for its text in any script (script_face); its "_glance" holds role << 8 | px. */
+/* A label's face: Neo's for its role (ROLE_NP, ROLE_INFO) at px, else bold, else the system font,
+ * for its text in any script (script_face); its "_glance" holds role << 8 | px. */
 static void face(widget_t *w) {
     if (!w) return;
     int v = widget_get_prop_int(w, "_glance", 0), px = v & 255;
-    lock_face(w, face_name(script_face(theme()->font[v >> 8], widget_get_text(w), -1, &px)), px);
+    lock_face(w, face_name(script_face(neo_role_font[v >> 8], widget_get_text(w), -1, &px)), px);
 }
 /* A label: its box, role's face at px, side, and the dark half's white at alpha a, which Light
  * Mode turns to the theme's own ink as on its pages (page_label: plain white, not text_ink's final
@@ -190,6 +189,8 @@ static int blur(const unsigned char *data, const unsigned char *o, unsigned w, u
         memcpy(grid, t, GL_GH * sizeof *grid);
     }
     unsigned line = bitmap_get_line_length(gl.blur) / 4;
+    int paper_on = ipod_paper();
+    unsigned paper = paper_on ? flat_page() : 0;
     for (int y = 0; y < GL_H; ++y) {
         int gy = y * 256 / 8 - 128, j = gy < 0 ? 0 : gy >> 8, fy = gy < 0 ? 0 : gy & 255;
         int j1 = j + 1 < GL_GH ? j + 1 : GL_GH - 1;
@@ -205,7 +206,8 @@ static int blur(const unsigned char *data, const unsigned char *o, unsigned w, u
                 unsigned v = (unsigned)(top * (256 - fy) + bottom * fy) >> 16;
                 rgb |= (v > 255 ? 255 : v) << (16 - 8 * c);
             }
-            d[(unsigned)y * line + (unsigned)x] = RGBA(tone(rgb));
+            d[(unsigned)y * line + (unsigned)x] =
+                RGBA(paper_on ? mix(rgb, paper, 3, 4) : mix(rgb, 0, 5, 8));
         }
     }
     bitmap_unlock_buffer(gl.blur);
@@ -305,7 +307,7 @@ static void clock_place(void) {
     int apx = big ? G.big_ampm_px : G.ampm_px;
     int tw = 0;
     if (now) {
-        int dw = neo_theme() ? 48 : 56;
+        int dw = 48;
         for (const char *p = s; *p; ++p)
             tw += *p == ':' ? px * 28 / 100 : *p == '1' ? px * (dw - 10) / 100 : px * dw / 100;
     } else {
@@ -548,7 +550,7 @@ static void paint_picture(canvas_t *canvas) {
             int big = gl.mode == GL_CLOCK, px = big ? G.big_px : G.time_px;
             int apx = big ? G.big_ampm_px : G.ampm_px, fpx = px;
             canvas_set_font(canvas,
-                            face_name(script_face(theme()->font[ROLE_NP], ts, (int)tn, &fpx)),
+                            face_name(script_face(neo_role_font[ROLE_NP], ts, (int)tn, &fpx)),
                             (unsigned)fpx);
             int tw = (int)(canvas_measure_text(canvas, ts, tn) + 0.5f);
             if (tw > 0) {
@@ -624,7 +626,7 @@ static void paint_slider(canvas_t *canvas) {
     unsigned color = (unsigned)I(P(canvas, CANVAS_LCD), LCD_TEXT_COLOR),
              c = gl.shiny ? ink : RGBA(ink) & 0xffffffu; /* the classic white is as it looks */
     int px = G.words_px;
-    canvas_set_font(canvas, face_name(script_face(theme()->font[ROLE_INFO], words, (int)n, &px)),
+    canvas_set_font(canvas, face_name(script_face(neo_role_font[ROLE_INFO], words, (int)n, &px)),
                     (unsigned)px);
     int text = n ? (int)(canvas_measure_text(canvas, words, n) + 0.5f) : 0;
     int room = G.knob_in + kw + 2;

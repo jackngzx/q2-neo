@@ -7,7 +7,7 @@ import ctypes as C
 import pytest
 
 from conftest import O, rgba
-from test_nav_painters import CLASSIC, MODERN, Canvas, Ui, theme
+from test_nav_painters import MODERN, Canvas, Ui, theme
 
 
 class Rect(C.Structure):
@@ -123,15 +123,11 @@ def test_neo_tinted_background_changes_surfaces_and_dark_map(fw):
     assert dark_map(0x00000000) == 0x00000000
 
 
-def test_neo_dark_map_is_noop_in_light_mode_or_classic(fw, st):
+def test_neo_dark_map_is_noop_in_light_mode(fw):
     theme(fw, MODERN, LIGHT=b'1')
     dark_map = fw.fn('neo_dark_map', C.c_uint, C.c_uint)
     assert dark_map(0xff000000) == 0xff000000
     assert dark_map(0xff2b2b2b) == 0xff2b2b2b
-
-    st('settings_read').value = 0
-    theme(fw, CLASSIC, LIGHT=b'0')
-    assert dark_map(0xff000000) == 0xff000000
 
 
 def test_neo_swatch_rgb_multicolor_quadrants_and_single_tones(fw):

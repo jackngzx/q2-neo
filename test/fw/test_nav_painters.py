@@ -16,21 +16,23 @@ import typing
 import pytest
 
 import host
+import ipod as tools_ipod
 from conftest import NAVIGATION_SOURCE, O, POD, c_enum, pod_value, Deques, Files, claim, high_halves, libc, rgba, ui_name, opus
 from test_nav_loop import key_event
 
 STRINGS = dict(re.findall(r'^#define (\w+) "([^"]*)"', (host.ROOT/'patch/offsets.inc').read_text(), re.M))
-LIST_INTO_WHITE, BT_GLYPH = STRINGS['LIST_INTO_WHITE'], STRINGS['BT_GLYPH']
+LIST_INTO_WHITE, BT_GLYPH = 'list_into_white', STRINGS['BT_GLYPH']
 
 W_X, W_Y, W_W, W_H, W_PARENT, W_EMITTER = O['W_X'], O['W_Y'], O['W_W'], O['W_H'], O['W_PARENT'], O['W_EMITTER']
 EVT_CLICK, EVT_DESTROY = O['EVT_CLICK'], O['EVT_DESTROY']
 CANVAS_X, CANVAS_Y, CANVAS_LCD = O['CANVAS_X'], O['CANVAS_Y'], O['CANVAS_LCD']
 LCD_FILL, LCD_STROKE = O['LCD_FILL_COLOR'], O['LCD_STROKE_COLOR']
-THEMES = host.tools_theme.builtins()
-MINIMAL, CLASSIC, MODERN = (next(i for i, t in enumerate(THEMES) if t['name'] == name) for name in ('Minimal', 'Classic', 'Neo'))
-SETS = host.tools_theme.geometry_sets(THEMES)  # boot_values' rows: st.geom indexes them
-SET0 = SETS[0]  # the set st.geom 0 reads: theme_boot's before it writes one
-CLASSIC_SET = next(i for i, s in enumerate(SETS) if s.name == 'classic-light')
+THEMES: list[dict[str, typing.Any]] = [{'name': 'Neo', 'id': 'neo', 'index': 0}]
+MODERN = 0
+MINIMAL = CLASSIC = 0
+SETS = [tools_ipod.SET0]
+SET0 = tools_ipod.SET0
+CLASSIC_SET = 0
 
 
 def i32(v):
@@ -46,7 +48,7 @@ def bright(c):
     return sum(c >> s & 255 for s in (0, 8, 16))
 
 
-SETTING = c_enum('SETTING_ACCENT')  # Display's rows, st.setting_label's slots
+SETTING = c_enum('SETTING_HOME')  # Display's rows, st.setting_label's slots
 
 
 class Node:
@@ -279,7 +281,8 @@ class Canvas:
         m('canvas_set_clip_rect', lambda c, r, *_: setattr(self, 'clip', list(struct.unpack('<4i', C.string_at(r, 16)))))
         m('canvas_measure_text', lambda c, s, n, *_: float(self.char_w * (n & 0xffffffff)))
         m('canvas_draw_text_in_rect', self.draw_text)
-        m('canvas_draw_icon', lambda c, bitmap, x, y, *_: self.icons.append((struct.unpack('<II', C.string_at(bitmap, 8)), i32(x), i32(y))))
+        if 'canvas_draw_icon' in fw.stubs:
+            m('canvas_draw_icon', lambda c, bitmap, x, y, *_: self.icons.append((struct.unpack('<II', C.string_at(bitmap, 8)), i32(x), i32(y))))
         m('canvas_draw_image', lambda c, bitmap, src, dst, *_: self.images.append(struct.unpack('<4i', C.string_at(dst, 16))))
         m('widget_load_image', self.load_image)
 
@@ -353,9 +356,9 @@ def strings(fw):
     fw.mock('tk_str_start_with', lambda s, prefix, *_: C.string_at(s).startswith(C.string_at(prefix)))
 
 
-def theme(fw, index, **values):
-    """The theme config.ini names, read as accent() reads it."""
-    settings = Settings(fw, THEME=str(index).encode(), **values)
+def theme(fw, index=0, **values):
+    """Read Neo config.ini values via ipod_light()."""
+    settings = Settings(fw, **values)
     fw.fn('ipod_light', C.c_int)()
     return settings
 
@@ -1339,7 +1342,8 @@ def test_v134s_wrapping_label_gets_the_box_its_wrapped_lines_need(fw, st):
     win = ui.window('msginfo_dialog', kind='dialog')
     label = ui.add('label', win, (10, 100, 355, 120))
     ui.set_text(label, 'Rockbox Themes are ready in Rockbox\'s Theme Settings')
-    fw.mock('label_resize_to_content', lambda w, lo, hi, lo_h, hi_h, *_: ui.nodes[w].move(*ui.nodes[w].box[:2], hi, 3 * lo_h))
+    if 'label_resize_to_content' in fw.stubs:
+        fw.mock('label_resize_to_content', lambda w, lo, hi, lo_h, hi_h, *_: ui.nodes[w].move(*ui.nodes[w].box[:2], hi, 3 * lo_h))
     canvas = Canvas(fw)
     paint_bg(fw, win, canvas)
     (x, y, w, h), _, _ = canvas.boxes[0]
@@ -1377,7 +1381,7 @@ def test_another_dialog_is_not_a_toast(fw, st):
 
 
 # Classic's separators: the last rows of each two-line row but the selected one's.
-SEP = THEMES[CLASSIC]['sep']  # the dark half's stops, one a row
+SEP: list[tuple[int, int]] = []
 
 
 def detail_page(fw, st, rows=5, h=None, scroll=0, touch=0):

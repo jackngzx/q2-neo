@@ -9,7 +9,7 @@ import struct
 import pytest
 
 from conftest import O, rgba
-from test_nav_painters import CLASSIC, MINIMAL, MODERN, Canvas, Confirm, Settings, Ui, classic, i32, library, theme
+from test_nav_painters import MODERN, Canvas, Confirm, Settings, Ui, i32, library, theme
 
 
 class Rect(C.Structure):
@@ -24,11 +24,9 @@ def rect_of(x, y, w, h):
 # round_fill() fast path
 # --------------------------------------------------------------------------------------------------
 
-@pytest.mark.parametrize('which', [MODERN, MINIMAL])
-def test_round_fill_merges_middle_band_outside_classic(fw, which):
-    """Outside Classic, round_fill draws the solid middle band in one canvas_fill_rect and produces
-    the exact same pixels as Classic's per-scanline path."""
-    theme(fw, which)
+def test_round_fill_merges_middle_band(fw):
+    """round_fill draws the solid middle band in one canvas_fill_rect."""
+    theme(fw, MODERN)
     canvas = Canvas(fw)
     r = rect_of(10, 20, 200, 48)
     rgb, radius = 0x336699, 10
@@ -39,25 +37,6 @@ def test_round_fill_merges_middle_band_outside_classic(fw, which):
     want = rgba(rgb)
     for y in range(30, 58):
         assert canvas.row(y, 10, 210) == [want] * 200
-
-
-def test_round_fill_matches_classic_pixel_for_pixel(fw, st):
-    """Neo's merged middle band must produce identical pixels to Classic's per-scanline output."""
-    r = rect_of(12, 16, 120, 44)
-    rgb, radius = 0x2a6ad8, 8
-    round_fill = fw.fn('round_fill', None, C.c_void_p, C.POINTER(Rect), C.c_uint, C.c_int)
-
-    theme(fw, MODERN)
-    neo_canvas = Canvas(fw)
-    round_fill(neo_canvas.addr, C.byref(r), rgb, radius)
-
-    st('settings_read').value = 0
-    classic(fw, st)
-    classic_canvas = Canvas(fw)
-    round_fill(classic_canvas.addr, C.byref(r), rgb, radius)
-
-    assert all(box[3] == 1 for box, _ in classic_canvas.rects)  # Classic keeps 1px scanlines
-    assert neo_canvas.px == classic_canvas.px
 
 
 def test_round_fill_edge_cases_radius_zero_short_box_and_empty_width(fw):
@@ -133,17 +112,13 @@ def test_neo_step_selection_invalidates_only_old_and_new_rows(fw):
 
 
 def test_neo_step_selection_clamps_bottom_dirty_rect_to_viewport(fw):
-    ui, view, _, dirty = setup_step(fw, MODERN, rows=6, pitch=49)
-    # 6 * 49 = 294 == viewport height: row 5 spans y=245..294 -> y1+2=296 clamped to 294
-    assert step(fw, ui.top, view, 4, 5) == 1
-    assert dirty[-1] == (view.addr, (0, 243, 375, 51))
-
-
-@pytest.mark.parametrize('which', [CLASSIC, MINIMAL])
-def test_step_selection_returns_zero_for_non_neo_themes(fw, which):
-    ui, view, _, dirty = setup_step(fw, which)
-    assert step(fw, ui.top, view, 0, 1) == 0
-    assert dirty == []
+    ui, view, _, dirty = setup_step(fw, MODERN, rows=2, pitch=113)
+    # Neo's V_LIST_END=252 limits sel_height to 252 - 26 = 226 px: row 1 spans y=113..226 -> y1+2=228 clamped to 226
+    view.move(0, 26, 375, 226)
+    g_menu = fw.var('g_menu', C.c_char)
+    assert fw.fn('load_rows', C.c_int, C.c_void_p, C.c_void_p)(C.addressof(g_menu), view.addr) == 1
+    assert step(fw, ui.top, view, 0, 1) == 1
+    assert dirty[-1] == (view.addr, (0, 111, 375, 115))
 
 
 def test_neo_step_selection_falls_back_when_viewport_scrolls(fw):

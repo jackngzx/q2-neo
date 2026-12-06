@@ -14,7 +14,6 @@ import pytest
 
 import build
 import ipod
-import theme
 
 
 def image(size=0x400000, base=0x400000, null=False):
@@ -528,9 +527,9 @@ def test_both_faces_are_given_a_play_mark_on_the_middle_of_their_capitals(face):
     assert xs[0] == xs[1] and ys[1] == (ys[0] + ys[2]) // 2  # an upright edge on the left, its point level with the middle
     assert abs(ys[0] + ys[2] - cap) <= 1  # on the capitals' middle
     assert abs((ys[2] - ys[0]) / cap - .78) < .005 and abs((xs[2] - xs[0]) / cap - .70) < .005
-    # at a Classic row's title px, bold standing in at FACE_FALLBACK_PCT of it (script.c),
+    # at a 27 px row title, bold standing in at FACE_FALLBACK_PCT of it (script.c),
     # the upright edge lies on a pixel's, so it is drawn sharp
-    px = next(t for t in theme.builtins() if t['id'] == 'classic-light')['font_px[ROLE_TITLE]']
+    px = 27
     pct = re.search(r'#define FACE_FALLBACK_PCT (\d+)', (build.ROOT/'patch/script.c').read_text())
     assert pct
     pixel = (font['hhea'].ascent - font['hhea'].descent) / (px if face == 'classic_light_font' else (px * int(pct[1]) + 50) // 100)
@@ -1165,9 +1164,8 @@ RANGES = ['#define BOLD_RANGES {0x20,0x7e}', '#define CLASSIC_LIGHT_RANGES {0x20
 
 
 def stock_h(dev=0, repo=build.REPO):
-    from theme import builtins
     context = {name: f'0x{0x700000 + 16 * i:x}u' for i, name in enumerate(build.CONTEXT_DATA)}  # as demo's symbols
-    return build.stock_header(context, RANGES, builtins(), dev, repo)
+    return build.stock_header(context, RANGES, dev, repo)
 
 
 @pytest.mark.parametrize('dev,beta,repo,version,tag,flag', [(0, 0, build.REPO, f'Q2 Neo {build.VERSION}', build.VERSION, '0'),
@@ -1193,11 +1191,9 @@ def test_stock_header_is_c(tmp_path, monkeypatch):
     monkeypatch.setattr(build, 'BETA', 0)
     import art
     import ipod
-    import theme
-    themes = theme.builtins()
     (tmp_path/'stock.h').write_text(stock_h())
     (tmp_path/'h.c').write_text(f'''#include "stock.h"
-const int h_ints[] = {{RING_STEP, THEME_N, THEME_KEYS, Q2POD_DEV}};
+const int h_ints[] = {{RING_STEP, G_PITCH, V_BAR, Q2POD_DEV}};
 const char *const h_strings[] = {{STOCK_VERSION, Q2POD_VERSION, Q2POD_TAG, Q2POD_REPO, Q2POD_UA}};
 const char *const h_zones[] = TIMEZONE_NAMES;
 const char *const h_cities[] = TIMEZONE_CITIES;
@@ -1217,7 +1213,7 @@ const unsigned long h_sizes[] = {{sizeof h_zones / sizeof *h_zones, sizeof h_cit
     def array(kind, name, n):
         return list((kind * n).in_dll(lib, name))
     zones, cities, order, icons, lit, rounds, bold = array(ctypes.c_ulong, 'h_sizes', 7)
-    assert array(ctypes.c_int, 'h_ints', 4) == [build.RING_STEP, len(themes), len(theme.theme_keys(themes)), 0]
+    assert array(ctypes.c_int, 'h_ints', 4) == [build.RING_STEP, ipod.SET0.pitch, ipod.SET0.bar, 0]
     assert [s.decode() for s in array(ctypes.c_char_p, 'h_strings', 5)] == [
         'V1.36', f'Q2 Neo {build.VERSION}', build.VERSION, build.REPO, f'Q2Neo/{build.VERSION} (https://github.com/jackngzx/q2-neo)']
     assert [s.decode() for s in array(ctypes.c_char_p, 'h_zones', zones)] == [zone for _, zone in build.TIMEZONES]
@@ -1233,7 +1229,7 @@ const unsigned long h_sizes[] = {{sizeof h_zones / sizeof *h_zones, sizeof h_cit
     icons, lit = ((ctypes.c_char * n).in_dll(lib, name).raw for n, name in ((icons, 'h_icons'), (lit, 'h_lit')))
     assert icons.endswith(b'\0\0') and all(n.endswith('.png') for n in ipod.SETTINGS_ICONS)
     assert sorted(icons[:-2].split(b'\0')) == sorted(n.removesuffix('.png').encode() for n in ipod.SETTINGS_ICONS)
-    assert lit.endswith(b'\0\0') and lit[:-2].split(b'\0') == [f'drop_{n}'.encode() for n, (_, on, _) in art.QS_BUTTONS.items() if on]
+    assert lit.endswith(b'\0\0') and lit[:-2].split(b'\0') == [f'drop_{n}'.encode() for n in art.FLAT_LIT]
     assert array(ctypes.c_void_p, 'h_context', len(build.CONTEXT_DATA)) == [0x700000 + 16 * i for i in range(len(build.CONTEXT_DATA))]
     # by radius: r rows of r pixels for each corner, NULL between
     assert rounds == max(art.CORNERS) + 1

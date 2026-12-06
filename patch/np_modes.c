@@ -121,7 +121,7 @@ static int np_mode_single_cb(const void *info) {
 /* Handle Centre / Wheel / Return on Now Playing (or bigcover_page in BIGCOVER mode).
  * Returns STOP when handled, 0 to let existing navigation.c / stock handle it. */
 int np_mode_key(widget_t *top, unsigned key) {
-    if (!top || !neo_theme()) return 0;
+    if (!top) return 0;
     int is_bc = !tk_strcmp(widget_get_prop_str(top, "name", ""), "bigcover_page");
     if (!hold_is_np(top) && !(is_bc && nm.mode == NP_MODE_BIGCOVER)) return 0;
 
@@ -178,7 +178,7 @@ void np_modes_paint(widget_t *w, canvas_t *canvas) {
     unsigned text = (unsigned)I(lcd, LCD_TEXT_COLOR);
     unsigned raw = ui_ink_raw(1);
     const scheme_t *S = scheme();
-    unsigned ground = neo_theme() ? neo_ground_rgb() : (ipod_light() ? S->paper : 0x000000u);
+    unsigned ground = neo_ground_rgb();
     unsigned acc = S->tones[0];
 
     int sy = I(st.np_slider, W_Y), sh = I(st.np_slider, W_H);
@@ -191,33 +191,32 @@ void np_modes_paint(widget_t *w, canvas_t *canvas) {
     if (!np_is_spoken()) {
         unsigned ws[64];
         unsigned len = wide_text(ws, 64, tr("Playback Speed: Podcasts & Audiobooks only"));
-        canvas_set_font(canvas, neo_theme() ? "classic-light" : "bold", neo_theme() ? 16 : 14);
+        canvas_set_font(canvas, "classic-light", 16);
         int tw = (int)canvas_measure_text(canvas, ws, len);
         int pw = tw + 24;
         if (pw > ww - 16) pw = ww - 16;
         rect_t pill = { (ww - pw) / 2, sy + (area_h - 26) / 2, pw, 26 };
-        fill_box(canvas, &pill, RGBA(neo_theme() ? neo_track_rgb() : 0x333333u), 13);
+        fill_box(canvas, &pill, RGBA(neo_track_rgb()), 13);
         stock_canvas_set_text_color(canvas, RGBA(S->ink));
         canvas_draw_text(canvas, ws, len, pill.x + (pill.w - tw) / 2, pill.y + 5);
     } else {
         int pw = 64, gap = 10, total = 4 * pw + 3 * gap;
         int sx = (ww - total) / 2, py = sy + (area_h - 26) / 2;
-        static int cached_neo __attribute__((section(".scratch")));
+        static int cached_tw_init __attribute__((section(".scratch")));
         static short cached_tw[4] __attribute__((section(".scratch")));
-        int is_neo = neo_theme();
-        canvas_set_font(canvas, is_neo ? "classic-light" : "bold", is_neo ? 18 : 15);
-        if (cached_neo != is_neo + 1) {
+        canvas_set_font(canvas, "classic-light", 18);
+        if (!cached_tw_init) {
             for (int j = 0; j < 4; ++j) {
                 unsigned wj[12];
                 unsigned lj = wide_text(wj, 12, speed_labels[j]);
                 cached_tw[j] = (short)canvas_measure_text(canvas, wj, lj);
             }
-            cached_neo = is_neo + 1;
+            cached_tw_init = 1;
         }
         for (int i = 0; i < 4; ++i) {
             rect_t pill = { sx + i * (pw + gap), py, pw, 26 };
             int on = i == nm.speed_val;
-            fill_box(canvas, &pill, RGBA(on ? acc : (is_neo ? neo_track_rgb() : 0x333333u)), 13);
+            fill_box(canvas, &pill, RGBA(on ? acc : neo_track_rgb()), 13);
             unsigned ws[12];
             unsigned len = wide_text(ws, 12, speed_labels[i]);
             int tw = cached_tw[i];

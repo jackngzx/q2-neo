@@ -110,22 +110,6 @@ static void un_fill(int sel) {
     void *q = P(mcl_pdeqplaylist, 0);
     un.hash = q ? queue_hash(q) : 0;
 
-    if (!neo_theme()) {
-        unsigned *idx = un.idx, n = un.n = playback_upcoming(idx, UP_NEXT_ROWS);
-        widget_t *view = un.view =
-            page_list_or(un.page, un.page, tr("View Queue"), tr("Nothing to play next"), n, 64);
-        char name[512];
-        for (unsigned i = 0; i < n; i++) { /* the title over the artist, if tagged */
-            un.kind[i] = UN_ROW_TRACK;
-            void *t = deque_at(q, idx[i]);
-            const char *artist = P(t, REC_ARTIST);
-            page_row_detail(view, (int)i, track_name(name, sizeof name, t), artist ? artist : "",
-                            un_play);
-        }
-        if (sel >= 0 && n) ringnav_select(view, sel, (int)n);
-        return;
-    }
-
     /* Neo Structured Up Next: Currently Playing -> Next in Queue -> Next From List. */
     unsigned up[UP_NEXT_ROWS];
     unsigned npend = playback_pending_count();
@@ -233,7 +217,7 @@ static int un_move(const void *unused) {
     unsigned at = un.idx[row];
     while (i < n && up[i] != at) ++i;
     int stale = queue_hash(q) != un.hash || i == n || (i && playback_move(at) < 0);
-    int next_sel = neo_theme() ? (un.has_now ? 1 : 0) : 0;
+    int next_sel = un.has_now ? 1 : 0;
     un_fill(next_sel);
     if (stale) toast(tr("Queue changed"));
     return 0;

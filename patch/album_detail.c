@@ -284,9 +284,7 @@ static int ad_build(widget_t *host, int cls, const char *title, const char *subt
     if (l_sub) {
         widget_use_style(l_sub, "s_scrlabel_white20l");
         widget_set_prop_int(l_sub, "style:normal:font_size", 15);
-        widget_set_prop_int(
-            l_sub, "style:normal:text_color",
-            (int)RGBA(neo_theme() ? S->tones[0] : (S->muted ? S->muted : 0xaaaaaau)));
+        widget_set_prop_int(l_sub, "style:normal:text_color", (int)RGBA(S->tones[0]));
         widget_set_text_utf8(l_sub, subtitle && *subtitle ? subtitle : "");
         theme_font(l_sub, ROLE_META, FONT_ROW);
     }
@@ -303,7 +301,7 @@ static int ad_build(widget_t *host, int cls, const char *title, const char *subt
         theme_font(l_meta, ROLE_INFO, FONT_ROW);
     }
 
-    int rh = neo_theme() ? 36 : page_h(48);
+    int rh = NEO_PAGE_ROW;
     int page_h_px = widget_get_prop_int(ad.page, "h", client_h());
     int avail = page_h_px > AD_HDR_H ? page_h_px - AD_HDR_H : client_h() - AD_HDR_H;
     int list_h = (int)n * rh < avail ? (int)n * rh : avail;
@@ -390,7 +388,7 @@ static int ad_query_cb(void *ctx) {
 /* Open the RockWheel Album Detail screen for album record r, reusing host when provided.
  * Returns 1 if opened, 0 to fall back to stock albuminfo_page. */
 int album_detail_open_in(widget_t *host, int cls, void *r) {
-    if (!neo_theme() || !r || I(r, REC_ID) < 0) return 0;
+    if (!r || I(r, REC_ID) < 0) return 0;
     void *tracks = song_list();
     if (!tracks) return 0;
     ad_qctx_t qctx = { (unsigned)cls, r };
@@ -450,7 +448,7 @@ void album_detail_paint(widget_t *w, canvas_t *canvas) {
         unsigned fill = (unsigned)I(lcd, LCD_FILL_COLOR);
         if (ad.is_collage)
             artists_collage_paint(w, canvas, 14, 10, 84, ad.collage_keys, ad.collage_n);
-        stock_canvas_set_fill_color(canvas, RGBA(neo_theme() ? neo_hairline_rgb() : 0x333333u));
+        stock_canvas_set_fill_color(canvas, RGBA(neo_hairline_rgb()));
         canvas_fill_rect(canvas, 14, I(w, W_H) - 1, I(w, W_W) - 28, 1);
         stock_canvas_set_fill_color(canvas, fill);
         ui_ink_raw(raw);

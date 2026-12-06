@@ -288,7 +288,8 @@ def test_the_page_lists_export_then_each_row_a_day_s_first_dated(fw, q2):
     graph = [a for _, a in fw.calls('widget_factory_create_widget')]
     assert len(graph) == 1 and graph[0][2] == PAGE  # over the list, which starts below it
     gy = graph[0][4]
-    (x, y, w, h), = [page.boxes[a[0]] for _, a in fw.calls('widget_move_resize') if a[0] in page.boxes]  # the list
+    list_w = C.c_void_p.from_address(page.view + O['W_PARENT']).value
+    (x, y, w, h), = [page.boxes[a[0]] for _, a in fw.calls('widget_move_resize') if a[0] == list_w]  # the list
     assert y > gy and y + h <= 290 and h >= 48  # under the graph, to the page's foot at most
 
 

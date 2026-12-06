@@ -1,5 +1,11 @@
 # Changelog
 
+- **1.1.0**:
+  - **Rotary Search:** adds a wheel-first Library search (default, configurable under **Settings → Interface → Controls**) pairing a circular character ribbon (`A–Z`, `0–9`, `↓`, `␣`, `⌫`) with instant grouped **Artists**, **Albums**, and **Songs** results, quick `<<` backspace / `>>` browse actions, and one-tap switching to QWERTY.
+  - **Wheel-Navigable QWERTY Keyboard:** brings continuous scroll-wheel typing to the 4-row QWERTY keyboard (`lower`, `upper`, `123`, `sym`, and Pinyin) across Search, Wi-Fi passwords, TIDAL login, Scrobbling, and playlists, with a live 1-line top-match preview strip above the keys.
+  - **Pure Neo Firmware:** removes the legacy Classic and Minimal themes and the XML theme engine, baking Neo directly into the firmware (`-48 KB` payload, `-213 KB` rootfs), renames **Settings → Appearance → Theme & Look** to **Look & Feel**, and removes the **Theme** picker.
+  - **At a Glance Lock Screen:** makes **At a Glance** the sole lock screen layout (removing legacy Default/Standard/Large layouts along with **Layout** and **Clock** settings) while keeping the 6 built-in wallpapers, **Background** (*Cover Colour / Plain / Blurred Cover*), **Classic Slider**, **Return Unlocks**, and **Wheel Unlocks**.
+
 - **1.0.3**:
   - **Smoother UI & Cover Flow:** faster scrolling and snappier responsiveness across menus, lists, and Cover Flow.
   - **Sort-Aware Fast-Scroll Indicators:** shows the active sort key (**Artist**, **Album**, or release decade like `90s` / `2000s`) when fast-scrolling **Songs** and **Albums**, and hides the letter popup on **Playlists** sorted by **Modified**.

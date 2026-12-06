@@ -11,7 +11,7 @@
 </p>
 
 > [!NOTE]
-> **Q2 Neo** is an independent, music-focused fork of [DiamondBond/q2-pod](https://github.com/DiamondBond/q2-pod) (GPLv3), built on Shanling Q2 stock firmware V1.36. All core firmware plumbing, theme engine foundations, audio/codec patches, and Classic/Minimal themes originate from Q2 Pod. The **Neo** theme's design and UI are heavily inspired by [ssarkisy/RockWheel](https://github.com/ssarkisy/RockWheel). Please report Q2 Neo issues here rather than upstream.
+> **Q2 Neo** is an independent, music-focused fork of [DiamondBond/q2-pod](https://github.com/DiamondBond/q2-pod) (GPLv3), built on Shanling Q2 stock firmware V1.36. All core firmware plumbing and audio/codec patches originate from Q2 Pod. Q2 Neo's interface and UI are heavily inspired by [ssarkisy/RockWheel](https://github.com/ssarkisy/RockWheel). Please report Q2 Neo issues here rather than upstream.
 
 > [!IMPORTANT]
 > **Purely for music — not a feature-parity fork:** Feature additions and requests must be deliberate and adhere to Q2 Neo's music-only focus. Do not expect feature parity with upstream [Q2 Pod](https://github.com/DiamondBond/q2-pod).
@@ -20,9 +20,9 @@
 
 ### Neo Interface & Adaptive Cover Colors
 
-Flat, high-contrast default theme (*Minimal* and byte-identical *Classic* also included) with **Light / Dark / Auto** modes, **Tinted** and **Clean** backgrounds, **Multicolor** section accents + 13 single tones with live preview, **Dynamic Cover Colors** on Now Playing, redesigned Neo battery pill, and an **At a Glance** lock screen.
+Flat, high-contrast **Neo** interface baked directly into the firmware. Configure **Light / Dark / Auto**, **Rounded Corners**, **Multicolor** section accents + 13 single tones with live preview, and **Tinted** or **Clean** backgrounds under **Appearance → Look & Feel**, paired with **Dynamic Cover Colors** on Now Playing, the redesigned Neo battery pill, and a dedicated **At a Glance** lock screen (*Cover Colour / Plain / Blurred Cover* backgrounds, 6 built-in wallpapers, *Classic Slider*, and *Return / Wheel Unlocks*).
 
-| Neo Interface | Theme Colour Picker | Adaptive Now Playing Background |
+| Neo Interface | Colour Picker | Adaptive Now Playing Background |
 | :---: | :---: | :---: |
 | ![](assets/screenshots/neo-home-modes.gif) | ![](assets/screenshots/neo-colour-picker.gif) | ![](assets/screenshots/neo-cover-colors.gif) |
 
@@ -30,7 +30,7 @@ Flat, high-contrast default theme (*Minimal* and byte-identical *Classic* also i
 
 One flat 13-row **Settings** hub (*Music*, *Interface*, *Connections*, *Device*) with native toggle switches, checkmark pickers, revamped **Power** idle controls (*Idle Mode*, *Shutdown Timer*, *Standby Shutdown*), and a non-shrinking **Settings Guide** overlay that appears after lingering 1.5 s on any option.
 
-| Settings Hub | Settings Guide |
+| Settings Hub | Native Toggles & Settings Guide |
 | :---: | :---: |
 | ![](assets/screenshots/neo-settings-hub.png) | ![](assets/screenshots/neo-settings-guide.png) |
 
@@ -63,13 +63,13 @@ Single-press **Centre** cycling (*Volume → Scrubber → Speed → Large Cover 
 
 </details>
 
-### 4-Row Touch QWERTY Keyboard
+### Rotary Search & Wheel-Enabled QWERTY Keyboard
 
-Full touch keyboard (`lower`, `upper`, `123`, `sym`, plus Pinyin) shaped for the Q2's bottom bezel and themed across Light, Dark, and Tinted modes for Search, Wi-Fi passwords, TIDAL login, Scrobbling setup, and playlists.
+Live **Rotary Search** (default for Library Search, configurable under **Settings → Interface → Controls**) pairs a circular wheel ribbon (`A–Z`, `0–9`, `↓`, `␣`, `⌫`) with instant grouped **Artists**, **Albums**, and **Songs** results (`<<` for quick backspace, `>>` to browse results, and one-tap switching to QWERTY). The **4-Row QWERTY Keyboard** (`lower`, `upper`, `123`, `sym`, plus Pinyin) supports both touch and continuous scroll-wheel typing across all text inputs (Search, Wi-Fi passwords, TIDAL login, Scrobbling, and playlists), with a live 1-line top-match preview strip above the keys.
 
-| Dark Mode | Light Mode |
+| Rotary Search | QWERTY (Wheel & Live Match) |
 | :---: | :---: |
-| ![](assets/screenshots/neo-keyboard-dark.png) | ![](assets/screenshots/neo-keyboard-light.png) |
+| ![](assets/screenshots/neo-rotary-search.png) | ![](assets/screenshots/neo-keyboard-dark.png) |
 
 ### Fast Incremental Scan & Audiophile Core
 
@@ -106,6 +106,6 @@ python3 -m mypy tools test/unit && python3 -m pytest test/unit -q
 
 ## Credits & License
 
-- **Upstream:** [DiamondBond/q2-pod](https://github.com/DiamondBond/q2-pod) — core firmware, toolchain, themes, and test suites.
+- **Upstream:** [DiamondBond/q2-pod](https://github.com/DiamondBond/q2-pod) — core firmware, toolchain, audio/codec patches, and test suites.
 - **Design inspiration:** [ssarkisy/RockWheel](https://github.com/ssarkisy/RockWheel) — Neo visual language, Cover Colors, inline sorting, and wheel ergonomics.
 - **License:** [GPL-3.0-only](LICENSE).

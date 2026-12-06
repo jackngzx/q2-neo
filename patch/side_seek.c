@@ -20,6 +20,7 @@ static struct {
  */
 int side_seek(unsigned key, int phase) {
     if (key != KEY_BACK_BTN && key != KEY_FWD_BTN) return 0;
+    if (rotary_search_active()) return 0;
     if (phase == 3 && !ss.key && !g_backlight_status && mclGetPlayStatus() == 2 &&
         media_owner() == 1 && !media_focused() &&
         !(g_keylock_flag && (g_keylock_mode == 2 || g_keylock_mode == 3))) {

@@ -1,7 +1,7 @@
 /* Checkmark pickers for 4+ choice settings (hosted on display_page via DISPLAY_PICKER).
- * - Visual pickers (Colour, Accent) apply live and stay open for preview until Return.
- * - Functional pickers (Cover Colors, Standby Limit, NP Hold Select, NP Hold Play, Cover Flow
- *   Sort) save, refresh their parent row, and auto-return via navigator_back(). */
+ * - Visual picker (Colour) applies live and stays open for preview until Return.
+ * - Functional pickers (Cover Colors, Standby Limit, Idle Mode, Cover Flow Sort) save, refresh
+ *   their parent row, and auto-return via navigator_back(). */
 #include "navigation.h"
 
 #define PICK_MAX 20
@@ -12,12 +12,6 @@ static struct {
     int values[PICK_MAX];
     widget_t *view;
 } pk __attribute__((section(".scratch")));
-
-static const char *after_colon(const char *s) {
-    const char *p = s;
-    while (*p && !(p[0] == ':' && p[1] == ' ')) ++p;
-    return *p ? p + 2 : s;
-}
 
 static void refresh_checks(int active) {
     if (!pk.view) return;
@@ -46,26 +40,17 @@ static int pick_click(void *ctx, event_t *event) {
     (void)event;
     int v = (int)(long)ctx;
     int id = pk.id;
-    const theme_t *T = theme();
     if (id == PICK_COLOUR) {
         st.own[OWN_NEO_COLOR] = v;
-        write_int_config(v, "IPOD", theme_keys[OWN_NEO_COLOR].key);
+        write_int_config(v, "IPOD", neo_opts[OWN_NEO_COLOR].key);
         repaint_theme(1);
         setting_text(SETTING_OWN + OWN_NEO_COLOR);
         refresh_checks(v);
         return 0;
     }
-    if (id == PICK_ACCENT) {
-        *option_slot(T, SETTING_ACCENT) = v;
-        write_int_config(v, "IPOD", option_key(T, SETTING_ACCENT));
-        repaint_theme(0);
-        setting_text(SETTING_ACCENT);
-        refresh_checks(v);
-        return 0;
-    }
     if (id == PICK_COVER_COLORS) {
         st.own[OWN_COVER_COLORS] = v;
-        write_int_config(v, "IPOD", theme_keys[OWN_COVER_COLORS].key);
+        write_int_config(v, "IPOD", neo_opts[OWN_COVER_COLORS].key);
         repaint_theme(1);
         setting_text(SETTING_OWN + OWN_COVER_COLORS);
         navigator_back();
@@ -119,7 +104,7 @@ static void add_pick_row(widget_t *view, int value, int active, const char *labe
 }
 
 void settings_pick_paint(widget_t *w, canvas_t *canvas) {
-    if (!w || !pk.view || pk.id != PICK_COLOUR || !neo_theme() || P(w, W_PARENT) != pk.view) return;
+    if (!w || !pk.view || pk.id != PICK_COLOUR || P(w, W_PARENT) != pk.view) return;
     int col = widget_get_prop_int(w, "_pick_col", 0) - 1;
     if (col < 0 || !canvas || !P(canvas, CANVAS_LCD)) return;
     int row_w = I(w, W_W), row_h = I(w, W_H);
@@ -164,32 +149,14 @@ void settings_pick_rows(widget_t *win, widget_t *view) {
     pk.view = view;
     widget_on(view, EVT_DESTROY, pick_view_gone, view);
     const char *heading = "";
-    const theme_t *T = theme();
     if (pk.id == PICK_COLOUR) {
         heading = tr("Colour");
-        const theme_key_t *K = &theme_keys[OWN_NEO_COLOR];
+        const neo_opt_t *K = &neo_opts[OWN_NEO_COLOR];
         int cur = st.own[OWN_NEO_COLOR];
         for (int i = 0; i < K->n; ++i) add_pick_row(view, i, cur, tr(K->names[i]));
-    } else if (pk.id == PICK_ACCENT) {
-        heading = tr("Accent");
-        int cur = accent();
-        const option_t *o = option_of(T, SETTING_ACCENT);
-        unsigned mask = o && o->values ? o->values : (1u << ACCENT_N) - 1;
-        /* Theme-owned schemes first (e.g. Classic Blue), then built-ins in accent_next order. */
-        for (int v = ACCENT_N; v < T->n_schemes; ++v)
-            if (mask >> v & 1)
-                add_pick_row(view, v, cur, T->schemes[v].label ? tr(T->schemes[v].label) : "");
-        static const unsigned char order[] = { 0, 1, 2, 3, 4, 5, 6, 8, 7 };
-        for (unsigned k = 0; k < sizeof order; ++k) {
-            int v = order[k];
-            if (v < T->n_schemes && (mask >> v & 1))
-                add_pick_row(view, v, cur,
-                             T->schemes[v].label ? tr(T->schemes[v].label)
-                                                 : after_colon(tr(accent_names[v])));
-        }
     } else if (pk.id == PICK_COVER_COLORS) {
         heading = tr("Cover Colors");
-        const theme_key_t *K = &theme_keys[OWN_COVER_COLORS];
+        const neo_opt_t *K = &neo_opts[OWN_COVER_COLORS];
         int cur = st.own[OWN_COVER_COLORS];
         for (int i = 0; i < K->n; ++i) add_pick_row(view, i, cur, tr(K->names[i]));
     } else if (pk.id == PICK_STANDBY) {

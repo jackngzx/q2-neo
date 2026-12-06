@@ -373,23 +373,15 @@ void library_sort_bar_paint(widget_t *w, canvas_t *canvas) {
     int foc = ls.focused && !st.touch_mode;
     const scheme_t *S = scheme();
     if (foc) {
-        if (neo_theme()) {
-            bar_rect(canvas, RGBA(neo_ground_rgb()), 0, 0, ww, hh);
-            neo_paint_selection(canvas, (rect_t){ 0, 0, ww, hh }, 0);
-        } else {
-            bar_rect(canvas, RGBA(S->paper), 0, 0, ww, hh);
-            fill_box(canvas, &(rect_t){ 6, 2, ww - 12, hh - 4 }, RGBA(S->fill), 6);
-        }
+        bar_rect(canvas, RGBA(neo_ground_rgb()), 0, 0, ww, hh);
+        neo_paint_selection(canvas, (rect_t){ 0, 0, ww, hh }, 0);
     } else {
-        unsigned bg = neo_theme() ? neo_ground_rgb() : S->paper;
-        unsigned line = neo_theme() ? neo_hairline_rgb() : mix(S->paper, S->ink, 1, 8);
-        bar_rect(canvas, RGBA(bg), 0, 0, ww, hh - 1);
-        bar_rect(canvas, RGBA(line), 0, hh - 1, ww, 1);
+        bar_rect(canvas, RGBA(neo_ground_rgb()), 0, 0, ww, hh - 1);
+        bar_rect(canvas, RGBA(neo_hairline_rgb()), 0, hh - 1, ww, 1);
     }
     int pad = geom_val(V_TEXT_X);
     if (pad <= 0) pad = 20;
-    int px = theme()->font_px[ROLE_TITLE];
-    if (px <= 0) px = 19;
+    int px = neo_role_px[ROLE_TITLE];
     unsigned left_u[32], right_u[32];
     wide_text(left_u, 32, tr("Sort By"));
     wide_text(right_u, 32, library_sort_label(ls.ctx, library_sort_get(ls.ctx)));
