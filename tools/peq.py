@@ -204,7 +204,8 @@ LIBC = {
 UI_SOURCES = ['peq.c', 'peq_ui.c', 'coverflow.c', 'coverflow_thumb.c', 'coverflow_letters.c', 'coverflow_loader.c', 'playlist_art.c', 'library_scope.c', 'scrobble.c', 'visualizer.c', 'playback.c', 'upnext.c', 'radio.c', 'tidal.c', 'netupdate.c', 'page_tabs.c', 'onlinematch.c', 'crossfade.c', 'nightshift.c', 'headset.c', 'lockscreen.c', 'lock_glance.c', 'chapters.c', 'lyrics.c', 'xiph.c']
 
 # Stock functions the payload uses as values, not only calls: they keep stock's own address.
-STOCK_BY_ADDRESS = {'btrecvA2dpFunc', 'db_song_row_callback', 'taglib_file_new', 'stock_search',
+STOCK_BY_ADDRESS = {'btrecvA2dpFunc', 'db_song_row_callback', 'album_row', 'artist_row',
+                    'taglib_file_new', 'stock_search',
                     'getMusicByAlbumAndAlbumSonger', 'getMusicByAlbumAndComposer', 'getMusicByAlbumAndGenre',
                     'getMusicByAlbumAndSonger', 'getMusicByAlbumArtist', 'getMusicByComposer',
                     'getMusicByGenre', 'getMusicBySonger', 'parseTidalAlbumDetailJson',

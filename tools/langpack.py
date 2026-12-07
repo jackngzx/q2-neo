@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Language packs' tables (docs/internals.md#languages): the list of texts a pack translates, and the check a
-translation has to pass.
+"""Built-in language tables (docs/internals.md#languages): the list of texts a table translates,
+and the check a translation in assets/lang/<code>.tsv has to pass before tools/build.py packs it
+into /release/lang/<code>.tsv.
 
     python3 langpack.py template BUILD > en.tsv
     python3 langpack.py check en.tsv de.tsv [default.ttf]

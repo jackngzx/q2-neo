@@ -2736,8 +2736,8 @@ def test_the_keyboard_coming_up_moves_searchs_field_over_it_and_back(fw, st, ui)
 
 def test_the_keyboard_opens_in_a_chinese_packs_pinyin(fw, st, ui):
     """ringnav_ui_load hands each keyboard it loads to language.c (test_language.py has the rest)."""
-    Files(fw, {'/mnt/data/q2-lang-zh_CN.tsv': b'# \xe4\xb8\xad\xe6\x96\x87\nOK\tOK\tOK\n'})
-    fw.mock('fw_access', lambda path, *_: 0 if C.string_at(path) == b'/mnt/data/q2-lang-zh_CN.tsv' else -1)
+    Files(fw, {'/release/lang/zh_CN.tsv': b'# \xe4\xb8\xad\xe6\x96\x87\nOK\tOK\tOK\n'})
+    fw.mock('fw_access', lambda path, *_: 0 if C.string_at(path) == b'/release/lang/zh_CN.tsv' else -1)
     Config(fw, LANG='zh_CN')
     edit = ui.widget(window(ui, 'search_dialog'), 'search_edit', 40, 0, 300, 40)
     ui.ints[edit, b'input_type'] = 0  # a text box, stock's own get_prop answer

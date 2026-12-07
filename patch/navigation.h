@@ -876,6 +876,12 @@ int kb_wheel_keydown(widget_t *top, unsigned key);
 int kb_wheel_key(widget_t *top, unsigned key, int owned);
 void kb_wheel_paint(widget_t *w, canvas_t *canvas);
 
+/* romanize.c: Japanese (Kana + Kanji) and Korean (Hangul) romaji/romanization search matching. */
+unsigned romanize_fold(char *out, unsigned cap, const char *in);
+int romanize_ascii_query(const char *q);
+int romanize_has_cjk(const char *s);
+int romanize_match(const char *text, const char *query);
+
 /* rotary_search.c: RockWheel / iPod Classic style live Rotary Search screen. */
 int rs_step_slot(int cur, int dir);
 char rs_slot_char(int slot);

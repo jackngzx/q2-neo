@@ -128,7 +128,8 @@ def test_rotary_search_typing_backspace_and_return_flow(fw):
     fw.mock('sqlite3_open_v2', lambda *_: 0)
     fw.mock('sqlite3_exec', lambda db, sql, cb, ctx, err, *_: sqls.append(C.string_at(sql).decode()) or 0)
     assert open_fn(b'HA') == 1
-    assert any("like '%HA%'" in s and "not like '/mnt/mmc/audiobooks/%'" in s for s in sqls)
+    assert any("name like '%HA%'" in s and "not like '/mnt/mmc/audiobooks/%'" in s for s in sqls)
+    assert any("glob '*[^ -~]*'" in s for s in sqls)
 
 
 def test_qwerty_attach_sets_placeholder_and_neo_status_bar_layout(fw):
@@ -144,3 +145,30 @@ def test_qwerty_attach_sets_placeholder_and_neo_status_bar_layout(fw):
     assert edit.props.get('tips') == 'Search library...'
     assert item.y == 28 and item.h == 32
     assert nav.y == 26 and nav.h == 34
+
+
+@pytest.mark.parametrize('text, query, want_min', [
+    ('宇多田ヒカル', 'utada hikaru', 2),
+    ('宇多田ヒカル', 'hikaru', 1),
+    ('米津玄師', 'yonezu kenshi', 2),
+    ('夜に駆ける', 'yoru ni kakeru', 2),
+    ('君の名は', 'kimi no na wa', 2),
+    ('乃木坂46', 'nogizaka46', 2),
+    ('東京', 'tokyo', 2),
+    ('とうきょう', 'tokyo', 2),
+    ('こっち', 'kotti', 2),
+    ('藤井風', 'fujii kaze', 2),
+    ('아이유', 'aiyu', 2),
+    ('방탄소년단', 'bangtan', 2),
+    ('방탄소년단', 'sonyeondan', 1),
+    ('김광석', 'kim gwangseok', 2),
+    ('서울', 'seoul', 2),
+    ('宇多田ヒカル', 'beatles', 0),
+    ('The Beatles', 'beatles', 0),
+])
+def test_romanize_match_japanese_and_korean(fw, text, query, want_min):
+    from conftest import Files, ROOT
+    Files(fw, {'/release/lang/kanji.bin': (ROOT/'assets/lang/kanji.bin').read_bytes()})
+    match = fw.fn('romanize_match', C.c_int, C.c_char_p, C.c_char_p)
+    got = match(text.encode('utf-8'), query.encode('utf-8'))
+    assert (got == 0) if want_min == 0 else (got >= want_min)

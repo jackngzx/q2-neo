@@ -1000,9 +1000,100 @@ int ringnav_search_confirm(void *ctx, event_t *event) {
     search_confirming = 0;
     return result;
 }
+typedef struct {
+    const char *sql, *col1, *col2, *query;
+    int (*cb)(void *, int, char **, char **);
+    int c1, c2;
+    unsigned found;
+} search_rom_ctx_t;
+
+static int search_rom_cb(void *vctx, int ncol, char **vals, char **cols) {
+    search_rom_ctx_t *c = vctx;
+    if (c->found >= 200u) return 0;
+    if (c->c1 < 0) {
+        for (int i = 0; i < ncol; ++i) {
+            if (cols[i] && c->col1 && !strcmp(cols[i], c->col1)) c->c1 = i;
+            if (cols[i] && c->col2 && !strcmp(cols[i], c->col2)) c->c2 = i;
+        }
+        if (c->c1 < 0) c->c1 = 9999;
+    }
+    int ok = (c->c1 < ncol && vals[c->c1] && romanize_match(vals[c->c1], c->query)) ||
+             (c->c2 >= 0 && c->c2 < ncol && vals[c->c2] && romanize_match(vals[c->c2], c->query));
+    if (ok) {
+        c->cb((void *)0, ncol, vals, cols);
+        c->found++;
+    }
+    return 0;
+}
+
+static int search_rom_sql(void *vctx) {
+    search_rom_ctx_t *c = vctx;
+    return !c->sql || era_sql(c->sql, search_rom_cb, c) ? 0 : -1;
+}
+
+/* Append romaji / romanized Hangul matches into stock's QWERTY search results list. */
+static void search_rom_extend(int type) {
+    const char *q = (const char *)g_historical_record;
+    void *dst = P(p_deque_searchshowlist, 0);
+    if (!dst || type == 0xff18 || !romanize_ascii_query(q)) return;
+    const char *acol = I(artist_type, 0) == 1 ? "albumsonger" : "songer";
+    char sql[1024];
+    search_rom_ctx_t ctx = { sql, (void *)0, (void *)0, q, (void *)0, -1, -1, 0 };
+    if (type == 0xff17) {
+        tk_snprintf(sql, sizeof sql,
+                    "select id,%s from songtable where %s and ifnull(%s,'')<>'' "
+                    "and %s glob '*[^ -~]*' group by %s collate nocase order by %s collate nocase",
+                    acol, MUSIC_WHERE, acol, acol, acol, acol);
+        ctx.col1 = acol, ctx.cb = artist_row;
+    } else if (type == 0xff16) {
+        tk_snprintf(
+            sql, sizeof sql,
+            "select id,album,songer,fileurl from songtable where %s and ifnull(album,'')<>'' "
+            "and album glob '*[^ -~]*' group by album collate nocase order by album collate nocase",
+            MUSIC_WHERE);
+        ctx.col1 = "album", ctx.cb = album_row;
+    } else {
+        tk_snprintf(sql, sizeof sql,
+                    "select * from songtable where %s "
+                    "and (name glob '*[^ -~]*' or filename glob '*[^ -~]*') "
+                    "order by name collate nocase",
+                    MUSIC_WHERE);
+        ctx.col1 = "name", ctx.col2 = "filename", ctx.cb = db_song_row_callback;
+    }
+    void *extra = song_list();
+    if (!extra) return;
+    staged_into(extra, search_rom_sql, &ctx);
+    unsigned base_n = deque_size(dst);
+    for (unsigned i = 0, en = deque_size(extra); i < en; ++i) {
+        void *r = deque_at(extra, i);
+        int dup = 0;
+        for (unsigned j = 0; j < base_n; ++j) {
+            void *e = deque_at(dst, j);
+            if (type == 0xff16 || type == 0xff17) {
+                const char *a = P(r, REC_TITLE), *b = P(e, REC_TITLE);
+                if (a && b && !strcasecmp(a, b)) {
+                    dup = 1;
+                    break;
+                }
+            } else {
+                const char *a = P(r, REC_PATH), *b = P(e, REC_PATH);
+                if (a && b && !strcmp(a, b) && I(r, REC_CUE_START) == I(e, REC_CUE_START)) {
+                    dup = 1;
+                    break;
+                }
+            }
+        }
+        if (!dup) _deque_push_back(dst, r);
+    }
+    deque_destroy(extra);
+}
+
 int ringnav_search_query(int type) {
     unsigned gen = library_gen, failed = library_failed;
     int n = stock_search_query_trampoline(type);
+    search_rom_extend(type);
+    void *dst = P(p_deque_searchshowlist, 0);
+    if (dst) n = (int)deque_size(dst);
     search_made(type, failed == library_failed, gen);
     return n;
 }

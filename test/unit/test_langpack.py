@@ -189,3 +189,29 @@ def test_every_literal_handed_to_tr_is_listed():
     for path in sorted((langpack.ROOT/'patch').glob('*.c')):
         for arg in marked_calls(path.read_text(encoding='utf-8')):
             assert '"' not in arg or alone.fullmatch(arg), f'{path.name}: tr({arg})'
+
+
+def test_shipped_language_tables_cover_all_own_and_asset_strings():
+    """Every baked assets/lang/*.tsv has a valid header, valid printf conversions, and covers every
+    tr()/N_() string in patch/*.c and every build-injected asset string (runs without stock ZIP)."""
+    lang_dir = langpack.ROOT/'assets/lang'
+    files = sorted(lang_dir.glob('*.tsv'))
+    assert len(files) == 14
+    own = {langpack.escape(text) for text, _ in langpack.own_strings()}
+    assets = {langpack.escape(text) for text in langpack.asset_strings()}
+    want = own | assets
+    for path in files:
+        assert re.fullmatch(r'[A-Za-z_]{2,11}\.tsv', path.name), path.name
+        text = path.read_text(encoding='utf-8')
+        first = text.splitlines()[0] if text.splitlines() else ''
+        assert first.startswith('# ') and len(first) > 2, path.name
+        rows = langpack.read_lines(text)
+        seen = set()
+        for key, en, tr_text in rows:
+            assert tr_text, f'{path.name}: empty translation for {key}'
+            assert langpack.conversions(en) == langpack.conversions(tr_text), f'{path.name}: {key} conversion mismatch'
+            assert (key, en) not in seen, f'{path.name}: duplicate {(key, en)}'
+            seen.add((key, en))
+        covered = {key for key, en in seen if key == en}
+        missing = sorted(want - covered)
+        assert not missing, f'{path.name}: missing {len(missing)} Neo/asset strings: {missing[:5]}'

@@ -1,0 +1,1263 @@
+# 简体中文
+History_record	History record	历史记录
+about_cardcap	Card Capacity	存储卡容量
+about_cardremain	Remaining	剩余容量
+about_ipaddr	IP Address	IP 地址
+about_model	Model	型号
+about_more	*Our sincere thanks go to the DiamondBond team and all its enthusiasts for their ingenuity, outstanding solutions, and generous contributions.	*衷心感谢 DiamondBond 团队及所有爱好者的巧思、出色方案与慷慨贡献。
+about_sn	Serial Number	序列号
+about_version	Version	版本
+about_wifimac	Wi-Fi MAC	Wi-Fi MAC
+album	Album	专辑
+albumsinger	Album artist	专辑艺人
+allmusic	All Songs	全部歌曲
+audio_settings	Audio settings	音频设置
+baidu_login	Log In	登录
+baidu_login_tips1	Please use Baidu Netdisk or Baidu App to scan the code to login	请使用百度网盘或百度 App 扫码登录
+baidu_login_tips2	Baidu encryption technology protects your privacy and security	百度加密技术保护您的隐私与安全
+baidu_loginout	Log Out	退出登录
+baidunet_floderinfo_failed	Failed to get file list	获取文件列表失败
+batch_addplaylist	Add to Playlist	添加到播放列表
+bt_adjvol	Bluetooth Headset Volume Control	蓝牙耳机音量控制
+bt_compatiabledev	Compatible Device	可用设备
+bt_name	Bluetooth Name	蓝牙名称
+bt_paireddev	Paired Device	已配对设备
+bt_quality	Quality	音质
+bt_search	Scan now	立即扫描
+btcode_aac	AAC	AAC
+btcode_aptx	aptX	aptX
+btcode_aptxhd	aptX HD	aptX HD
+btcode_ldacauto	LDAC Connection (auto)	LDAC 连接 (自动)
+btcode_ldachq	LDAC HQ	LDAC 高音质
+btcode_ldacst	LDAC Standard	LDAC 标准
+btcode_sbc	SBC	SBC
+btcode_sbchq	SBC HQ	SBC 高音质
+custom_eq	Custom	自定义
+display_backlight	Brightness	亮度
+display_lighttime	Screen Off Time	息屏时间
+display_screenlock	Lock Screen	锁屏
+dsdmode_d2p	D2P	D2P
+dsdmode_dop	DOP	DOP
+dsdmode_native	Native	原生
+eq_blues	Blues	蓝调
+eq_classical	Classical	古典
+eq_club	Club	俱乐部
+eq_custom1	Custom1	自定义 1
+eq_custom2	Custom2	自定义 2
+eq_custom3	Custom3	自定义 3
+eq_dance	Dance	舞曲
+eq_doublebass	Sub-bass	超重低音
+eq_jazz	Jazz	爵士
+eq_metal	Metal	金属
+eq_only48kmsg	EQ only for files below 48kHz.	均衡器仅支持 48kHz 以下文件。
+eq_pop	Pop	流行
+eq_reset	Reset	重置
+eq_rock	Rock	摇滚
+eq_vocal	Vocal	人声
+fav	Favourites	收藏
+filter_delayfast	Low Delay Fast Roll-off	低延迟快速滚降
+filter_delayslow	Low Delay Slow Roll-off	低延迟慢速滚降
+filter_fast	Fast Roll-off	快速滚降
+filter_slow	Slow Roll-off	慢速滚降
+frequentplay	Frequent	常听
+gain_high	High	高
+gain_low	Low	低
+genre	Genre	流派
+genre_statistics	Total %d songs	共 %d 首歌曲
+hr	Hi-Res	Hi-Res
+keyboard_keyword	Please enter keyword	请输入关键词
+keyboard_netname	Please enter network name	请输入网络名称
+keyboard_password	Please enter password	请输入密码
+keylock_all	Lock Volume & Buttons	锁定音量与按键
+keylock_info	Only effective when the screen is off	仅在息屏时生效
+keylock_info2	Effective on Lockscreen and when Screen Off	在锁屏及息屏时生效
+keylock_key	Lock Buttons Only	仅锁定按键
+keylock_volume	Lock Volume Only	仅锁定音量
+lan_english	English	English
+lan_french	Français	Français
+lan_german	Deutsch	Deutsch
+lan_italian	Italiano	Italiano
+lan_japanese	日本語	日本語
+lan_korean	한국어	한국어
+lan_polish	Polski	Polski
+lan_russian	Русский	Русский
+lan_simplified	简体中文	简体中文
+lan_spanish	español	español
+lan_thai	ภาษาไทย	ภาษาไทย
+lan_traditional	繁體中文	繁體中文
+lan_ukrainian	Українська	Українська
+lighttime_15s	15s	15 秒
+lighttime_1min	1min	1 分钟
+lighttime_2min	2min	2 分钟
+lighttime_30min	30min	30 分钟
+lighttime_30s	30s	30 秒
+lighttime_5min	5min	5 分钟
+lighttime_lyricmode	Lyrics mode	歌词常亮
+lighttime_off	Off	关闭
+list_baidu	Baidu Netdisk	百度网盘
+list_tidal	TIDAL	TIDAL
+local_album	Albums	专辑
+local_allmusic	Local Songs	本地音乐
+local_allsongs	Songs	歌曲
+local_fav	Favourites	收藏
+local_frequentplay	Frequent	常听
+local_genre	Genres	流派
+local_hr	Hi-Res	Hi-Res
+local_playlist	Playlists	播放列表
+local_recentadd	Recently Added	最近添加
+local_recentplay	Recent	最近播放
+local_songer	Artists	艺人
+local_upmusic	Update Library	更新曲库
+login_out	Logout	退出登录
+memplay_location	Location	断点位置
+memplay_off	Off	关闭
+memplay_track	Track	曲目
+msg_actionnotsupport	Non-local songs, not currently supported	非本地歌曲，暂不支持
+msg_actionscan	Scan music?	是否扫描音乐？
+msg_add_task	Please enter the URL of the file you want to download	请输入要下载的文件网址
+msg_addfailed	Adding Failed	添加失败
+msg_addfavsuccess	Added To Fav	已添加到收藏
+msg_addplaylistsuccess	Added To Playlist	已添加到播放列表
+msg_autoshutdown	Shutdown	关机
+msg_btabnormal	Bluetooth abnormal	蓝牙异常
+msg_btinit_run	Bluetooth Starting	蓝牙启动中
+msg_btreconnect	Reconnect Bluetooth?	重新连接蓝牙？
+msg_cardeject	Audio Disconnected	音频已断开
+msg_cardinsert	Audio Connected	音频已连接
+msg_checkfw	Checking FW	正在检查固件
+msg_checkfwerr	FW. Check Error	检查固件出错
+msg_closesynclink	Please close SyncLink	请关闭 SyncLink
+msg_confirmupdate	Confirm Update?	确认更新？
+msg_connected	Connected	已连接
+msg_connecting	Connecting	正在连接
+msg_delalbum	Delete Album?	删除专辑？
+msg_delalbumfailed	Failed To Delete Album	删除专辑失败
+msg_delalbumsuccess	Album Deleted	专辑已删除
+msg_delartist	Delete Artist?	删除艺人？
+msg_delartistsuccess	Artist Deleted	艺人已删除
+msg_delete_task	Are you sure you want to delete the download task?	确定要删除该下载任务吗？
+msg_deletesource	Also delete source file	同时删除源文件
+msg_delfile	Are you sure you want to delete this file?	确定要删除此文件吗？
+msg_delfile	Delete File?	删除文件？
+msg_delfilefailed	Failed To Delete File	删除文件失败
+msg_delfilesuccess	File Deleted	文件已删除
+msg_delgenre	Delete Genre?	删除流派？
+msg_delgenresuccess	Genre Deleted	流派已删除
+msg_delplaylist	Delete Playlist?	删除播放列表？
+msg_delplaylistfailed	Failed To Delete Playlist	删除播放列表失败
+msg_delplaylistsuccess	Playlist Deleted	播放列表已删除
+msg_delsong	Delete Song?	删除歌曲？
+msg_delsongfailed	Failed To Delete Song	删除歌曲失败
+msg_delsongsuccess	Song Deleted	歌曲已删除
+msg_disconnected	Disconnected	已断开
+msg_disonnectbt	Please disconnect the bluetooth device	请断开蓝牙设备
+msg_downloadpath	Download path is	下载路径为
+msg_exist_task	The download task already exists	下载任务已存在
+msg_exitairplay	Quit AirPlay?	退出 AirPlay？
+msg_exportplaylist	Export Playlist?	导出播放列表？
+msg_exportsuccess	Export successful	导出成功
+msg_factorysuccess	Restore to factory settings succeeded	已恢复出厂设置
+msg_favsuccess	Added To Fav	已添加到收藏
+msg_file_exist	The file already exists	文件已存在
+msg_importplaylist	Import Playlists?	导入播放列表？
+msg_importsuccess	Successfully imported	导入成功
+msg_initsetsuccess	All settings initialized successfully	所有设置已重置
+msg_latestfw	Latest Fw. Installed	已是最新固件
+msg_linkerror	WiFi Connection Error	Wi-Fi 连接失败
+msg_lowarn	Line Out sets max volume, continue?	线路输出将设为最大音量，是否继续？
+msg_lowpower	Low Battery	电量低
+msg_namenull	The name can't be empty	名称不能为空
+msg_netnameerr	Network Must Be Named	网络名称不能为空
+msg_no	Cancel	取消
+msg_no_storage	Storage is full. Some songs couldn't be added.	存储空间已满，部分歌曲无法添加。
+msg_noheadset	Playback is disabled without headphones. Please insert headphones.	未插入耳机时禁止播放，请先插入耳机。
+msg_nosongs	No songs in this folder	此文件夹内无歌曲
+msg_notalbuminfo	This file has no Album data	此文件无专辑信息
+msg_notfile	File Not Found	未找到文件
+msg_notfolder	Folder not found	未找到文件夹
+msg_notfoundfw	Fw. Not Found	未找到固件
+msg_notmemory	Memory is not enough	内存不足
+msg_notmemory	Out of memory	内存不足
+msg_notnetwork	Network Disconnected	网络已断开
+msg_nototg	No OTG Found	未检测到 OTG 设备
+msg_notplaylist	Playlist Not Found	未找到播放列表
+msg_notsongerinfo	This file has no Artist data	此文件无艺人信息
+msg_notsonglist	No Song List	无歌曲列表
+msg_notspecdir	Folder not specified	未指定文件夹
+msg_notsupport	Not Supported	不支持
+msg_notsupportdel	Can't be removed	无法移除
+msg_nottf	No TF Card Found	未检测到 TF 卡
+msg_otgeject	OTG Disconnected	OTG 已断开
+msg_otginfoerr	Failed To Get Version Info	获取版本信息失败
+msg_otginsert	OTG Connected	OTG 已连接
+msg_paircode	Bluetooth Code	蓝牙配对码
+msg_paired	Paired	已配对
+msg_playlistexist	Playlist Already Exists	播放列表已存在
+msg_playlistfull	Could not create playlist	无法创建播放列表
+msg_poweroff	Shut Down?	确认关机？
+msg_resetdbsuccess	Reset completed	重置完成
+msg_restarting	Restarting	正在重启
+msg_shortpasswd	8 Digits PIN At Least	密码至少 8 位
+msg_start_download_task	start the download task	开始下载任务
+msg_stop_download_task	stop the download task	停止下载任务
+msg_testmode	Enter test mode?	进入测试模式？
+msg_tfeject	TF Card Removed	TF 卡已拔出
+msg_tfinsert	TF Card Inserted	TF 卡已插入
+msg_unpaired	Unpaired	已取消配对
+msg_unpairing	unpair?	取消配对？
+msg_unsupportformat	Unsupported format	不支持的格式
+msg_update	Confirmed	确认
+msg_wificancelsave	Delete Record?	删除记录？
+msg_wifidisconnect	Disconnect Now?	立即断开？
+msg_yes	OK	确定
+navigation_all	All	全部
+netservice_airplay	AirPlay	AirPlay
+netservice_dlna	DLNA	DLNA
+netservice_wifitrans	Wi-Fi File Transfer	Wi-Fi 传歌
+no_search	No search results	无搜索结果
+not_allmusic	Currently no songs	暂无歌曲
+otgdownload_percent	FW Downloaded	固件已下载
+outputway	Output Options	输出选项
+play_all	Play All	播放全部
+player_abrepeat	AB Repeat	AB 复读
+player_albuminfo	Look up Album	查看专辑
+player_bitdepth	Bit Depth	位深
+player_bitrate	Bitrate	码率
+player_delete	Delete Song	删除歌曲
+player_encoding	Encoding	编码格式
+player_era	Year	年份
+player_filesize	File Size	文件大小
+player_location	Location	文件位置
+player_msgmul	*Affecting only files below 48khz	*仅对 48kHz 以下文件生效
+player_multiple	Multiple Speed	倍速播放
+player_nolyric	No Lyrics	无歌词
+player_onlinesearch	Download Cover & Lyrics	下载封面与歌词
+player_playlist	Queue	播放队列
+player_samplerate	Sample Rate	采样率
+player_songerinfo	Look up Artist	查看艺人
+player_unknown	Unknown	未知
+player_unknown	Unknown Artist	未知艺人
+playlist	Playlist	播放列表
+playlist_create	New playlist	新建播放列表
+playlist_export	Export playlist	导出播放列表
+playlist_import	Import playlist	导入播放列表
+playmode_listplay	List Play	顺序播放
+playmode_repeatall	Repeat All	列表循环
+playmode_repeattrack	Repeat Track	单曲循环
+playmode_shuffle	Shuffle	随机播放
+playset_balance	Channel Balance	声道平衡
+playset_bootvol	Default Volume	开机默认音量
+playset_covermode	Enlarged Album Art	全屏封面模式
+playset_dsdoutput	DSD Output Mode	DSD 输出模式
+playset_eq	EQ	均衡器
+playset_filter	Digital Filters	数字滤波
+playset_foldercover	Folder Album Cover	文件夹封面
+playset_folderjump	Folder Skip	跨文件夹播放
+playset_gain	Gain	增益
+playset_gapless	Gapless	无缝播放
+playset_maxvol	Max Volume	最大音量限制
+playset_memplay	Memory Playback	断点记忆
+playset_noplay	Require Output (Beta)	无输出禁播 (测试)
+playset_playmode	Play Mode	播放模式
+playset_replaygain	ReplayGain	回放增益
+playset_usbaudiovol	USB Audio Output	USB 音频输出
+playset_volcover	Volume and Album Display	音量与封面显示
+powerm_deep_off	Standby	待机
+powerm_sleep	Sleep Timer	定时关机
+recentadd	Recently Added	最近添加
+recentplay	Recent	最近播放
+rename	Rename	重命名
+renamesuccess	Successfully renamed	重命名成功
+replaygain_track	Song	单曲
+reset_factory	Full Factory Reset	恢复出厂设置
+reset_initdatabase	Reset Database	重置曲库数据库
+reset_initset	Reset Settings Only	仅重置设置
+scan_automatic	Automatic Update	自动更新
+scan_now	Scan music now	立即扫描音乐
+scan_spec	Scan specified folders	扫描指定文件夹
+scan_startscan	Scan	扫描
+scan_updatefinish	Library Updated,%d Updated	曲库已更新，共 %d 首
+scan_updating	Updating No.%d	正在更新第 %d 首
+scover_cover	Cover	封面
+scover_lyric	Lyrics	歌词
+screenlock_about	Custom Lock Screen	自定义锁屏
+screenlock_info1	1. Put the pictures in a folder named "lockscreenimage" at the top of the card.	1. 将图片放入存储卡根目录的 "lockscreenimage" 文件夹中。
+screenlock_info2	2. PNG or JPG, exactly 375 x 320 pixels, under 1 MB each.	2. PNG 或 JPG 格式，分辨率严格为 375 x 320，每张小于 1 MB。
+screenlock_info3	3. Up to 5 pictures.	3. 最多支持 5 张图片。
+screenlock_timeshow	Show Time	显示时间
+search_tips1	Search for music,artists,albums,genres	搜索歌曲、艺人、专辑、流派
+search_track	Track	曲目
+singerbyalbum	Sort by album artist	按专辑艺人排序
+singerbysong	Sort by song artist	按歌曲艺人排序
+small_album	Albums	专辑
+small_coverflow	Album Wall	专辑墙
+small_folder	Folder	文件夹
+small_local	Local Songs	本地音乐
+small_playing	Now Playing	正在播放
+small_playset	Playback	播放设置
+small_stream	Streaming	流媒体
+small_sysset	System	系统设置
+songer	Artist	艺人
+sort_addtime	Time added	添加时间
+sort_alphabet	Alphabetical	字母顺序
+sort_filename	File name	文件名
+sort_format	File format	文件格式
+sort_time_asc	Time added (ascending)	添加时间 (升序)
+sort_time_desc	Time added (descending)	添加时间 (降序)
+standbyoff_10min	2 hours	2 小时
+standbyoff_1min	10 min	10 分钟
+standbyoff_3min	30 min	30 分钟
+standbyoff_5min	1 hour	1 小时
+standbyoff_deep	Auto-Standby	自动待机
+standbyoff_deepinfo	After 5 minute of idle,device will go into standby mode.	空闲 5 分钟后，设备将进入待机模式。
+standbyoff_saver	Auto-Shutdown	自动关机
+synclink_off	Off	关闭
+system_about	About	关于本机
+system_carmode	In-Vehicle Mode	车载模式
+system_display	Display	显示
+system_general	General	通用
+system_keylock	Buttons Lock	按键锁定
+system_keytone	Key Tone	按键音
+system_language	Language	语言
+system_navshow	Show Navigation Bar	显示导航栏
+system_netservice	Network	网络服务
+system_powermanager	Power	电源管理
+system_prove	Certification	认证信息
+system_reset	Reset Settings	重置设置
+system_sys	System	系统
+system_time	Date & Time	日期与时间
+system_update	System Update	系统更新
+system_wheelmode	Wheel Function	滚轮功能
+system_wifiset	Wireless	无线连接
+timedate_24h	24-Hour	24 小时制
+timedate_auto	Automatic Time Set	自动设置时间
+timedate_manual	Set Time Manually	手动设置时间
+timezone_gmt+1	(GMT+01:00)Europe/Amsterdam	(GMT+01:00)欧洲/阿姆斯特丹
+timezone_gmt+10	(GMT+10:00)Australia/Sydney	(GMT+10:00)澳大利亚/悉尼
+timezone_gmt+12	(GMT+12:00)Pacific/Fiji	(GMT+12:00)太平洋/斐济
+timezone_gmt+2	(GMT+02:00)Europe/Bucharest	(GMT+02:00)欧洲/布加勒斯特
+timezone_gmt+3	(GMT+03:00)Asia/Kuwait	(GMT+03:00)亚洲/科威特
+timezone_gmt+3_30	(GMT+03:30)Asia/Tehran	(GMT+03:30)亚洲/德黑兰
+timezone_gmt+4	(GMT+04:00)Asia/Muscat	(GMT+04:00)亚洲/马斯喀特
+timezone_gmt+4_30	(GMT+04:30)Asia/Kabul	(GMT+04:30)亚洲/喀布尔
+timezone_gmt+5	(GMT+05:00)Asia/Karachi	(GMT+05:00)亚洲/卡拉奇
+timezone_gmt+6	(GMT+06:00)Asia/Almaty	(GMT+06:00)亚洲/阿拉木图
+timezone_gmt+7	(GMT+07:00)Asia/Bangkok	(GMT+07:00)亚洲/曼谷
+timezone_gmt+8	(GMT+08:00)Asia/Shanghai	(GMT+08:00)亚洲/上海
+timezone_gmt+9	(GMT+09:00)Asia/Tokyo	(GMT+09:00)亚洲/东京
+timezone_gmt+9_30	(GMT+09:30)Australia/Adelaide	(GMT+09:30)澳大利亚/阿德莱德
+timezone_gmt-0	(GMT 00:00)Europe/London	(GMT 00:00)欧洲/伦敦
+timezone_gmt-1	(GMT-01:00)Atlantic/Azores	(GMT-01:00)大西洋/亚速尔群岛
+timezone_gmt-10	(GMT-10:00)Pacific/Honolulu	(GMT-10:00)太平洋/檀香山
+timezone_gmt-11	(GMT-11:00)Pacific/Midway	(GMT-11:00)太平洋/中途岛
+timezone_gmt-12	(GMT-12:00)Pacific/Kwajalein	(GMT-12:00)太平洋/夸贾林
+timezone_gmt-3	(GMT-03:00)America/Argentina/Buenos_Aires	(GMT-03:00)美洲/布宜诺斯艾利斯
+timezone_gmt-3_30	(GMT-03:30)America/St_Johns	(GMT-03:30)美洲/圣约翰斯
+timezone_gmt-4	(GMT-04:00)Canada/Atlantic	(GMT-04:00)加拿大/大西洋
+timezone_gmt-5	(GMT-05:00)America/New_York	(GMT-05:00)美洲/纽约
+timezone_gmt-6	(GMT-06:00)America/Mexico_City	(GMT-06:00)美洲/墨西哥城
+timezone_gmt-7	(GMT-07:00)America/Denver	(GMT-07:00)美洲/丹佛
+timezone_gmt-8	(GMT-08:00)America/Tijuana	(GMT-08:00)美洲/蒂华纳
+timezone_gmt-9	(GMT-09:00)America/Anchorage	(GMT-09:00)美洲/安克雷奇
+timezone_select	Time Zone Selection	时区选择
+title_downloaded	Downloaded	已下载
+title_downloading	Downloading	下载中
+title_more	More	更多
+title_sort	List sort order	列表排序方式
+update_online	Network update	网络更新
+update_tf	TF card update	TF 卡更新
+usb_chargeswitch	USB DAC Charging	USB DAC 充电
+usbmode_audio	USB AUDIO	USB 音频
+usbmode_connect	USB Connected	USB 已连接
+usbmode_dac	USB DAC	USB DAC
+usbmode_disconnect	USB Disconnected	USB 已断开
+usbmode_storge	USB Storage	USB 存储
+usbvol_adjust	Volume Variable	音量可调
+usbvol_fixed	Volume Fixed	音量固定
+wheelmode_menu	Menu Mode	菜单模式
+wheelmode_volume	Volume Mode	音量模式
+wifi_addnetwork	Add Network	添加网络
+wifi_choice	Select Network	选择网络
+wifi_scan	Scanning	正在扫描
+wifiset_bt	Bluetooth	蓝牙
+wifiset_synclink	SyncLink	SyncLink
+wifiset_wifi	Wi-Fi	Wi-Fi
+wifits_info1	Enter the following URL into your internet browser:	请在浏览器中输入以下网址：
+%d song	%d song	%d 首歌曲
+%d songs	%d songs	%d 首歌曲
+%d min	%d min	%d 分钟
+Album	Album	专辑
+Unknown Album	Unknown Album	未知专辑
+All Songs	All Songs	全部歌曲
+%d album	%d album	%d 张专辑
+%d albums	%d albums	%d 张专辑
+AM	AM	上午
+PM	PM	下午
+The card is in use over USB	The card is in use over USB	存储卡正被 USB 占用
+Storage unavailable	Storage unavailable	存储不可用
+The card is full	The card is full	存储卡已满
+Couldn't save	Couldn't save	无法保存
+Saved to battery-log.txt	Saved to battery-log.txt	已保存至 battery-log.txt
+Battery History	Battery History	电池记录
+Unplug to start	Unplug to start	拔掉电源以开始记录
+Export Log	Export Log	导出日志
+%d:%02d AM	%d:%02d AM	上午 %d:%02d
+%d:%02d PM	%d:%02d PM	下午 %d:%02d
+Jan	Jan	1月
+Feb	Feb	2月
+Mar	Mar	3月
+Apr	Apr	4月
+May	May	5月
+Jun	Jun	6月
+Jul	Jul	7月
+Aug	Aug	8月
+Sep	Sep	9月
+Oct	Oct	10月
+Nov	Nov	11月
+Dec	Dec	12月
+Save	Save	保存
+Sort: Album	Sort: Album	排序: 专辑
+Sort: Artist	Sort: Artist	排序: 艺人
+Sort: Recently Added	Sort: Recently Added	排序: 最近添加
+Sort: Most Played	Sort: Most Played	排序: 最多播放
+Sort: Random	Sort: Random	排序: 随机
+Sort: Year	Sort: Year	排序: 年份
+%u song	%u song	%u 首歌曲
+%u songs	%u songs	%u 首歌曲
+All albums	All albums	全部专辑
+Albums	Albums	专辑
+Preparing artwork… %d/%d	Preparing artwork… %d/%d	正在准备封面… %d/%d
+Update Library first	Update Library first	请先更新曲库
+Cancel	Cancel	取消
+File not found	File not found	未找到文件
+Missing	Missing	缺失
+%u Song	%u Song	%u 首歌曲
+%u Songs	%u Songs	%u 首歌曲
+%u Album	%u Album	%u 张专辑
+%u Albums	%u Albums	%u 张专辑
+%u Service	%u Service	%u 项服务
+%u Services	%u Services	%u 项服务
+%u.%u GB Free	%u.%u GB Free	可用 %u.%u GB
+Library	Library	曲库
+Streaming	Streaming	流媒体
+Settings	Settings	设置
+Crossfade: %d s	Crossfade: %d s	淡入淡出: %d 秒
+Crossfade: Off	Crossfade: Off	淡入淡出: 关
+Wheel Sensitivity: %d%%	Wheel Sensitivity: %d%%	滚轮灵敏度: %d%%
+Resume Songs: %d min	Resume Songs: %d min	长曲续播: %d 分钟
+Resume Songs: Off	Resume Songs: Off	长曲续播: 关
+Night Shift: %dK	Night Shift: %dK	夜览: %dK
+Night Shift: Auto	Night Shift: Auto	夜览: 自动
+Night Shift: Off	Night Shift: Off	夜览: 关
+Swap L/R	Swap L/R	左右声道互换
+Mono Audio	Mono Audio	单声道音频
+Crossfade needs Gapless	Crossfade needs Gapless	淡入淡出需开启无缝播放
+Off	Off	关
+Auto	Auto	自动
+Night Shift	Night Shift	夜览
+Resume Songs	Resume Songs	长曲续播
+Wheel Sensitivity	Wheel Sensitivity	滚轮灵敏度
+Crossfade	Crossfade	淡入淡出
+Measuring song lengths…	Measuring song lengths…	正在扫描歌曲时长…
+Quick Library Scan	Quick Library Scan	快速扫描曲库
+Full Library Scan	Full Library Scan	完整扫描曲库
+On	On	开
+%d of %d songs	%d of %d songs	%d / %d 首歌曲
+Updating Library	Updating Library	正在更新曲库
+Connected	Connected	已连接
+Eject before disconnecting	Eject before disconnecting	断开前请先安全弹出
+Nothing playing	Nothing playing	当前无播放
+Search	Search	搜索
+Shuffle	Shuffle	随机播放
+Most Played	Most Played	最多播放
+Link Last.fm	Link Last.fm	绑定 Last.fm
+Upload Scrobbles	Upload Scrobbles	上传播放记录
+Tidal Downloads	Tidal Downloads	Tidal 下载
+Internet Radio	Internet Radio	网络电台
+Configuration	Configuration	配置
+Could not save to this card	Could not save to this card	无法保存到此存储卡
+Retry	Retry	重试
+This code is no longer valid	This code is no longer valid	此授权码已失效
+New code	New code	获取新码
+Approve access on your phone first	Approve access on your phone first	请先在手机上批准授权
+Last.fm link failed	Last.fm link failed	Last.fm 绑定失败
+Done	Done	完成
+Scan and approve on your phone	Scan and approve on your phone	请用手机扫码并批准授权
+Could not display the code	Could not display the code	无法显示授权码
+Checking approval	Checking approval	正在检查授权状态
+Getting Last.fm code	Getting Last.fm code	正在获取 Last.fm 授权码
+Finishing Last.fm request	Finishing Last.fm request	正在完成 Last.fm 请求
+Check the Last.fm API key and secret	Check the Last.fm API key and secret	请检查 Last.fm API 密钥与密文
+Too many songs to shuffle	Too many songs to shuffle	歌曲过多，无法随机播放
+Shuffle Songs	Shuffle Songs	随机播放歌曲
+Shuffle Albums	Shuffle Albums	随机播放专辑
+Shuffle Folders	Shuffle Folders	随机播放文件夹
+Albums and folders take a moment to shuffle	Albums and folders take a moment to shuffle	专辑和文件夹随机排序需要片刻
+No plays yet	No plays yet	暂无播放记录
+%u play	%u play	播放 %u 次
+%u plays	%u plays	播放 %u 次
+No downloads yet	No downloads yet	暂无下载
+Clear All Downloads…	Clear All Downloads…	清空所有下载…
+%u track	%u track	%u 首曲目
+%u tracks	%u tracks	%u 首曲目
+Remove Downloads?	Remove Downloads?	删除所有下载？
+Keeps settings	Keeps settings	保留设置
+Remove	Remove	删除
+%02ds	%02ds	%02d秒
+%ds	%ds	%d秒
+Era unavailable	Era unavailable	年代信息不可用
+Album not found	Album not found	未找到专辑
+%u album	%u album	%u 张专辑
+%u albums	%u albums	%u 张专辑
+Play All	Play All	播放全部
+Every song, shuffled	Every song, shuffled	随机播放全部歌曲
+Decades	Decades	年代
+Years	Years	年份
+Era	Era	年代
+No dated albums yet	No dated albums yet	暂无带年份的专辑
+Long Songs	Long Songs	长曲目
+No songs over 10 minutes	No songs over 10 minutes	没有超过 10 分钟的歌曲
+Measuring songs… %d/%d	Measuring songs… %d/%d	正在扫描时长… %d/%d
+Measuring songs…	Measuring songs…	正在扫描歌曲…
+Name	Name	名称
+Artist	Artist	艺人
+Year Ascending	Year Ascending	年份升序
+Year Descending	Year Descending	年份降序
+Recently Added	Recently Added	最近添加
+Title	Title	标题
+Modified	Modified	修改时间
+Sort	Sort	排序
+Sort By	Sort By	排序方式
+Sunday	Sunday	星期日
+Monday	Monday	星期一
+Tuesday	Tuesday	星期二
+Wednesday	Wednesday	星期三
+Thursday	Thursday	星期四
+Friday	Friday	星期五
+Saturday	Saturday	星期六
+Sun	Sun	周日
+Mon	Mon	周一
+Tue	Tue	周二
+Wed	Wed	周三
+Thu	Thu	周四
+Fri	Fri	周五
+Sat	Sat	周六
+MD	MD	MD
+%u of %u	%u of %u	%u / %u
+slide to unlock	slide to unlock	滑动解锁
+Release to search	Release to search	松开以搜索
+Pull to search	Pull to search	下拉搜索
+Delete	Delete	删除
+Sleep Timer	Sleep Timer	定时关机
+Lock Screen	Lock Screen	锁屏
+Colour	Colour	主题色
+Everything	Everything	全部锁定
+Buttons only	Buttons only	仅锁定按键
+Volume only	Volume only	仅锁定音量
+Charge Limit (%u%%)	Charge Limit (%u%%)	充电上限 (%u%%)
+Wake: Single Press	Wake: Single Press	唤醒: 单击
+Wake: Double Press	Wake: Double Press	唤醒: 双击
+Artist View: Grid	Artist View: Grid	艺人视图: 网格
+Artist View: Cover Flow	Artist View: Cover Flow	艺人视图: 封面流
+Artist View: List	Artist View: List	艺人视图: 列表
+Year Order: Newest First	Year Order: Newest First	年份排序: 从新到旧
+Year Order: Oldest First	Year Order: Oldest First	年份排序: 从旧到新
+Artists: Artist	Artists: Artist	艺人分类: 艺人
+Artists: Album Artist	Artists: Album Artist	艺人分类: 专辑艺人
+Resume on Connect	Resume on Connect	连接自动续播
+Artist Album Order: Year	Artist Album Order: Year	艺人专辑排序: 年份
+Artist Album Order: A–Z	Artist Album Order: A–Z	艺人专辑排序: A–Z
+Volume Guard	Volume Guard	音量防误触
+Hold Return: Now Playing	Hold Return: Now Playing	长按返回: 正在播放
+Hold Return: Home	Hold Return: Home	长按返回: 主页
+Standby Shutdown: Off	Standby Shutdown: Off	待机关机: 关
+Standby Shutdown: %u h	Standby Shutdown: %u h	待机关机: %u 小时
+Control Device Volume	Control Device Volume	控制设备音量
+Refresh Cover Flow	Refresh Cover Flow	刷新封面流
+Key Tone	Key Tone	按键音
+In-Vehicle Mode	In-Vehicle Mode	车载模式
+Smart Wi-Fi	Smart Wi-Fi	智能 Wi-Fi
+Enlarged Album Art	Enlarged Album Art	全屏封面模式
+Folder Album Cover	Folder Album Cover	文件夹封面
+Fast Navigation	Fast Navigation	快速定位
+Playlist View: List	Playlist View: List	播放列表视图: 列表
+Playlist View: Cover Flow	Playlist View: Cover Flow	播放列表视图: 封面流
+Scan Song Durations	Scan Song Durations	扫描歌曲时长
+Position Bar	Position Bar	位置条
+Hide Streaming	Hide Streaming	隐藏流媒体
+Hide Folder	Hide Folder	隐藏文件夹
+Update Notifications	Update Notifications	更新通知
+Album View: List	Album View: List	专辑视图: 列表
+Album View: Grid	Album View: Grid	专辑视图: 网格
+Hide Hi-Res	Hide Hi-Res	隐藏 Hi-Res
+Receive Audio	Receive Audio	蓝牙音频接收
+Log Failed Artwork	Log Failed Artwork	记录封面解码失败
+Hide Duplicate Albums	Hide Duplicate Albums	隐藏重复专辑
+Hide Duplicate Songs	Hide Duplicate Songs	隐藏重复歌曲
+Background: Cover Colour	Background: Cover Colour	背景: 封面取色
+Background: Plain	Background: Plain	背景: 纯色
+Background: Blurred Cover	Background: Blurred Cover	背景: 模糊封面
+Classic Slider	Classic Slider	经典滑块
+Return Unlocks	Return Unlocks	返回键解锁
+Wheel Unlocks	Wheel Unlocks	滚轮解锁
+Hold Play: Queue Menu	Hold Play: Queue Menu	长按播放: 队列菜单
+Hold Play: Now Playing	Hold Play: Now Playing	长按播放: 正在播放
+Hold Centre: Shut Down	Hold Centre: Shut Down	长按中键: 关机
+Hold Centre: Queue Menu	Hold Centre: Queue Menu	长按中键: 队列菜单
+Hold Centre: Options	Hold Centre: Options	长按中键: 选项
+Hold Play: Options	Hold Play: Options	长按播放: 选项
+Hold Play: Lock Screen	Hold Play: Lock Screen	长按播放: 锁屏
+Settings Guide	Settings Guide	设置说明
+Search: QWERTY	Search: QWERTY	搜索: 全键盘
+Search: Rotary	Search: Rotary	搜索: 滚轮
+Cover Flow rebuilds artwork next time	Cover Flow rebuilds artwork next time	下次打开封面流时将重建封面缓存
+Turn Bluetooth off and on to apply	Turn Bluetooth off and on to apply	请重新开关蓝牙以生效
+Sleep & Standby	Sleep & Standby	睡眠与待机
+Battery & System	Battery & System	电池与系统
+Folder Root: %s	Folder Root: %s	文件夹根目录: %s
+Folder Root: Card	Folder Root: Card	文件夹根目录: 存储卡
+Update Library	Update Library	更新曲库
+Folders	Folders	文件夹
+Audio & Output	Audio & Output	音频与输出
+Level & Gain	Level & Gain	电平与增益
+Channels	Channels	声道
+DAC & Output	DAC & Output	DAC 与输出
+Playback	Playback	播放
+Session	Session	播放记忆
+Press Centre to Change Mode	Press Centre to Change Mode	按中键切换模式
+Press Centre to Turn On or Off	Press Centre to Turn On or Off	按中键开启或关闭
+Press Centre When Finished	Press Centre When Finished	完成后按中键确认
+OK to Disconnect	OK to Disconnect	现在可以安全断开
+Shut Down	Shut Down	关机
+Now Playing	Now Playing	正在播放
+Cover Flow	Cover Flow	封面流
+EQ	EQ	均衡器
+Balance	Balance	声道平衡
+Home: Split	Home: Split	主页: 分栏
+Home: Full	Home: Full	主页: 全屏
+Home: Carousel	Home: Carousel	主页: 轮播
+Battery: Icon	Battery: Icon	电量: 图标
+Battery: Percent	Battery: Percent	电量: 百分比
+Battery: Icon + Percent	Battery: Icon + Percent	电量: 图标+百分比
+Battery: Percent Inside	Battery: Percent Inside	电量: 内嵌数字
+Dark Theme: On	Dark Theme: On	深色主题: 开
+Dark Theme: Off	Dark Theme: Off	深色主题: 关
+Dark Theme: Auto	Dark Theme: Auto	深色主题: 自动
+Shortcut: None	Shortcut: None	快捷方式: 无
+Shortcut: %s	Shortcut: %s	快捷方式: %s
+Rounded Corners	Rounded Corners	圆角界面
+Smart Awake	Smart Awake	智能常亮
+Click With Headphones	Click With Headphones	插耳机保留按键音
+Single Press Scrub	Single Press Scrub	单击调进度
+Time in Title	Time in Title	标题栏显示时间
+Restart to apply?	Restart to apply?	立即重启以生效？
+Restart	Restart	重启
+Location	Location	位置
+Unknown	Unknown	未知
+Appearance	Appearance	外观
+Controls	Controls	操控
+Home & Status Bar	Home & Status Bar	主页与状态栏
+System	System	系统
+Shortcut	Shortcut	快捷方式
+Display & Lock	Display & Lock	显示与锁屏
+Screen	Screen	屏幕
+Sorting & Display	Sorting & Display	排序与显示
+Duplicates & Cache	Duplicates & Cache	去重与缓存
+Look & Feel	Look & Feel	视觉风格
+Screens & Layout	Screens & Layout	界面与布局
+Home	Home	主页
+Status Bar	Status Bar	状态栏
+Hide from Menus	Hide from Menus	隐藏菜单项
+Wheel & Feedback	Wheel & Feedback	滚轮与反馈
+Button Holds	Button Holds	长按快捷操作
+Lock & Wake	Lock & Wake	锁屏与唤醒
+Wi-Fi	Wi-Fi	Wi-Fi
+Bluetooth	Bluetooth	蓝牙
+SyncLink	SyncLink	SyncLink
+Music	Music	音乐
+Interface	Interface	界面
+Connections	Connections	连接
+Device	Device	设备
+No albums	No albums	无专辑
+No artists	No artists	无艺人
+No composers	No composers	无作曲家
+No genres	No genres	无流派
+Chapter %d	Chapter %d	第 %d 章
+Chapters	Chapters	章节
+Could not read chapters	Could not read chapters	无法读取章节
+No embedded chapters	No embedded chapters	无内嵌章节
+Too long to read chapters on the Q2	Too long to read chapters on the Q2	文件过长，无法在 Q2 上读取章节
+Loading chapters…	Loading chapters…	正在加载章节…
+Tidal Cache: %s	Tidal Cache: %s	Tidal 缓存: %s
+Could not save setting	Could not save setting	无法保存设置
+Streaming stopped	Streaming stopped	已停止流媒体服务
+Stop Streaming Services	Stop Streaming Services	停止流媒体服务
+No %s folder on the card	No %s folder on the card	存储卡上没有 %s 文件夹
+CFW. Version	CFW. Version	固件版本
+space	space	空格
+Update to %s	Update to %s	更新至 %s
+Latest firmware installed	Latest firmware installed	已安装最新固件
+Can't reach GitHub	Can't reach GitHub	无法连接 GitHub
+No update for this build	No update for this build	当前版本无可用更新
+Can't write to the card	Can't write to the card	无法写入存储卡
+Download cancelled	Download cancelled	已取消下载
+GitHub is busy, try later	GitHub is busy, try later	GitHub 繁忙，请稍后再试
+The download was damaged, try again	The download was damaged, try again	下载文件损坏，请重试
+Downloading %d%%	Downloading %d%%	正在下载 %d%%
+Cancelling…	Cancelling…	正在取消…
+Reconnecting…	Reconnecting…	正在重连…
+Verifying…	Verifying…	正在校验…
+Checking…	Checking…	正在检查…
+Needs %u MB more space	Needs %u MB more space	还需 %u MB 可用空间
+Update downloaded: use TF card update	Update downloaded: use TF card update	更新已下载: 请使用 TF 卡更新
+Charge the battery first	Charge the battery first	请先充电
+Can't start the download	Can't start the download	无法开始下载
+Downloading…	Downloading…	正在下载…
+Q2 Neo %s is out: System Update → Network update	Q2 Neo %s is out: System Update → Network update	Q2 Neo %s 已发布: 系统更新 → 网络更新
+%d of %d	%d of %d	%d / %d
+Playback Speed: Podcasts & Audiobooks only	Playback Speed: Podcasts & Audiobooks only	倍速播放: 仅支持播客与有声书
+PEQ	PEQ	PEQ
+3-Band	3-Band	3段均衡
+All	All	全部
+One	One	单曲
+Repeat	Repeat	循环
+Playback Speed	Playback Speed	倍速播放
+Brightness	Brightness	亮度
+Cover Colors	Cover Colors	封面配色
+Dark Theme	Dark Theme	深色主题
+Night Mode	Night Mode	夜间模式
+Folder not found	Folder not found	未找到文件夹
+Options	Options	选项
+Up Next	Up Next	待播清单
+Go to Artist	Go to Artist	前往艺人
+Go to Album	Go to Album	前往专辑
+Go to Folder	Go to Folder	前往文件夹
+PLAYBACK	PLAYBACK	播放
+Add to Playlist	Add to Playlist	添加到播放列表
+Download	Download	下载
+SETTINGS	SETTINGS	设置
+Album lyrics	Album lyrics	专辑歌词
+LRCLIB stopped answering	LRCLIB stopped answering	LRCLIB 无响应
+Cancelled	Cancelled	已取消
+%d saved	%d saved	已保存 %d 首
+%d not found	%d not found	未找到 %d 首
+%d already had lyrics	%d already had lyrics	已有歌词 %d 首
+%d failed	%d failed	失败 %d 首
+Album lyrics: no songs on the card	Album lyrics: no songs on the card	专辑歌词: 存储卡中无歌曲
+Can't reach LRCLIB	Can't reach LRCLIB	无法连接 LRCLIB
+Download Album Lyrics	Download Album Lyrics	下载专辑歌词
+Downloading %d of %d	Downloading %d of %d	正在下载 %d / %d
+No album songs on the card	No album songs on the card	存储卡中无此专辑歌曲
+file exceeds 16384 bytes	file exceeds 16384 bytes	文件超过 16384 字节
+line exceeds 512 bytes	line exceeds 512 bytes	单行超过 512 字节
+embedded NUL	embedded NUL	包含空字符 NUL
+unsupported filter form	unsupported filter form	不支持的滤波器格式
+expected Preamp: <gain> dB	expected Preamp: <gain> dB	应为 Preamp: <gain> dB
+preamp outside -60..24 dB or invalid number	preamp outside -60..24 dB or invalid number	前置增益超出 -60..24 dB 或数值无效
+expected Channel: L, R or all	expected Channel: L, R or all	应为 Channel: L、R 或 all
+only channels L, R and all are supported	only channels L, R and all are supported	仅支持 L、R 和 all 声道
+unsupported command	unsupported command	不支持的命令
+invalid filter label	invalid filter label	无效的滤波器标签
+expected Filter [number]:	expected Filter [number]:	应为 Filter [编号]:
+expected ON or OFF	expected ON or OFF	应为 ON 或 OFF
+unsupported filter type	unsupported filter type	不支持的滤波器类型
+expected Fc <Hz> Hz Gain <dB> dB	expected Fc <Hz> Hz Gain <dB> dB	应为 Fc <Hz> Hz Gain <dB> dB
+invalid frequency or gain number	invalid frequency or gain number	频率或增益数值无效
+expected Q <number>	expected Q <number>	应为 Q <数值>
+peaking filter requires Q	peaking filter requires Q	峰值滤波器需要 Q 值
+range: 20..20000 Hz, -24..24 dB, Q 0.1..10	range: 20..20000 Hz, -24..24 dB, Q 0.1..10	范围: 20..20000 Hz, -24..24 dB, Q 0.1..10
+more than 30 bands	more than 30 bands	超过 30 个频段
+summed preamp outside -60..24 dB	summed preamp outside -60..24 dB	总前置增益超出 -60..24 dB
+L/R preamp differ by more than 12 dB	L/R preamp differ by more than 12 dB	左右声道前置增益差超过 12 dB
+out of memory	out of memory	内存不足
+cannot open file	cannot open file	无法打开文件
+file read failed	file read failed	读取文件失败
+EQ for 3.5 mm	EQ for 3.5 mm	3.5 mm 均衡器
+EQ for 4.4 mm	EQ for 4.4 mm	4.4 mm 均衡器
+EQ for USB	EQ for USB	USB 均衡器
+EQ for this Bluetooth device	EQ for this Bluetooth device	此蓝牙设备均衡器
+Auto (44.1: %.1f / 48: %.1f)	Auto (44.1: %.1f / 48: %.1f)	自动 (44.1: %.1f / 48: %.1f)
+Folder missing or unavailable	Folder missing or unavailable	文件夹缺失或不可用
+Out of memory; cannot list presets	Out of memory; cannot list presets	内存不足，无法列出预设
+No presets found	No presets found	未找到预设
+Imported %u; %u already saved; %u failed%s	Imported %u; %u already saved; %u failed%s	已导入 %u；已有 %u；失败 %u%s
+; storage full	; storage full	；存储空间已满
+Name not allowed; preset kept	Name not allowed; preset kept	名称无效，已保留预设
+Name taken; preset kept	Name taken; preset kept	名称已占用，已保留预设
+Rename failed; preset kept	Rename failed; preset kept	重命名失败，已保留预设
+Renamed to %.100s	Renamed to %.100s	已重命名为 %.100s
+Pop	Pop	流行
+Rock	Rock	摇滚
+Dance	Dance	舞曲
+Blues	Blues	蓝调
+Metal	Metal	金属
+Vocal	Vocal	人声
+Classical	Classical	古典
+Jazz	Jazz	爵士
+Preset loaded; choose Apply to activate	Preset loaded; choose Apply to activate	预设已加载，选择应用以生效
+Preset saved; active EQ unchanged	Preset saved; active EQ unchanged	预设已保存，当前均衡器未变
+Save failed; settings unchanged	Save failed; settings unchanged	保存失败，设置未变
+Switch failed; EQ unchanged	Switch failed; EQ unchanged	切换失败，均衡器未变
+Applied	Applied	已应用
+Apply failed; active EQ unchanged	Apply failed; active EQ unchanged	应用失败，当前均衡器未变
+Reset; choose Apply to activate	Reset; choose Apply to activate	已重置，选择应用以生效
+Delete failed; preset kept	Delete failed; preset kept	删除失败，已保留预设
+Deleted %.100s; active EQ unchanged	Deleted %.100s; active EQ unchanged	已删除 %.100s，当前均衡器未变
+Line %u: %s	Line %u: %s	第 %u 行: %s
+Cannot read preset; settings unchanged	Cannot read preset; settings unchanged	无法读取预设，设置未变
+Peaking	Peaking	峰值
+Low shelf	Low shelf	低频搁架
+High shelf	High shelf	高频搁架
+Apply changes	Apply changes	应用更改
+Nothing to apply	Nothing to apply	无更改可应用
+Reset to defaults	Reset to defaults	恢复默认
+Enabled	Enabled	已启用
+EQ per Output	EQ per Output	按输出独立均衡器
+Centre	Centre	居中
+Preamp	Preamp	前置增益
+Presets	Presets	预设
+Band	Band	频段
+Both	Both	双声道
+Left	Left	左声道
+Right	Right	右声道
+Type	Type	类型
+Frequency	Frequency	频率
+Gain	Gain	增益
+Band %d Q	Band %d Q	频段 %d Q值
+Band %d Frequency (Hz)	Band %d Frequency (Hz)	频段 %d 频率 (Hz)
+Raise	Raise	提高
+Lower	Lower	降低
+Step	Step	步进
+Rename	Rename	重命名
+Delete %.100s? Confirm	Delete %.100s? Confirm	确认删除 %.100s？
+Reset all bands? Confirm	Reset all bands? Confirm	确认重置所有频段？
+Replace existing preset? Confirm	Replace existing preset? Confirm	确认替换现有预设？
+Cancel replacement	Cancel replacement	取消替换
+Save as Manual %02d	Save as Manual %02d	另存为手动 %02d
+Stock presets	Stock presets	内置预设
+Import from SD /EQ	Import from SD /EQ	从存储卡 /EQ 导入
+Save editor preset	Save editor preset	保存当前编辑预设
+Rename a preset	Rename a preset	重命名预设
+Delete a preset	Delete a preset	删除预设
+Import this page	Import this page	导入本页
+Import all	Import all	全部导入
+Previous page	Previous page	上一页
+Next page	Next page	下一页
+Band %d	Band %d	频段 %d
+Band %d Gain	Band %d Gain	频段 %d 增益
+Presets %d/%d	Presets %d/%d	预设 %d/%d
+Save failed; EQ unchanged	Save failed; EQ unchanged	保存失败，均衡器未变
+Advanced	Advanced	高级
+Enabled: On	Enabled: On	已启用: 开
+Enabled: Off	Enabled: Off	已启用: 关
+Low	Low	低频
+Mid	Mid	中频
+High	High	高频
+Simple	Simple	简易
+Could not save folder speed	Could not save folder speed	无法保存文件夹倍速设置
+Too long to play on the Q2: split it into parts	Too long to play on the Q2: split it into parts	文件过长无法在 Q2 上播放: 请分段后使用
+Press again to restart	Press again to restart	再按一次以重启
+Could not save playlist	Could not save playlist	无法保存播放列表
+Already in playlist	Already in playlist	已在播放列表中
+Added to Playlist	Added to Playlist	已添加到播放列表
+Search songs	Search songs	搜索歌曲
+Editing: %s	Editing: %s	编辑: %s
+Add Songs: %s	Add Songs: %s	添加歌曲: %s
+Song Actions: %s	Song Actions: %s	歌曲操作: %s
+Remove song?: %s	Remove song?: %s	移除歌曲?: %s
+Add Songs	Add Songs	添加歌曲
+Move Up	Move Up	上移
+Move Down	Move Down	下移
+Remove from Playlist	Remove from Playlist	从播放列表移除
+Search: %s	Search: %s	搜索: %s
+No songs match	No songs match	没有匹配的歌曲
+Search for more songs	Search for more songs	搜索更多歌曲
+Delete Playlist?	Delete Playlist?	删除播放列表？
+Playlist deleted	Playlist deleted	播放列表已删除
+Could not delete playlist	Could not delete playlist	无法删除播放列表
+Delete Playlist	Delete Playlist	删除播放列表
+Edit Playlist	Edit Playlist	编辑播放列表
+Working…	Working…	处理中…
+Queue unchanged	Queue unchanged	队列未变化
+Deselect All	Deselect All	取消全选
+Select All	Select All	全选
+Export %d Playlist	Export %d Playlist	导出 %d 个播放列表
+Export %d Playlists	Export %d Playlists	导出 %d 个播放列表
+Delete %d Playlist…	Delete %d Playlist…	删除 %d 个播放列表…
+Delete %d Playlists…	Delete %d Playlists…	删除 %d 个播放列表…
+%d Selected	%d Selected	已选 %d 项
+Select Playlists	Select Playlists	选择播放列表
+Playlists	Playlists	播放列表
+No Playlists	No Playlists	无播放列表
+New Playlist…	New Playlist…	新建播放列表…
+Select Playlists…	Select Playlists…	选择播放列表…
+Import Playlists	Import Playlists	导入播放列表
+Export	Export	导出
+No other group	No other group	没有其他分组
+Too many songs to add	Too many songs to add	歌曲过多，无法添加
+No songs yet	No songs yet	暂无歌曲
+Songs in Album	Songs in Album	专辑内歌曲
+Albums and Songs	Albums and Songs	专辑与歌曲
+Songs in Folder	Songs in Folder	文件夹内歌曲
+Folders and Songs	Folders and Songs	文件夹与歌曲
+Play One Song	Play One Song	单曲播放
+Play One Album	Play One Album	播放单张专辑
+Repeat Song	Repeat Song	单曲循环
+Repeat Album	Repeat Album	专辑循环
+Repeat All	Repeat All	全部循环
+Play One Folder	Play One Folder	播放单个文件夹
+Repeat Folder	Repeat Folder	文件夹循环
+Folder	Folder	文件夹
+Group by	Group by	分组方式
+Play Next	Play Next	下一首播放
+Add to Queue	Add to Queue	加入队列
+Add to Favourites	Add to Favourites	添加到收藏
+Remove from Favourites	Remove from Favourites	取消收藏
+Next Album	Next Album	下一张专辑
+Previous Album	Previous Album	上一张专辑
+Resume	Resume	继续播放
+View Queue	View Queue	查看队列
+More…	More…	更多…
+New Playlist	New Playlist	新建播放列表
+Sort By…	Sort By…	排序方式…
+Group by: Folder	Group by: Folder	分组方式: 文件夹
+Group by: Album	Group by: Album	分组方式: 专辑
+Next Folder	Next Folder	下一个文件夹
+Previous Folder	Previous Folder	上一个文件夹
+Wheel: Volume	Wheel: Volume	滚轮: 音量
+Wheel: Brightness	Wheel: Brightness	滚轮: 亮度
+Could not save Favourites	Could not save Favourites	无法保存收藏
+Added to Favourites	Added to Favourites	已添加到收藏
+Removed from Favourites	Removed from Favourites	已取消收藏
+Stopped	Stopped	已停止
+Can't play: %s	Can't play: %s	无法播放: %s
+Can't play this station	Can't play this station	无法播放此电台
+Connecting…	Connecting…	正在连接…
+Search is too long	Search is too long	搜索内容过长
+Search stations	Search stations	搜索电台
+Favourites	Favourites	收藏
+Featured	Featured	精选
+Top Stations	Top Stations	热门电台
+By Country	By Country	按国家/地区
+By Genre	By Genre	按流派
+Genres	Genres	流派
+Countries	Countries	国家/地区
+Connecting to Wi-Fi…	Connecting to Wi-Fi…	正在连接 Wi-Fi…
+Loading…	Loading…	正在加载…
+Directory unavailable	Directory unavailable	电台目录不可用
+No Wi-Fi	No Wi-Fi	无 Wi-Fi 连接
+No stations	No stations	暂无电台
+No favourites	No favourites	暂无收藏
+Recent	Recent	最近播放
+Artists	Artists	艺人
+Songs	Songs	歌曲
+No results	No results	无结果
+Search library...	Search library...	搜索曲库...
+Turn wheel to spell	Turn wheel to spell	转动滚轮输入字符
+>> to result	>> to result	>> 跳转结果
+<< as Backspace	<< as Backspace	<< 退格
+Song	Song	歌曲
+Upload failed, %d sent	Upload failed, %d sent	上传失败，已发送 %d 条
+Scrobbles sent: %d	Scrobbles sent: %d	已上传记录: %d
+Nothing to upload	Nothing to upload	没有可上传的记录
+Uploading scrobbles	Uploading scrobbles	正在上传播放记录
+Already uploading	Already uploading	正在上传中
+Upload failed	Upload failed	上传失败
+Standby Shutdown	Standby Shutdown	待机关机
+%u h	%u h	%u 小时
+Idle Mode	Idle Mode	空闲模式
+Auto-Shutdown	Auto-Shutdown	自动关机
+Auto-Standby	Auto-Standby	自动待机
+Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	设置播放模式、均衡器、无缝播放、淡入淡出、断点记忆和长曲续播。
+Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	调整增益、回放增益、音量上限、声道平衡、DAC 滤波和 USB 音频。
+Update Library, configure Artists tag mode, Scan Song Durations and Folders.	Update Library, configure Artists tag mode, Scan Song Durations and Folders.	更新曲库，设置艺人标签分类、扫描歌曲时长与文件夹选项。
+Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	自定义主题色、深色主题、正在播放界面、主页布局与设置说明。
+Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	调节亮度、息屏时间、智能常亮、夜览与锁屏样式。
+Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	自定义滚轮灵敏度、长按快捷操作、按键音与锁屏唤醒方式。
+Connect Wi-Fi networks and manage saved wireless connections.	Connect Wi-Fi networks and manage saved wireless connections.	连接 Wi-Fi 网络并管理已保存的无线连接。
+Pair Bluetooth headphones, speakers and manage audio options.	Pair Bluetooth headphones, speakers and manage audio options.	配对蓝牙耳机或音箱，并管理蓝牙音频选项。
+Configure AirPlay, DLNA and Wi-Fi File Transfer.	Configure AirPlay, DLNA and Wi-Fi File Transfer.	配置 AirPlay、DLNA 与 Wi-Fi 传歌服务。
+Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	通过蓝牙或 Wi-Fi 使用 Eddict Player 手机端远程控制播放。
+Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	管理自动待机、定时关机、充电上限与智能 Wi-Fi。
+Set Date & Time, Language, Firmware Update, Reset and About device info.	Set Date & Time, Language, Firmware Update, Reset and About device info.	设置日期与时间、语言、固件更新、重置与本机信息。
+Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	连接 Wi-Fi 网络并配对蓝牙耳机或音箱。
+Adjust brightness, backlight timeout, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Night Shift and Lock Screen.	调节屏幕亮度、息屏时间、夜览与锁屏选项。
+Set the clock, date, time zone and 12/24-hour time format.	Set the clock, date, time zone and 12/24-hour time format.	设置时钟、日期、时区及 12/24 小时制。
+Choose the interface language.	Choose the interface language.	选择界面显示语言。
+Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	通过 Wi-Fi 或存储卡检查并安装 Q2 Neo 系统更新。
+Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	每天通过 Wi-Fi 检查一次，有新版本 Q2 Neo 时发出提醒。
+Restore firmware settings or clear cached library data.	Restore firmware settings or clear cached library data.	恢复固件设置或清除曲库缓存数据。
+View stock firmware version, Q2 Neo version, storage and device info.	View stock firmware version, Q2 Neo version, storage and device info.	查看原厂固件版本、Q2 Neo 版本、存储空间与设备信息。
+Adjust how far you spin the touch wheel to move one step.	Adjust how far you spin the touch wheel to move one step.	调整触摸滚轮每移动一格所需的转动幅度。
+Action when holding Return: go to Home or jump to Now Playing.	Action when holding Return: go to Home or jump to Now Playing.	长按返回键操作: 返回主页或跳转至正在播放。
+Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	长按播放/暂停键: 列表页进入正在播放或队列菜单；播放页锁屏或打开选项。
+Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	长按中键: 列表页打开队列菜单或关机；播放页打开选项或关机。
+Play a soft click through the internal speaker as you scroll or press buttons.	Play a soft click through the internal speaker as you scroll or press buttons.	滚动滚轮或按键时通过机身扬声器发出轻柔按键音。
+Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	即使已连接耳机、蓝牙或 USB DAC，仍保留机身按键音。
+Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	选择滚轮实时搜索，或支持滚轮与触控的四行全键盘搜索。
+Choose which hardware buttons stay active while the screen is turned off.	Choose which hardware buttons stay active while the screen is turned off.	选择息屏时哪些物理按键仍可操作。
+Require a single or double press of Centre to wake the screen while locked.	Require a single or double press of Centre to wake the screen while locked.	设置锁屏时需单击或双击中键唤醒屏幕。
+Require extra wheel travel before changing volume while the screen is off.	Require extra wheel travel before changing volume while the screen is off.	息屏时需多转动一定幅度才会调节音量，防止误触。
+Adjust screen backlight brightness level.	Adjust screen backlight brightness level.	调节屏幕背光亮度。
+How long the screen stays lit before turning off automatically.	How long the screen stays lit before turning off automatically.	设置无操作后屏幕自动熄灭的等待时间。
+Keep the screen awake longer while music is actively playing.	Keep the screen awake longer while music is actively playing.	播放音乐时延长屏幕保持常亮的时间。
+Warm the display colour temperature in the evening to reduce glare.	Warm the display colour temperature in the evening to reduce glare.	在夜间调暖屏幕色温以减轻刺眼感。
+Choose lock screen wallpaper, background style, slider and unlock gestures.	Choose lock screen wallpaper, background style, slider and unlock gestures.	选择锁屏壁纸、背景样式、滑块与解锁手势。
+Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	自定义封面配色、斜视角封面、全屏封面与格式标识。
+Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	设置主页布局、快捷方式、状态栏图标与隐藏菜单项。
+Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	多彩模式为音乐、播客、有声书与系统分配不同强调色，或自选 13 种单色之一。
+Tint surfaces, bands, hairlines and muted text with the active Neo colour.	Tint surfaces, bands, hairlines and muted text with the active Neo colour.	为界面底色、分隔线与次要文字叠加当前主题色调。
+Derive Now Playing accent, surfaces or full background fill from the playing album cover.	Derive Now Playing accent, surfaces or full background fill from the playing album cover.	从当前专辑封面提取正在播放界面的强调色、底色或全屏背景。
+Show the Now Playing album cover angled in perspective above its reflection.	Show the Now Playing album cover angled in perspective above its reflection.	在正在播放界面以带倒影的斜视角展示专辑封面。
+Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	在正在播放界面显示音频格式、采样率、位深与码率。
+Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	设置封面流排序、快速定位、位置条及重复项隐藏。
+Switch between Dark, Light or automatic sunrise/sunset schedule.	Switch between Dark, Light or automatic sunrise/sunset schedule.	在深色、浅色或随日出日落自动切换之间选择。
+Round selection highlights and cards to match the Q2 screen corners.	Round selection highlights and cards to match the Q2 screen corners.	使选中高亮与卡片呈现圆角，贴合 Q2 屏幕弧度。
+Choose Split (menu + cover art), Full list or Carousel Home layout.	Choose Split (menu + cover art), Full list or Carousel Home layout.	选择分栏 (菜单+封面)、全屏列表或轮播主页布局。
+Pick the quick-access item shown on the Home menu.	Pick the quick-access item shown on the Home menu.	选择显示在主页菜单中的快捷入口。
+Slide Library directly into Home's left pane in Split layout.	Slide Library directly into Home's left pane in Split layout.	在分栏布局中直接于主页左侧栏滑入曲库菜单。
+Update Home's right pane to preview the highlighted menu row.	Update Home's right pane to preview the highlighted menu row.	实时更新主页右侧栏以预览当前选中的菜单项。
+Display Q2 Neo in the status bar title area on the Home screen.	Display Q2 Neo in the status bar title area on the Home screen.	在主页状态栏标题区显示 Q2 Neo 文字标识。
+Show this description overlay after lingering 1.5 seconds on a settings option.	Show this description overlay after lingering 1.5 seconds on a settings option.	在设置项上停留 1.5 秒后显示此功能说明浮层。
+Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	选择状态栏中电池电量的显示样式。
+Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	在状态栏标题区显示当前时间。
+Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	隐藏不常用的菜单项，如流媒体或文件夹。
+Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	选择查看艺人专辑时的网格、封面流或列表布局。
+Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	以经典列表或封面流方式浏览播放列表。
+Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	选择封面流中专辑的排序方式。
+Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	下次打开封面流时重新生成专辑封面缓存。
+Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	显示首字母跳转提示并加快大型曲库的滚动速度。
+Measure track lengths in the background for track lists and cues.	Measure track lengths in the background for track lists and cues.	在后台扫描曲目时长，用于曲目列表与 CUE 分轨显示。
+Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	设置自动更新、快速扫描、扫描指定文件夹与完整扫描曲库。
+Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	断开 USB 存储或插入存储卡时自动执行快速扫描曲库。
+Fast diff scan: only checks added, removed or edited files and keeps existing tags.	Fast diff scan: only checks added, removed or edited files and keeps existing tags.	快速增量扫描: 仅检查新增、删除或修改的文件并保留已有标签。
+Scan and refresh tags inside selected folders only.	Scan and refresh tags inside selected folders only.	仅扫描并刷新所选文件夹内的音乐标签。
+Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	清空并彻底重建整个曲库数据库。耗时较长，数据不同步时使用。
+Display a position indicator bar along the bottom of Cover Flow.	Display a position indicator bar along the bottom of Cover Flow.	在封面流底部显示当前位置指示条。
+Hide duplicate album entries with matching title and artist.	Hide duplicate album entries with matching title and artist.	隐藏名称与艺人相同的重复专辑条目。
+Hide duplicate song entries inside Cover Flow album track lists.	Hide duplicate song entries inside Cover Flow album track lists.	隐藏封面流专辑曲目列表中的重复歌曲条目。
+Write artwork decode failures to the SD card for troubleshooting.	Write artwork decode failures to the SD card for troubleshooting.	将封面解码失败记录写入存储卡，便于排查问题。
+Switch between sequential, repeat one, repeat all and shuffle modes.	Switch between sequential, repeat one, repeat all and shuffle modes.	在顺序播放、单曲循环、列表循环与随机播放之间切换。
+Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	打开简易 3 段均衡器或支持 AutoEQ 预设的 30 段参数均衡器。
+Play consecutive tracks seamlessly with zero silence between them.	Play consecutive tracks seamlessly with zero silence between them.	连续曲目之间无缝衔接，消除曲间停顿。
+Smoothly fade between tracks for up to 15 seconds.	Smoothly fade between tracks for up to 15 seconds.	曲目切换时平滑淡入淡出，最长支持 15 秒。
+Restore your last queue and playback position after restarting.	Restore your last queue and playback position after restarting.	重启设备后恢复上次的播放队列与播放位置。
+Remember playback position inside long tracks, podcasts and audiobooks.	Remember playback position inside long tracks, podcasts and audiobooks.	自动记住长曲目、播客与有声书的播放进度。
+Pause or block playback when no headphones or audio output are connected.	Pause or block playback when no headphones or audio output are connected.	未连接耳机或音频输出设备时暂停或禁止播放。
+Switch headphone amplifier output gain between Low and High.	Switch headphone amplifier output gain between Low and High.	在低增益与高增益之间切换耳机放大输出。
+Normalize loudness automatically across tracks or albums using tags.	Normalize loudness automatically across tracks or albums using tags.	根据标签自动平衡不同歌曲或专辑之间的响度差异。
+Set an upper volume cap to protect your ears and sensitive IEMs.	Set an upper volume cap to protect your ears and sensitive IEMs.	设置音量上限，保护听力与高灵敏度耳机。
+Set the volume level applied automatically at power-on.	Set the volume level applied automatically at power-on.	设置每次开机时自动应用的默认音量。
+Shift left/right stereo channel balance.	Shift left/right stereo channel balance.	调节左右立体声道的音量平衡。
+Mix left and right audio channels together into mono output.	Mix left and right audio channels together into mono output.	将左右声道混合为单声道输出。
+Swap left and right stereo channels.	Swap left and right stereo channels.	互换左右立体声道输出。
+Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-screen album artwork after 10 seconds idle on Now Playing.	在正在播放界面无操作 10 秒后全屏显示专辑封面。
+Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	选择 DAC 数字重构滤波特性。
+Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	选择 DSD 音频流的解码与输出方式。
+Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	配置 USB DAC 音频输出与硬件音量控制方式。
+Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	配置艺人标签、专辑列表/网格视图、排序方式与文件夹根目录。
+Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	按单曲艺人或专辑艺人标签对艺人进行分组。
+Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	在曲库 -> 专辑的列表视图 (含年份·艺人) 与封面网格之间切换。
+Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	按年份先后或字母 A-Z 顺序排列艺人名下的专辑。
+Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	按年份从新到旧或从旧到新排列专辑。
+Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	曲库 -> 专辑默认排序: 名称、艺人、年份或最近添加。
+Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	曲库 -> 歌曲默认排序: 标题、艺人、专辑或年份。
+Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	艺人专辑默认排序: 年份或名称。
+Default sort order for Playlists: Name or Modified.	Default sort order for Playlists: Name or Modified.	播放列表默认排序: 名称或修改时间。
+Start Folder browsing directly inside a chosen top-level SD card folder.	Start Folder browsing directly inside a chosen top-level SD card folder.	浏览文件夹时直接从指定的存储卡顶层目录开始。
+Automatically continue playback into the next folder when one finishes.	Automatically continue playback into the next folder when one finishes.	当前文件夹播放完毕后自动跳至下一个文件夹继续播放。
+Display embedded or folder artwork while browsing folders.	Display embedded or folder artwork while browsing folders.	浏览文件夹时显示内嵌封面或目录封面图片。
+Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	设置播放空闲时的动作: 关闭、自动关机或自动待机 (5 分钟)。
+Power the Q2 completely off after this idle duration (10 min to 2 hours).	Power the Q2 completely off after this idle duration (10 min to 2 hours).	空闲达到设定时长 (10 分钟至 2 小时) 后彻底关闭 Q2 电源。
+Put the Q2 into low-power standby after idle playback stops.	Put the Q2 into low-power standby after idle playback stops.	停止播放并空闲后让 Q2 进入低功耗待机模式。
+Power the Q2 completely off after an idle period.	Power the Q2 completely off after an idle period.	空闲一段时间后彻底关闭 Q2 电源。
+Automatically pause playback and power down after a countdown.	Automatically pause playback and power down after a countdown.	倒计时结束后自动暂停播放并关机。
+Power off completely if the Q2 stays asleep in Standby past this hour limit.	Power off completely if the Q2 stays asleep in Standby past this hour limit.	Q2 处于待机状态超过设定小时数后彻底关机。
+Power off completely if the Q2 stays asleep past this hour limit.	Power off completely if the Q2 stays asleep past this hour limit.	Q2 休眠超过设定小时数后彻底关机。
+Stop battery charging at 80%, preserving long-term battery health.	Stop battery charging at 80%, preserving long-term battery health.	电量充至 80% 时停止充电，延长电池长期寿命。
+Enable or limit battery charging while connected over USB.	Enable or limit battery charging while connected over USB.	设置通过 USB 连接时是否允许或限制电池充电。
+Power down the Wi-Fi radio when idle and wake it automatically on demand.	Power down the Wi-Fi radio when idle and wake it automatically on demand.	空闲时关闭 Wi-Fi 射频以省电，需要时自动唤醒。
+Start and stop playback automatically with USB power in a car.	Start and stop playback automatically with USB power in a car.	在车内随 USB 通电与断电自动开始和停止播放。
+Inspect battery discharge history and runtime statistics.	Inspect battery discharge history and runtime statistics.	查看电池放电历史记录与续航统计信息。
+Automatically resume playback when a Bluetooth audio device connects.	Automatically resume playback when a Bluetooth audio device connects.	连接蓝牙音频设备时自动恢复播放。
+Sync the Q2's volume directly with connected Bluetooth headphones.	Sync the Q2's volume directly with connected Bluetooth headphones.	将 Q2 音量与已连接的蓝牙耳机直接同步。
+Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	将 Q2 作为手机或电脑的蓝牙解码耳放接收端使用。
+Choose Cover Colour, Plain or Blurred Cover for the lock screen.	Choose Cover Colour, Plain or Blurred Cover for the lock screen.	为锁屏界面选择封面取色、纯色或模糊封面背景。
+Use the classic glossy unlock slider on the lock screen.	Use the classic glossy unlock slider on the lock screen.	在锁屏界面启用经典光泽滑动解锁条。
+Allow pressing Return to dismiss the lock screen.	Allow pressing Return to dismiss the lock screen.	允许按返回键直接解除锁屏。
+Spin the wheel to slide the lock knob instead of adjusting volume.	Spin the wheel to slide the lock knob instead of adjusting volume.	转动滚轮推动解锁滑块，而非调节音量。
+Hide the Streaming entry from the Home menu.	Hide the Streaming entry from the Home menu.	在主页菜单中隐藏流媒体入口。
+Hide the Folder entry from the Home menu.	Hide the Folder entry from the Home menu.	在主页菜单中隐藏文件夹入口。
+View and reorder tracks coming up in the playback queue.	View and reorder tracks coming up in the playback queue.	查看并调整当前播放队列中即将播放的曲目顺序。
+Open the current track's artist page.	Open the current track's artist page.	打开当前歌曲的艺人页面。
+Open the current track's album page.	Open the current track's album page.	打开当前歌曲所属的专辑页面。
+Open the folder containing the current track.	Open the folder containing the current track.	打开当前歌曲所在的文件夹。
+Toggle shuffled playback order for the current queue.	Toggle shuffled playback order for the current queue.	切换当前播放队列的随机播放状态。
+Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode between Off, Repeat All and Repeat One.	在关闭、全部循环与单曲循环之间切换。
+Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	调整播放速度 (1x、1.25x、1.5x、2x)，仅对 48 kHz 以下文件生效。
+Add the current track to a playlist.	Add the current track to a playlist.	将当前歌曲添加到播放列表。
+Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	在线搜索并下载此歌曲的封面与歌词。
+Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	打开均衡器以配置 PEQ、3 段均衡或预设曲线。
+Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	夜间调暖屏幕色调 (关、开或自动 19:00-7:00)。
+Select a setting to adjust.	Select a setting to adjust.	请选择一项设置进行调整。
+Sleep Timer: %d min	Sleep Timer: %d min	定时关机: %d 分钟
+Sleep Timer: %d:%02d	Sleep Timer: %d:%02d	定时关机: %d:%02d
+Connect to Wi-Fi first	Connect to Wi-Fi first	请先连接 Wi-Fi
+Charge Limit is not enforced while the Q2 is off.	Charge Limit is not enforced while the Q2 is off.	Q2 关机状态下充电上限不会生效。
+Enable Auto-shutdown?	Enable Auto-shutdown?	启用自动关机？
+Standby may leave the Q2 unresponsive.	Standby may leave the Q2 unresponsive.	待机模式可能导致 Q2 无响应。
+Use Auto-shutdown instead. Enable Standby?	Use Auto-shutdown instead. Enable Standby?	建议改用自动关机。仍要启用待机？
+Accept	Accept	接受
+Idle Mode: Off	Idle Mode: Off	空闲模式: 关
+Idle Mode: Auto-Shutdown	Idle Mode: Auto-Shutdown	空闲模式: 自动关机
+Idle Mode: Auto-Standby	Idle Mode: Auto-Standby	空闲模式: 自动待机
+Shutdown Timer: 10 min	Shutdown Timer: 10 min	自动关机时长: 10 分钟
+Shutdown Timer: 30 min	Shutdown Timer: 30 min	自动关机时长: 30 分钟
+Shutdown Timer: 1 hour	Shutdown Timer: 1 hour	自动关机时长: 1 小时
+Shutdown Timer: 2 hours	Shutdown Timer: 2 hours	自动关机时长: 2 小时
+Enable Auto-Shutdown?	Enable Auto-Shutdown?	启用自动关机？
+Use Auto-Shutdown instead. Enable Standby?	Use Auto-Shutdown instead. Enable Standby?	建议改用自动关机。仍要启用待机？
+Boot logo must be a 320x375 JPEG	Boot logo must be a 320x375 JPEG	开机画面须为 320x375 JPEG 图片
+Could not save boot logo	Could not save boot logo	无法保存开机画面
+Multicolor	Multicolor	多彩
+Red	Red	红色
+Yellow	Yellow	黄色
+Green	Green	绿色
+Teal	Teal	青色
+Blue	Blue	蓝色
+Purple	Purple	紫色
+Pink	Pink	粉色
+Orange	Orange	橙色
+Desert	Desert	沙色
+Olive	Olive	橄榄绿
+Glacier	Glacier	冰川蓝
+Deep Blue	Deep Blue	深蓝
+Burgundy	Burgundy	酒红
+Accent Only	Accent Only	仅强调色
+Whole Screen	Whole Screen	全屏背景
+Fill	Fill	填充
+Show Wordmark	Show Wordmark	显示徽标文字
+Tinted Background	Tinted Background	色调背景
+Angled Cover	Angled Cover	斜视角封面
+Format & Bitrate	Format & Bitrate	格式与码率
+Library on Home	Library on Home	主页嵌入曲库
+Row Preview	Row Preview	列表行预览
+Rated Albums	Rated Albums	评分专辑
+Podcasts	Podcasts	播客
+Audiobooks	Audiobooks	有声书
+None	None	无
+Rated Artists	Rated Artists	评分艺人
+Play a Tidal album or playlist first	Play a Tidal album or playlist first	请先播放一张 Tidal 专辑或播放列表
+Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	正在下载 %u / %u，按键停止
+Download Playing Songs	Download Playing Songs	下载当前播放歌曲
+Tidal Cache full: %u of %u song saved	Tidal Cache full: %u of %u song saved	Tidal 缓存已满: 已保存 %u / %u 首
+Tidal Cache full: %u of %u songs saved	Tidal Cache full: %u of %u songs saved	Tidal 缓存已满: 已保存 %u / %u 首
+Downloaded %u of %u song	Downloaded %u of %u song	已下载 %u / %u 首
+Downloaded %u of %u songs	Downloaded %u of %u songs	已下载 %u / %u 首
+Nothing to play next	Nothing to play next	没有下一首可播放
+Next in Queue	Next in Queue	队列下一首
+Next From List	Next From List	列表下一首
+Queue changed	Queue changed	队列已更新
+Never	Never	从不
+USB DAC Charging: %s	USB DAC Charging: %s	USB DAC 充电: %s
+Spectrum	Spectrum	频谱
+Oscilloscope	Oscilloscope	示波器
+VU Meters	VU Meters	VU 电平表
+Halo	Halo	光环
+Pulsar	Pulsar	脉冲星
+Contour	Contour	等高线
+More	More	更多
+A-B Repeat	A-B Repeat	A-B 复读
+Speed	Speed	倍速
+*Only for 48 kHz and below	*Only for 48 kHz and below	*仅支持 48 kHz 及以下
+No lyrics	No lyrics	无歌词
+Genre	Genre	流派
+Size	Size	大小
+Year	Year	年份
+Format	Format	格式
+Bit Depth	Bit Depth	位深
+Bit Rate	Bit Rate	码率
+Sample Rate	Sample Rate	采样率
+Auto Scan	Auto Scan	自动扫描
+Update Library Now	Update Library Now	立即更新曲库
+Scan Folders	Scan Folders	扫描文件夹
+OK	OK	确定
+Key Lock	Key Lock	按键锁定
+Low Gain	Low Gain	低增益
+USB Storage	USB Storage	USB 存储
+Custom	Custom	自定义
+Reset	Reset	重置
+Open this address in a browser:	Open this address in a browser:	请在浏览器中打开以下地址:
+Downloading	Downloading	下载中
+Downloaded	Downloaded	已下载
+Baidu Netdisk	Baidu Netdisk	百度网盘
+Sign Out	Sign Out	退出登录
+Sign In	Sign In	登录
+Scan with the Baidu app to sign in	Scan with the Baidu app to sign in	请使用百度 App 扫码登录
+Baidu encryption protects your privacy	Baidu encryption protects your privacy	百度加密技术保护您的隐私
+Bluetooth RF test: connect from a computer	Bluetooth RF test: connect from a computer	蓝牙射频测试: 请从电脑连接
+Press Next to exit	Press Next to exit	按“下一步”退出
+Brightness Test	Brightness Test	亮度测试
+Next	Next	下一步
+Bluetooth Test	Bluetooth Test	蓝牙测试
+Down	Down	下
+Up	Up	上
+Swipe Left	Swipe Left	向左滑动
+Swipe Right	Swipe Right	向右滑动
+Key Test	Key Test	按键测试
+Headphone Test	Headphone Test	耳机测试
+Plug in single-ended headphones	Plug in single-ended headphones	请插入单端耳机
+Play (left male, right female)	Play (left male, right female)	播放 (左男声，右女声)
+Bluetooth Receiver Test	Bluetooth Receiver Test	蓝牙接收测试
+Battery Test	Battery Test	电池测试
+Battery:	Battery:	电量:
+Charging:	Charging:	充电:
+microSD Test	microSD Test	microSD 卡测试
+Touch Test	Touch Test	触控测试
+Wi-Fi Test	Wi-Fi Test	Wi-Fi 测试
+Export Playlists	Export Playlists	导出播放列表
+Playlist	Playlist	播放列表
+0 songs	0 songs	0 首歌曲
+Baker Island	Baker Island	贝克岛
+Midway	Midway	中途岛
+Honolulu	Honolulu	檀香山
+Anchorage	Anchorage	安克雷奇
+Los Angeles	Los Angeles	洛杉矶
+Denver	Denver	丹佛
+Mexico City	Mexico City	墨西哥城
+New York	New York	纽约
+Halifax	Halifax	哈利法克斯
+St. John's	St. John's	圣约翰斯
+Buenos Aires	Buenos Aires	布宜诺斯艾利斯
+Azores	Azores	亚速尔群岛
+London	London	伦敦
+Amsterdam	Amsterdam	阿姆斯特丹
+Bucharest	Bucharest	布加勒斯特
+Kuwait	Kuwait	科威特
+Tehran	Tehran	德黑兰
+Muscat	Muscat	马斯喀特
+Kabul	Kabul	喀布尔
+Karachi	Karachi	卡拉奇
+Dhaka	Dhaka	达卡
+Bangkok	Bangkok	曼谷
+Shanghai	Shanghai	上海
+Tokyo	Tokyo	东京
+Adelaide	Adelaide	阿德莱德
+Sydney	Sydney	悉尼
+Fiji	Fiji	斐济
+Marquesas	Marquesas	马克萨斯群岛
+South Georgia	South Georgia	南乔治亚
+Colombo	Colombo	科伦坡
+Kathmandu	Kathmandu	加德满都
+Yangon	Yangon	仰光
+Eucla	Eucla	尤克拉
+L. Howe	L. Howe	豪勋爵岛
+Noumea	Noumea	努美阿
+Chatham	Chatham	查塔姆群岛
+Tongatapu	Tongatapu	汤加塔布
+Kiritimati	Kiritimati	基里蒂马蒂
+Chicago	Chicago	芝加哥
+Phoenix	Phoenix	菲尼克斯
+Kolkata	Kolkata	加尔各答
+Brisbane	Brisbane	布里斯班
+Auckland	Auckland	奥克兰

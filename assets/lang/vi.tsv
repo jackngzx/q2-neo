@@ -1,0 +1,1263 @@
+# Tiếng Việt
+History_record	History record	Lịch sử
+about_cardcap	Card Capacity	Dung lượng thẻ
+about_cardremain	Remaining	Còn trống
+about_ipaddr	IP Address	Địa chỉ IP
+about_model	Model	Kiểu máy
+about_more	*Our sincere thanks go to the DiamondBond team and all its enthusiasts for their ingenuity, outstanding solutions, and generous contributions.	*Xin chân thành cảm ơn nhóm DiamondBond và cộng đồng đam mê vì sự sáng tạo, các giải pháp xuất sắc và những đóng góp quý báu.
+about_sn	Serial Number	Số sê-ri
+about_version	Version	Phiên bản
+about_wifimac	Wi-Fi MAC	Địa chỉ MAC Wi-Fi
+album	Album	Album
+albumsinger	Album artist	Nghệ sĩ album
+allmusic	All Songs	Tất cả bài hát
+audio_settings	Audio settings	Cài đặt âm thanh
+baidu_login	Log In	Đăng nhập
+baidu_login_tips1	Please use Baidu Netdisk or Baidu App to scan the code to login	Dùng ứng dụng Baidu Netdisk hoặc Baidu quét mã để đăng nhập
+baidu_login_tips2	Baidu encryption technology protects your privacy and security	Công nghệ mã hóa Baidu bảo vệ quyền riêng tư và bảo mật của bạn
+baidu_loginout	Log Out	Đăng xuất
+baidunet_floderinfo_failed	Failed to get file list	Không lấy được danh sách tệp
+batch_addplaylist	Add to Playlist	Thêm vào danh sách phát
+bt_adjvol	Bluetooth Headset Volume Control	Chỉnh âm lượng tai nghe Bluetooth
+bt_compatiabledev	Compatible Device	Thiết bị tương thích
+bt_name	Bluetooth Name	Tên Bluetooth
+bt_paireddev	Paired Device	Thiết bị đã ghép đôi
+bt_quality	Quality	Chất lượng
+bt_search	Scan now	Quét ngay
+btcode_aac	AAC	AAC
+btcode_aptx	aptX	aptX
+btcode_aptxhd	aptX HD	aptX HD
+btcode_ldacauto	LDAC Connection (auto)	LDAC (tự động)
+btcode_ldachq	LDAC HQ	LDAC HQ
+btcode_ldacst	LDAC Standard	LDAC Tiêu chuẩn
+btcode_sbc	SBC	SBC
+btcode_sbchq	SBC HQ	SBC HQ
+custom_eq	Custom	Tùy chỉnh
+display_backlight	Brightness	Độ sáng
+display_lighttime	Screen Off Time	Thời gian tắt màn hình
+display_screenlock	Lock Screen	Màn hình khóa
+dsdmode_d2p	D2P	D2P
+dsdmode_dop	DOP	DOP
+dsdmode_native	Native	Gốc (Native)
+eq_blues	Blues	Blues
+eq_classical	Classical	Cổ điển
+eq_club	Club	Club
+eq_custom1	Custom1	Tùy chỉnh 1
+eq_custom2	Custom2	Tùy chỉnh 2
+eq_custom3	Custom3	Tùy chỉnh 3
+eq_dance	Dance	Dance
+eq_doublebass	Sub-bass	Siêu trầm
+eq_jazz	Jazz	Jazz
+eq_metal	Metal	Metal
+eq_only48kmsg	EQ only for files below 48kHz.	Bộ chỉnh âm chỉ hỗ trợ tệp dưới 48 kHz.
+eq_pop	Pop	Pop
+eq_reset	Reset	Đặt lại
+eq_rock	Rock	Rock
+eq_vocal	Vocal	Giọng hát
+fav	Favourites	Yêu thích
+filter_delayfast	Low Delay Fast Roll-off	Độ trễ thấp, cắt nhanh
+filter_delayslow	Low Delay Slow Roll-off	Độ trễ thấp, cắt chậm
+filter_fast	Fast Roll-off	Cắt nhanh
+filter_slow	Slow Roll-off	Cắt chậm
+frequentplay	Frequent	Nghe nhiều
+gain_high	High	Cao
+gain_low	Low	Thấp
+genre	Genre	Thể loại
+genre_statistics	Total %d songs	Tổng %d bài hát
+hr	Hi-Res	Hi-Res
+keyboard_keyword	Please enter keyword	Nhập từ khóa
+keyboard_netname	Please enter network name	Nhập tên mạng
+keyboard_password	Please enter password	Nhập mật khẩu
+keylock_all	Lock Volume & Buttons	Khóa âm lượng & phím
+keylock_info	Only effective when the screen is off	Chỉ có hiệu lực khi tắt màn hình
+keylock_info2	Effective on Lockscreen and when Screen Off	Có hiệu lực khi khóa và tắt màn hình
+keylock_key	Lock Buttons Only	Chỉ khóa phím
+keylock_volume	Lock Volume Only	Chỉ khóa âm lượng
+lan_english	English	English
+lan_french	Français	Français
+lan_german	Deutsch	Deutsch
+lan_italian	Italiano	Italiano
+lan_japanese	日本語	日本語
+lan_korean	한국어	한국어
+lan_polish	Polski	Polski
+lan_russian	Русский	Русский
+lan_simplified	简体中文	简体中文
+lan_spanish	español	español
+lan_thai	ภาษาไทย	ภาษาไทย
+lan_traditional	繁體中文	繁體中文
+lan_ukrainian	Українська	Українська
+lighttime_15s	15s	15 giây
+lighttime_1min	1min	1 phút
+lighttime_2min	2min	2 phút
+lighttime_30min	30min	30 phút
+lighttime_30s	30s	30 giây
+lighttime_5min	5min	5 phút
+lighttime_lyricmode	Lyrics mode	Chế độ lời bài hát
+lighttime_off	Off	Tắt
+list_baidu	Baidu Netdisk	Baidu Netdisk
+list_tidal	TIDAL	TIDAL
+local_album	Albums	Album
+local_allmusic	Local Songs	Nhạc cục bộ
+local_allsongs	Songs	Bài hát
+local_fav	Favourites	Yêu thích
+local_frequentplay	Frequent	Nghe nhiều
+local_genre	Genres	Thể loại
+local_hr	Hi-Res	Hi-Res
+local_playlist	Playlists	Danh sách phát
+local_recentadd	Recently Added	Mới thêm
+local_recentplay	Recent	Gần đây
+local_songer	Artists	Nghệ sĩ
+local_upmusic	Update Library	Cập nhật thư viện
+login_out	Logout	Đăng xuất
+memplay_location	Location	Vị trí
+memplay_off	Off	Tắt
+memplay_track	Track	Bài hát
+msg_actionnotsupport	Non-local songs, not currently supported	Chưa hỗ trợ nhạc không cục bộ
+msg_actionscan	Scan music?	Quét nhạc?
+msg_add_task	Please enter the URL of the file you want to download	Nhập URL tệp cần tải xuống
+msg_addfailed	Adding Failed	Thêm thất bại
+msg_addfavsuccess	Added To Fav	Đã thêm vào Yêu thích
+msg_addplaylistsuccess	Added To Playlist	Đã thêm vào danh sách phát
+msg_autoshutdown	Shutdown	Tắt nguồn
+msg_btabnormal	Bluetooth abnormal	Lỗi Bluetooth
+msg_btinit_run	Bluetooth Starting	Đang bật Bluetooth
+msg_btreconnect	Reconnect Bluetooth?	Kết nối lại Bluetooth?
+msg_cardeject	Audio Disconnected	Đã ngắt âm thanh
+msg_cardinsert	Audio Connected	Đã kết nối âm thanh
+msg_checkfw	Checking FW	Đang kiểm tra phần mềm
+msg_checkfwerr	FW. Check Error	Lỗi kiểm tra phần mềm
+msg_closesynclink	Please close SyncLink	Vui lòng tắt SyncLink
+msg_confirmupdate	Confirm Update?	Xác nhận cập nhật?
+msg_connected	Connected	Đã kết nối
+msg_connecting	Connecting	Đang kết nối
+msg_delalbum	Delete Album?	Xóa album?
+msg_delalbumfailed	Failed To Delete Album	Không thể xóa album
+msg_delalbumsuccess	Album Deleted	Đã xóa album
+msg_delartist	Delete Artist?	Xóa nghệ sĩ?
+msg_delartistsuccess	Artist Deleted	Đã xóa nghệ sĩ
+msg_delete_task	Are you sure you want to delete the download task?	Bạn có chắc muốn xóa tác vụ tải này?
+msg_deletesource	Also delete source file	Xóa luôn tệp gốc
+msg_delfile	Are you sure you want to delete this file?	Bạn có chắc muốn xóa tệp này?
+msg_delfile	Delete File?	Xóa tệp?
+msg_delfilefailed	Failed To Delete File	Không thể xóa tệp
+msg_delfilesuccess	File Deleted	Đã xóa tệp
+msg_delgenre	Delete Genre?	Xóa thể loại?
+msg_delgenresuccess	Genre Deleted	Đã xóa thể loại
+msg_delplaylist	Delete Playlist?	Xóa danh sách phát?
+msg_delplaylistfailed	Failed To Delete Playlist	Không thể xóa danh sách phát
+msg_delplaylistsuccess	Playlist Deleted	Đã xóa danh sách phát
+msg_delsong	Delete Song?	Xóa bài hát?
+msg_delsongfailed	Failed To Delete Song	Không thể xóa bài hát
+msg_delsongsuccess	Song Deleted	Đã xóa bài hát
+msg_disconnected	Disconnected	Đã ngắt kết nối
+msg_disonnectbt	Please disconnect the bluetooth device	Vui lòng ngắt kết nối thiết bị Bluetooth
+msg_downloadpath	Download path is	Đường dẫn tải về
+msg_exist_task	The download task already exists	Tác vụ tải đã tồn tại
+msg_exitairplay	Quit AirPlay?	Thoát AirPlay?
+msg_exportplaylist	Export Playlist?	Xuất danh sách phát?
+msg_exportsuccess	Export successful	Xuất thành công
+msg_factorysuccess	Restore to factory settings succeeded	Đã khôi phục cài đặt gốc
+msg_favsuccess	Added To Fav	Đã thêm vào Yêu thích
+msg_file_exist	The file already exists	Tệp đã tồn tại
+msg_importplaylist	Import Playlists?	Nhập danh sách phát?
+msg_importsuccess	Successfully imported	Nhập thành công
+msg_initsetsuccess	All settings initialized successfully	Đã đặt lại mọi cài đặt
+msg_latestfw	Latest Fw. Installed	Đã cài phiên bản mới nhất
+msg_linkerror	WiFi Connection Error	Lỗi kết nối Wi-Fi
+msg_lowarn	Line Out sets max volume, continue?	Line Out đặt âm lượng tối đa, tiếp tục?
+msg_lowpower	Low Battery	Pin yếu
+msg_namenull	The name can't be empty	Tên không được để trống
+msg_netnameerr	Network Must Be Named	Phải nhập tên mạng
+msg_no	Cancel	Hủy
+msg_no_storage	Storage is full. Some songs couldn't be added.	Bộ nhớ đầy. Một số bài không thể thêm.
+msg_noheadset	Playback is disabled without headphones. Please insert headphones.	Tắt phát khi chưa cắm tai nghe. Vui lòng cắm tai nghe.
+msg_nosongs	No songs in this folder	Không có bài hát trong thư mục này
+msg_notalbuminfo	This file has no Album data	Tệp này không có thông tin album
+msg_notfile	File Not Found	Không tìm thấy tệp
+msg_notfolder	Folder not found	Không tìm thấy thư mục
+msg_notfoundfw	Fw. Not Found	Không tìm thấy bản cập nhật
+msg_notmemory	Memory is not enough	Không đủ bộ nhớ
+msg_notmemory	Out of memory	Hết bộ nhớ
+msg_notnetwork	Network Disconnected	Đã ngắt mạng
+msg_nototg	No OTG Found	Không thấy thiết bị OTG
+msg_notplaylist	Playlist Not Found	Không tìm thấy danh sách phát
+msg_notsongerinfo	This file has no Artist data	Tệp này không có thông tin nghệ sĩ
+msg_notsonglist	No Song List	Không có danh sách bài hát
+msg_notspecdir	Folder not specified	Chưa chọn thư mục
+msg_notsupport	Not Supported	Không hỗ trợ
+msg_notsupportdel	Can't be removed	Không thể xóa
+msg_nottf	No TF Card Found	Không thấy thẻ TF
+msg_otgeject	OTG Disconnected	Đã ngắt OTG
+msg_otginfoerr	Failed To Get Version Info	Không lấy được thông tin phiên bản
+msg_otginsert	OTG Connected	Đã kết nối OTG
+msg_paircode	Bluetooth Code	Mã Bluetooth
+msg_paired	Paired	Đã ghép đôi
+msg_playlistexist	Playlist Already Exists	Danh sách phát đã tồn tại
+msg_playlistfull	Could not create playlist	Không thể tạo danh sách phát
+msg_poweroff	Shut Down?	Tắt nguồn?
+msg_resetdbsuccess	Reset completed	Đặt lại hoàn tất
+msg_restarting	Restarting	Đang khởi động lại
+msg_shortpasswd	8 Digits PIN At Least	Mật khẩu tối thiểu 8 ký tự
+msg_start_download_task	start the download task	bắt đầu tác vụ tải
+msg_stop_download_task	stop the download task	dừng tác vụ tải
+msg_testmode	Enter test mode?	Vào chế độ kiểm tra?
+msg_tfeject	TF Card Removed	Đã tháo thẻ TF
+msg_tfinsert	TF Card Inserted	Đã gắn thẻ TF
+msg_unpaired	Unpaired	Đã hủy ghép đôi
+msg_unpairing	unpair?	Hủy ghép đôi?
+msg_unsupportformat	Unsupported format	Định dạng không hỗ trợ
+msg_update	Confirmed	Xác nhận
+msg_wificancelsave	Delete Record?	Xóa mạng đã lưu?
+msg_wifidisconnect	Disconnect Now?	Ngắt kết nối ngay?
+msg_yes	OK	OK
+navigation_all	All	Tất cả
+netservice_airplay	AirPlay	AirPlay
+netservice_dlna	DLNA	DLNA
+netservice_wifitrans	Wi-Fi File Transfer	Truyền tệp qua Wi-Fi
+no_search	No search results	Không có kết quả
+not_allmusic	Currently no songs	Chưa có bài hát nào
+otgdownload_percent	FW Downloaded	Đã tải bản cập nhật
+outputway	Output Options	Tùy chọn đầu ra
+play_all	Play All	Phát tất cả
+player_abrepeat	AB Repeat	Lặp A-B
+player_albuminfo	Look up Album	Xem album
+player_bitdepth	Bit Depth	Độ sâu bit
+player_bitrate	Bitrate	Tốc độ bit
+player_delete	Delete Song	Xóa bài hát
+player_encoding	Encoding	Mã hóa
+player_era	Year	Năm
+player_filesize	File Size	Kích thước tệp
+player_location	Location	Vị trí
+player_msgmul	*Affecting only files below 48khz	*Chỉ áp dụng cho tệp dưới 48 kHz
+player_multiple	Multiple Speed	Tốc độ phát
+player_nolyric	No Lyrics	Không có lời bài hát
+player_onlinesearch	Download Cover & Lyrics	Tải ảnh bìa & lời
+player_playlist	Queue	Hàng đợi
+player_samplerate	Sample Rate	Tần số lấy mẫu
+player_songerinfo	Look up Artist	Xem nghệ sĩ
+player_unknown	Unknown	Không rõ
+player_unknown	Unknown Artist	Nghệ sĩ không rõ
+playlist	Playlist	Danh sách phát
+playlist_create	New playlist	Danh sách phát mới
+playlist_export	Export playlist	Xuất danh sách phát
+playlist_import	Import playlist	Nhập danh sách phát
+playmode_listplay	List Play	Phát theo danh sách
+playmode_repeatall	Repeat All	Lặp tất cả
+playmode_repeattrack	Repeat Track	Lặp một bài
+playmode_shuffle	Shuffle	Ngẫu nhiên
+playset_balance	Channel Balance	Cân bằng kênh
+playset_bootvol	Default Volume	Âm lượng mặc định
+playset_covermode	Enlarged Album Art	Ảnh bìa phóng to
+playset_dsdoutput	DSD Output Mode	Chế độ xuất DSD
+playset_eq	EQ	Bộ chỉnh âm
+playset_filter	Digital Filters	Bộ lọc số
+playset_foldercover	Folder Album Cover	Ảnh bìa thư mục
+playset_folderjump	Folder Skip	Chuyển thư mục
+playset_gain	Gain	Khuếch đại
+playset_gapless	Gapless	Phát liền mạch
+playset_maxvol	Max Volume	Âm lượng tối đa
+playset_memplay	Memory Playback	Nhớ vị trí phát
+playset_noplay	Require Output (Beta)	Yêu cầu đầu ra (Beta)
+playset_playmode	Play Mode	Chế độ phát
+playset_replaygain	ReplayGain	ReplayGain
+playset_usbaudiovol	USB Audio Output	Đầu ra USB Audio
+playset_volcover	Volume and Album Display	Hiện âm lượng & ảnh bìa
+powerm_deep_off	Standby	Chế độ chờ
+powerm_sleep	Sleep Timer	Hẹn giờ tắt
+recentadd	Recently Added	Mới thêm
+recentplay	Recent	Gần đây
+rename	Rename	Đổi tên
+renamesuccess	Successfully renamed	Đổi tên thành công
+replaygain_track	Song	Bài hát
+reset_factory	Full Factory Reset	Khôi phục cài đặt gốc
+reset_initdatabase	Reset Database	Đặt lại cơ sở dữ liệu
+reset_initset	Reset Settings Only	Chỉ đặt lại cài đặt
+scan_automatic	Automatic Update	Tự động cập nhật
+scan_now	Scan music now	Quét nhạc ngay
+scan_spec	Scan specified folders	Quét thư mục chỉ định
+scan_startscan	Scan	Quét
+scan_updatefinish	Library Updated,%d Updated	Đã cập nhật thư viện, %d bài
+scan_updating	Updating No.%d	Đang cập nhật số %d
+scover_cover	Cover	Ảnh bìa
+scover_lyric	Lyrics	Lời bài hát
+screenlock_about	Custom Lock Screen	Màn hình khóa tùy chỉnh
+screenlock_info1	1. Put the pictures in a folder named "lockscreenimage" at the top of the card.	1. Đặt ảnh vào thư mục "lockscreenimage" ở gốc thẻ nhớ.
+screenlock_info2	2. PNG or JPG, exactly 375 x 320 pixels, under 1 MB each.	2. Ảnh PNG hoặc JPG, đúng 375 x 320 pixel, mỗi ảnh dưới 1 MB.
+screenlock_info3	3. Up to 5 pictures.	3. Tối đa 5 ảnh.
+screenlock_timeshow	Show Time	Hiển thị giờ
+search_tips1	Search for music,artists,albums,genres	Tìm bài hát, nghệ sĩ, album, thể loại
+search_track	Track	Bài hát
+singerbyalbum	Sort by album artist	Xếp theo nghệ sĩ album
+singerbysong	Sort by song artist	Xếp theo nghệ sĩ bài hát
+small_album	Albums	Album
+small_coverflow	Album Wall	Tường ảnh bìa
+small_folder	Folder	Thư mục
+small_local	Local Songs	Nhạc cục bộ
+small_playing	Now Playing	Đang phát
+small_playset	Playback	Phát nhạc
+small_stream	Streaming	Phát trực tuyến
+small_sysset	System	Hệ thống
+songer	Artist	Nghệ sĩ
+sort_addtime	Time added	Thời gian thêm
+sort_alphabet	Alphabetical	Theo bảng chữ cái
+sort_filename	File name	Tên tệp
+sort_format	File format	Định dạng tệp
+sort_time_asc	Time added (ascending)	Thời gian thêm (cũ trước)
+sort_time_desc	Time added (descending)	Thời gian thêm (mới trước)
+standbyoff_10min	2 hours	2 giờ
+standbyoff_1min	10 min	10 phút
+standbyoff_3min	30 min	30 phút
+standbyoff_5min	1 hour	1 giờ
+standbyoff_deep	Auto-Standby	Tự chờ
+standbyoff_deepinfo	After 5 minute of idle,device will go into standby mode.	Sau 5 phút nhàn rỗi, máy sẽ vào chế độ chờ.
+standbyoff_saver	Auto-Shutdown	Tự tắt nguồn
+synclink_off	Off	Tắt
+system_about	About	Giới thiệu
+system_carmode	In-Vehicle Mode	Chế độ ô tô
+system_display	Display	Hiển thị
+system_general	General	Chung
+system_keylock	Buttons Lock	Khóa phím
+system_keytone	Key Tone	Âm phím
+system_language	Language	Ngôn ngữ
+system_navshow	Show Navigation Bar	Hiện thanh điều hướng
+system_netservice	Network	Mạng
+system_powermanager	Power	Nguồn
+system_prove	Certification	Chứng nhận
+system_reset	Reset Settings	Đặt lại cài đặt
+system_sys	System	Hệ thống
+system_time	Date & Time	Ngày & giờ
+system_update	System Update	Cập nhật hệ thống
+system_wheelmode	Wheel Function	Chức năng vòng xoay
+system_wifiset	Wireless	Không dây
+timedate_24h	24-Hour	24 giờ
+timedate_auto	Automatic Time Set	Tự động đặt giờ
+timedate_manual	Set Time Manually	Đặt giờ thủ công
+timezone_gmt+1	(GMT+01:00)Europe/Amsterdam	(GMT+01:00)Châu Âu/Amsterdam
+timezone_gmt+10	(GMT+10:00)Australia/Sydney	(GMT+10:00)Châu Úc/Sydney
+timezone_gmt+12	(GMT+12:00)Pacific/Fiji	(GMT+12:00)Thái Bình Dương/Fiji
+timezone_gmt+2	(GMT+02:00)Europe/Bucharest	(GMT+02:00)Châu Âu/Bucharest
+timezone_gmt+3	(GMT+03:00)Asia/Kuwait	(GMT+03:00)Châu Á/Kuwait
+timezone_gmt+3_30	(GMT+03:30)Asia/Tehran	(GMT+03:30)Châu Á/Tehran
+timezone_gmt+4	(GMT+04:00)Asia/Muscat	(GMT+04:00)Châu Á/Muscat
+timezone_gmt+4_30	(GMT+04:30)Asia/Kabul	(GMT+04:30)Châu Á/Kabul
+timezone_gmt+5	(GMT+05:00)Asia/Karachi	(GMT+05:00)Châu Á/Karachi
+timezone_gmt+6	(GMT+06:00)Asia/Almaty	(GMT+06:00)Châu Á/Almaty
+timezone_gmt+7	(GMT+07:00)Asia/Bangkok	(GMT+07:00)Châu Á/Bangkok
+timezone_gmt+8	(GMT+08:00)Asia/Shanghai	(GMT+08:00)Châu Á/Thượng Hải
+timezone_gmt+9	(GMT+09:00)Asia/Tokyo	(GMT+09:00)Châu Á/Tokyo
+timezone_gmt+9_30	(GMT+09:30)Australia/Adelaide	(GMT+09:30)Châu Úc/Adelaide
+timezone_gmt-0	(GMT 00:00)Europe/London	(GMT 00:00)Châu Âu/Luân Đôn
+timezone_gmt-1	(GMT-01:00)Atlantic/Azores	(GMT-01:00)Đại Tây Dương/Azores
+timezone_gmt-10	(GMT-10:00)Pacific/Honolulu	(GMT-10:00)Thái Bình Dương/Honolulu
+timezone_gmt-11	(GMT-11:00)Pacific/Midway	(GMT-11:00)Thái Bình Dương/Midway
+timezone_gmt-12	(GMT-12:00)Pacific/Kwajalein	(GMT-12:00)Thái Bình Dương/Kwajalein
+timezone_gmt-3	(GMT-03:00)America/Argentina/Buenos_Aires	(GMT-03:00)Châu Mỹ/Argentina/Buenos Aires
+timezone_gmt-3_30	(GMT-03:30)America/St_Johns	(GMT-03:30)Châu Mỹ/St. John's
+timezone_gmt-4	(GMT-04:00)Canada/Atlantic	(GMT-04:00)Canada/Đại Tây Dương
+timezone_gmt-5	(GMT-05:00)America/New_York	(GMT-05:00)Châu Mỹ/New York
+timezone_gmt-6	(GMT-06:00)America/Mexico_City	(GMT-06:00)Châu Mỹ/Mexico City
+timezone_gmt-7	(GMT-07:00)America/Denver	(GMT-07:00)Châu Mỹ/Denver
+timezone_gmt-8	(GMT-08:00)America/Tijuana	(GMT-08:00)Châu Mỹ/Tijuana
+timezone_gmt-9	(GMT-09:00)America/Anchorage	(GMT-09:00)Châu Mỹ/Anchorage
+timezone_select	Time Zone Selection	Chọn múi giờ
+title_downloaded	Downloaded	Đã tải xong
+title_downloading	Downloading	Đang tải
+title_more	More	Thêm
+title_sort	List sort order	Thứ tự sắp xếp
+update_online	Network update	Cập nhật qua mạng
+update_tf	TF card update	Cập nhật từ thẻ TF
+usb_chargeswitch	USB DAC Charging	Sạc khi dùng USB DAC
+usbmode_audio	USB AUDIO	USB AUDIO
+usbmode_connect	USB Connected	Đã kết nối USB
+usbmode_dac	USB DAC	USB DAC
+usbmode_disconnect	USB Disconnected	Đã ngắt USB
+usbmode_storge	USB Storage	Bộ nhớ USB
+usbvol_adjust	Volume Variable	Âm lượng thay đổi
+usbvol_fixed	Volume Fixed	Âm lượng cố định
+wheelmode_menu	Menu Mode	Chế độ menu
+wheelmode_volume	Volume Mode	Chế độ âm lượng
+wifi_addnetwork	Add Network	Thêm mạng
+wifi_choice	Select Network	Chọn mạng
+wifi_scan	Scanning	Đang quét
+wifiset_bt	Bluetooth	Bluetooth
+wifiset_synclink	SyncLink	SyncLink
+wifiset_wifi	Wi-Fi	Wi-Fi
+wifits_info1	Enter the following URL into your internet browser:	Nhập địa chỉ sau vào trình duyệt web:
+%d song	%d song	%d bài hát
+%d songs	%d songs	%d bài hát
+%d min	%d min	%d phút
+Album	Album	Album
+Unknown Album	Unknown Album	Album không rõ
+All Songs	All Songs	Tất cả bài hát
+%d album	%d album	%d album
+%d albums	%d albums	%d album
+AM	AM	SA
+PM	PM	CH
+The card is in use over USB	The card is in use over USB	Thẻ nhớ đang dùng qua USB
+Storage unavailable	Storage unavailable	Không truy cập được bộ nhớ
+The card is full	The card is full	Thẻ nhớ đã đầy
+Couldn't save	Couldn't save	Không thể lưu
+Saved to battery-log.txt	Saved to battery-log.txt	Đã lưu vào battery-log.txt
+Battery History	Battery History	Lịch sử pin
+Unplug to start	Unplug to start	Rút sạc để bắt đầu
+Export Log	Export Log	Xuất nhật ký
+%d:%02d AM	%d:%02d AM	%d:%02d SA
+%d:%02d PM	%d:%02d PM	%d:%02d CH
+Jan	Jan	Th1
+Feb	Feb	Th2
+Mar	Mar	Th3
+Apr	Apr	Th4
+May	May	Th5
+Jun	Jun	Th6
+Jul	Jul	Th7
+Aug	Aug	Th8
+Sep	Sep	Th9
+Oct	Oct	Th10
+Nov	Nov	Th11
+Dec	Dec	Th12
+Save	Save	Lưu
+Sort: Album	Sort: Album	Sắp xếp: Album
+Sort: Artist	Sort: Artist	Sắp xếp: Nghệ sĩ
+Sort: Recently Added	Sort: Recently Added	Sắp xếp: Mới thêm
+Sort: Most Played	Sort: Most Played	Sắp xếp: Nghe nhiều
+Sort: Random	Sort: Random	Sắp xếp: Ngẫu nhiên
+Sort: Year	Sort: Year	Sắp xếp: Năm
+%u song	%u song	%u bài hát
+%u songs	%u songs	%u bài hát
+All albums	All albums	Tất cả album
+Albums	Albums	Album
+Preparing artwork… %d/%d	Preparing artwork… %d/%d	Đang tạo ảnh bìa… %d/%d
+Update Library first	Update Library first	Hãy cập nhật thư viện trước
+Cancel	Cancel	Hủy
+File not found	File not found	Không tìm thấy tệp
+Missing	Missing	Bị thiếu
+%u Song	%u Song	%u bài hát
+%u Songs	%u Songs	%u bài hát
+%u Album	%u Album	%u album
+%u Albums	%u Albums	%u album
+%u Service	%u Service	%u dịch vụ
+%u Services	%u Services	%u dịch vụ
+%u.%u GB Free	%u.%u GB Free	Còn %u.%u GB
+Library	Library	Thư viện
+Streaming	Streaming	Phát trực tuyến
+Settings	Settings	Cài đặt
+Crossfade: %d s	Crossfade: %d s	Chuyển mượt: %d giây
+Crossfade: Off	Crossfade: Off	Chuyển mượt: Tắt
+Wheel Sensitivity: %d%%	Wheel Sensitivity: %d%%	Độ nhạy vòng xoay: %d%%
+Resume Songs: %d min	Resume Songs: %d min	Tiếp tục bài dài: %d phút
+Resume Songs: Off	Resume Songs: Off	Tiếp tục bài dài: Tắt
+Night Shift: %dK	Night Shift: %dK	Ánh sáng ấm: %dK
+Night Shift: Auto	Night Shift: Auto	Ánh sáng ấm: Tự động
+Night Shift: Off	Night Shift: Off	Ánh sáng ấm: Tắt
+Swap L/R	Swap L/R	Đảo kênh T/P
+Mono Audio	Mono Audio	Âm thanh đơn kênh
+Crossfade needs Gapless	Crossfade needs Gapless	Chuyển mượt cần Phát liền mạch
+Off	Off	Tắt
+Auto	Auto	Tự động
+Night Shift	Night Shift	Ánh sáng ấm
+Resume Songs	Resume Songs	Tiếp tục bài dài
+Wheel Sensitivity	Wheel Sensitivity	Độ nhạy vòng xoay
+Crossfade	Crossfade	Chuyển mượt
+Measuring song lengths…	Measuring song lengths…	Đang đo độ dài bài hát…
+Quick Library Scan	Quick Library Scan	Quét nhanh thư viện
+Full Library Scan	Full Library Scan	Quét toàn bộ thư viện
+On	On	Bật
+%d of %d songs	%d of %d songs	%d / %d bài hát
+Updating Library	Updating Library	Đang cập nhật thư viện
+Connected	Connected	Đã kết nối
+Eject before disconnecting	Eject before disconnecting	Hãy tháo an toàn trước khi rút
+Nothing playing	Nothing playing	Không có nhạc đang phát
+Search	Search	Tìm kiếm
+Shuffle	Shuffle	Ngẫu nhiên
+Most Played	Most Played	Nghe nhiều nhất
+Link Last.fm	Link Last.fm	Liên kết Last.fm
+Upload Scrobbles	Upload Scrobbles	Tải lên Scrobble
+Tidal Downloads	Tidal Downloads	Tải xuống Tidal
+Internet Radio	Internet Radio	Radio trực tuyến
+Configuration	Configuration	Cấu hình
+Could not save to this card	Could not save to this card	Không thể lưu vào thẻ này
+Retry	Retry	Thử lại
+This code is no longer valid	This code is no longer valid	Mã này không còn hợp lệ
+New code	New code	Mã mới
+Approve access on your phone first	Approve access on your phone first	Hãy chấp thuận truy cập trên điện thoại trước
+Last.fm link failed	Last.fm link failed	Liên kết Last.fm thất bại
+Done	Done	Xong
+Scan and approve on your phone	Scan and approve on your phone	Quét mã và chấp thuận trên điện thoại
+Could not display the code	Could not display the code	Không thể hiển thị mã
+Checking approval	Checking approval	Đang kiểm tra xác nhận
+Getting Last.fm code	Getting Last.fm code	Đang lấy mã Last.fm
+Finishing Last.fm request	Finishing Last.fm request	Đang hoàn tất yêu cầu Last.fm
+Check the Last.fm API key and secret	Check the Last.fm API key and secret	Kiểm tra khóa API và secret Last.fm
+Too many songs to shuffle	Too many songs to shuffle	Quá nhiều bài để trộn ngẫu nhiên
+Shuffle Songs	Shuffle Songs	Trộn bài hát
+Shuffle Albums	Shuffle Albums	Trộn album
+Shuffle Folders	Shuffle Folders	Trộn thư mục
+Albums and folders take a moment to shuffle	Albums and folders take a moment to shuffle	Trộn album và thư mục mất một lát
+No plays yet	No plays yet	Chưa có lượt nghe
+%u play	%u play	%u lượt nghe
+%u plays	%u plays	%u lượt nghe
+No downloads yet	No downloads yet	Chưa có tệp tải về
+Clear All Downloads…	Clear All Downloads…	Xóa tất cả tệp tải về…
+%u track	%u track	%u bài
+%u tracks	%u tracks	%u bài
+Remove Downloads?	Remove Downloads?	Xóa các tệp đã tải?
+Keeps settings	Keeps settings	Giữ nguyên cài đặt
+Remove	Remove	Xóa
+%02ds	%02ds	%02dg
+%ds	%ds	%dg
+Era unavailable	Era unavailable	Chưa có dữ liệu thời kỳ
+Album not found	Album not found	Không tìm thấy album
+%u album	%u album	%u album
+%u albums	%u albums	%u album
+Play All	Play All	Phát tất cả
+Every song, shuffled	Every song, shuffled	Mọi bài hát, ngẫu nhiên
+Decades	Decades	Thập niên
+Years	Years	Năm
+Era	Era	Thời kỳ
+No dated albums yet	No dated albums yet	Chưa có album ghi năm
+Long Songs	Long Songs	Bài hát dài
+No songs over 10 minutes	No songs over 10 minutes	Không có bài dài trên 10 phút
+Measuring songs… %d/%d	Measuring songs… %d/%d	Đang đo bài hát… %d/%d
+Measuring songs…	Measuring songs…	Đang đo bài hát…
+Name	Name	Tên
+Artist	Artist	Nghệ sĩ
+Year Ascending	Year Ascending	Năm tăng dần
+Year Descending	Year Descending	Năm giảm dần
+Recently Added	Recently Added	Mới thêm
+Title	Title	Tiêu đề
+Modified	Modified	Ngày sửa
+Sort	Sort	Sắp xếp
+Sort By	Sort By	Sắp xếp theo
+Sunday	Sunday	Chủ Nhật
+Monday	Monday	Thứ Hai
+Tuesday	Tuesday	Thứ Ba
+Wednesday	Wednesday	Thứ Tư
+Thursday	Thursday	Thứ Năm
+Friday	Friday	Thứ Sáu
+Saturday	Saturday	Thứ Bảy
+Sun	Sun	CN
+Mon	Mon	T2
+Tue	Tue	T3
+Wed	Wed	T4
+Thu	Thu	T5
+Fri	Fri	T6
+Sat	Sat	T7
+MD	MD	DM
+%u of %u	%u of %u	%u / %u
+slide to unlock	slide to unlock	trượt để mở khóa
+Release to search	Release to search	Thả để tìm kiếm
+Pull to search	Pull to search	Kéo để tìm kiếm
+Delete	Delete	Xóa
+Sleep Timer	Sleep Timer	Hẹn giờ tắt
+Lock Screen	Lock Screen	Màn hình khóa
+Colour	Colour	Màu sắc
+Everything	Everything	Tất cả
+Buttons only	Buttons only	Chỉ phím bấm
+Volume only	Volume only	Chỉ âm lượng
+Charge Limit (%u%%)	Charge Limit (%u%%)	Giới hạn sạc (%u%%)
+Wake: Single Press	Wake: Single Press	Đánh thức: Nhấn 1 lần
+Wake: Double Press	Wake: Double Press	Đánh thức: Nhấn 2 lần
+Artist View: Grid	Artist View: Grid	Xem nghệ sĩ: Lưới
+Artist View: Cover Flow	Artist View: Cover Flow	Xem nghệ sĩ: Cover Flow
+Artist View: List	Artist View: List	Xem nghệ sĩ: Danh sách
+Year Order: Newest First	Year Order: Newest First	Thứ tự năm: Mới trước
+Year Order: Oldest First	Year Order: Oldest First	Thứ tự năm: Cũ trước
+Artists: Artist	Artists: Artist	Nghệ sĩ: Nghệ sĩ bài hát
+Artists: Album Artist	Artists: Album Artist	Nghệ sĩ: Nghệ sĩ album
+Resume on Connect	Resume on Connect	Phát tiếp khi kết nối
+Artist Album Order: Year	Artist Album Order: Year	Album của nghệ sĩ: Theo năm
+Artist Album Order: A–Z	Artist Album Order: A–Z	Album của nghệ sĩ: A–Z
+Volume Guard	Volume Guard	Chống chạm âm lượng
+Hold Return: Now Playing	Hold Return: Now Playing	Giữ Quay lại: Đang phát
+Hold Return: Home	Hold Return: Home	Giữ Quay lại: Trang chủ
+Standby Shutdown: Off	Standby Shutdown: Off	Tắt sau khi chờ: Tắt
+Standby Shutdown: %u h	Standby Shutdown: %u h	Tắt sau khi chờ: %u giờ
+Control Device Volume	Control Device Volume	Chỉnh âm lượng thiết bị
+Refresh Cover Flow	Refresh Cover Flow	Làm mới Cover Flow
+Key Tone	Key Tone	Âm phím
+In-Vehicle Mode	In-Vehicle Mode	Chế độ ô tô
+Smart Wi-Fi	Smart Wi-Fi	Wi-Fi thông minh
+Enlarged Album Art	Enlarged Album Art	Ảnh bìa phóng to
+Folder Album Cover	Folder Album Cover	Ảnh bìa thư mục
+Fast Navigation	Fast Navigation	Cuộn nhanh
+Playlist View: List	Playlist View: List	Xem danh sách phát: Danh sách
+Playlist View: Cover Flow	Playlist View: Cover Flow	Xem danh sách phát: Cover Flow
+Scan Song Durations	Scan Song Durations	Quét độ dài bài hát
+Position Bar	Position Bar	Thanh vị trí
+Hide Streaming	Hide Streaming	Ẩn Phát trực tuyến
+Hide Folder	Hide Folder	Ẩn Thư mục
+Update Notifications	Update Notifications	Thông báo cập nhật
+Album View: List	Album View: List	Xem album: Danh sách
+Album View: Grid	Album View: Grid	Xem album: Lưới
+Hide Hi-Res	Hide Hi-Res	Ẩn Hi-Res
+Receive Audio	Receive Audio	Nhận âm thanh
+Log Failed Artwork	Log Failed Artwork	Ghi nhật ký ảnh lỗi
+Hide Duplicate Albums	Hide Duplicate Albums	Ẩn album trùng lặp
+Hide Duplicate Songs	Hide Duplicate Songs	Ẩn bài hát trùng lặp
+Background: Cover Colour	Background: Cover Colour	Nền: Màu ảnh bìa
+Background: Plain	Background: Plain	Nền: Trơn
+Background: Blurred Cover	Background: Blurred Cover	Nền: Ảnh bìa mờ
+Classic Slider	Classic Slider	Thanh trượt cổ điển
+Return Unlocks	Return Unlocks	Quay lại để mở khóa
+Wheel Unlocks	Wheel Unlocks	Xoay vòng để mở khóa
+Hold Play: Queue Menu	Hold Play: Queue Menu	Giữ Phát: Menu hàng đợi
+Hold Play: Now Playing	Hold Play: Now Playing	Giữ Phát: Đang phát
+Hold Centre: Shut Down	Hold Centre: Shut Down	Giữ Giữa: Tắt nguồn
+Hold Centre: Queue Menu	Hold Centre: Queue Menu	Giữ Giữa: Menu hàng đợi
+Hold Centre: Options	Hold Centre: Options	Giữ Giữa: Tùy chọn
+Hold Play: Options	Hold Play: Options	Giữ Phát: Tùy chọn
+Hold Play: Lock Screen	Hold Play: Lock Screen	Giữ Phát: Màn hình khóa
+Settings Guide	Settings Guide	Hướng dẫn cài đặt
+Search: QWERTY	Search: QWERTY	Tìm kiếm: QWERTY
+Search: Rotary	Search: Rotary	Tìm kiếm: Vòng xoay
+Cover Flow rebuilds artwork next time	Cover Flow rebuilds artwork next time	Cover Flow sẽ tạo lại ảnh ở lần mở sau
+Turn Bluetooth off and on to apply	Turn Bluetooth off and on to apply	Tắt rồi bật Bluetooth để áp dụng
+Sleep & Standby	Sleep & Standby	Hẹn giờ & Chờ
+Battery & System	Battery & System	Pin & Hệ thống
+Folder Root: %s	Folder Root: %s	Thư mục gốc: %s
+Folder Root: Card	Folder Root: Card	Thư mục gốc: Thẻ nhớ
+Update Library	Update Library	Cập nhật thư viện
+Folders	Folders	Thư mục
+Audio & Output	Audio & Output	Âm thanh & Đầu ra
+Level & Gain	Level & Gain	Âm lượng & Khuếch đại
+Channels	Channels	Kênh âm thanh
+DAC & Output	DAC & Output	DAC & Đầu ra
+Playback	Playback	Phát nhạc
+Session	Session	Phiên phát
+Press Centre to Change Mode	Press Centre to Change Mode	Nhấn Giữa để đổi chế độ
+Press Centre to Turn On or Off	Press Centre to Turn On or Off	Nhấn Giữa để bật hoặc tắt
+Press Centre When Finished	Press Centre When Finished	Nhấn Giữa khi hoàn tất
+OK to Disconnect	OK to Disconnect	Có thể ngắt kết nối
+Shut Down	Shut Down	Tắt nguồn
+Now Playing	Now Playing	Đang phát
+Cover Flow	Cover Flow	Cover Flow
+EQ	EQ	EQ
+Balance	Balance	Cân bằng
+Home: Split	Home: Split	Trang chủ: Chia đôi
+Home: Full	Home: Full	Trang chủ: Đầy màn hình
+Home: Carousel	Home: Carousel	Trang chủ: Băng chuyền
+Battery: Icon	Battery: Icon	Pin: Biểu tượng
+Battery: Percent	Battery: Percent	Pin: Phần trăm
+Battery: Icon + Percent	Battery: Icon + Percent	Pin: Biểu tượng + Phần trăm
+Battery: Percent Inside	Battery: Percent Inside	Pin: Phần trăm bên trong
+Dark Theme: On	Dark Theme: On	Giao diện tối: Bật
+Dark Theme: Off	Dark Theme: Off	Giao diện tối: Tắt
+Dark Theme: Auto	Dark Theme: Auto	Giao diện tối: Tự động
+Shortcut: None	Shortcut: None	Phím tắt: Không
+Shortcut: %s	Shortcut: %s	Phím tắt: %s
+Rounded Corners	Rounded Corners	Bo tròn góc
+Smart Awake	Smart Awake	Giữ sáng thông minh
+Click With Headphones	Click With Headphones	Âm phím khi đeo tai nghe
+Single Press Scrub	Single Press Scrub	Nhấn một lần để tua
+Time in Title	Time in Title	Hiện giờ trên tiêu đề
+Restart to apply?	Restart to apply?	Khởi động lại để áp dụng?
+Restart	Restart	Khởi động lại
+Location	Location	Vị trí
+Unknown	Unknown	Không rõ
+Appearance	Appearance	Giao diện
+Controls	Controls	Điều khiển
+Home & Status Bar	Home & Status Bar	Trang chủ & Thanh trạng thái
+System	System	Hệ thống
+Shortcut	Shortcut	Phím tắt
+Display & Lock	Display & Lock	Hiển thị & Khóa
+Screen	Screen	Màn hình
+Sorting & Display	Sorting & Display	Sắp xếp & Hiển thị
+Duplicates & Cache	Duplicates & Cache	Trùng lặp & Bộ đệm
+Look & Feel	Look & Feel	Kiểu dáng
+Screens & Layout	Screens & Layout	Màn hình & Bố cục
+Home	Home	Trang chủ
+Status Bar	Status Bar	Thanh trạng thái
+Hide from Menus	Hide from Menus	Ẩn khỏi menu
+Wheel & Feedback	Wheel & Feedback	Vòng xoay & Phản hồi
+Button Holds	Button Holds	Giữ nút
+Lock & Wake	Lock & Wake	Khóa & Đánh thức
+Wi-Fi	Wi-Fi	Wi-Fi
+Bluetooth	Bluetooth	Bluetooth
+SyncLink	SyncLink	SyncLink
+Music	Music	Nhạc
+Interface	Interface	Giao diện
+Connections	Connections	Kết nối
+Device	Device	Thiết bị
+No albums	No albums	Không có album
+No artists	No artists	Không có nghệ sĩ
+No composers	No composers	Không có nhà soạn nhạc
+No genres	No genres	Không có thể loại
+Chapter %d	Chapter %d	Chương %d
+Chapters	Chapters	Chương
+Could not read chapters	Could not read chapters	Không đọc được danh sách chương
+No embedded chapters	No embedded chapters	Không có chương nhúng
+Too long to read chapters on the Q2	Too long to read chapters on the Q2	Tệp quá dài để đọc chương trên Q2
+Loading chapters…	Loading chapters…	Đang tải chương…
+Tidal Cache: %s	Tidal Cache: %s	Bộ đệm Tidal: %s
+Could not save setting	Could not save setting	Không thể lưu cài đặt
+Streaming stopped	Streaming stopped	Đã dừng phát trực tuyến
+Stop Streaming Services	Stop Streaming Services	Dừng dịch vụ trực tuyến
+No %s folder on the card	No %s folder on the card	Không có thư mục %s trên thẻ
+CFW. Version	CFW. Version	Phiên bản CFW
+space	space	cách
+Update to %s	Update to %s	Cập nhật lên %s
+Latest firmware installed	Latest firmware installed	Đã cài phiên bản mới nhất
+Can't reach GitHub	Can't reach GitHub	Không kết nối được GitHub
+No update for this build	No update for this build	Không có bản cập nhật cho bản dựng này
+Can't write to the card	Can't write to the card	Không ghi được vào thẻ nhớ
+Download cancelled	Download cancelled	Đã hủy tải xuống
+GitHub is busy, try later	GitHub is busy, try later	GitHub đang bận, thử lại sau
+The download was damaged, try again	The download was damaged, try again	Tệp tải bị lỗi, hãy thử lại
+Downloading %d%%	Downloading %d%%	Đang tải %d%%
+Cancelling…	Cancelling…	Đang hủy…
+Reconnecting…	Reconnecting…	Đang kết nối lại…
+Verifying…	Verifying…	Đang xác minh…
+Checking…	Checking…	Đang kiểm tra…
+Needs %u MB more space	Needs %u MB more space	Cần thêm %u MB dung lượng
+Update downloaded: use TF card update	Update downloaded: use TF card update	Đã tải bản cập nhật: hãy cập nhật từ thẻ TF
+Charge the battery first	Charge the battery first	Hãy sạc pin trước
+Can't start the download	Can't start the download	Không thể bắt đầu tải xuống
+Downloading…	Downloading…	Đang tải xuống…
+Q2 Neo %s is out: System Update → Network update	Q2 Neo %s is out: System Update → Network update	Đã có Q2 Neo %s: Cập nhật hệ thống → Cập nhật qua mạng
+%d of %d	%d of %d	%d / %d
+Playback Speed: Podcasts & Audiobooks only	Playback Speed: Podcasts & Audiobooks only	Tốc độ phát: Chỉ cho Podcast & Sách nói
+PEQ	PEQ	PEQ
+3-Band	3-Band	3 dải
+All	All	Tất cả
+One	One	Một bài
+Repeat	Repeat	Lặp lại
+Playback Speed	Playback Speed	Tốc độ phát
+Brightness	Brightness	Độ sáng
+Cover Colors	Cover Colors	Màu ảnh bìa
+Dark Theme	Dark Theme	Giao diện tối
+Night Mode	Night Mode	Chế độ ban đêm
+Folder not found	Folder not found	Không tìm thấy thư mục
+Options	Options	Tùy chọn
+Up Next	Up Next	Phát tiếp theo
+Go to Artist	Go to Artist	Tới nghệ sĩ
+Go to Album	Go to Album	Tới album
+Go to Folder	Go to Folder	Tới thư mục
+PLAYBACK	PLAYBACK	PHÁT NHẠC
+Add to Playlist	Add to Playlist	Thêm vào danh sách phát
+Download	Download	Tải xuống
+SETTINGS	SETTINGS	CÀI ĐẶT
+Album lyrics	Album lyrics	Lời bài hát album
+LRCLIB stopped answering	LRCLIB stopped answering	LRCLIB không phản hồi
+Cancelled	Cancelled	Đã hủy
+%d saved	%d saved	Đã lưu %d
+%d not found	%d not found	Không thấy %d
+%d already had lyrics	%d already had lyrics	%d bài đã có lời
+%d failed	%d failed	%d thất bại
+Album lyrics: no songs on the card	Album lyrics: no songs on the card	Lời album: không có bài nào trên thẻ
+Can't reach LRCLIB	Can't reach LRCLIB	Không kết nối được LRCLIB
+Download Album Lyrics	Download Album Lyrics	Tải lời bài hát cho album
+Downloading %d of %d	Downloading %d of %d	Đang tải %d / %d
+No album songs on the card	No album songs on the card	Không có bài nào của album trên thẻ
+file exceeds 16384 bytes	file exceeds 16384 bytes	tệp vượt quá 16384 byte
+line exceeds 512 bytes	line exceeds 512 bytes	dòng vượt quá 512 byte
+embedded NUL	embedded NUL	chứa ký tự NUL
+unsupported filter form	unsupported filter form	dạng bộ lọc không hỗ trợ
+expected Preamp: <gain> dB	expected Preamp: <gain> dB	cần dạng Preamp: <gain> dB
+preamp outside -60..24 dB or invalid number	preamp outside -60..24 dB or invalid number	preamp ngoài -60..24 dB hoặc số sai
+expected Channel: L, R or all	expected Channel: L, R or all	cần dạng Channel: L, R hoặc all
+only channels L, R and all are supported	only channels L, R and all are supported	chỉ hỗ trợ kênh L, R và all
+unsupported command	unsupported command	lệnh không hỗ trợ
+invalid filter label	invalid filter label	nhãn bộ lọc không hợp lệ
+expected Filter [number]:	expected Filter [number]:	cần dạng Filter [số]:
+expected ON or OFF	expected ON or OFF	cần ON hoặc OFF
+unsupported filter type	unsupported filter type	loại bộ lọc không hỗ trợ
+expected Fc <Hz> Hz Gain <dB> dB	expected Fc <Hz> Hz Gain <dB> dB	cần dạng Fc <Hz> Hz Gain <dB> dB
+invalid frequency or gain number	invalid frequency or gain number	tần số hoặc mức khuếch đại không hợp lệ
+expected Q <number>	expected Q <number>	cần dạng Q <số>
+peaking filter requires Q	peaking filter requires Q	bộ lọc peaking cần giá trị Q
+range: 20..20000 Hz, -24..24 dB, Q 0.1..10	range: 20..20000 Hz, -24..24 dB, Q 0.1..10	phạm vi: 20..20000 Hz, -24..24 dB, Q 0.1..10
+more than 30 bands	more than 30 bands	vượt quá 30 dải
+summed preamp outside -60..24 dB	summed preamp outside -60..24 dB	tổng preamp ngoài -60..24 dB
+L/R preamp differ by more than 12 dB	L/R preamp differ by more than 12 dB	chênh lệch preamp T/P vượt quá 12 dB
+out of memory	out of memory	hết bộ nhớ
+cannot open file	cannot open file	không mở được tệp
+file read failed	file read failed	đọc tệp thất bại
+EQ for 3.5 mm	EQ for 3.5 mm	EQ cho cổng 3.5 mm
+EQ for 4.4 mm	EQ for 4.4 mm	EQ cho cổng 4.4 mm
+EQ for USB	EQ for USB	EQ cho USB
+EQ for this Bluetooth device	EQ for this Bluetooth device	EQ cho thiết bị Bluetooth này
+Auto (44.1: %.1f / 48: %.1f)	Auto (44.1: %.1f / 48: %.1f)	Tự động (44.1: %.1f / 48: %.1f)
+Folder missing or unavailable	Folder missing or unavailable	Thư mục bị thiếu hoặc không truy cập được
+Out of memory; cannot list presets	Out of memory; cannot list presets	Hết bộ nhớ; không thể liệt kê cấu hình
+No presets found	No presets found	Không tìm thấy cấu hình nào
+Imported %u; %u already saved; %u failed%s	Imported %u; %u already saved; %u failed%s	Đã nhập %u; %u đã có sẵn; %u lỗi%s
+; storage full	; storage full	; bộ nhớ đầy
+Name not allowed; preset kept	Name not allowed; preset kept	Tên không hợp lệ; đã giữ cấu hình
+Name taken; preset kept	Name taken; preset kept	Tên đã tồn tại; đã giữ cấu hình
+Rename failed; preset kept	Rename failed; preset kept	Đổi tên thất bại; đã giữ cấu hình
+Renamed to %.100s	Renamed to %.100s	Đã đổi tên thành %.100s
+Pop	Pop	Pop
+Rock	Rock	Rock
+Dance	Dance	Dance
+Blues	Blues	Blues
+Metal	Metal	Metal
+Vocal	Vocal	Giọng hát
+Classical	Classical	Cổ điển
+Jazz	Jazz	Jazz
+Preset loaded; choose Apply to activate	Preset loaded; choose Apply to activate	Đã tải cấu hình; chọn Áp dụng để kích hoạt
+Preset saved; active EQ unchanged	Preset saved; active EQ unchanged	Đã lưu cấu hình; EQ hiện tại giữ nguyên
+Save failed; settings unchanged	Save failed; settings unchanged	Lưu thất bại; cài đặt giữ nguyên
+Switch failed; EQ unchanged	Switch failed; EQ unchanged	Chuyển thất bại; EQ giữ nguyên
+Applied	Applied	Đã áp dụng
+Apply failed; active EQ unchanged	Apply failed; active EQ unchanged	Áp dụng thất bại; EQ hiện tại giữ nguyên
+Reset; choose Apply to activate	Reset; choose Apply to activate	Đã đặt lại; chọn Áp dụng để kích hoạt
+Delete failed; preset kept	Delete failed; preset kept	Xóa thất bại; đã giữ cấu hình
+Deleted %.100s; active EQ unchanged	Deleted %.100s; active EQ unchanged	Đã xóa %.100s; EQ hiện tại giữ nguyên
+Line %u: %s	Line %u: %s	Dòng %u: %s
+Cannot read preset; settings unchanged	Cannot read preset; settings unchanged	Không đọc được cấu hình; cài đặt giữ nguyên
+Peaking	Peaking	Đỉnh (Peaking)
+Low shelf	Low shelf	Kệ trầm (Low shelf)
+High shelf	High shelf	Kệ cao (High shelf)
+Apply changes	Apply changes	Áp dụng thay đổi
+Nothing to apply	Nothing to apply	Không có gì để áp dụng
+Reset to defaults	Reset to defaults	Đặt lại mặc định
+Enabled	Enabled	Đã bật
+EQ per Output	EQ per Output	EQ theo đầu ra
+Centre	Centre	Giữa
+Preamp	Preamp	Tiền khuếch đại
+Presets	Presets	Cấu hình sẵn
+Band	Band	Dải
+Both	Both	Cả hai
+Left	Left	Trái
+Right	Right	Phải
+Type	Type	Loại
+Frequency	Frequency	Tần số
+Gain	Gain	Khuếch đại
+Band %d Q	Band %d Q	Dải %d Q
+Band %d Frequency (Hz)	Band %d Frequency (Hz)	Tần số dải %d (Hz)
+Raise	Raise	Tăng
+Lower	Lower	Giảm
+Step	Step	Bước chỉnh
+Rename	Rename	Đổi tên
+Delete %.100s? Confirm	Delete %.100s? Confirm	Xóa %.100s? Xác nhận
+Reset all bands? Confirm	Reset all bands? Confirm	Đặt lại mọi dải? Xác nhận
+Replace existing preset? Confirm	Replace existing preset? Confirm	Ghi đè cấu hình hiện có? Xác nhận
+Cancel replacement	Cancel replacement	Hủy ghi đè
+Save as Manual %02d	Save as Manual %02d	Lưu thành Thủ công %02d
+Stock presets	Stock presets	Cấu hình gốc
+Import from SD /EQ	Import from SD /EQ	Nhập từ SD /EQ
+Save editor preset	Save editor preset	Lưu cấu hình đang chỉnh
+Rename a preset	Rename a preset	Đổi tên cấu hình
+Delete a preset	Delete a preset	Xóa cấu hình
+Import this page	Import this page	Nhập trang này
+Import all	Import all	Nhập tất cả
+Previous page	Previous page	Trang trước
+Next page	Next page	Trang sau
+Band %d	Band %d	Dải %d
+Band %d Gain	Band %d Gain	Khuếch đại dải %d
+Presets %d/%d	Presets %d/%d	Cấu hình %d/%d
+Save failed; EQ unchanged	Save failed; EQ unchanged	Lưu thất bại; EQ giữ nguyên
+Advanced	Advanced	Nâng cao
+Enabled: On	Enabled: On	Kích hoạt: Bật
+Enabled: Off	Enabled: Off	Kích hoạt: Tắt
+Low	Low	Trầm
+Mid	Mid	Trung
+High	High	Cao
+Simple	Simple	Đơn giản
+Could not save folder speed	Could not save folder speed	Không thể lưu tốc độ thư mục
+Too long to play on the Q2: split it into parts	Too long to play on the Q2: split it into parts	Quá dài để phát trên Q2: hãy chia nhỏ tệp
+Press again to restart	Press again to restart	Nhấn lại để phát từ đầu
+Could not save playlist	Could not save playlist	Không thể lưu danh sách phát
+Already in playlist	Already in playlist	Đã có trong danh sách phát
+Added to Playlist	Added to Playlist	Đã thêm vào danh sách phát
+Search songs	Search songs	Tìm bài hát
+Editing: %s	Editing: %s	Đang sửa: %s
+Add Songs: %s	Add Songs: %s	Thêm bài hát: %s
+Song Actions: %s	Song Actions: %s	Thao tác bài hát: %s
+Remove song?: %s	Remove song?: %s	Xóa bài hát?: %s
+Add Songs	Add Songs	Thêm bài hát
+Move Up	Move Up	Chuyển lên
+Move Down	Move Down	Chuyển xuống
+Remove from Playlist	Remove from Playlist	Xóa khỏi danh sách phát
+Search: %s	Search: %s	Tìm kiếm: %s
+No songs match	No songs match	Không có bài phù hợp
+Search for more songs	Search for more songs	Tìm thêm bài hát
+Delete Playlist?	Delete Playlist?	Xóa danh sách phát?
+Playlist deleted	Playlist deleted	Đã xóa danh sách phát
+Could not delete playlist	Could not delete playlist	Không thể xóa danh sách phát
+Delete Playlist	Delete Playlist	Xóa danh sách phát
+Edit Playlist	Edit Playlist	Sửa danh sách phát
+Working…	Working…	Đang xử lý…
+Queue unchanged	Queue unchanged	Hàng đợi không đổi
+Deselect All	Deselect All	Bỏ chọn tất cả
+Select All	Select All	Chọn tất cả
+Export %d Playlist	Export %d Playlist	Xuất %d danh sách phát
+Export %d Playlists	Export %d Playlists	Xuất %d danh sách phát
+Delete %d Playlist…	Delete %d Playlist…	Xóa %d danh sách phát…
+Delete %d Playlists…	Delete %d Playlists…	Xóa %d danh sách phát…
+%d Selected	%d Selected	Đã chọn %d
+Select Playlists	Select Playlists	Chọn danh sách phát
+Playlists	Playlists	Danh sách phát
+No Playlists	No Playlists	Chưa có danh sách phát
+New Playlist…	New Playlist…	Danh sách phát mới…
+Select Playlists…	Select Playlists…	Chọn danh sách phát…
+Import Playlists	Import Playlists	Nhập danh sách phát
+Export	Export	Xuất
+No other group	No other group	Không có nhóm khác
+Too many songs to add	Too many songs to add	Quá nhiều bài để thêm
+No songs yet	No songs yet	Chưa có bài hát nào
+Songs in Album	Songs in Album	Bài hát trong album
+Albums and Songs	Albums and Songs	Album và bài hát
+Songs in Folder	Songs in Folder	Bài hát trong thư mục
+Folders and Songs	Folders and Songs	Thư mục và bài hát
+Play One Song	Play One Song	Phát một bài
+Play One Album	Play One Album	Phát một album
+Repeat Song	Repeat Song	Lặp bài hát
+Repeat Album	Repeat Album	Lặp album
+Repeat All	Repeat All	Lặp tất cả
+Play One Folder	Play One Folder	Phát một thư mục
+Repeat Folder	Repeat Folder	Lặp thư mục
+Folder	Folder	Thư mục
+Group by	Group by	Nhóm theo
+Play Next	Play Next	Phát kế tiếp
+Add to Queue	Add to Queue	Thêm vào hàng đợi
+Add to Favourites	Add to Favourites	Thêm vào Yêu thích
+Remove from Favourites	Remove from Favourites	Bỏ khỏi Yêu thích
+Next Album	Next Album	Album kế tiếp
+Previous Album	Previous Album	Album trước
+Resume	Resume	Tiếp tục
+View Queue	View Queue	Xem hàng đợi
+More…	More…	Thêm…
+New Playlist	New Playlist	Danh sách phát mới
+Sort By…	Sort By…	Sắp xếp theo…
+Group by: Folder	Group by: Folder	Nhóm theo: Thư mục
+Group by: Album	Group by: Album	Nhóm theo: Album
+Next Folder	Next Folder	Thư mục kế tiếp
+Previous Folder	Previous Folder	Thư mục trước
+Wheel: Volume	Wheel: Volume	Vòng xoay: Âm lượng
+Wheel: Brightness	Wheel: Brightness	Vòng xoay: Độ sáng
+Could not save Favourites	Could not save Favourites	Không thể lưu mục Yêu thích
+Added to Favourites	Added to Favourites	Đã thêm vào Yêu thích
+Removed from Favourites	Removed from Favourites	Đã bỏ khỏi Yêu thích
+Stopped	Stopped	Đã dừng
+Can't play: %s	Can't play: %s	Không thể phát: %s
+Can't play this station	Can't play this station	Không thể phát đài này
+Connecting…	Connecting…	Đang kết nối…
+Search is too long	Search is too long	Từ khóa tìm kiếm quá dài
+Search stations	Search stations	Tìm đài radio
+Favourites	Favourites	Yêu thích
+Featured	Featured	Nổi bật
+Top Stations	Top Stations	Đài hàng đầu
+By Country	By Country	Theo quốc gia
+By Genre	By Genre	Theo thể loại
+Genres	Genres	Thể loại
+Countries	Countries	Quốc gia
+Connecting to Wi-Fi…	Connecting to Wi-Fi…	Đang kết nối Wi-Fi…
+Loading…	Loading…	Đang tải…
+Directory unavailable	Directory unavailable	Danh bạ không khả dụng
+No Wi-Fi	No Wi-Fi	Không có Wi-Fi
+No stations	No stations	Không có đài nào
+No favourites	No favourites	Chưa có đài yêu thích
+Recent	Recent	Gần đây
+Artists	Artists	Nghệ sĩ
+Songs	Songs	Bài hát
+No results	No results	Không có kết quả
+Search library...	Search library...	Tìm trong thư viện...
+Turn wheel to spell	Turn wheel to spell	Xoay vòng để nhập chữ
+>> to result	>> to result	>> tới kết quả
+<< as Backspace	<< as Backspace	<< để xóa ký tự
+Song	Song	Bài hát
+Upload failed, %d sent	Upload failed, %d sent	Tải lên lỗi, đã gửi %d
+Scrobbles sent: %d	Scrobbles sent: %d	Đã gửi Scrobble: %d
+Nothing to upload	Nothing to upload	Không có gì để tải lên
+Uploading scrobbles	Uploading scrobbles	Đang tải lên Scrobble
+Already uploading	Already uploading	Đang tải lên rồi
+Upload failed	Upload failed	Tải lên thất bại
+Standby Shutdown	Standby Shutdown	Tắt sau khi chờ
+%u h	%u h	%u giờ
+Idle Mode	Idle Mode	Khi nhàn rỗi
+Auto-Shutdown	Auto-Shutdown	Tự tắt nguồn
+Auto-Standby	Auto-Standby	Tự chờ
+Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	Chỉnh Chế độ phát, Bộ chỉnh âm, Phát liền mạch, Chuyển mượt, Nhớ vị trí và Tiếp tục bài dài.
+Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	Chỉnh Khuếch đại, ReplayGain, giới hạn âm lượng, cân bằng kênh, bộ lọc DAC và USB Audio.
+Update Library, configure Artists tag mode, Scan Song Durations and Folders.	Update Library, configure Artists tag mode, Scan Song Durations and Folders.	Cập nhật thư viện, chỉnh thẻ Nghệ sĩ, Quét độ dài bài hát và Thư mục.
+Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	Tùy biến màu sắc, Giao diện tối, Đang phát, bố cục Trang chủ và Hướng dẫn cài đặt.
+Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	Chỉnh độ sáng, thời gian tắt màn hình, Giữ sáng thông minh, Ánh sáng ấm và Màn hình khóa.
+Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	Tùy chỉnh độ nhạy vòng xoay, phím giữ, Âm phím và mở khóa đánh thức.
+Connect Wi-Fi networks and manage saved wireless connections.	Connect Wi-Fi networks and manage saved wireless connections.	Kết nối mạng Wi-Fi và quản lý các mạng không dây đã lưu.
+Pair Bluetooth headphones, speakers and manage audio options.	Pair Bluetooth headphones, speakers and manage audio options.	Ghép đôi tai nghe, loa Bluetooth và chỉnh tùy chọn âm thanh.
+Configure AirPlay, DLNA and Wi-Fi File Transfer.	Configure AirPlay, DLNA and Wi-Fi File Transfer.	Thiết lập AirPlay, DLNA và Truyền tệp qua Wi-Fi.
+Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	Điều khiển phát nhạc từ xa bằng ứng dụng Eddict Player qua Bluetooth hoặc Wi-Fi.
+Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	Quản lý tự chờ, hẹn giờ tắt, giới hạn sạc và Wi-Fi thông minh.
+Set Date & Time, Language, Firmware Update, Reset and About device info.	Set Date & Time, Language, Firmware Update, Reset and About device info.	Đặt Ngày & giờ, Ngôn ngữ, Cập nhật phần mềm, Đặt lại và thông tin máy.
+Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	Kết nối mạng Wi-Fi và ghép đôi tai nghe hoặc loa Bluetooth.
+Adjust brightness, backlight timeout, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Night Shift and Lock Screen.	Chỉnh độ sáng, thời gian tắt màn hình, Ánh sáng ấm và Màn hình khóa.
+Set the clock, date, time zone and 12/24-hour time format.	Set the clock, date, time zone and 12/24-hour time format.	Đặt đồng hồ, ngày tháng, múi giờ và định dạng 12/24 giờ.
+Choose the interface language.	Choose the interface language.	Chọn ngôn ngữ giao diện.
+Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	Kiểm tra và cài đặt bản cập nhật Q2 Neo qua Wi-Fi hoặc thẻ SD.
+Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	Kiểm tra mỗi ngày một lần qua Wi-Fi và báo khi có bản Q2 Neo mới hơn.
+Restore firmware settings or clear cached library data.	Restore firmware settings or clear cached library data.	Khôi phục cài đặt phần mềm hoặc xóa dữ liệu bộ đệm thư viện.
+View stock firmware version, Q2 Neo version, storage and device info.	View stock firmware version, Q2 Neo version, storage and device info.	Xem phiên bản phần mềm gốc, phiên bản Q2 Neo, bộ nhớ và thông tin thiết bị.
+Adjust how far you spin the touch wheel to move one step.	Adjust how far you spin the touch wheel to move one step.	Chỉnh mức xoay vòng cảm ứng cần thiết để di chuyển một bước.
+Action when holding Return: go to Home or jump to Now Playing.	Action when holding Return: go to Home or jump to Now Playing.	Thao tác khi giữ Quay lại: về Trang chủ hoặc mở Đang phát.
+Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	Thao tác khi giữ Phát/Tạm dừng: Đang phát hoặc Menu hàng đợi ở danh sách; Màn hình khóa hoặc Tùy chọn ở Đang phát.
+Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	Thao tác khi giữ Giữa: Menu hàng đợi hoặc Tắt nguồn ở danh sách; Tùy chọn hoặc Tắt nguồn ở Đang phát.
+Play a soft click through the internal speaker as you scroll or press buttons.	Play a soft click through the internal speaker as you scroll or press buttons.	Phát tiếng tách nhẹ qua loa trong khi cuộn hoặc bấm phím.
+Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	Giữ tiếng tách loa trong ngay cả khi cắm tai nghe, Bluetooth hoặc USB DAC.
+Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	Chọn Vòng xoay (tìm trực tiếp bằng vòng xoay) hoặc QWERTY (bàn phím 4 hàng cảm ứng và vòng xoay).
+Choose which hardware buttons stay active while the screen is turned off.	Choose which hardware buttons stay active while the screen is turned off.	Chọn các phím cứng vẫn hoạt động khi tắt màn hình.
+Require a single or double press of Centre to wake the screen while locked.	Require a single or double press of Centre to wake the screen while locked.	Yêu cầu nhấn 1 hoặc 2 lần nút Giữa để đánh thức màn hình khi khóa.
+Require extra wheel travel before changing volume while the screen is off.	Require extra wheel travel before changing volume while the screen is off.	Yêu cầu xoay nhiều hơn trước khi đổi âm lượng lúc tắt màn hình.
+Adjust screen backlight brightness level.	Adjust screen backlight brightness level.	Chỉnh mức độ sáng đèn nền màn hình.
+How long the screen stays lit before turning off automatically.	How long the screen stays lit before turning off automatically.	Thời gian màn hình giữ sáng trước khi tự động tắt.
+Keep the screen awake longer while music is actively playing.	Keep the screen awake longer while music is actively playing.	Giữ màn hình sáng lâu hơn khi đang phát nhạc.
+Warm the display colour temperature in the evening to reduce glare.	Warm the display colour temperature in the evening to reduce glare.	Làm ấm tông màu màn hình vào buổi tối để giảm chói mắt.
+Choose lock screen wallpaper, background style, slider and unlock gestures.	Choose lock screen wallpaper, background style, slider and unlock gestures.	Chọn hình nền, kiểu nền, thanh trượt và thao tác mở màn hình khóa.
+Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	Tùy chỉnh Màu ảnh bìa, Ảnh bìa nghiêng, Ảnh phóng to và nhãn định dạng.
+Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	Chỉnh bố cục Trang chủ, Phím tắt, chỉ báo Thanh trạng thái và mục menu ẩn.
+Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	Đa sắc cấp màu riêng cho Nhạc, Podcast, Sách nói và Hệ thống, hoặc chọn 1 trong 13 màu đơn.
+Tint surfaces, bands, hairlines and muted text with the active Neo colour.	Tint surfaces, bands, hairlines and muted text with the active Neo colour.	Nhuộm nền, dải màu, đường mảnh và chữ phụ theo màu Neo đang chọn.
+Derive Now Playing accent, surfaces or full background fill from the playing album cover.	Derive Now Playing accent, surfaces or full background fill from the playing album cover.	Lấy màu nhấn, nền hoặc phủ toàn màn hình Đang phát từ ảnh bìa album.
+Show the Now Playing album cover angled in perspective above its reflection.	Show the Now Playing album cover angled in perspective above its reflection.	Hiển thị ảnh bìa Đang phát nghiêng phối cảnh phía trên bóng phản chiếu.
+Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	Hiện nhãn định dạng âm thanh, tần số lấy mẫu, độ sâu bit và tốc độ bit ở Đang phát.
+Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	Chỉnh sắp xếp Cover Flow, Cuộn nhanh, Thanh vị trí và ẩn mục trùng lặp.
+Switch between Dark, Light or automatic sunrise/sunset schedule.	Switch between Dark, Light or automatic sunrise/sunset schedule.	Chuyển giữa Tối, Sáng hoặc tự động theo bình minh/hoàng hôn.
+Round selection highlights and cards to match the Q2 screen corners.	Round selection highlights and cards to match the Q2 screen corners.	Bo tròn vùng chọn và thẻ cho đồng bộ với góc màn hình Q2.
+Choose Split (menu + cover art), Full list or Carousel Home layout.	Choose Split (menu + cover art), Full list or Carousel Home layout.	Chọn bố cục Trang chủ: Chia đôi (menu + ảnh bìa), Đầy màn hình hoặc Băng chuyền.
+Pick the quick-access item shown on the Home menu.	Pick the quick-access item shown on the Home menu.	Chọn mục truy cập nhanh hiển thị trên menu Trang chủ.
+Slide Library directly into Home's left pane in Split layout.	Slide Library directly into Home's left pane in Split layout.	Trượt Thư viện thẳng vào khung trái Trang chủ ở bố cục Chia đôi.
+Update Home's right pane to preview the highlighted menu row.	Update Home's right pane to preview the highlighted menu row.	Cập nhật khung phải Trang chủ để xem trước mục menu đang chọn.
+Display Q2 Neo in the status bar title area on the Home screen.	Display Q2 Neo in the status bar title area on the Home screen.	Hiển thị chữ Q2 Neo ở vùng tiêu đề thanh trạng thái tại Trang chủ.
+Show this description overlay after lingering 1.5 seconds on a settings option.	Show this description overlay after lingering 1.5 seconds on a settings option.	Hiện bảng mô tả này sau khi dừng 1,5 giây trên một mục cài đặt.
+Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	Chọn cách hiển thị mức pin trên thanh trạng thái.
+Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	Hiển thị giờ hiện tại ở vùng tiêu đề thanh trạng thái.
+Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	Ẩn các mục không dùng như Phát trực tuyến hoặc Thư mục.
+Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Chọn kiểu Lưới, Cover Flow hoặc Danh sách khi xem album của nghệ sĩ.
+Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	Duyệt danh sách phát theo dạng danh sách cổ điển hoặc Cover Flow.
+Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	Chọn thứ tự sắp xếp album trong Cover Flow.
+Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	Tạo lại bộ đệm ảnh bìa Cover Flow ở lần mở tiếp theo.
+Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	Hiện chữ cái nhảy nhanh và tăng tốc cuộn trên thư viện lớn.
+Measure track lengths in the background for track lists and cues.	Measure track lengths in the background for track lists and cues.	Đo độ dài bài hát chạy nền cho danh sách bài và tệp CUE.
+Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	Chỉnh Tự động cập nhật, Quét nhanh, Quét thư mục và Quét toàn bộ thư viện.
+Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	Tự chạy Quét nhanh thư viện khi ngắt Bộ nhớ USB hoặc gắn thẻ SD.
+Fast diff scan: only checks added, removed or edited files and keeps existing tags.	Fast diff scan: only checks added, removed or edited files and keeps existing tags.	Quét nhanh thay đổi: chỉ kiểm tra tệp thêm, xóa hoặc sửa và giữ nguyên thẻ cũ.
+Scan and refresh tags inside selected folders only.	Scan and refresh tags inside selected folders only.	Chỉ quét và làm mới thẻ bên trong các thư mục đã chọn.
+Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	Xóa và dựng lại toàn bộ dữ liệu thư viện từ đầu. Chậm hơn; dùng khi bị lệch.
+Display a position indicator bar along the bottom of Cover Flow.	Display a position indicator bar along the bottom of Cover Flow.	Hiển thị thanh chỉ báo vị trí dọc cạnh dưới Cover Flow.
+Hide duplicate album entries with matching title and artist.	Hide duplicate album entries with matching title and artist.	Ẩn các album trùng lặp có cùng tên và nghệ sĩ.
+Hide duplicate song entries inside Cover Flow album track lists.	Hide duplicate song entries inside Cover Flow album track lists.	Ẩn các bài hát trùng lặp trong danh sách bài album của Cover Flow.
+Write artwork decode failures to the SD card for troubleshooting.	Write artwork decode failures to the SD card for troubleshooting.	Ghi các lỗi giải mã ảnh bìa vào thẻ SD để khắc phục sự cố.
+Switch between sequential, repeat one, repeat all and shuffle modes.	Switch between sequential, repeat one, repeat all and shuffle modes.	Chuyển giữa phát tuần tự, lặp một bài, lặp tất cả và ngẫu nhiên.
+Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	Mở EQ 3 dải đơn giản hoặc PEQ 30 dải kèm cấu hình AutoEQ.
+Play consecutive tracks seamlessly with zero silence between them.	Play consecutive tracks seamlessly with zero silence between them.	Phát nối tiếp các bài liền mạch không có khoảng lặng ở giữa.
+Smoothly fade between tracks for up to 15 seconds.	Smoothly fade between tracks for up to 15 seconds.	Chuyển mượt giữa các bài hát với thời lượng tối đa 15 giây.
+Restore your last queue and playback position after restarting.	Restore your last queue and playback position after restarting.	Khôi phục hàng đợi và vị trí phát cuối cùng sau khi khởi động lại.
+Remember playback position inside long tracks, podcasts and audiobooks.	Remember playback position inside long tracks, podcasts and audiobooks.	Ghi nhớ vị trí đang nghe trong bài dài, podcast và sách nói.
+Pause or block playback when no headphones or audio output are connected.	Pause or block playback when no headphones or audio output are connected.	Tạm dừng hoặc chặn phát khi chưa kết nối tai nghe hay đầu ra âm thanh.
+Switch headphone amplifier output gain between Low and High.	Switch headphone amplifier output gain between Low and High.	Chuyển mức khuếch đại đầu ra tai nghe giữa Thấp và Cao.
+Normalize loudness automatically across tracks or albums using tags.	Normalize loudness automatically across tracks or albums using tags.	Tự động cân bằng độ lớn âm lượng giữa các bài hoặc album theo thẻ.
+Set an upper volume cap to protect your ears and sensitive IEMs.	Set an upper volume cap to protect your ears and sensitive IEMs.	Đặt ngưỡng âm lượng tối đa để bảo vệ tai và tai nghe IEM nhạy.
+Set the volume level applied automatically at power-on.	Set the volume level applied automatically at power-on.	Đặt mức âm lượng được áp dụng tự động khi bật máy.
+Shift left/right stereo channel balance.	Shift left/right stereo channel balance.	Chỉnh cân bằng âm thanh giữa kênh trái và phải.
+Mix left and right audio channels together into mono output.	Mix left and right audio channels together into mono output.	Trộn kênh trái và phải thành đầu ra âm thanh đơn kênh (mono).
+Swap left and right stereo channels.	Swap left and right stereo channels.	Hoán đổi kênh âm thanh trái và phải.
+Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-screen album artwork after 10 seconds idle on Now Playing.	Hiển thị ảnh bìa toàn màn hình sau 10 giây không thao tác ở Đang phát.
+Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	Chọn đặc tính bộ lọc tái tạo số của DAC.
+Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	Chọn cách giải mã và xuất luồng âm thanh DSD.
+Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	Thiết lập đầu ra âm thanh USB DAC và hành vi âm lượng phần cứng.
+Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	Chỉnh thẻ nghệ sĩ, xem album danh sách/lưới, sắp xếp và Thư mục gốc.
+Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	Nhóm Nghệ sĩ theo thẻ Nghệ sĩ bài hát hoặc Nghệ sĩ album.
+Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Chuyển Thư viện -> Album giữa Danh sách (kèm Năm · Nghệ sĩ) và Lưới ảnh bìa.
+Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sắp xếp album của nghệ sĩ theo Năm hoặc bảng chữ cái A-Z.
+Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	Xếp album theo Năm từ mới nhất hoặc cũ nhất trước.
+Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Thứ tự mặc định cho Thư viện -> Album: Tên, Nghệ sĩ, Năm hoặc Mới thêm.
+Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	Thứ tự mặc định cho Thư viện -> Bài hát: Tiêu đề, Nghệ sĩ, Album hoặc Năm.
+Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	Thứ tự mặc định cho album của nghệ sĩ: Năm hoặc Tên.
+Default sort order for Playlists: Name or Modified.	Default sort order for Playlists: Name or Modified.	Thứ tự mặc định cho Danh sách phát: Tên hoặc Ngày sửa.
+Start Folder browsing directly inside a chosen top-level SD card folder.	Start Folder browsing directly inside a chosen top-level SD card folder.	Mở thẳng một thư mục cấp gốc đã chọn trên thẻ SD khi duyệt Thư mục.
+Automatically continue playback into the next folder when one finishes.	Automatically continue playback into the next folder when one finishes.	Tự động phát tiếp sang thư mục kế tiếp khi hết thư mục hiện tại.
+Display embedded or folder artwork while browsing folders.	Display embedded or folder artwork while browsing folders.	Hiển thị ảnh bìa nhúng hoặc ảnh thư mục khi duyệt thư mục.
+Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	Chọn Tắt, Tự tắt nguồn hoặc Tự chờ (5 phút) khi ngừng phát nhạc.
+Power the Q2 completely off after this idle duration (10 min to 2 hours).	Power the Q2 completely off after this idle duration (10 min to 2 hours).	Tắt hẳn Q2 sau khoảng thời gian nhàn rỗi này (10 phút đến 2 giờ).
+Put the Q2 into low-power standby after idle playback stops.	Put the Q2 into low-power standby after idle playback stops.	Đưa Q2 vào chế độ chờ tiết kiệm pin sau khi dừng phát nhạc.
+Power the Q2 completely off after an idle period.	Power the Q2 completely off after an idle period.	Tắt nguồn hoàn toàn Q2 sau một khoảng thời gian nhàn rỗi.
+Automatically pause playback and power down after a countdown.	Automatically pause playback and power down after a countdown.	Tự động tạm dừng phát nhạc và tắt nguồn sau thời gian đếm ngược.
+Power off completely if the Q2 stays asleep in Standby past this hour limit.	Power off completely if the Q2 stays asleep in Standby past this hour limit.	Tắt nguồn hoàn toàn nếu Q2 ở Chế độ chờ quá số giờ giới hạn này.
+Power off completely if the Q2 stays asleep past this hour limit.	Power off completely if the Q2 stays asleep past this hour limit.	Tắt nguồn hoàn toàn nếu Q2 ngủ quá số giờ giới hạn này.
+Stop battery charging at 80%, preserving long-term battery health.	Stop battery charging at 80%, preserving long-term battery health.	Dừng sạc pin ở 80%, giúp kéo dài tuổi thọ pin.
+Enable or limit battery charging while connected over USB.	Enable or limit battery charging while connected over USB.	Bật hoặc giới hạn sạc pin khi đang kết nối qua USB.
+Power down the Wi-Fi radio when idle and wake it automatically on demand.	Power down the Wi-Fi radio when idle and wake it automatically on demand.	Tắt sóng Wi-Fi khi nhàn rỗi và tự động bật lại khi cần dùng.
+Start and stop playback automatically with USB power in a car.	Start and stop playback automatically with USB power in a car.	Tự động phát và dừng nhạc theo nguồn điện USB trên ô tô.
+Inspect battery discharge history and runtime statistics.	Inspect battery discharge history and runtime statistics.	Xem lịch sử xả pin và thống kê thời gian sử dụng.
+Automatically resume playback when a Bluetooth audio device connects.	Automatically resume playback when a Bluetooth audio device connects.	Tự động phát tiếp khi thiết bị âm thanh Bluetooth kết nối.
+Sync the Q2's volume directly with connected Bluetooth headphones.	Sync the Q2's volume directly with connected Bluetooth headphones.	Đồng bộ trực tiếp âm lượng Q2 với tai nghe Bluetooth đang kết nối.
+Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	Dùng Q2 làm bộ thu Bluetooth DAC cho điện thoại hoặc máy tính.
+Choose Cover Colour, Plain or Blurred Cover for the lock screen.	Choose Cover Colour, Plain or Blurred Cover for the lock screen.	Chọn Màu ảnh bìa, Trơn hoặc Ảnh bìa mờ cho màn hình khóa.
+Use the classic glossy unlock slider on the lock screen.	Use the classic glossy unlock slider on the lock screen.	Dùng thanh trượt mở khóa bóng cổ điển trên màn hình khóa.
+Allow pressing Return to dismiss the lock screen.	Allow pressing Return to dismiss the lock screen.	Cho phép nhấn Quay lại để thoát màn hình khóa.
+Spin the wheel to slide the lock knob instead of adjusting volume.	Spin the wheel to slide the lock knob instead of adjusting volume.	Xoay vòng để kéo nút mở khóa thay vì chỉnh âm lượng.
+Hide the Streaming entry from the Home menu.	Hide the Streaming entry from the Home menu.	Ẩn mục Phát trực tuyến khỏi menu Trang chủ.
+Hide the Folder entry from the Home menu.	Hide the Folder entry from the Home menu.	Ẩn mục Thư mục khỏi menu Trang chủ.
+View and reorder tracks coming up in the playback queue.	View and reorder tracks coming up in the playback queue.	Xem và sắp xếp lại các bài sắp phát trong hàng đợi.
+Open the current track's artist page.	Open the current track's artist page.	Mở trang nghệ sĩ của bài đang phát.
+Open the current track's album page.	Open the current track's album page.	Mở trang album của bài đang phát.
+Open the folder containing the current track.	Open the folder containing the current track.	Mở thư mục chứa bài đang phát.
+Toggle shuffled playback order for the current queue.	Toggle shuffled playback order for the current queue.	Bật hoặc tắt phát ngẫu nhiên cho hàng đợi hiện tại.
+Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode between Off, Repeat All and Repeat One.	Chuyển chế độ lặp giữa Tắt, Lặp tất cả và Lặp một bài.
+Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Chỉnh tốc độ phát (1x, 1,25x, 1,5x, 2x). Chỉ áp dụng cho tệp dưới 48 kHz.
+Add the current track to a playlist.	Add the current track to a playlist.	Thêm bài đang phát vào một danh sách phát.
+Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	Tìm và tải ảnh bìa cùng lời bài hát cho bài này.
+Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	Mở Bộ chỉnh âm để chỉnh PEQ, 3 dải hoặc cấu hình sẵn.
+Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	Làm ấm màu màn hình ban đêm (Tắt, Bật hoặc Tự động 19:00-7:00).
+Select a setting to adjust.	Select a setting to adjust.	Chọn một cài đặt để điều chỉnh.
+Sleep Timer: %d min	Sleep Timer: %d min	Hẹn giờ tắt: %d phút
+Sleep Timer: %d:%02d	Sleep Timer: %d:%02d	Hẹn giờ tắt: %d:%02d
+Connect to Wi-Fi first	Connect to Wi-Fi first	Hãy kết nối Wi-Fi trước
+Charge Limit is not enforced while the Q2 is off.	Charge Limit is not enforced while the Q2 is off.	Giới hạn sạc không có tác dụng khi Q2 đã tắt nguồn.
+Enable Auto-shutdown?	Enable Auto-shutdown?	Bật Tự tắt nguồn?
+Standby may leave the Q2 unresponsive.	Standby may leave the Q2 unresponsive.	Chế độ chờ có thể khiến Q2 không phản hồi.
+Use Auto-shutdown instead. Enable Standby?	Use Auto-shutdown instead. Enable Standby?	Nên dùng Tự tắt nguồn thay thế. Vẫn bật Chế độ chờ?
+Accept	Accept	Đồng ý
+Idle Mode: Off	Idle Mode: Off	Khi nhàn rỗi: Tắt
+Idle Mode: Auto-Shutdown	Idle Mode: Auto-Shutdown	Khi nhàn rỗi: Tự tắt nguồn
+Idle Mode: Auto-Standby	Idle Mode: Auto-Standby	Khi nhàn rỗi: Tự chờ
+Shutdown Timer: 10 min	Shutdown Timer: 10 min	Hẹn tắt nguồn: 10 phút
+Shutdown Timer: 30 min	Shutdown Timer: 30 min	Hẹn tắt nguồn: 30 phút
+Shutdown Timer: 1 hour	Shutdown Timer: 1 hour	Hẹn tắt nguồn: 1 giờ
+Shutdown Timer: 2 hours	Shutdown Timer: 2 hours	Hẹn tắt nguồn: 2 giờ
+Enable Auto-Shutdown?	Enable Auto-Shutdown?	Bật Tự tắt nguồn?
+Use Auto-Shutdown instead. Enable Standby?	Use Auto-Shutdown instead. Enable Standby?	Nên dùng Tự tắt nguồn thay thế. Vẫn bật Chế độ chờ?
+Boot logo must be a 320x375 JPEG	Boot logo must be a 320x375 JPEG	Logo khởi động phải là JPEG 320x375
+Could not save boot logo	Could not save boot logo	Không thể lưu logo khởi động
+Multicolor	Multicolor	Đa sắc
+Red	Red	Đỏ
+Yellow	Yellow	Vàng
+Green	Green	Xanh lá
+Teal	Teal	Xanh ngọc
+Blue	Blue	Xanh dương
+Purple	Purple	Tím
+Pink	Pink	Hồng
+Orange	Orange	Cam
+Desert	Desert	Sa mạc
+Olive	Olive	Ô liu
+Glacier	Glacier	Băng hà
+Deep Blue	Deep Blue	Xanh đậm
+Burgundy	Burgundy	Đỏ rượu
+Accent Only	Accent Only	Chỉ màu nhấn
+Whole Screen	Whole Screen	Toàn màn hình
+Fill	Fill	Phủ kín
+Show Wordmark	Show Wordmark	Hiện tên Q2 Neo
+Tinted Background	Tinted Background	Nền nhuộm màu
+Angled Cover	Angled Cover	Ảnh bìa nghiêng
+Format & Bitrate	Format & Bitrate	Định dạng & Tốc độ bit
+Library on Home	Library on Home	Thư viện tại Trang chủ
+Row Preview	Row Preview	Xem trước mục chọn
+Rated Albums	Rated Albums	Album đã đánh giá
+Podcasts	Podcasts	Podcast
+Audiobooks	Audiobooks	Sách nói
+None	None	Không
+Rated Artists	Rated Artists	Nghệ sĩ đã đánh giá
+Play a Tidal album or playlist first	Play a Tidal album or playlist first	Hãy phát một album hoặc danh sách phát Tidal trước
+Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	Đang tải %u / %u. Nhấn để dừng
+Download Playing Songs	Download Playing Songs	Tải các bài đang phát
+Tidal Cache full: %u of %u song saved	Tidal Cache full: %u of %u song saved	Bộ đệm Tidal đầy: đã lưu %u / %u bài
+Tidal Cache full: %u of %u songs saved	Tidal Cache full: %u of %u songs saved	Bộ đệm Tidal đầy: đã lưu %u / %u bài
+Downloaded %u of %u song	Downloaded %u of %u song	Đã tải %u / %u bài
+Downloaded %u of %u songs	Downloaded %u of %u songs	Đã tải %u / %u bài
+Nothing to play next	Nothing to play next	Không có bài phát tiếp theo
+Next in Queue	Next in Queue	Tiếp theo trong hàng đợi
+Next From List	Next From List	Tiếp theo từ danh sách
+Queue changed	Queue changed	Hàng đợi đã thay đổi
+Never	Never	Không bao giờ
+USB DAC Charging: %s	USB DAC Charging: %s	Sạc USB DAC: %s
+Spectrum	Spectrum	Phổ tần
+Oscilloscope	Oscilloscope	Dao động ký
+VU Meters	VU Meters	Đồng hồ VU
+Halo	Halo	Hào quang
+Pulsar	Pulsar	Nhịp xung
+Contour	Contour	Đường đồng mức
+More	More	Thêm
+A-B Repeat	A-B Repeat	Lặp A-B
+Speed	Speed	Tốc độ
+*Only for 48 kHz and below	*Only for 48 kHz and below	*Chỉ áp dụng cho 48 kHz trở xuống
+No lyrics	No lyrics	Không có lời bài hát
+Genre	Genre	Thể loại
+Size	Size	Kích thước
+Year	Year	Năm
+Format	Format	Định dạng
+Bit Depth	Bit Depth	Độ sâu bit
+Bit Rate	Bit Rate	Tốc độ bit
+Sample Rate	Sample Rate	Tần số lấy mẫu
+Auto Scan	Auto Scan	Tự động quét
+Update Library Now	Update Library Now	Cập nhật thư viện ngay
+Scan Folders	Scan Folders	Quét thư mục
+OK	OK	OK
+Key Lock	Key Lock	Khóa phím
+Low Gain	Low Gain	Khuếch đại thấp
+USB Storage	USB Storage	Bộ nhớ USB
+Custom	Custom	Tùy chỉnh
+Reset	Reset	Đặt lại
+Open this address in a browser:	Open this address in a browser:	Mở địa chỉ này trong trình duyệt:
+Downloading	Downloading	Đang tải
+Downloaded	Downloaded	Đã tải xong
+Baidu Netdisk	Baidu Netdisk	Baidu Netdisk
+Sign Out	Sign Out	Đăng xuất
+Sign In	Sign In	Đăng nhập
+Scan with the Baidu app to sign in	Scan with the Baidu app to sign in	Quét bằng ứng dụng Baidu để đăng nhập
+Baidu encryption protects your privacy	Baidu encryption protects your privacy	Mã hóa Baidu bảo vệ quyền riêng tư của bạn
+Bluetooth RF test: connect from a computer	Bluetooth RF test: connect from a computer	Kiểm tra RF Bluetooth: kết nối từ máy tính
+Press Next to exit	Press Next to exit	Nhấn Tiếp để thoát
+Brightness Test	Brightness Test	Kiểm tra độ sáng
+Next	Next	Tiếp
+Bluetooth Test	Bluetooth Test	Kiểm tra Bluetooth
+Down	Down	Xuống
+Up	Up	Lên
+Swipe Left	Swipe Left	Vuốt trái
+Swipe Right	Swipe Right	Vuốt phải
+Key Test	Key Test	Kiểm tra phím
+Headphone Test	Headphone Test	Kiểm tra tai nghe
+Plug in single-ended headphones	Plug in single-ended headphones	Cắm tai nghe cổng đơn (3.5 mm)
+Play (left male, right female)	Play (left male, right female)	Phát (trái giọng nam, phải giọng nữ)
+Bluetooth Receiver Test	Bluetooth Receiver Test	Kiểm tra thu Bluetooth
+Battery Test	Battery Test	Kiểm tra pin
+Battery:	Battery:	Pin:
+Charging:	Charging:	Đang sạc:
+microSD Test	microSD Test	Kiểm tra microSD
+Touch Test	Touch Test	Kiểm tra cảm ứng
+Wi-Fi Test	Wi-Fi Test	Kiểm tra Wi-Fi
+Export Playlists	Export Playlists	Xuất danh sách phát
+Playlist	Playlist	Danh sách phát
+0 songs	0 songs	0 bài hát
+Baker Island	Baker Island	Đảo Baker
+Midway	Midway	Midway
+Honolulu	Honolulu	Honolulu
+Anchorage	Anchorage	Anchorage
+Los Angeles	Los Angeles	Los Angeles
+Denver	Denver	Denver
+Mexico City	Mexico City	Mexico City
+New York	New York	New York
+Halifax	Halifax	Halifax
+St. John's	St. John's	St. John's
+Buenos Aires	Buenos Aires	Buenos Aires
+Azores	Azores	Azores
+London	London	Luân Đôn
+Amsterdam	Amsterdam	Amsterdam
+Bucharest	Bucharest	Bucharest
+Kuwait	Kuwait	Kuwait
+Tehran	Tehran	Tehran
+Muscat	Muscat	Muscat
+Kabul	Kabul	Kabul
+Karachi	Karachi	Karachi
+Dhaka	Dhaka	Dhaka
+Bangkok	Bangkok	Bangkok
+Shanghai	Shanghai	Thượng Hải
+Tokyo	Tokyo	Tokyo
+Adelaide	Adelaide	Adelaide
+Sydney	Sydney	Sydney
+Fiji	Fiji	Fiji
+Marquesas	Marquesas	Marquesas
+South Georgia	South Georgia	Nam Georgia
+Colombo	Colombo	Colombo
+Kathmandu	Kathmandu	Kathmandu
+Yangon	Yangon	Yangon
+Eucla	Eucla	Eucla
+L. Howe	L. Howe	L. Howe
+Noumea	Noumea	Noumea
+Chatham	Chatham	Chatham
+Tongatapu	Tongatapu	Tongatapu
+Kiritimati	Kiritimati	Kiritimati
+Chicago	Chicago	Chicago
+Phoenix	Phoenix	Phoenix
+Kolkata	Kolkata	Kolkata
+Brisbane	Brisbane	Brisbane
+Auckland	Auckland	Auckland

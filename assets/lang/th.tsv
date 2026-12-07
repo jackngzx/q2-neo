@@ -1,0 +1,1263 @@
+# ไทย
+History_record	History record	ประวัติการเล่น
+about_cardcap	Card Capacity	ความจุการ์ด
+about_cardremain	Remaining	พื้นที่คงเหลือ
+about_ipaddr	IP Address	ที่อยู่ IP
+about_model	Model	รุ่น
+about_more	*Our sincere thanks go to the DiamondBond team and all its enthusiasts for their ingenuity, outstanding solutions, and generous contributions.	*ขอขอบคุณทีม DiamondBond และผู้สนับสนุนทุกท่านอย่างจริงใจ สำหรับความคิดสร้างสรรค์ โซลูชันอันยอดเยี่ยม และการมีส่วนร่วมอันทรงคุณค่า
+about_sn	Serial Number	หมายเลขเครื่อง
+about_version	Version	เวอร์ชัน
+about_wifimac	Wi-Fi MAC	Wi-Fi MAC
+album	Album	อัลบั้ม
+albumsinger	Album artist	ศิลปินอัลบั้ม
+allmusic	All Songs	เพลงทั้งหมด
+audio_settings	Audio settings	ตั้งค่าเสียง
+baidu_login	Log In	เข้าสู่ระบบ
+baidu_login_tips1	Please use Baidu Netdisk or Baidu App to scan the code to login	โปรดใช้แอป Baidu Netdisk หรือ Baidu สแกนโค้ดเพื่อเข้าสู่ระบบ
+baidu_login_tips2	Baidu encryption technology protects your privacy and security	เทคโนโลยีเข้ารหัสของ Baidu ปกป้องความเป็นส่วนตัวและความปลอดภัยของคุณ
+baidu_loginout	Log Out	ออกจากระบบ
+baidunet_floderinfo_failed	Failed to get file list	โหลดรายการไฟล์ไม่สำเร็จ
+batch_addplaylist	Add to Playlist	เพิ่มในเพลย์ลิสต์
+bt_adjvol	Bluetooth Headset Volume Control	ควบคุมระดับเสียงหูฟังบลูทูธ
+bt_compatiabledev	Compatible Device	อุปกรณ์ที่ใช้งานได้
+bt_name	Bluetooth Name	ชื่อบลูทูธ
+bt_paireddev	Paired Device	อุปกรณ์ที่จับคู่แล้ว
+bt_quality	Quality	คุณภาพเสียง
+bt_search	Scan now	สแกนตอนนี้
+btcode_aac	AAC	AAC
+btcode_aptx	aptX	aptX
+btcode_aptxhd	aptX HD	aptX HD
+btcode_ldacauto	LDAC Connection (auto)	LDAC (อัตโนมัติ)
+btcode_ldachq	LDAC HQ	LDAC คุณภาพสูง
+btcode_ldacst	LDAC Standard	LDAC มาตรฐาน
+btcode_sbc	SBC	SBC
+btcode_sbchq	SBC HQ	SBC คุณภาพสูง
+custom_eq	Custom	กำหนดเอง
+display_backlight	Brightness	ความสว่าง
+display_lighttime	Screen Off Time	เวลาปิดหน้าจอ
+display_screenlock	Lock Screen	หน้าจอล็อก
+dsdmode_d2p	D2P	D2P
+dsdmode_dop	DOP	DOP
+dsdmode_native	Native	เนทีฟ
+eq_blues	Blues	บลูส์
+eq_classical	Classical	คลาสสิก
+eq_club	Club	คลับ
+eq_custom1	Custom1	กำหนดเอง 1
+eq_custom2	Custom2	กำหนดเอง 2
+eq_custom3	Custom3	กำหนดเอง 3
+eq_dance	Dance	แดนซ์
+eq_doublebass	Sub-bass	ซับเบส
+eq_jazz	Jazz	แจ๊ส
+eq_metal	Metal	เมทัล
+eq_only48kmsg	EQ only for files below 48kHz.	EQ ใช้ได้เฉพาะไฟล์ต่ำกว่า 48kHz
+eq_pop	Pop	ป๊อป
+eq_reset	Reset	รีเซ็ต
+eq_rock	Rock	ร็อก
+eq_vocal	Vocal	เสียงร้อง
+fav	Favourites	รายการโปรด
+filter_delayfast	Low Delay Fast Roll-off	หน่วงต่ำ ตัดเร็ว
+filter_delayslow	Low Delay Slow Roll-off	หน่วงต่ำ ตัดช้า
+filter_fast	Fast Roll-off	ตัดเร็ว
+filter_slow	Slow Roll-off	ตัดช้า
+frequentplay	Frequent	เล่นบ่อย
+gain_high	High	สูง
+gain_low	Low	ต่ำ
+genre	Genre	แนวเพลง
+genre_statistics	Total %d songs	ทั้งหมด %d เพลง
+hr	Hi-Res	Hi-Res
+keyboard_keyword	Please enter keyword	ป้อนคำค้นหา
+keyboard_netname	Please enter network name	ป้อนชื่อเครือข่าย
+keyboard_password	Please enter password	ป้อนรหัสผ่าน
+keylock_all	Lock Volume & Buttons	ล็อกระดับเสียงและปุ่ม
+keylock_info	Only effective when the screen is off	มีผลเฉพาะเมื่อหน้าจอปิดอยู่
+keylock_info2	Effective on Lockscreen and when Screen Off	มีผลเมื่ออยู่หน้าจอล็อกและตอนปิดหน้าจอ
+keylock_key	Lock Buttons Only	ล็อกเฉพาะปุ่ม
+keylock_volume	Lock Volume Only	ล็อกเฉพาะระดับเสียง
+lan_english	English	English
+lan_french	Français	Français
+lan_german	Deutsch	Deutsch
+lan_italian	Italiano	Italiano
+lan_japanese	日本語	日本語
+lan_korean	한국어	한국어
+lan_polish	Polski	Polski
+lan_russian	Русский	Русский
+lan_simplified	简体中文	简体中文
+lan_spanish	español	español
+lan_thai	ภาษาไทย	ภาษาไทย
+lan_traditional	繁體中文	繁體中文
+lan_ukrainian	Українська	Українська
+lighttime_15s	15s	15 วินาที
+lighttime_1min	1min	1 นาที
+lighttime_2min	2min	2 นาที
+lighttime_30min	30min	30 นาที
+lighttime_30s	30s	30 วินาที
+lighttime_5min	5min	5 นาที
+lighttime_lyricmode	Lyrics mode	โหมดเนื้อเพลง
+lighttime_off	Off	ปิด
+list_baidu	Baidu Netdisk	Baidu Netdisk
+list_tidal	TIDAL	TIDAL
+local_album	Albums	อัลบั้ม
+local_allmusic	Local Songs	เพลงในเครื่อง
+local_allsongs	Songs	เพลง
+local_fav	Favourites	รายการโปรด
+local_frequentplay	Frequent	เล่นบ่อย
+local_genre	Genres	แนวเพลง
+local_hr	Hi-Res	Hi-Res
+local_playlist	Playlists	เพลย์ลิสต์
+local_recentadd	Recently Added	เพิ่มล่าสุด
+local_recentplay	Recent	ล่าสุด
+local_songer	Artists	ศิลปิน
+local_upmusic	Update Library	อัปเดตคลังเพลง
+login_out	Logout	ออกจากระบบ
+memplay_location	Location	ตำแหน่งที่เล่น
+memplay_off	Off	ปิด
+memplay_track	Track	แทร็ก
+msg_actionnotsupport	Non-local songs, not currently supported	ยังไม่รองรับเพลงที่ไม่ได้อยู่ในเครื่อง
+msg_actionscan	Scan music?	สแกนเพลงหรือไม่?
+msg_add_task	Please enter the URL of the file you want to download	โปรดป้อน URL ของไฟล์ที่ต้องการดาวน์โหลด
+msg_addfailed	Adding Failed	เพิ่มไม่สำเร็จ
+msg_addfavsuccess	Added To Fav	เพิ่มในรายการโปรดแล้ว
+msg_addplaylistsuccess	Added To Playlist	เพิ่มในเพลย์ลิสต์แล้ว
+msg_autoshutdown	Shutdown	ปิดเครื่อง
+msg_btabnormal	Bluetooth abnormal	บลูทูธทำงานผิดปกติ
+msg_btinit_run	Bluetooth Starting	กำลังเปิดบลูทูธ
+msg_btreconnect	Reconnect Bluetooth?	เชื่อมต่อบลูทูธอีกครั้ง?
+msg_cardeject	Audio Disconnected	ตัดการเชื่อมต่อเสียงแล้ว
+msg_cardinsert	Audio Connected	เชื่อมต่อเสียงแล้ว
+msg_checkfw	Checking FW	กำลังตรวจเฟิร์มแวร์
+msg_checkfwerr	FW. Check Error	ตรวจเฟิร์มแวร์ผิดพลาด
+msg_closesynclink	Please close SyncLink	โปรดปิด SyncLink
+msg_confirmupdate	Confirm Update?	ยืนยันการอัปเดต?
+msg_connected	Connected	เชื่อมต่อแล้ว
+msg_connecting	Connecting	กำลังเชื่อมต่อ
+msg_delalbum	Delete Album?	ลบอัลบั้ม?
+msg_delalbumfailed	Failed To Delete Album	ลบอัลบั้มไม่สำเร็จ
+msg_delalbumsuccess	Album Deleted	ลบอัลบั้มแล้ว
+msg_delartist	Delete Artist?	ลบศิลปิน?
+msg_delartistsuccess	Artist Deleted	ลบศิลปินแล้ว
+msg_delete_task	Are you sure you want to delete the download task?	ต้องการลบงานดาวน์โหลดนี้หรือไม่?
+msg_deletesource	Also delete source file	ลบไฟล์ต้นฉบับด้วย
+msg_delfile	Are you sure you want to delete this file?	ต้องการลบไฟล์นี้หรือไม่?
+msg_delfile	Delete File?	ลบไฟล์?
+msg_delfilefailed	Failed To Delete File	ลบไฟล์ไม่สำเร็จ
+msg_delfilesuccess	File Deleted	ลบไฟล์แล้ว
+msg_delgenre	Delete Genre?	ลบแนวเพลง?
+msg_delgenresuccess	Genre Deleted	ลบแนวเพลงแล้ว
+msg_delplaylist	Delete Playlist?	ลบเพลย์ลิสต์?
+msg_delplaylistfailed	Failed To Delete Playlist	ลบเพลย์ลิสต์ไม่สำเร็จ
+msg_delplaylistsuccess	Playlist Deleted	ลบเพลย์ลิสต์แล้ว
+msg_delsong	Delete Song?	ลบเพลง?
+msg_delsongfailed	Failed To Delete Song	ลบเพลงไม่สำเร็จ
+msg_delsongsuccess	Song Deleted	ลบเพลงแล้ว
+msg_disconnected	Disconnected	ตัดการเชื่อมต่อแล้ว
+msg_disonnectbt	Please disconnect the bluetooth device	โปรดตัดการเชื่อมต่ออุปกรณ์บลูทูธ
+msg_downloadpath	Download path is	เส้นทางดาวน์โหลดคือ
+msg_exist_task	The download task already exists	มีงานดาวน์โหลดนี้อยู่แล้ว
+msg_exitairplay	Quit AirPlay?	ออกจาก AirPlay?
+msg_exportplaylist	Export Playlist?	ส่งออกเพลย์ลิสต์?
+msg_exportsuccess	Export successful	ส่งออกสำเร็จ
+msg_factorysuccess	Restore to factory settings succeeded	คืนค่าโรงงานสำเร็จ
+msg_favsuccess	Added To Fav	เพิ่มในรายการโปรดแล้ว
+msg_file_exist	The file already exists	มีไฟล์นี้อยู่แล้ว
+msg_importplaylist	Import Playlists?	นำเข้าเพลย์ลิสต์?
+msg_importsuccess	Successfully imported	นำเข้าสำเร็จ
+msg_initsetsuccess	All settings initialized successfully	รีเซ็ตการตั้งค่าทั้งหมดสำเร็จ
+msg_latestfw	Latest Fw. Installed	ติดตั้งเฟิร์มแวร์ล่าสุดแล้ว
+msg_linkerror	WiFi Connection Error	เชื่อมต่อ Wi-Fi ผิดพลาด
+msg_lowarn	Line Out sets max volume, continue?	Line Out จะตั้งเสียงสูงสุด ดำเนินการต่อ?
+msg_lowpower	Low Battery	แบตเตอรี่ต่ำ
+msg_namenull	The name can't be empty	ชื่อต้องไม่ว่างเปล่า
+msg_netnameerr	Network Must Be Named	ต้องระบุชื่อเครือข่าย
+msg_no	Cancel	ยกเลิก
+msg_no_storage	Storage is full. Some songs couldn't be added.	พื้นที่เต็ม เพิ่มบางเพลงไม่สำเร็จ
+msg_noheadset	Playback is disabled without headphones. Please insert headphones.	ปิดการเล่นเมื่อไม่เสียบหูฟัง โปรดเสียบหูฟัง
+msg_nosongs	No songs in this folder	ไม่มีเพลงในโฟลเดอร์นี้
+msg_notalbuminfo	This file has no Album data	ไฟล์นี้ไม่มีข้อมูลอัลบั้ม
+msg_notfile	File Not Found	ไม่พบไฟล์
+msg_notfolder	Folder not found	ไม่พบโฟลเดอร์
+msg_notfoundfw	Fw. Not Found	ไม่พบเฟิร์มแวร์
+msg_notmemory	Memory is not enough	หน่วยความจำไม่เพียงพอ
+msg_notmemory	Out of memory	หน่วยความจำเต็ม
+msg_notnetwork	Network Disconnected	ตัดการเชื่อมต่อเครือข่าย
+msg_nototg	No OTG Found	ไม่พบอุปกรณ์ OTG
+msg_notplaylist	Playlist Not Found	ไม่พบเพลย์ลิสต์
+msg_notsongerinfo	This file has no Artist data	ไฟล์นี้ไม่มีข้อมูลศิลปิน
+msg_notsonglist	No Song List	ไม่มีรายการเพลง
+msg_notspecdir	Folder not specified	ไม่ได้ระบุโฟลเดอร์
+msg_notsupport	Not Supported	ไม่รองรับ
+msg_notsupportdel	Can't be removed	ไม่สามารถลบได้
+msg_nottf	No TF Card Found	ไม่พบการ์ด TF
+msg_otgeject	OTG Disconnected	ถอด OTG แล้ว
+msg_otginfoerr	Failed To Get Version Info	อ่านข้อมูลเวอร์ชันไม่สำเร็จ
+msg_otginsert	OTG Connected	เชื่อมต่อ OTG แล้ว
+msg_paircode	Bluetooth Code	รหัสจับคู่บลูทูธ
+msg_paired	Paired	จับคู่แล้ว
+msg_playlistexist	Playlist Already Exists	มีเพลย์ลิสต์นี้อยู่แล้ว
+msg_playlistfull	Could not create playlist	สร้างเพลย์ลิสต์ไม่สำเร็จ
+msg_poweroff	Shut Down?	ปิดเครื่อง?
+msg_resetdbsuccess	Reset completed	รีเซ็ตเสร็จสิ้น
+msg_restarting	Restarting	กำลังรีสตาร์ท
+msg_shortpasswd	8 Digits PIN At Least	รหัสผ่านอย่างน้อย 8 ตัว
+msg_start_download_task	start the download task	เริ่มงานดาวน์โหลด
+msg_stop_download_task	stop the download task	หยุดงานดาวน์โหลด
+msg_testmode	Enter test mode?	เข้าสู่โหมดทดสอบ?
+msg_tfeject	TF Card Removed	ถอดการ์ด TF แล้ว
+msg_tfinsert	TF Card Inserted	ใส่การ์ด TF แล้ว
+msg_unpaired	Unpaired	ยกเลิกการจับคู่แล้ว
+msg_unpairing	unpair?	ยกเลิกการจับคู่?
+msg_unsupportformat	Unsupported format	ไม่รองรับรูปแบบไฟล์
+msg_update	Confirmed	ยืนยันแล้ว
+msg_wificancelsave	Delete Record?	ลบบันทึกนี้?
+msg_wifidisconnect	Disconnect Now?	ตัดการเชื่อมต่อตอนนี้?
+msg_yes	OK	ตกลง
+navigation_all	All	ทั้งหมด
+netservice_airplay	AirPlay	AirPlay
+netservice_dlna	DLNA	DLNA
+netservice_wifitrans	Wi-Fi File Transfer	โอนไฟล์ผ่าน Wi-Fi
+no_search	No search results	ไม่พบผลการค้นหา
+not_allmusic	Currently no songs	ยังไม่มีเพลง
+otgdownload_percent	FW Downloaded	ดาวน์โหลดเฟิร์มแวร์แล้ว
+outputway	Output Options	ตัวเลือกเอาต์พุต
+play_all	Play All	เล่นทั้งหมด
+player_abrepeat	AB Repeat	เล่นซ้ำ A-B
+player_albuminfo	Look up Album	ดูข้อมูลอัลบั้ม
+player_bitdepth	Bit Depth	ความลึกบิต
+player_bitrate	Bitrate	บิตเรต
+player_delete	Delete Song	ลบเพลง
+player_encoding	Encoding	การเข้ารหัส
+player_era	Year	ปี
+player_filesize	File Size	ขนาดไฟล์
+player_location	Location	ตำแหน่งไฟล์
+player_msgmul	*Affecting only files below 48khz	*มีผลเฉพาะไฟล์ต่ำกว่า 48kHz
+player_multiple	Multiple Speed	ความเร็วเล่น
+player_nolyric	No Lyrics	ไม่มีเนื้อเพลง
+player_onlinesearch	Download Cover & Lyrics	โหลดปกและเนื้อเพลง
+player_playlist	Queue	คิวเล่น
+player_samplerate	Sample Rate	อัตราแซมเปิล
+player_songerinfo	Look up Artist	ดูข้อมูลศิลปิน
+player_unknown	Unknown	ไม่ทราบ
+player_unknown	Unknown Artist	ไม่ทราบศิลปิน
+playlist	Playlist	เพลย์ลิสต์
+playlist_create	New playlist	สร้างเพลย์ลิสต์
+playlist_export	Export playlist	ส่งออกเพลย์ลิสต์
+playlist_import	Import playlist	นำเข้าเพลย์ลิสต์
+playmode_listplay	List Play	เล่นตามลำดับ
+playmode_repeatall	Repeat All	ซ้ำทั้งหมด
+playmode_repeattrack	Repeat Track	ซ้ำเพลงเดียว
+playmode_shuffle	Shuffle	สุ่มเล่น
+playset_balance	Channel Balance	สมดุลช่องสัญญาณ
+playset_bootvol	Default Volume	ระดับเสียงเริ่มต้น
+playset_covermode	Enlarged Album Art	ขยายปกอัลบั้ม
+playset_dsdoutput	DSD Output Mode	โหมดเอาต์พุต DSD
+playset_eq	EQ	EQ
+playset_filter	Digital Filters	ฟิลเตอร์ดิจิทัล
+playset_foldercover	Folder Album Cover	ปกอัลบั้มในโฟลเดอร์
+playset_folderjump	Folder Skip	ข้ามโฟลเดอร์
+playset_gain	Gain	เกน
+playset_gapless	Gapless	เล่นต่อเนื่อง
+playset_maxvol	Max Volume	ระดับเสียงสูงสุด
+playset_memplay	Memory Playback	จำตำแหน่งเล่น
+playset_noplay	Require Output (Beta)	ต้องเชื่อมต่อเอาต์พุต (เบต้า)
+playset_playmode	Play Mode	โหมดการเล่น
+playset_replaygain	ReplayGain	ReplayGain
+playset_usbaudiovol	USB Audio Output	เอาต์พุตเสียง USB
+playset_volcover	Volume and Album Display	แสดงระดับเสียงและปกอัลบั้ม
+powerm_deep_off	Standby	สแตนด์บาย
+powerm_sleep	Sleep Timer	ตั้งเวลาปิด
+recentadd	Recently Added	เพิ่มล่าสุด
+recentplay	Recent	ล่าสุด
+rename	Rename	เปลี่ยนชื่อ
+renamesuccess	Successfully renamed	เปลี่ยนชื่อสำเร็จ
+replaygain_track	Song	เพลง
+reset_factory	Full Factory Reset	คืนค่าโรงงานทั้งหมด
+reset_initdatabase	Reset Database	รีเซ็ตฐานข้อมูล
+reset_initset	Reset Settings Only	รีเซ็ตเฉพาะการตั้งค่า
+scan_automatic	Automatic Update	อัปเดตอัตโนมัติ
+scan_now	Scan music now	สแกนเพลงตอนนี้
+scan_spec	Scan specified folders	สแกนโฟลเดอร์ที่เลือก
+scan_startscan	Scan	สแกน
+scan_updatefinish	Library Updated,%d Updated	อัปเดตคลังเพลงแล้ว อัปเดต %d เพลง
+scan_updating	Updating No.%d	กำลังอัปเดตลำดับที่ %d
+scover_cover	Cover	ปกอัลบั้ม
+scover_lyric	Lyrics	เนื้อเพลง
+screenlock_about	Custom Lock Screen	หน้าจอล็อกกำหนดเอง
+screenlock_info1	1. Put the pictures in a folder named "lockscreenimage" at the top of the card.	1. วางรูปในโฟลเดอร์ "lockscreenimage" ที่ระดับบนสุดของการ์ด
+screenlock_info2	2. PNG or JPG, exactly 375 x 320 pixels, under 1 MB each.	2. ไฟล์ PNG หรือ JPG ขนาด 375 x 320 พิกเซล ไม่เกิน 1 MB ต่อรูป
+screenlock_info3	3. Up to 5 pictures.	3. สูงสุด 5 รูป
+screenlock_timeshow	Show Time	แสดงเวลา
+search_tips1	Search for music,artists,albums,genres	ค้นหาเพลง ศิลปิน อัลบั้ม แนวเพลง
+search_track	Track	แทร็ก
+singerbyalbum	Sort by album artist	เรียงตามศิลปินอัลบั้ม
+singerbysong	Sort by song artist	เรียงตามศิลปินเพลง
+small_album	Albums	อัลบั้ม
+small_coverflow	Album Wall	ผนังอัลบั้ม
+small_folder	Folder	โฟลเดอร์
+small_local	Local Songs	เพลงในเครื่อง
+small_playing	Now Playing	กำลังเล่น
+small_playset	Playback	การเล่น
+small_stream	Streaming	สตรีมมิง
+small_sysset	System	ระบบ
+songer	Artist	ศิลปิน
+sort_addtime	Time added	เวลาที่เพิ่ม
+sort_alphabet	Alphabetical	ตามตัวอักษร
+sort_filename	File name	ชื่อไฟล์
+sort_format	File format	รูปแบบไฟล์
+sort_time_asc	Time added (ascending)	เวลาที่เพิ่ม (เก่าไปใหม่)
+sort_time_desc	Time added (descending)	เวลาที่เพิ่ม (ใหม่ไปเก่า)
+standbyoff_10min	2 hours	2 ชั่วโมง
+standbyoff_1min	10 min	10 นาที
+standbyoff_3min	30 min	30 นาที
+standbyoff_5min	1 hour	1 ชั่วโมง
+standbyoff_deep	Auto-Standby	สแตนด์บายอัตโนมัติ
+standbyoff_deepinfo	After 5 minute of idle,device will go into standby mode.	หากไม่ได้ใช้งาน 5 นาที เครื่องจะเข้าสู่โหมดสแตนด์บาย
+standbyoff_saver	Auto-Shutdown	ปิดเครื่องอัตโนมัติ
+synclink_off	Off	ปิด
+system_about	About	เกี่ยวกับ
+system_carmode	In-Vehicle Mode	โหมดในรถยนต์
+system_display	Display	หน้าจอ
+system_general	General	ทั่วไป
+system_keylock	Buttons Lock	ล็อกปุ่มกด
+system_keytone	Key Tone	เสียงปุ่มกด
+system_language	Language	ภาษา
+system_navshow	Show Navigation Bar	แสดงแถบนำทาง
+system_netservice	Network	เครือข่าย
+system_powermanager	Power	พลังงาน
+system_prove	Certification	การรับรอง
+system_reset	Reset Settings	รีเซ็ตการตั้งค่า
+system_sys	System	ระบบ
+system_time	Date & Time	วันที่และเวลา
+system_update	System Update	อัปเดตระบบ
+system_wheelmode	Wheel Function	หน้าที่วงล้อ
+system_wifiset	Wireless	ไร้สาย
+timedate_24h	24-Hour	24 ชั่วโมง
+timedate_auto	Automatic Time Set	ตั้งเวลาอัตโนมัติ
+timedate_manual	Set Time Manually	ตั้งเวลาเอง
+timezone_gmt+1	(GMT+01:00)Europe/Amsterdam	(GMT+01:00) ยุโรป/อัมสเตอร์ดัม
+timezone_gmt+10	(GMT+10:00)Australia/Sydney	(GMT+10:00) ออสเตรเลีย/ซิดนีย์
+timezone_gmt+12	(GMT+12:00)Pacific/Fiji	(GMT+12:00) แปซิฟิก/ฟิจิ
+timezone_gmt+2	(GMT+02:00)Europe/Bucharest	(GMT+02:00) ยุโรป/บูคาเรสต์
+timezone_gmt+3	(GMT+03:00)Asia/Kuwait	(GMT+03:00) เอเชีย/คูเวต
+timezone_gmt+3_30	(GMT+03:30)Asia/Tehran	(GMT+03:30) เอเชีย/เตหะราน
+timezone_gmt+4	(GMT+04:00)Asia/Muscat	(GMT+04:00) เอเชีย/มัสกัต
+timezone_gmt+4_30	(GMT+04:30)Asia/Kabul	(GMT+04:30) เอเชีย/คาบูล
+timezone_gmt+5	(GMT+05:00)Asia/Karachi	(GMT+05:00) เอเชีย/การาจี
+timezone_gmt+6	(GMT+06:00)Asia/Almaty	(GMT+06:00) เอเชีย/อัลมาตี
+timezone_gmt+7	(GMT+07:00)Asia/Bangkok	(GMT+07:00) เอเชีย/กรุงเทพฯ
+timezone_gmt+8	(GMT+08:00)Asia/Shanghai	(GMT+08:00) เอเชีย/เซี่ยงไฮ้
+timezone_gmt+9	(GMT+09:00)Asia/Tokyo	(GMT+09:00) เอเชีย/โตเกียว
+timezone_gmt+9_30	(GMT+09:30)Australia/Adelaide	(GMT+09:30) ออสเตรเลีย/แอดิเลด
+timezone_gmt-0	(GMT 00:00)Europe/London	(GMT 00:00) ยุโรป/ลอนดอน
+timezone_gmt-1	(GMT-01:00)Atlantic/Azores	(GMT-01:00) แอตแลนติก/อะซอเรส
+timezone_gmt-10	(GMT-10:00)Pacific/Honolulu	(GMT-10:00) แปซิฟิก/โฮโนลูลู
+timezone_gmt-11	(GMT-11:00)Pacific/Midway	(GMT-11:00) แปซิฟิก/มิดเวย์
+timezone_gmt-12	(GMT-12:00)Pacific/Kwajalein	(GMT-12:00) แปซิฟิก/ควาจาเลน
+timezone_gmt-3	(GMT-03:00)America/Argentina/Buenos_Aires	(GMT-03:00) บัวโนสไอเรส
+timezone_gmt-3_30	(GMT-03:30)America/St_Johns	(GMT-03:30) เซนต์จอห์นส์
+timezone_gmt-4	(GMT-04:00)Canada/Atlantic	(GMT-04:00) แคนาดา/แอตแลนติก
+timezone_gmt-5	(GMT-05:00)America/New_York	(GMT-05:00) อเมริกา/นิวยอร์ก
+timezone_gmt-6	(GMT-06:00)America/Mexico_City	(GMT-06:00) เม็กซิโกซิตี
+timezone_gmt-7	(GMT-07:00)America/Denver	(GMT-07:00) อเมริกา/เดนเวอร์
+timezone_gmt-8	(GMT-08:00)America/Tijuana	(GMT-08:00) อเมริกา/ติฮัวนา
+timezone_gmt-9	(GMT-09:00)America/Anchorage	(GMT-09:00) อเมริกา/แองเคอเรจ
+timezone_select	Time Zone Selection	เลือกเขตเวลา
+title_downloaded	Downloaded	ดาวน์โหลดแล้ว
+title_downloading	Downloading	กำลังดาวน์โหลด
+title_more	More	เพิ่มเติม
+title_sort	List sort order	ลำดับการเรียงรายการ
+update_online	Network update	อัปเดตผ่านเครือข่าย
+update_tf	TF card update	อัปเดตจากการ์ด TF
+usb_chargeswitch	USB DAC Charging	ชาร์จขณะใช้ USB DAC
+usbmode_audio	USB AUDIO	USB AUDIO
+usbmode_connect	USB Connected	เชื่อมต่อ USB แล้ว
+usbmode_dac	USB DAC	USB DAC
+usbmode_disconnect	USB Disconnected	ถอด USB แล้ว
+usbmode_storge	USB Storage	ที่เก็บข้อมูล USB
+usbvol_adjust	Volume Variable	ปรับระดับเสียงได้
+usbvol_fixed	Volume Fixed	ระดับเสียงคงที่
+wheelmode_menu	Menu Mode	โหมดเมนู
+wheelmode_volume	Volume Mode	โหมดระดับเสียง
+wifi_addnetwork	Add Network	เพิ่มเครือข่าย
+wifi_choice	Select Network	เลือกเครือข่าย
+wifi_scan	Scanning	กำลังสแกน
+wifiset_bt	Bluetooth	บลูทูธ
+wifiset_synclink	SyncLink	SyncLink
+wifiset_wifi	Wi-Fi	Wi-Fi
+wifits_info1	Enter the following URL into your internet browser:	ป้อน URL นี้ในเบราว์เซอร์ของคุณ:
+%d song	%d song	%d เพลง
+%d songs	%d songs	%d เพลง
+%d min	%d min	%d นาที
+Album	Album	อัลบั้ม
+Unknown Album	Unknown Album	ไม่ทราบอัลบั้ม
+All Songs	All Songs	เพลงทั้งหมด
+%d album	%d album	%d อัลบั้ม
+%d albums	%d albums	%d อัลบั้ม
+AM	AM	AM
+PM	PM	PM
+The card is in use over USB	The card is in use over USB	การ์ดกำลังถูกใช้งานผ่าน USB
+Storage unavailable	Storage unavailable	ไม่พบพื้นที่จัดเก็บ
+The card is full	The card is full	พื้นที่การ์ดเต็ม
+Couldn't save	Couldn't save	บันทึกไม่สำเร็จ
+Saved to battery-log.txt	Saved to battery-log.txt	บันทึกไปยัง battery-log.txt แล้ว
+Battery History	Battery History	ประวัติแบตเตอรี่
+Unplug to start	Unplug to start	ถอดสายเพื่อเริ่ม
+Export Log	Export Log	ส่งออกบันทึก
+%d:%02d AM	%d:%02d AM	%d:%02d AM
+%d:%02d PM	%d:%02d PM	%d:%02d PM
+Jan	Jan	ม.ค.
+Feb	Feb	ก.พ.
+Mar	Mar	มี.ค.
+Apr	Apr	เม.ย.
+May	May	พ.ค.
+Jun	Jun	มิ.ย.
+Jul	Jul	ก.ค.
+Aug	Aug	ส.ค.
+Sep	Sep	ก.ย.
+Oct	Oct	ต.ค.
+Nov	Nov	พ.ย.
+Dec	Dec	ธ.ค.
+Save	Save	บันทึก
+Sort: Album	Sort: Album	เรียง: อัลบั้ม
+Sort: Artist	Sort: Artist	เรียง: ศิลปิน
+Sort: Recently Added	Sort: Recently Added	เรียง: เพิ่มล่าสุด
+Sort: Most Played	Sort: Most Played	เรียง: เล่นบ่อยที่สุด
+Sort: Random	Sort: Random	เรียง: สุ่ม
+Sort: Year	Sort: Year	เรียง: ปี
+%u song	%u song	%u เพลง
+%u songs	%u songs	%u เพลง
+All albums	All albums	ทุกอัลบั้ม
+Albums	Albums	อัลบั้ม
+Preparing artwork… %d/%d	Preparing artwork… %d/%d	กำลังเตรียมปก… %d/%d
+Update Library first	Update Library first	อัปเดตคลังเพลงก่อน
+Cancel	Cancel	ยกเลิก
+File not found	File not found	ไม่พบไฟล์
+Missing	Missing	ไม่พบข้อมูล
+%u Song	%u Song	%u เพลง
+%u Songs	%u Songs	%u เพลง
+%u Album	%u Album	%u อัลบั้ม
+%u Albums	%u Albums	%u อัลบั้ม
+%u Service	%u Service	%u บริการ
+%u Services	%u Services	%u บริการ
+%u.%u GB Free	%u.%u GB Free	ว่าง %u.%u GB
+Library	Library	คลังเพลง
+Streaming	Streaming	สตรีมมิง
+Settings	Settings	ตั้งค่า
+Crossfade: %d s	Crossfade: %d s	ครอสเฟด: %d วินาที
+Crossfade: Off	Crossfade: Off	ครอสเฟด: ปิด
+Wheel Sensitivity: %d%%	Wheel Sensitivity: %d%%	ความไววงล้อ: %d%%
+Resume Songs: %d min	Resume Songs: %d min	เล่นต่อจากเดิม: %d นาที
+Resume Songs: Off	Resume Songs: Off	เล่นต่อจากเดิม: ปิด
+Night Shift: %dK	Night Shift: %dK	ไนท์ชิฟต์: %dK
+Night Shift: Auto	Night Shift: Auto	ไนท์ชิฟต์: อัตโนมัติ
+Night Shift: Off	Night Shift: Off	ไนท์ชิฟต์: ปิด
+Swap L/R	Swap L/R	สลับซ้าย/ขวา
+Mono Audio	Mono Audio	เสียงโมโน
+Crossfade needs Gapless	Crossfade needs Gapless	ครอสเฟดต้องเปิดเล่นต่อเนื่อง
+Off	Off	ปิด
+Auto	Auto	อัตโนมัติ
+Night Shift	Night Shift	ไนท์ชิฟต์
+Resume Songs	Resume Songs	เล่นต่อจากเดิม
+Wheel Sensitivity	Wheel Sensitivity	ความไววงล้อ
+Crossfade	Crossfade	ครอสเฟด
+Measuring song lengths…	Measuring song lengths…	กำลังวัดความยาวเพลง…
+Quick Library Scan	Quick Library Scan	สแกนคลังแบบเร็ว
+Full Library Scan	Full Library Scan	สแกนคลังทั้งหมด
+On	On	เปิด
+%d of %d songs	%d of %d songs	%d จาก %d เพลง
+Updating Library	Updating Library	กำลังอัปเดตคลังเพลง
+Connected	Connected	เชื่อมต่อแล้ว
+Eject before disconnecting	Eject before disconnecting	นำออกก่อนถอดสาย
+Nothing playing	Nothing playing	ไม่มีเพลงที่กำลังเล่น
+Search	Search	ค้นหา
+Shuffle	Shuffle	สุ่มเล่น
+Most Played	Most Played	เล่นบ่อยที่สุด
+Link Last.fm	Link Last.fm	เชื่อม Last.fm
+Upload Scrobbles	Upload Scrobbles	อัปโหลด Scrobbles
+Tidal Downloads	Tidal Downloads	ดาวน์โหลดจาก TIDAL
+Internet Radio	Internet Radio	วิทยุอินเทอร์เน็ต
+Configuration	Configuration	การกำหนดค่า
+Could not save to this card	Could not save to this card	บันทึกลงการ์ดนี้ไม่สำเร็จ
+Retry	Retry	ลองใหม่
+This code is no longer valid	This code is no longer valid	รหัสนี้หมดอายุแล้ว
+New code	New code	รหัสใหม่
+Approve access on your phone first	Approve access on your phone first	อนุมัติการเข้าถึงบนมือถือก่อน
+Last.fm link failed	Last.fm link failed	เชื่อมต่อ Last.fm ไม่สำเร็จ
+Done	Done	เสร็จสิ้น
+Scan and approve on your phone	Scan and approve on your phone	สแกนและอนุมัติบนมือถือของคุณ
+Could not display the code	Could not display the code	ไม่สามารถแสดงรหัสได้
+Checking approval	Checking approval	กำลังตรวจสอบการอนุมัติ
+Getting Last.fm code	Getting Last.fm code	กำลังขอรหัส Last.fm
+Finishing Last.fm request	Finishing Last.fm request	กำลังดำเนินการคำขอ Last.fm
+Check the Last.fm API key and secret	Check the Last.fm API key and secret	ตรวจสอบ API key และ secret ของ Last.fm
+Too many songs to shuffle	Too many songs to shuffle	เพลงมากเกินกว่าจะสุ่มได้
+Shuffle Songs	Shuffle Songs	สุ่มเพลง
+Shuffle Albums	Shuffle Albums	สุ่มอัลบั้ม
+Shuffle Folders	Shuffle Folders	สุ่มโฟลเดอร์
+Albums and folders take a moment to shuffle	Albums and folders take a moment to shuffle	การสุ่มอัลบั้มและโฟลเดอร์อาจใช้เวลาสักครู่
+No plays yet	No plays yet	ยังไม่เคยเล่น
+%u play	%u play	เล่น %u ครั้ง
+%u plays	%u plays	เล่น %u ครั้ง
+No downloads yet	No downloads yet	ยังไม่มีรายการดาวน์โหลด
+Clear All Downloads…	Clear All Downloads…	ล้างรายการดาวน์โหลดทั้งหมด…
+%u track	%u track	%u แทร็ก
+%u tracks	%u tracks	%u แทร็ก
+Remove Downloads?	Remove Downloads?	ลบรายการดาวน์โหลด?
+Keeps settings	Keeps settings	คงการตั้งค่าไว้
+Remove	Remove	ลบออก
+%02ds	%02ds	%02d วิ
+%ds	%ds	%d วิ
+Era unavailable	Era unavailable	ไม่มีข้อมูลยุคสมัย
+Album not found	Album not found	ไม่พบอัลบั้ม
+%u album	%u album	%u อัลบั้ม
+%u albums	%u albums	%u อัลบั้ม
+Play All	Play All	เล่นทั้งหมด
+Every song, shuffled	Every song, shuffled	สุ่มเล่นทุกเพลง
+Decades	Decades	ทศวรรษ
+Years	Years	ปี
+Era	Era	ยุคสมัย
+No dated albums yet	No dated albums yet	ยังไม่มีอัลบั้มที่ระบุปี
+Long Songs	Long Songs	เพลงยาว
+No songs over 10 minutes	No songs over 10 minutes	ไม่มีเพลงที่ยาวเกิน 10 นาที
+Measuring songs… %d/%d	Measuring songs… %d/%d	กำลังวัดเพลง… %d/%d
+Measuring songs…	Measuring songs…	กำลังวัดเพลง…
+Name	Name	ชื่อ
+Artist	Artist	ศิลปิน
+Year Ascending	Year Ascending	ปี (เก่าไปใหม่)
+Year Descending	Year Descending	ปี (ใหม่ไปเก่า)
+Recently Added	Recently Added	เพิ่มล่าสุด
+Title	Title	ชื่อเพลง
+Modified	Modified	แก้ไขล่าสุด
+Sort	Sort	เรียงลำดับ
+Sort By	Sort By	เรียงตาม
+Sunday	Sunday	วันอาทิตย์
+Monday	Monday	วันจันทร์
+Tuesday	Tuesday	วันอังคาร
+Wednesday	Wednesday	วันพุธ
+Thursday	Thursday	วันพฤหัสบดี
+Friday	Friday	วันศุกร์
+Saturday	Saturday	วันเสาร์
+Sun	Sun	อา.
+Mon	Mon	จ.
+Tue	Tue	อ.
+Wed	Wed	พ.
+Thu	Thu	พฤ.
+Fri	Fri	ศ.
+Sat	Sat	ส.
+MD	MD	DM
+%u of %u	%u of %u	%u จาก %u
+slide to unlock	slide to unlock	เลื่อนเพื่อปลดล็อก
+Release to search	Release to search	ปล่อยเพื่อค้นหา
+Pull to search	Pull to search	ดึงเพื่อค้นหา
+Delete	Delete	ลบ
+Sleep Timer	Sleep Timer	ตั้งเวลาปิด
+Lock Screen	Lock Screen	หน้าจอล็อก
+Colour	Colour	สีธีม
+Everything	Everything	ทั้งหมด
+Buttons only	Buttons only	เฉพาะปุ่มกด
+Volume only	Volume only	เฉพาะระดับเสียง
+Charge Limit (%u%%)	Charge Limit (%u%%)	จำกัดการชาร์จ (%u%%)
+Wake: Single Press	Wake: Single Press	ปลุกจอ: กดครั้งเดียว
+Wake: Double Press	Wake: Double Press	ปลุกจอ: กดสองครั้ง
+Artist View: Grid	Artist View: Grid	มุมมองศิลปิน: ตาราง
+Artist View: Cover Flow	Artist View: Cover Flow	มุมมองศิลปิน: Cover Flow
+Artist View: List	Artist View: List	มุมมองศิลปิน: รายการ
+Year Order: Newest First	Year Order: Newest First	เรียงปี: ใหม่ไปเก่า
+Year Order: Oldest First	Year Order: Oldest First	เรียงปี: เก่าไปใหม่
+Artists: Artist	Artists: Artist	ศิลปิน: ศิลปินเพลง
+Artists: Album Artist	Artists: Album Artist	ศิลปิน: ศิลปินอัลบั้ม
+Resume on Connect	Resume on Connect	เล่นต่อเมื่อเชื่อมต่อ
+Artist Album Order: Year	Artist Album Order: Year	เรียงอัลบั้มศิลปิน: ปี
+Artist Album Order: A–Z	Artist Album Order: A–Z	เรียงอัลบั้มศิลปิน: A–Z
+Volume Guard	Volume Guard	ป้องกันเร่งเสียง
+Hold Return: Now Playing	Hold Return: Now Playing	กดย้อนกลับค้าง: กำลังเล่น
+Hold Return: Home	Hold Return: Home	กดย้อนกลับค้าง: หน้าแรก
+Standby Shutdown: Off	Standby Shutdown: Off	ปิดหลังสแตนด์บาย: ปิด
+Standby Shutdown: %u h	Standby Shutdown: %u h	ปิดหลังสแตนด์บาย: %u ชม.
+Control Device Volume	Control Device Volume	ควบคุมระดับเสียงอุปกรณ์
+Refresh Cover Flow	Refresh Cover Flow	รีเฟรช Cover Flow
+Key Tone	Key Tone	เสียงปุ่มกด
+In-Vehicle Mode	In-Vehicle Mode	โหมดในรถยนต์
+Smart Wi-Fi	Smart Wi-Fi	Smart Wi-Fi
+Enlarged Album Art	Enlarged Album Art	ขยายปกอัลบั้ม
+Folder Album Cover	Folder Album Cover	ปกอัลบั้มในโฟลเดอร์
+Fast Navigation	Fast Navigation	เลื่อนนำทางเร็ว
+Playlist View: List	Playlist View: List	มุมมองเพลย์ลิสต์: รายการ
+Playlist View: Cover Flow	Playlist View: Cover Flow	มุมมองเพลย์ลิสต์: Cover Flow
+Scan Song Durations	Scan Song Durations	สแกนความยาวเพลง
+Position Bar	Position Bar	แถบตำแหน่ง
+Hide Streaming	Hide Streaming	ซ่อนสตรีมมิง
+Hide Folder	Hide Folder	ซ่อนโฟลเดอร์
+Update Notifications	Update Notifications	แจ้งเตือนอัปเดต
+Album View: List	Album View: List	มุมมองอัลบั้ม: รายการ
+Album View: Grid	Album View: Grid	มุมมองอัลบั้ม: ตาราง
+Hide Hi-Res	Hide Hi-Res	ซ่อน Hi-Res
+Receive Audio	Receive Audio	รับสัญญาณเสียง
+Log Failed Artwork	Log Failed Artwork	บันทึกปกที่โหลดไม่ได้
+Hide Duplicate Albums	Hide Duplicate Albums	ซ่อนอัลบั้มซ้ำ
+Hide Duplicate Songs	Hide Duplicate Songs	ซ่อนเพลงซ้ำ
+Background: Cover Colour	Background: Cover Colour	พื้นหลัง: สีจากปก
+Background: Plain	Background: Plain	พื้นหลัง: สีพื้น
+Background: Blurred Cover	Background: Blurred Cover	พื้นหลัง: ปกเบลอ
+Classic Slider	Classic Slider	แถบเลื่อนคลาสสิก
+Return Unlocks	Return Unlocks	กดย้อนกลับเพื่อปลดล็อก
+Wheel Unlocks	Wheel Unlocks	หมุนวงล้อเพื่อปลดล็อก
+Hold Play: Queue Menu	Hold Play: Queue Menu	กดเล่นค้าง: เมนูคิว
+Hold Play: Now Playing	Hold Play: Now Playing	กดเล่นค้าง: กำลังเล่น
+Hold Centre: Shut Down	Hold Centre: Shut Down	กดปุ่มกลางค้าง: ปิดเครื่อง
+Hold Centre: Queue Menu	Hold Centre: Queue Menu	กดปุ่มกลางค้าง: เมนูคิว
+Hold Centre: Options	Hold Centre: Options	กดปุ่มกลางค้าง: ตัวเลือก
+Hold Play: Options	Hold Play: Options	กดเล่นค้าง: ตัวเลือก
+Hold Play: Lock Screen	Hold Play: Lock Screen	กดเล่นค้าง: หน้าจอล็อก
+Settings Guide	Settings Guide	คู่มือตั้งค่า
+Search: QWERTY	Search: QWERTY	ค้นหา: QWERTY
+Search: Rotary	Search: Rotary	ค้นหา: วงล้อ
+Cover Flow rebuilds artwork next time	Cover Flow rebuilds artwork next time	Cover Flow จะสร้างปกใหม่ครั้งถัดไป
+Turn Bluetooth off and on to apply	Turn Bluetooth off and on to apply	ปิดแล้วเปิดบลูทูธใหม่เพื่อใช้งาน
+Sleep & Standby	Sleep & Standby	ตั้งเวลาและสแตนด์บาย
+Battery & System	Battery & System	แบตเตอรี่และระบบ
+Folder Root: %s	Folder Root: %s	โฟลเดอร์หลัก: %s
+Folder Root: Card	Folder Root: Card	โฟลเดอร์หลัก: การ์ด
+Update Library	Update Library	อัปเดตคลังเพลง
+Folders	Folders	โฟลเดอร์
+Audio & Output	Audio & Output	เสียงและเอาต์พุต
+Level & Gain	Level & Gain	ระดับเสียงและเกน
+Channels	Channels	ช่องสัญญาณ
+DAC & Output	DAC & Output	DAC และเอาต์พุต
+Playback	Playback	การเล่น
+Session	Session	เซสชัน
+Press Centre to Change Mode	Press Centre to Change Mode	กดปุ่มกลางเพื่อเปลี่ยนโหมด
+Press Centre to Turn On or Off	Press Centre to Turn On or Off	กดปุ่มกลางเพื่อเปิดหรือปิด
+Press Centre When Finished	Press Centre When Finished	กดปุ่มกลางเมื่อเสร็จสิ้น
+OK to Disconnect	OK to Disconnect	ถอดสายได้อย่างปลอดภัย
+Shut Down	Shut Down	ปิดเครื่อง
+Now Playing	Now Playing	กำลังเล่น
+Cover Flow	Cover Flow	Cover Flow
+EQ	EQ	EQ
+Balance	Balance	สมดุลซ้าย-ขวา
+Home: Split	Home: Split	หน้าแรก: แบ่งจอ
+Home: Full	Home: Full	หน้าแรก: เต็มจอ
+Home: Carousel	Home: Carousel	หน้าแรก: คารูเซล
+Battery: Icon	Battery: Icon	แบตเตอรี่: ไอคอน
+Battery: Percent	Battery: Percent	แบตเตอรี่: เปอร์เซ็นต์
+Battery: Icon + Percent	Battery: Icon + Percent	แบตเตอรี่: ไอคอน + เปอร์เซ็นต์
+Battery: Percent Inside	Battery: Percent Inside	แบตเตอรี่: เปอร์เซ็นต์ในไอคอน
+Dark Theme: On	Dark Theme: On	ธีมมืด: เปิด
+Dark Theme: Off	Dark Theme: Off	ธีมมืด: ปิด
+Dark Theme: Auto	Dark Theme: Auto	ธีมมืด: อัตโนมัติ
+Shortcut: None	Shortcut: None	ทางลัด: ไม่มี
+Shortcut: %s	Shortcut: %s	ทางลัด: %s
+Rounded Corners	Rounded Corners	มุมโค้งมน
+Smart Awake	Smart Awake	เปิดจออัจฉริยะ
+Click With Headphones	Click With Headphones	เสียงคลิกเมื่อเสียบหูฟัง
+Single Press Scrub	Single Press Scrub	กดครั้งเดียวเพื่อกรอเพลง
+Time in Title	Time in Title	แสดงเวลาในแถบชื่อ
+Restart to apply?	Restart to apply?	รีสตาร์ทเพื่อใช้งาน?
+Restart	Restart	รีสตาร์ท
+Location	Location	ตำแหน่งที่เล่น
+Unknown	Unknown	ไม่ทราบ
+Appearance	Appearance	รูปลักษณ์
+Controls	Controls	การควบคุม
+Home & Status Bar	Home & Status Bar	หน้าแรกและแถบสถานะ
+System	System	ระบบ
+Shortcut	Shortcut	ทางลัด
+Display & Lock	Display & Lock	หน้าจอและล็อก
+Screen	Screen	หน้าจอ
+Sorting & Display	Sorting & Display	การเรียงและแสดงผล
+Duplicates & Cache	Duplicates & Cache	รายการซ้ำและแคช
+Look & Feel	Look & Feel	รูปแบบและสีสัน
+Screens & Layout	Screens & Layout	หน้าจอและเลย์เอาต์
+Home	Home	หน้าแรก
+Status Bar	Status Bar	แถบสถานะ
+Hide from Menus	Hide from Menus	ซ่อนจากเมนู
+Wheel & Feedback	Wheel & Feedback	วงล้อและเสียงตอบสนอง
+Button Holds	Button Holds	การกดปุ่มค้าง
+Lock & Wake	Lock & Wake	ล็อกและปลุกจอ
+Wi-Fi	Wi-Fi	Wi-Fi
+Bluetooth	Bluetooth	บลูทูธ
+SyncLink	SyncLink	SyncLink
+Music	Music	เพลง
+Interface	Interface	อินเทอร์เฟซ
+Connections	Connections	การเชื่อมต่อ
+Device	Device	อุปกรณ์
+No albums	No albums	ไม่มีอัลบั้ม
+No artists	No artists	ไม่มีศิลปิน
+No composers	No composers	ไม่มีผู้ประพันธ์
+No genres	No genres	ไม่มีแนวเพลง
+Chapter %d	Chapter %d	บทที่ %d
+Chapters	Chapters	บท
+Could not read chapters	Could not read chapters	ไม่สามารถอ่านข้อมูลบทได้
+No embedded chapters	No embedded chapters	ไม่มีข้อมูลบทในไฟล์
+Too long to read chapters on the Q2	Too long to read chapters on the Q2	ไฟล์ยาวเกินกว่าจะอ่านบทบน Q2
+Loading chapters…	Loading chapters…	กำลังโหลดบท…
+Tidal Cache: %s	Tidal Cache: %s	แคช TIDAL: %s
+Could not save setting	Could not save setting	บันทึกการตั้งค่าไม่สำเร็จ
+Streaming stopped	Streaming stopped	หยุดการสตรีมมิงแล้ว
+Stop Streaming Services	Stop Streaming Services	หยุดบริการสตรีมมิง
+No %s folder on the card	No %s folder on the card	ไม่พบโฟลเดอร์ %s บนการ์ด
+CFW. Version	CFW. Version	เวอร์ชัน CFW
+space	space	เว้นวรรค
+Update to %s	Update to %s	อัปเดตเป็น %s
+Latest firmware installed	Latest firmware installed	ติดตั้งเฟิร์มแวร์ล่าสุดแล้ว
+Can't reach GitHub	Can't reach GitHub	เชื่อมต่อ GitHub ไม่ได้
+No update for this build	No update for this build	ไม่มีอัปเดตสำหรับรุ่นนี้
+Can't write to the card	Can't write to the card	เขียนลงการ์ดไม่ได้
+Download cancelled	Download cancelled	ยกเลิกการดาวน์โหลดแล้ว
+GitHub is busy, try later	GitHub is busy, try later	GitHub ไม่ว่าง ลองใหม่ภายหลัง
+The download was damaged, try again	The download was damaged, try again	ไฟล์ที่ดาวน์โหลดเสียหาย ลองใหม่อีกครั้ง
+Downloading %d%%	Downloading %d%%	กำลังดาวน์โหลด %d%%
+Cancelling…	Cancelling…	กำลังยกเลิก…
+Reconnecting…	Reconnecting…	กำลังเชื่อมต่อใหม่…
+Verifying…	Verifying…	กำลังตรวจสอบ…
+Checking…	Checking…	กำลังเช็ก…
+Needs %u MB more space	Needs %u MB more space	ต้องการพื้นที่เพิ่มอีก %u MB
+Update downloaded: use TF card update	Update downloaded: use TF card update	ดาวน์โหลดแล้ว: ใช้การอัปเดตจากการ์ด TF
+Charge the battery first	Charge the battery first	โปรดชาร์จแบตเตอรี่ก่อน
+Can't start the download	Can't start the download	เริ่มดาวน์โหลดไม่ได้
+Downloading…	Downloading…	กำลังดาวน์โหลด…
+Q2 Neo %s is out: System Update → Network update	Q2 Neo %s is out: System Update → Network update	Q2 Neo %s ออกแล้ว: อัปเดตระบบ → อัปเดตผ่านเครือข่าย
+%d of %d	%d of %d	%d จาก %d
+Playback Speed: Podcasts & Audiobooks only	Playback Speed: Podcasts & Audiobooks only	ความเร็วเล่น: เฉพาะพอดแคสต์และหนังสือเสียง
+PEQ	PEQ	PEQ
+3-Band	3-Band	3 แบนด์
+All	All	ทั้งหมด
+One	One	เพลงเดียว
+Repeat	Repeat	เล่นซ้ำ
+Playback Speed	Playback Speed	ความเร็วเล่น
+Brightness	Brightness	ความสว่าง
+Cover Colors	Cover Colors	สีจากปกอัลบั้ม
+Dark Theme	Dark Theme	ธีมมืด
+Night Mode	Night Mode	โหมดกลางคืน
+Folder not found	Folder not found	ไม่พบโฟลเดอร์
+Options	Options	ตัวเลือก
+Up Next	Up Next	คิวถัดไป
+Go to Artist	Go to Artist	ไปที่ศิลปิน
+Go to Album	Go to Album	ไปที่อัลบั้ม
+Go to Folder	Go to Folder	ไปที่โฟลเดอร์
+PLAYBACK	PLAYBACK	การเล่น
+Add to Playlist	Add to Playlist	เพิ่มในเพลย์ลิสต์
+Download	Download	ดาวน์โหลด
+SETTINGS	SETTINGS	ตั้งค่า
+Album lyrics	Album lyrics	เนื้อเพลงทั้งอัลบั้ม
+LRCLIB stopped answering	LRCLIB stopped answering	LRCLIB ไม่ตอบสนอง
+Cancelled	Cancelled	ยกเลิกแล้ว
+%d saved	%d saved	บันทึกแล้ว %d
+%d not found	%d not found	ไม่พบ %d
+%d already had lyrics	%d already had lyrics	มีเนื้อเพลงแล้ว %d
+%d failed	%d failed	ล้มเหลว %d
+Album lyrics: no songs on the card	Album lyrics: no songs on the card	เนื้อเพลงอัลบั้ม: ไม่มีเพลงบนการ์ด
+Can't reach LRCLIB	Can't reach LRCLIB	เชื่อมต่อ LRCLIB ไม่ได้
+Download Album Lyrics	Download Album Lyrics	โหลดเนื้อเพลงทั้งอัลบั้ม
+Downloading %d of %d	Downloading %d of %d	กำลังดาวน์โหลด %d จาก %d
+No album songs on the card	No album songs on the card	ไม่มีเพลงของอัลบั้มนี้บนการ์ด
+file exceeds 16384 bytes	file exceeds 16384 bytes	ไฟล์เกิน 16384 ไบต์
+line exceeds 512 bytes	line exceeds 512 bytes	บรรทัดเกิน 512 ไบต์
+embedded NUL	embedded NUL	มีอักขระ NUL แฝงอยู่
+unsupported filter form	unsupported filter form	รูปแบบฟิลเตอร์ไม่รองรับ
+expected Preamp: <gain> dB	expected Preamp: <gain> dB	ต้องเป็น Preamp: <gain> dB
+preamp outside -60..24 dB or invalid number	preamp outside -60..24 dB or invalid number	พรีแอมป์อยู่นอกช่วง -60..24 dB หรือตัวเลขไม่ถูกต้อง
+expected Channel: L, R or all	expected Channel: L, R or all	ต้องเป็น Channel: L, R หรือ all
+only channels L, R and all are supported	only channels L, R and all are supported	รองรับเฉพาะช่อง L, R และ all
+unsupported command	unsupported command	คำสั่งไม่รองรับ
+invalid filter label	invalid filter label	ป้ายชื่อฟิลเตอร์ไม่ถูกต้อง
+expected Filter [number]:	expected Filter [number]:	ต้องเป็น Filter [เลข]:
+expected ON or OFF	expected ON or OFF	ต้องเป็น ON หรือ OFF
+unsupported filter type	unsupported filter type	ชนิดฟิลเตอร์ไม่รองรับ
+expected Fc <Hz> Hz Gain <dB> dB	expected Fc <Hz> Hz Gain <dB> dB	ต้องเป็น Fc <Hz> Hz Gain <dB> dB
+invalid frequency or gain number	invalid frequency or gain number	ค่าความถี่หรือเกนไม่ถูกต้อง
+expected Q <number>	expected Q <number>	ต้องเป็น Q <ตัวเลข>
+peaking filter requires Q	peaking filter requires Q	ฟิลเตอร์แบบ Peaking ต้องมีค่า Q
+range: 20..20000 Hz, -24..24 dB, Q 0.1..10	range: 20..20000 Hz, -24..24 dB, Q 0.1..10	ช่วง: 20..20000 Hz, -24..24 dB, Q 0.1..10
+more than 30 bands	more than 30 bands	เกิน 30 แบนด์
+summed preamp outside -60..24 dB	summed preamp outside -60..24 dB	ผลรวมพรีแอมป์อยู่นอกช่วง -60..24 dB
+L/R preamp differ by more than 12 dB	L/R preamp differ by more than 12 dB	พรีแอมป์ซ้าย/ขวาต่างกันเกิน 12 dB
+out of memory	out of memory	หน่วยความจำเต็ม
+cannot open file	cannot open file	ไม่สามารถเปิดไฟล์ได้
+file read failed	file read failed	อ่านไฟล์ไม่สำเร็จ
+EQ for 3.5 mm	EQ for 3.5 mm	EQ สำหรับ 3.5 mm
+EQ for 4.4 mm	EQ for 4.4 mm	EQ สำหรับ 4.4 mm
+EQ for USB	EQ for USB	EQ สำหรับ USB
+EQ for this Bluetooth device	EQ for this Bluetooth device	EQ สำหรับอุปกรณ์บลูทูธนี้
+Auto (44.1: %.1f / 48: %.1f)	Auto (44.1: %.1f / 48: %.1f)	อัตโนมัติ (44.1: %.1f / 48: %.1f)
+Folder missing or unavailable	Folder missing or unavailable	ไม่พบโฟลเดอร์หรือใช้งานไม่ได้
+Out of memory; cannot list presets	Out of memory; cannot list presets	หน่วยความจำเต็ม แสดงพรีเซ็ตไม่ได้
+No presets found	No presets found	ไม่พบพรีเซ็ต
+Imported %u; %u already saved; %u failed%s	Imported %u; %u already saved; %u failed%s	นำเข้า %u; มีแล้ว %u; ล้มเหลว %u%s
+; storage full	; storage full	; พื้นที่เต็ม
+Name not allowed; preset kept	Name not allowed; preset kept	ชื่อนี้ใช้ไม่ได้ คงพรีเซ็ตเดิมไว้
+Name taken; preset kept	Name taken; preset kept	ชื่อซ้ำ คงพรีเซ็ตเดิมไว้
+Rename failed; preset kept	Rename failed; preset kept	เปลี่ยนชื่อไม่สำเร็จ คงพรีเซ็ตเดิมไว้
+Renamed to %.100s	Renamed to %.100s	เปลี่ยนชื่อเป็น %.100s
+Pop	Pop	ป๊อป
+Rock	Rock	ร็อก
+Dance	Dance	แดนซ์
+Blues	Blues	บลูส์
+Metal	Metal	เมทัล
+Vocal	Vocal	เสียงร้อง
+Classical	Classical	คลาสสิก
+Jazz	Jazz	แจ๊ส
+Preset loaded; choose Apply to activate	Preset loaded; choose Apply to activate	โหลดพรีเซ็ตแล้ว เลือก "นำไปใช้" เพื่อเปิดใช้
+Preset saved; active EQ unchanged	Preset saved; active EQ unchanged	บันทึกพรีเซ็ตแล้ว EQ ที่ใช้อยู่ไม่เปลี่ยนแปลง
+Save failed; settings unchanged	Save failed; settings unchanged	บันทึกไม่สำเร็จ การตั้งค่าไม่เปลี่ยนแปลง
+Switch failed; EQ unchanged	Switch failed; EQ unchanged	สลับไม่สำเร็จ EQ ไม่เปลี่ยนแปลง
+Applied	Applied	นำไปใช้แล้ว
+Apply failed; active EQ unchanged	Apply failed; active EQ unchanged	นำไปใช้ไม่สำเร็จ EQ ที่ใช้อยู่ไม่เปลี่ยนแปลง
+Reset; choose Apply to activate	Reset; choose Apply to activate	รีเซ็ตแล้ว เลือก "นำไปใช้" เพื่อเปิดใช้
+Delete failed; preset kept	Delete failed; preset kept	ลบไม่สำเร็จ คงพรีเซ็ตเดิมไว้
+Deleted %.100s; active EQ unchanged	Deleted %.100s; active EQ unchanged	ลบ %.100s แล้ว; EQ ที่ใช้อยู่ไม่เปลี่ยนแปลง
+Line %u: %s	Line %u: %s	บรรทัด %u: %s
+Cannot read preset; settings unchanged	Cannot read preset; settings unchanged	อ่านพรีเซ็ตไม่ได้ การตั้งค่าไม่เปลี่ยนแปลง
+Peaking	Peaking	Peaking
+Low shelf	Low shelf	Low shelf
+High shelf	High shelf	High shelf
+Apply changes	Apply changes	นำไปใช้
+Nothing to apply	Nothing to apply	ไม่มีการเปลี่ยนแปลง
+Reset to defaults	Reset to defaults	รีเซ็ตเป็นค่าเริ่มต้น
+Enabled	Enabled	เปิดใช้งาน
+EQ per Output	EQ per Output	แยก EQ ตามเอาต์พุต
+Centre	Centre	ปุ่มกลาง
+Preamp	Preamp	พรีแอมป์
+Presets	Presets	พรีเซ็ต
+Band	Band	แบนด์
+Both	Both	ทั้งสองข้าง
+Left	Left	ซ้าย
+Right	Right	ขวา
+Type	Type	ชนิด
+Frequency	Frequency	ความถี่
+Gain	Gain	เกน
+Band %d Q	Band %d Q	แบนด์ %d ค่า Q
+Band %d Frequency (Hz)	Band %d Frequency (Hz)	แบนด์ %d ความถี่ (Hz)
+Raise	Raise	เพิ่ม
+Lower	Lower	ลด
+Step	Step	ขั้นปรับ
+Rename	Rename	เปลี่ยนชื่อ
+Delete %.100s? Confirm	Delete %.100s? Confirm	ลบ %.100s? ยืนยัน
+Reset all bands? Confirm	Reset all bands? Confirm	รีเซ็ตทุกแบนด์? ยืนยัน
+Replace existing preset? Confirm	Replace existing preset? Confirm	เขียนทับพรีเซ็ตเดิม? ยืนยัน
+Cancel replacement	Cancel replacement	ยกเลิกการเขียนทับ
+Save as Manual %02d	Save as Manual %02d	บันทึกเป็น Manual %02d
+Stock presets	Stock presets	พรีเซ็ตมาตรฐาน
+Import from SD /EQ	Import from SD /EQ	นำเข้าจาก SD /EQ
+Save editor preset	Save editor preset	บันทึกพรีเซ็ตที่แก้ไข
+Rename a preset	Rename a preset	เปลี่ยนชื่อพรีเซ็ต
+Delete a preset	Delete a preset	ลบพรีเซ็ต
+Import this page	Import this page	นำเข้าหน้านี้
+Import all	Import all	นำเข้าทั้งหมด
+Previous page	Previous page	หน้าก่อนหน้า
+Next page	Next page	หน้าถัดไป
+Band %d	Band %d	แบนด์ %d
+Band %d Gain	Band %d Gain	แบนด์ %d เกน
+Presets %d/%d	Presets %d/%d	พรีเซ็ต %d/%d
+Save failed; EQ unchanged	Save failed; EQ unchanged	บันทึกไม่สำเร็จ EQ ไม่เปลี่ยนแปลง
+Advanced	Advanced	ขั้นสูง
+Enabled: On	Enabled: On	เปิดใช้งาน: เปิด
+Enabled: Off	Enabled: Off	เปิดใช้งาน: ปิด
+Low	Low	ทุ้ม
+Mid	Mid	กลาง
+High	High	แหลม
+Simple	Simple	อย่างง่าย
+Could not save folder speed	Could not save folder speed	บันทึกความเร็วของโฟลเดอร์ไม่สำเร็จ
+Too long to play on the Q2: split it into parts	Too long to play on the Q2: split it into parts	ไฟล์ยาวเกินกว่าจะเล่นบน Q2: โปรดแบ่งเป็นส่วนๆ
+Press again to restart	Press again to restart	กดอีกครั้งเพื่อเริ่มใหม่
+Could not save playlist	Could not save playlist	บันทึกเพลย์ลิสต์ไม่สำเร็จ
+Already in playlist	Already in playlist	อยู่ในเพลย์ลิสต์แล้ว
+Added to Playlist	Added to Playlist	เพิ่มในเพลย์ลิสต์แล้ว
+Search songs	Search songs	ค้นหาเพลง
+Editing: %s	Editing: %s	กำลังแก้ไข: %s
+Add Songs: %s	Add Songs: %s	เพิ่มเพลง: %s
+Song Actions: %s	Song Actions: %s	จัดการเพลง: %s
+Remove song?: %s	Remove song?: %s	ลบเพลง?: %s
+Add Songs	Add Songs	เพิ่มเพลง
+Move Up	Move Up	เลื่อนขึ้น
+Move Down	Move Down	เลื่อนลง
+Remove from Playlist	Remove from Playlist	ลบออกจากเพลย์ลิสต์
+Search: %s	Search: %s	ค้นหา: %s
+No songs match	No songs match	ไม่พบเพลงที่ตรงกัน
+Search for more songs	Search for more songs	ค้นหาเพลงเพิ่มเติม
+Delete Playlist?	Delete Playlist?	ลบเพลย์ลิสต์?
+Playlist deleted	Playlist deleted	ลบเพลย์ลิสต์แล้ว
+Could not delete playlist	Could not delete playlist	ลบเพลย์ลิสต์ไม่สำเร็จ
+Delete Playlist	Delete Playlist	ลบเพลย์ลิสต์
+Edit Playlist	Edit Playlist	แก้ไขเพลย์ลิสต์
+Working…	Working…	กำลังดำเนินการ…
+Queue unchanged	Queue unchanged	คิวไม่เปลี่ยนแปลง
+Deselect All	Deselect All	ไม่เลือกทั้งหมด
+Select All	Select All	เลือกทั้งหมด
+Export %d Playlist	Export %d Playlist	ส่งออก %d เพลย์ลิสต์
+Export %d Playlists	Export %d Playlists	ส่งออก %d เพลย์ลิสต์
+Delete %d Playlist…	Delete %d Playlist…	ลบ %d เพลย์ลิสต์…
+Delete %d Playlists…	Delete %d Playlists…	ลบ %d เพลย์ลิสต์…
+%d Selected	%d Selected	เลือกแล้ว %d
+Select Playlists	Select Playlists	เลือกเพลย์ลิสต์
+Playlists	Playlists	เพลย์ลิสต์
+No Playlists	No Playlists	ไม่มีเพลย์ลิสต์
+New Playlist…	New Playlist…	สร้างเพลย์ลิสต์…
+Select Playlists…	Select Playlists…	เลือกเพลย์ลิสต์…
+Import Playlists	Import Playlists	นำเข้าเพลย์ลิสต์
+Export	Export	ส่งออก
+No other group	No other group	ไม่มีกลุ่มอื่น
+Too many songs to add	Too many songs to add	เพลงมากเกินกว่าจะเพิ่มได้
+No songs yet	No songs yet	ยังไม่มีเพลง
+Songs in Album	Songs in Album	เพลงในอัลบั้ม
+Albums and Songs	Albums and Songs	อัลบั้มและเพลง
+Songs in Folder	Songs in Folder	เพลงในโฟลเดอร์
+Folders and Songs	Folders and Songs	โฟลเดอร์และเพลง
+Play One Song	Play One Song	เล่นเพลงเดียว
+Play One Album	Play One Album	เล่นอัลบั้มเดียว
+Repeat Song	Repeat Song	ซ้ำเพลงเดียว
+Repeat Album	Repeat Album	ซ้ำทั้งอัลบั้ม
+Repeat All	Repeat All	ซ้ำทั้งหมด
+Play One Folder	Play One Folder	เล่นโฟลเดอร์เดียว
+Repeat Folder	Repeat Folder	ซ้ำทั้งโฟลเดอร์
+Folder	Folder	โฟลเดอร์
+Group by	Group by	จัดกลุ่มตาม
+Play Next	Play Next	เล่นถัดไป
+Add to Queue	Add to Queue	เพิ่มเข้าคิว
+Add to Favourites	Add to Favourites	เพิ่มในรายการโปรด
+Remove from Favourites	Remove from Favourites	ลบออกจากรายการโปรด
+Next Album	Next Album	อัลบั้มถัดไป
+Previous Album	Previous Album	อัลบั้มก่อนหน้า
+Resume	Resume	เล่นต่อ
+View Queue	View Queue	ดูคิวเล่น
+More…	More…	เพิ่มเติม…
+New Playlist	New Playlist	สร้างเพลย์ลิสต์
+Sort By…	Sort By…	เรียงตาม…
+Group by: Folder	Group by: Folder	จัดกลุ่มตาม: โฟลเดอร์
+Group by: Album	Group by: Album	จัดกลุ่มตาม: อัลบั้ม
+Next Folder	Next Folder	โฟลเดอร์ถัดไป
+Previous Folder	Previous Folder	โฟลเดอร์ก่อนหน้า
+Wheel: Volume	Wheel: Volume	วงล้อ: ระดับเสียง
+Wheel: Brightness	Wheel: Brightness	วงล้อ: ความสว่าง
+Could not save Favourites	Could not save Favourites	บันทึกรายการโปรดไม่สำเร็จ
+Added to Favourites	Added to Favourites	เพิ่มในรายการโปรดแล้ว
+Removed from Favourites	Removed from Favourites	ลบออกจากรายการโปรดแล้ว
+Stopped	Stopped	หยุดเล่นแล้ว
+Can't play: %s	Can't play: %s	เล่นไม่ได้: %s
+Can't play this station	Can't play this station	เล่นสถานีนี้ไม่ได้
+Connecting…	Connecting…	กำลังเชื่อมต่อ…
+Search is too long	Search is too long	คำค้นหายาวเกินไป
+Search stations	Search stations	ค้นหาสถานี
+Favourites	Favourites	รายการโปรด
+Featured	Featured	แนะนำ
+Top Stations	Top Stations	สถานียอดนิยม
+By Country	By Country	ตามประเทศ
+By Genre	By Genre	ตามแนวเพลง
+Genres	Genres	แนวเพลง
+Countries	Countries	ประเทศ
+Connecting to Wi-Fi…	Connecting to Wi-Fi…	กำลังเชื่อมต่อ Wi-Fi…
+Loading…	Loading…	กำลังโหลด…
+Directory unavailable	Directory unavailable	ไม่สามารถเข้าถึงรายการสถานีได้
+No Wi-Fi	No Wi-Fi	ไม่มี Wi-Fi
+No stations	No stations	ไม่มีสถานี
+No favourites	No favourites	ไม่มีรายการโปรด
+Recent	Recent	ล่าสุด
+Artists	Artists	ศิลปิน
+Songs	Songs	เพลง
+No results	No results	ไม่พบผลลัพธ์
+Search library...	Search library...	ค้นหาในคลังเพลง...
+Turn wheel to spell	Turn wheel to spell	หมุนวงล้อเพื่อสะกดคำ
+>> to result	>> to result	>> ไปที่ผลลัพธ์
+<< as Backspace	<< as Backspace	<< ลบตัวอักษร
+Song	Song	เพลง
+Upload failed, %d sent	Upload failed, %d sent	อัปโหลดล้มเหลว ส่งแล้ว %d
+Scrobbles sent: %d	Scrobbles sent: %d	ส่ง Scrobbles แล้ว: %d
+Nothing to upload	Nothing to upload	ไม่มีรายการให้อัปโหลด
+Uploading scrobbles	Uploading scrobbles	กำลังอัปโหลด Scrobbles
+Already uploading	Already uploading	กำลังอัปโหลดอยู่แล้ว
+Upload failed	Upload failed	อัปโหลดล้มเหลว
+Standby Shutdown	Standby Shutdown	ปิดหลังสแตนด์บาย
+%u h	%u h	%u ชม.
+Idle Mode	Idle Mode	โหมดพักเครื่อง
+Auto-Shutdown	Auto-Shutdown	ปิดเครื่องอัตโนมัติ
+Auto-Standby	Auto-Standby	สแตนด์บายอัตโนมัติ
+Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	ตั้งค่าโหมดการเล่น EQ เล่นต่อเนื่อง ครอสเฟด จำตำแหน่ง และเล่นต่อจากเดิม
+Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	ปรับเกน ReplayGain ขีดจำกัดเสียง สมดุลช่องสัญญาณ ฟิลเตอร์ DAC และเสียง USB
+Update Library, configure Artists tag mode, Scan Song Durations and Folders.	Update Library, configure Artists tag mode, Scan Song Durations and Folders.	อัปเดตคลังเพลง ตั้งค่าแท็กศิลปิน สแกนความยาวเพลง และโฟลเดอร์
+Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	ปรับสีธีม ธีมมืด หน้ากำลังเล่น เลย์เอาต์หน้าแรก และคู่มือตั้งค่า
+Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	ปรับความสว่าง เวลาปิดจอ เปิดจออัจฉริยะ ไนท์ชิฟต์ และหน้าจอล็อก
+Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	ปรับความไววงล้อ ทางลัดกดปุ่มค้าง เสียงปุ่มกด และการปลุกหน้าจอ
+Connect Wi-Fi networks and manage saved wireless connections.	Connect Wi-Fi networks and manage saved wireless connections.	เชื่อมต่อเครือข่าย Wi-Fi และจัดการเครือข่ายที่บันทึกไว้
+Pair Bluetooth headphones, speakers and manage audio options.	Pair Bluetooth headphones, speakers and manage audio options.	จับคู่หูฟัง ลำโพงบลูทูธ และจัดการตัวเลือกเสียง
+Configure AirPlay, DLNA and Wi-Fi File Transfer.	Configure AirPlay, DLNA and Wi-Fi File Transfer.	ตั้งค่า AirPlay, DLNA และโอนไฟล์ผ่าน Wi-Fi
+Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	ควบคุมการเล่นจากแอป Eddict Player ผ่านบลูทูธหรือ Wi-Fi
+Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	จัดการสแตนด์บาย ตั้งเวลาปิด จำกัดการชาร์จ และ Smart Wi-Fi
+Set Date & Time, Language, Firmware Update, Reset and About device info.	Set Date & Time, Language, Firmware Update, Reset and About device info.	ตั้งวันที่และเวลา ภาษา อัปเดตเฟิร์มแวร์ รีเซ็ต และข้อมูลอุปกรณ์
+Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	เชื่อมต่อ Wi-Fi และจับคู่หูฟังหรือลำโพงบลูทูธ
+Adjust brightness, backlight timeout, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Night Shift and Lock Screen.	ปรับความสว่าง เวลาปิดจอ ไนท์ชิฟต์ และหน้าจอล็อก
+Set the clock, date, time zone and 12/24-hour time format.	Set the clock, date, time zone and 12/24-hour time format.	ตั้งนาฬิกา วันที่ เขตเวลา และรูปแบบ 12/24 ชั่วโมง
+Choose the interface language.	Choose the interface language.	เลือกภาษาของอินเทอร์เฟซ
+Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	ตรวจสอบและติดตั้งอัปเดต Q2 Neo ผ่าน Wi-Fi หรือการ์ด SD
+Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	เช็กผ่าน Wi-Fi วันละครั้งและแจ้งเตือนเมื่อมี Q2 Neo รุ่นใหม่
+Restore firmware settings or clear cached library data.	Restore firmware settings or clear cached library data.	คืนค่าการตั้งค่าเฟิร์มแวร์หรือล้างแคชข้อมูลคลังเพลง
+View stock firmware version, Q2 Neo version, storage and device info.	View stock firmware version, Q2 Neo version, storage and device info.	ดูเวอร์ชันเฟิร์มแวร์เดิม เวอร์ชัน Q2 Neo พื้นที่ และข้อมูลเครื่อง
+Adjust how far you spin the touch wheel to move one step.	Adjust how far you spin the touch wheel to move one step.	ปรับระยะการหมุนวงล้อสัมผัสเพื่อเลื่อนหนึ่งขั้น
+Action when holding Return: go to Home or jump to Now Playing.	Action when holding Return: go to Home or jump to Now Playing.	การทำงานเมื่อกดปุ่มย้อนกลับค้าง: ไปหน้าแรก หรือหน้ากำลังเล่น
+Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	เมื่อกดเล่น/หยุดค้าง: กำลังเล่นหรือเมนูคิวในรายการ; หน้าจอล็อกหรือตัวเลือกในหน้ากำลังเล่น
+Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	เมื่อกดปุ่มกลางค้าง: เมนูคิวหรือปิดเครื่องในรายการ; ตัวเลือกหรือปิดเครื่องในหน้ากำลังเล่น
+Play a soft click through the internal speaker as you scroll or press buttons.	Play a soft click through the internal speaker as you scroll or press buttons.	เล่นเสียงคลิกเบาๆ จากลำโพงในตัวเมื่อเลื่อนหรือกดปุ่ม
+Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	เปิดเสียงคลิกจากลำโพงในตัวไว้แม้เสียบหูฟัง บลูทูธ หรือ USB DAC
+Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	เลือกแบบวงล้อ (หมุนค้นหาทันที) หรือ QWERTY (แป้นพิมพ์ 4 แถวใช้วงล้อและสัมผัส)
+Choose which hardware buttons stay active while the screen is turned off.	Choose which hardware buttons stay active while the screen is turned off.	เลือกว่าปุ่มใดยังใช้งานได้ขณะปิดหน้าจอ
+Require a single or double press of Centre to wake the screen while locked.	Require a single or double press of Centre to wake the screen while locked.	เลือกกดปุ่มกลาง 1 หรือ 2 ครั้งเพื่อปลุกจอขณะล็อก
+Require extra wheel travel before changing volume while the screen is off.	Require extra wheel travel before changing volume while the screen is off.	ต้องหมุนวงล้อมากขึ้นก่อนปรับเสียงขณะปิดหน้าจอ เพื่อกันมือไปโดน
+Adjust screen backlight brightness level.	Adjust screen backlight brightness level.	ปรับระดับความสว่างไฟหน้าจอ
+How long the screen stays lit before turning off automatically.	How long the screen stays lit before turning off automatically.	ระยะเวลาเปิดหน้าจอก่อนดับอัตโนมัติ
+Keep the screen awake longer while music is actively playing.	Keep the screen awake longer while music is actively playing.	เปิดหน้าจอค้างไว้นานขึ้นขณะกำลังเล่นเพลง
+Warm the display colour temperature in the evening to reduce glare.	Warm the display colour temperature in the evening to reduce glare.	ปรับโทนสีจอให้อุ่นขึ้นในตอนเย็นเพื่อลดแสงจ้า
+Choose lock screen wallpaper, background style, slider and unlock gestures.	Choose lock screen wallpaper, background style, slider and unlock gestures.	เลือกภาพพื้นหลัง สไตล์ แถบเลื่อน และท่าทางปลดล็อกหน้าจอ
+Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	ปรับสีจากปก ปกเอียง ขยายปก และป้ายรูปแบบไฟล์
+Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	ตั้งค่าเลย์เอาต์หน้าแรก ทางลัด แถบสถานะ และรายการที่ซ่อน
+Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	หลากสีจะแยกสีเด่นให้เพลง พอดแคสต์ หนังสือเสียง และระบบ หรือเลือกสีเดียวจาก 13 สี
+Tint surfaces, bands, hairlines and muted text with the active Neo colour.	Tint surfaces, bands, hairlines and muted text with the active Neo colour.	แต่งสีพื้นหลัง แถบ เส้นแบ่ง และข้อความรองด้วยสี Neo ที่เลือก
+Derive Now Playing accent, surfaces or full background fill from the playing album cover.	Derive Now Playing accent, surfaces or full background fill from the playing album cover.	ดึงสีเด่น พื้นหลัง หรือเต็มหน้าจอของหน้ากำลังเล่นจากปกอัลบั้ม
+Show the Now Playing album cover angled in perspective above its reflection.	Show the Now Playing album cover angled in perspective above its reflection.	แสดงปกอัลบั้มแบบเอียงมีมิติพร้อมเงาสะท้อนในหน้ากำลังเล่น
+Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	แสดงป้ายโคเดก อัตราแซมเปิล ความลึกบิต และบิตเรตในหน้ากำลังเล่น
+Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	ตั้งค่าการเรียง Cover Flow นำทางเร็ว แถบตำแหน่ง และการซ่อนรายการซ้ำ
+Switch between Dark, Light or automatic sunrise/sunset schedule.	Switch between Dark, Light or automatic sunrise/sunset schedule.	สลับระหว่างธีมมืด ธีมสว่าง หรืออัตโนมัติตามเวลาพระอาทิตย์ขึ้น/ตก
+Round selection highlights and cards to match the Q2 screen corners.	Round selection highlights and cards to match the Q2 screen corners.	ทำมุมแถบเลือกและการ์ดให้โค้งมนรับกับมุมจอ Q2
+Choose Split (menu + cover art), Full list or Carousel Home layout.	Choose Split (menu + cover art), Full list or Carousel Home layout.	เลือกเลย์เอาต์หน้าแรกแบบแบ่งจอ (เมนู + ปก) เต็มจอ หรือคารูเซล
+Pick the quick-access item shown on the Home menu.	Pick the quick-access item shown on the Home menu.	เลือกรายการเข้าถึงด่วนที่แสดงในเมนูหน้าแรก
+Slide Library directly into Home's left pane in Split layout.	Slide Library directly into Home's left pane in Split layout.	เลื่อนเปิดคลังเพลงในฝั่งซ้ายของหน้าแรกในเลย์เอาต์แบบแบ่งจอ
+Update Home's right pane to preview the highlighted menu row.	Update Home's right pane to preview the highlighted menu row.	แสดงภาพตัวอย่างในฝั่งขวาของหน้าแรกตามแถวเมนูที่เลือก
+Display Q2 Neo in the status bar title area on the Home screen.	Display Q2 Neo in the status bar title area on the Home screen.	แสดงข้อความ Q2 Neo บนแถบสถานะของหน้าแรก
+Show this description overlay after lingering 1.5 seconds on a settings option.	Show this description overlay after lingering 1.5 seconds on a settings option.	แสดงคำอธิบายนี้เมื่อหยุดอยู่ที่ตัวเลือกตั้งค่าครบ 1.5 วินาที
+Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	เลือกรูปแบบการแสดงแบตเตอรี่บนแถบสถานะ
+Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	แสดงเวลาปัจจุบันในพื้นที่ชื่อเรื่องของแถบสถานะ
+Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	ซ่อนหมวดที่ไม่ได้ใช้ เช่น สตรีมมิง หรือ โฟลเดอร์
+Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	เลือกเลย์เอาต์แบบตาราง Cover Flow หรือรายการเมื่อดูอัลบั้มของศิลปิน
+Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	ดูเพลย์ลิสต์แบบรายการคลาสสิกหรือ Cover Flow
+Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	เลือกลำดับการเรียงอัลบั้มใน Cover Flow
+Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	สร้างแคชปกอัลบั้ม Cover Flow ใหม่ในครั้งถัดไปที่เปิด
+Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	แสดงตัวอักษรข้ามหมวดและเร่งความเร็วการเลื่อนในคลังเพลงขนาดใหญ่
+Measure track lengths in the background for track lists and cues.	Measure track lengths in the background for track lists and cues.	วัดความยาวเพลงในพื้นหลังสำหรับรายการเพลงและไฟล์ CUE
+Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	ตั้งค่าอัปเดตอัตโนมัติ สแกนเร็ว สแกนโฟลเดอร์ และสแกนคลังทั้งหมด
+Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	สแกนคลังแบบเร็วอัตโนมัติเมื่อถอดที่เก็บข้อมูล USB หรือใส่การ์ด SD
+Fast diff scan: only checks added, removed or edited files and keeps existing tags.	Fast diff scan: only checks added, removed or edited files and keeps existing tags.	สแกนส่วนต่างแบบเร็ว: ตรวจเฉพาะไฟล์ที่เพิ่ม ลบ หรือแก้ไข โดยคงแท็กเดิมไว้
+Scan and refresh tags inside selected folders only.	Scan and refresh tags inside selected folders only.	สแกนและอัปเดตแท็กเฉพาะในโฟลเดอร์ที่เลือก
+Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	ล้างและสร้างฐานข้อมูลคลังเพลงใหม่ทั้งหมด ช้ากว่า ใช้เมื่อข้อมูลไม่ตรงกัน
+Display a position indicator bar along the bottom of Cover Flow.	Display a position indicator bar along the bottom of Cover Flow.	แสดงแถบบอกตำแหน่งด้านล่างของ Cover Flow
+Hide duplicate album entries with matching title and artist.	Hide duplicate album entries with matching title and artist.	ซ่อนอัลบั้มที่ชื่อและศิลปินซ้ำกัน
+Hide duplicate song entries inside Cover Flow album track lists.	Hide duplicate song entries inside Cover Flow album track lists.	ซ่อนรายชื่อเพลงที่ซ้ำกันในรายการเพลงของ Cover Flow
+Write artwork decode failures to the SD card for troubleshooting.	Write artwork decode failures to the SD card for troubleshooting.	บันทึกข้อผิดพลาดการถอดรหัสปกอัลบั้มลงการ์ด SD เพื่อตรวจสอบ
+Switch between sequential, repeat one, repeat all and shuffle modes.	Switch between sequential, repeat one, repeat all and shuffle modes.	สลับระหว่างเล่นตามลำดับ ซ้ำเพลงเดียว ซ้ำทั้งหมด และสุ่มเล่น
+Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	เปิด EQ 3 แบนด์อย่างง่าย หรือ Parametric EQ 30 แบนด์พร้อมพรีเซ็ต AutoEQ
+Play consecutive tracks seamlessly with zero silence between them.	Play consecutive tracks seamlessly with zero silence between them.	เล่นเพลงต่อเนื่องไร้ช่องว่างเสียงเงียบระหว่างแทร็ก
+Smoothly fade between tracks for up to 15 seconds.	Smoothly fade between tracks for up to 15 seconds.	ค่อยๆ เฟดเสียงเชื่อมระหว่างเพลงได้นานสูงสุด 15 วินาที
+Restore your last queue and playback position after restarting.	Restore your last queue and playback position after restarting.	กู้คืนคิวและตำแหน่งเล่นล่าสุดหลังรีสตาร์ทเครื่อง
+Remember playback position inside long tracks, podcasts and audiobooks.	Remember playback position inside long tracks, podcasts and audiobooks.	จำตำแหน่งที่เล่นค้างไว้ในเพลงยาว พอดแคสต์ และหนังสือเสียง
+Pause or block playback when no headphones or audio output are connected.	Pause or block playback when no headphones or audio output are connected.	หยุดหรือบล็อกการเล่นเมื่อไม่ได้เสียบหูฟังหรือเอาต์พุตเสียง
+Switch headphone amplifier output gain between Low and High.	Switch headphone amplifier output gain between Low and High.	สลับเกนภาคขยายหูฟังระหว่างต่ำและสูง
+Normalize loudness automatically across tracks or albums using tags.	Normalize loudness automatically across tracks or albums using tags.	ปรับระดับความดังให้สม่ำเสมอระหว่างเพลงหรืออัลบั้มโดยใช้แท็ก
+Set an upper volume cap to protect your ears and sensitive IEMs.	Set an upper volume cap to protect your ears and sensitive IEMs.	จำกัดระดับเสียงสูงสุดเพื่อปกป้องหูและหูฟัง IEM ที่ไวต่อเสียง
+Set the volume level applied automatically at power-on.	Set the volume level applied automatically at power-on.	กำหนดระดับเสียงเริ่มต้นอัตโนมัติเมื่อเปิดเครื่อง
+Shift left/right stereo channel balance.	Shift left/right stereo channel balance.	ปรับสมดุลความดังช่องสัญญาณสเตอริโอซ้าย/ขวา
+Mix left and right audio channels together into mono output.	Mix left and right audio channels together into mono output.	รวมช่องสัญญาณเสียงซ้ายและขวาเป็นเสียงโมโน
+Swap left and right stereo channels.	Swap left and right stereo channels.	สลับช่องสัญญาณเสียงสเตอริโอซ้ายและขวา
+Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-screen album artwork after 10 seconds idle on Now Playing.	แสดงปกอัลบั้มเต็มจอเมื่อไม่มีการใช้งาน 10 วินาทีในหน้ากำลังเล่น
+Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	เลือกลักษณะฟิลเตอร์ดิจิทัลของชิป DAC
+Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	เลือกวิธีถอดรหัสและส่งออกสัญญาณเสียง DSD
+Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	ตั้งค่าเอาต์พุตเสียง USB DAC และการควบคุมระดับเสียง
+Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	ตั้งค่าแท็กศิลปิน มุมมองอัลบั้ม การเรียงลำดับ และโฟลเดอร์หลัก
+Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	จัดกลุ่มศิลปินตามแท็กศิลปินเพลงหรือศิลปินอัลบั้ม
+Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	สลับ คลังเพลง -> อัลบั้ม ระหว่างรายการ (ปี · ศิลปิน) กับตารางปก
+Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	เรียงอัลบั้มของศิลปินตามปีหรือตามตัวอักษร A-Z
+Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	เรียงอัลบั้มตามปีจากใหม่ไปเก่าหรือเก่าไปใหม่
+Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	การเรียงเริ่มต้นของ คลังเพลง -> อัลบั้ม: ชื่อ ศิลปิน ปี หรือเพิ่มล่าสุด
+Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	การเรียงเริ่มต้นของ คลังเพลง -> เพลง: ชื่อเพลง ศิลปิน อัลบั้ม หรือปี
+Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	การเรียงเริ่มต้นสำหรับอัลบั้มของศิลปิน: ปี หรือชื่อ
+Default sort order for Playlists: Name or Modified.	Default sort order for Playlists: Name or Modified.	การเรียงเริ่มต้นของเพลย์ลิสต์: ชื่อ หรือแก้ไขล่าสุด
+Start Folder browsing directly inside a chosen top-level SD card folder.	Start Folder browsing directly inside a chosen top-level SD card folder.	เริ่มเปิดดูโฟลเดอร์จากโฟลเดอร์ระดับบนที่เลือกไว้บนการ์ด SD
+Automatically continue playback into the next folder when one finishes.	Automatically continue playback into the next folder when one finishes.	เล่นเพลงต่อในโฟลเดอร์ถัดไปอัตโนมัติเมื่อจบโฟลเดอร์ปัจจุบัน
+Display embedded or folder artwork while browsing folders.	Display embedded or folder artwork while browsing folders.	แสดงปกอัลบั้มในไฟล์หรือโฟลเดอร์ขณะเปิดดูโฟลเดอร์
+Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	เลือกปิด ปิดเครื่องอัตโนมัติ หรือสแตนด์บายอัตโนมัติ (5 นาที) เมื่อไม่ได้เล่น
+Power the Q2 completely off after this idle duration (10 min to 2 hours).	Power the Q2 completely off after this idle duration (10 min to 2 hours).	ปิดเครื่อง Q2 สนิทหลังไม่ได้ใช้งานตามเวลาที่กำหนด (10 นาที ถึง 2 ชม.)
+Put the Q2 into low-power standby after idle playback stops.	Put the Q2 into low-power standby after idle playback stops.	ให้ Q2 เข้าโหมดสแตนด์บายประหยัดพลังงานเมื่อหยุดเล่น
+Power the Q2 completely off after an idle period.	Power the Q2 completely off after an idle period.	ปิดเครื่อง Q2 สนิทหลังจากไม่ได้ใช้งานตามเวลาที่กำหนด
+Automatically pause playback and power down after a countdown.	Automatically pause playback and power down after a countdown.	หยุดเล่นเพลงและปิดเครื่องอัตโนมัติเมื่อครบเวลานับถอยหลัง
+Power off completely if the Q2 stays asleep in Standby past this hour limit.	Power off completely if the Q2 stays asleep in Standby past this hour limit.	ปิดเครื่องสนิทหาก Q2 อยู่ในโหมดสแตนด์บายเกินจำนวนชั่วโมงที่กำหนด
+Power off completely if the Q2 stays asleep past this hour limit.	Power off completely if the Q2 stays asleep past this hour limit.	ปิดเครื่องสนิทหาก Q2 อยู่ในโหมดพักเกินจำนวนชั่วโมงที่กำหนด
+Stop battery charging at 80%, preserving long-term battery health.	Stop battery charging at 80%, preserving long-term battery health.	หยุดชาร์จแบตเตอรี่ที่ 80% เพื่อยืดอายุการใช้งานแบตเตอรี่ระยะยาว
+Enable or limit battery charging while connected over USB.	Enable or limit battery charging while connected over USB.	เปิดหรือจำกัดการชาร์จแบตเตอรี่ขณะเชื่อมต่อผ่าน USB
+Power down the Wi-Fi radio when idle and wake it automatically on demand.	Power down the Wi-Fi radio when idle and wake it automatically on demand.	ปิดตัวรับส่ง Wi-Fi เมื่อไม่ได้ใช้งานและเปิดอัตโนมัติเมื่อจำเป็น
+Start and stop playback automatically with USB power in a car.	Start and stop playback automatically with USB power in a car.	เริ่มและหยุดเล่นเพลงอัตโนมัติตามไฟเลี้ยง USB ในรถยนต์
+Inspect battery discharge history and runtime statistics.	Inspect battery discharge history and runtime statistics.	ตรวจสอบประวัติการใช้แบตเตอรี่และสถิติระยะเวลาใช้งาน
+Automatically resume playback when a Bluetooth audio device connects.	Automatically resume playback when a Bluetooth audio device connects.	เล่นเพลงต่ออัตโนมัติเมื่ออุปกรณ์เสียงบลูทูธเชื่อมต่อ
+Sync the Q2's volume directly with connected Bluetooth headphones.	Sync the Q2's volume directly with connected Bluetooth headphones.	ซิงก์ระดับเสียง Q2 โดยตรงกับหูฟังบลูทูธที่เชื่อมต่อ
+Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	ใช้ Q2 เป็นตัวรับ Bluetooth DAC สำหรับมือถือหรือคอมพิวเตอร์
+Choose Cover Colour, Plain or Blurred Cover for the lock screen.	Choose Cover Colour, Plain or Blurred Cover for the lock screen.	เลือกพื้นหลังหน้าจอล็อกแบบสีจากปก สีพื้น หรือปกเบลอ
+Use the classic glossy unlock slider on the lock screen.	Use the classic glossy unlock slider on the lock screen.	ใช้แถบเลื่อนปลดล็อกแบบเงาคลาสสิกบนหน้าจอล็อก
+Allow pressing Return to dismiss the lock screen.	Allow pressing Return to dismiss the lock screen.	อนุญาตให้กดปุ่มย้อนกลับเพื่อปลดล็อกหน้าจอ
+Spin the wheel to slide the lock knob instead of adjusting volume.	Spin the wheel to slide the lock knob instead of adjusting volume.	หมุนวงล้อเพื่อเลื่อนปุ่มปลดล็อกแทนการปรับระดับเสียง
+Hide the Streaming entry from the Home menu.	Hide the Streaming entry from the Home menu.	ซ่อนรายการสตรีมมิงออกจากเมนูหน้าแรก
+Hide the Folder entry from the Home menu.	Hide the Folder entry from the Home menu.	ซ่อนรายการโฟลเดอร์ออกจากเมนูหน้าแรก
+View and reorder tracks coming up in the playback queue.	View and reorder tracks coming up in the playback queue.	ดูและจัดลำดับเพลงถัดไปในคิวการเล่น
+Open the current track's artist page.	Open the current track's artist page.	เปิดหน้าศิลปินของเพลงที่กำลังเล่น
+Open the current track's album page.	Open the current track's album page.	เปิดหน้าอัลบั้มของเพลงที่กำลังเล่น
+Open the folder containing the current track.	Open the folder containing the current track.	เปิดโฟลเดอร์ที่เก็บเพลงที่กำลังเล่น
+Toggle shuffled playback order for the current queue.	Toggle shuffled playback order for the current queue.	สลับโหมดสุ่มลำดับเพลงสำหรับคิวปัจจุบัน
+Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode between Off, Repeat All and Repeat One.	สลับโหมดเล่นซ้ำระหว่างปิด ซ้ำทั้งหมด และซ้ำเพลงเดียว
+Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	ปรับความเร็วเล่น (1x, 1.25x, 1.5x, 2x) ใช้ได้เฉพาะไฟล์ต่ำกว่า 48 kHz
+Add the current track to a playlist.	Add the current track to a playlist.	เพิ่มเพลงที่กำลังเล่นลงในเพลย์ลิสต์
+Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	ค้นหาและดาวน์โหลดปกอัลบั้มและเนื้อเพลงสำหรับแทร็กนี้
+Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	เปิดอีควอไลเซอร์เพื่อปรับ PEQ, 3 แบนด์ หรือพรีเซ็ต
+Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	ปรับสีหน้าจอให้อุ่นในตอนกลางคืน (ปิด เปิด หรืออัตโนมัติ 19:00-7:00)
+Select a setting to adjust.	Select a setting to adjust.	เลือกการตั้งค่าที่ต้องการปรับ
+Sleep Timer: %d min	Sleep Timer: %d min	ตั้งเวลาปิด: %d นาที
+Sleep Timer: %d:%02d	Sleep Timer: %d:%02d	ตั้งเวลาปิด: %d:%02d
+Connect to Wi-Fi first	Connect to Wi-Fi first	เชื่อมต่อ Wi-Fi ก่อน
+Charge Limit is not enforced while the Q2 is off.	Charge Limit is not enforced while the Q2 is off.	การจำกัดการชาร์จจะไม่มีผลขณะปิดเครื่อง Q2
+Enable Auto-shutdown?	Enable Auto-shutdown?	เปิดปิดเครื่องอัตโนมัติ?
+Standby may leave the Q2 unresponsive.	Standby may leave the Q2 unresponsive.	โหมดสแตนด์บายอาจทำให้ Q2 ค้างไม่ตอบสนอง
+Use Auto-shutdown instead. Enable Standby?	Use Auto-shutdown instead. Enable Standby?	แนะนำให้ใช้ปิดเครื่องอัตโนมัติแทน ยืนยันเปิดสแตนด์บาย?
+Accept	Accept	ยอมรับ
+Idle Mode: Off	Idle Mode: Off	โหมดพักเครื่อง: ปิด
+Idle Mode: Auto-Shutdown	Idle Mode: Auto-Shutdown	โหมดพักเครื่อง: ปิดเครื่องอัตโนมัติ
+Idle Mode: Auto-Standby	Idle Mode: Auto-Standby	โหมดพักเครื่อง: สแตนด์บายอัตโนมัติ
+Shutdown Timer: 10 min	Shutdown Timer: 10 min	เวลาปิดเครื่อง: 10 นาที
+Shutdown Timer: 30 min	Shutdown Timer: 30 min	เวลาปิดเครื่อง: 30 นาที
+Shutdown Timer: 1 hour	Shutdown Timer: 1 hour	เวลาปิดเครื่อง: 1 ชั่วโมง
+Shutdown Timer: 2 hours	Shutdown Timer: 2 hours	เวลาปิดเครื่อง: 2 ชั่วโมง
+Enable Auto-Shutdown?	Enable Auto-Shutdown?	เปิดปิดเครื่องอัตโนมัติ?
+Use Auto-Shutdown instead. Enable Standby?	Use Auto-Shutdown instead. Enable Standby?	แนะนำให้ใช้ปิดเครื่องอัตโนมัติแทน ยืนยันเปิดสแตนด์บาย?
+Boot logo must be a 320x375 JPEG	Boot logo must be a 320x375 JPEG	โลโก้เปิดเครื่องต้องเป็น JPEG ขนาด 320x375
+Could not save boot logo	Could not save boot logo	บันทึกโลโก้เปิดเครื่องไม่สำเร็จ
+Multicolor	Multicolor	หลากสี
+Red	Red	แดง
+Yellow	Yellow	เหลือง
+Green	Green	เขียว
+Teal	Teal	เขียวน้ำทะเล
+Blue	Blue	น้ำเงิน
+Purple	Purple	ม่วง
+Pink	Pink	ชมพู
+Orange	Orange	ส้ม
+Desert	Desert	ทะเลทราย
+Olive	Olive	เขียวมะกอก
+Glacier	Glacier	ธารน้ำแข็ง
+Deep Blue	Deep Blue	น้ำเงินเข้ม
+Burgundy	Burgundy	แดงเบอร์กันดี
+Accent Only	Accent Only	เฉพาะสีเด่น
+Whole Screen	Whole Screen	ทั้งหน้าจอ
+Fill	Fill	เติมเต็ม
+Show Wordmark	Show Wordmark	แสดงโลโก้ข้อความ
+Tinted Background	Tinted Background	พื้นหลังย้อมสี
+Angled Cover	Angled Cover	ปกเอียงมีมิติ
+Format & Bitrate	Format & Bitrate	รูปแบบและบิตเรต
+Library on Home	Library on Home	คลังเพลงบนหน้าแรก
+Row Preview	Row Preview	ตัวอย่างแถวเมนู
+Rated Albums	Rated Albums	อัลบั้มติดดาว
+Podcasts	Podcasts	พอดแคสต์
+Audiobooks	Audiobooks	หนังสือเสียง
+None	None	ไม่มี
+Rated Artists	Rated Artists	ศิลปินติดดาว
+Play a Tidal album or playlist first	Play a Tidal album or playlist first	เล่นอัลบั้มหรือเพลย์ลิสต์ TIDAL ก่อน
+Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	กำลังโหลด %u จาก %u กดเพื่อหยุด
+Download Playing Songs	Download Playing Songs	ดาวน์โหลดเพลงที่กำลังเล่น
+Tidal Cache full: %u of %u song saved	Tidal Cache full: %u of %u song saved	แคช TIDAL เต็ม: บันทึก %u จาก %u เพลง
+Tidal Cache full: %u of %u songs saved	Tidal Cache full: %u of %u songs saved	แคช TIDAL เต็ม: บันทึก %u จาก %u เพลง
+Downloaded %u of %u song	Downloaded %u of %u song	ดาวน์โหลดแล้ว %u จาก %u เพลง
+Downloaded %u of %u songs	Downloaded %u of %u songs	ดาวน์โหลดแล้ว %u จาก %u เพลง
+Nothing to play next	Nothing to play next	ไม่มีเพลงถัดไป
+Next in Queue	Next in Queue	ถัดไปในคิว
+Next From List	Next From List	ถัดไปจากรายการ
+Queue changed	Queue changed	เปลี่ยนคิวแล้ว
+Never	Never	ไม่เลย
+USB DAC Charging: %s	USB DAC Charging: %s	ชาร์จขณะใช้ USB DAC: %s
+Spectrum	Spectrum	สเปกตรัม
+Oscilloscope	Oscilloscope	ออสซิลโลสโคป
+VU Meters	VU Meters	มาตรวัด VU
+Halo	Halo	ฮาโล
+Pulsar	Pulsar	พัลซาร์
+Contour	Contour	คอนทัวร์
+More	More	เพิ่มเติม
+A-B Repeat	A-B Repeat	เล่นซ้ำ A-B
+Speed	Speed	ความเร็ว
+*Only for 48 kHz and below	*Only for 48 kHz and below	*เฉพาะไฟล์ 48 kHz และต่ำกว่า
+No lyrics	No lyrics	ไม่มีเนื้อเพลง
+Genre	Genre	แนวเพลง
+Size	Size	ขนาด
+Year	Year	ปี
+Format	Format	รูปแบบ
+Bit Depth	Bit Depth	ความลึกบิต
+Bit Rate	Bit Rate	บิตเรต
+Sample Rate	Sample Rate	อัตราแซมเปิล
+Auto Scan	Auto Scan	สแกนอัตโนมัติ
+Update Library Now	Update Library Now	อัปเดตคลังเพลงตอนนี้
+Scan Folders	Scan Folders	สแกนโฟลเดอร์
+OK	OK	ตกลง
+Key Lock	Key Lock	ล็อกปุ่มกด
+Low Gain	Low Gain	เกนต่ำ
+USB Storage	USB Storage	ที่เก็บข้อมูล USB
+Custom	Custom	กำหนดเอง
+Reset	Reset	รีเซ็ต
+Open this address in a browser:	Open this address in a browser:	เปิดที่อยู่นี้ในเบราว์เซอร์:
+Downloading	Downloading	กำลังดาวน์โหลด
+Downloaded	Downloaded	ดาวน์โหลดแล้ว
+Baidu Netdisk	Baidu Netdisk	Baidu Netdisk
+Sign Out	Sign Out	ออกจากระบบ
+Sign In	Sign In	เข้าสู่ระบบ
+Scan with the Baidu app to sign in	Scan with the Baidu app to sign in	สแกนด้วยแอป Baidu เพื่อเข้าสู่ระบบ
+Baidu encryption protects your privacy	Baidu encryption protects your privacy	การเข้ารหัสของ Baidu ปกป้องความเป็นส่วนตัวของคุณ
+Bluetooth RF test: connect from a computer	Bluetooth RF test: connect from a computer	ทดสอบ RF บลูทูธ: เชื่อมต่อจากคอมพิวเตอร์
+Press Next to exit	Press Next to exit	กดถัดไปเพื่อออก
+Brightness Test	Brightness Test	ทดสอบความสว่าง
+Next	Next	ถัดไป
+Bluetooth Test	Bluetooth Test	ทดสอบบลูทูธ
+Down	Down	ลง
+Up	Up	ขึ้น
+Swipe Left	Swipe Left	ปัดซ้าย
+Swipe Right	Swipe Right	ปัดขวา
+Key Test	Key Test	ทดสอบปุ่มกด
+Headphone Test	Headphone Test	ทดสอบหูฟัง
+Plug in single-ended headphones	Plug in single-ended headphones	เสียบหูฟังแบบ Single-Ended
+Play (left male, right female)	Play (left male, right female)	เล่น (ซ้ายเสียงชาย ขวาเสียงหญิง)
+Bluetooth Receiver Test	Bluetooth Receiver Test	ทดสอบตัวรับบลูทูธ
+Battery Test	Battery Test	ทดสอบแบตเตอรี่
+Battery:	Battery:	แบตเตอรี่:
+Charging:	Charging:	การชาร์จ:
+microSD Test	microSD Test	ทดสอบ microSD
+Touch Test	Touch Test	ทดสอบหน้าจอสัมผัส
+Wi-Fi Test	Wi-Fi Test	ทดสอบ Wi-Fi
+Export Playlists	Export Playlists	ส่งออกเพลย์ลิสต์
+Playlist	Playlist	เพลย์ลิสต์
+0 songs	0 songs	0 เพลง
+Baker Island	Baker Island	เกาะเบเกอร์
+Midway	Midway	มิดเวย์
+Honolulu	Honolulu	โฮโนลูลู
+Anchorage	Anchorage	แองเคอเรจ
+Los Angeles	Los Angeles	ลอสแอนเจลิส
+Denver	Denver	เดนเวอร์
+Mexico City	Mexico City	เม็กซิโกซิตี
+New York	New York	นิวยอร์ก
+Halifax	Halifax	แฮลิแฟกซ์
+St. John's	St. John's	เซนต์จอห์นส์
+Buenos Aires	Buenos Aires	บัวโนสไอเรส
+Azores	Azores	อะซอเรส
+London	London	ลอนดอน
+Amsterdam	Amsterdam	อัมสเตอร์ดัม
+Bucharest	Bucharest	บูคาเรสต์
+Kuwait	Kuwait	คูเวต
+Tehran	Tehran	เตหะราน
+Muscat	Muscat	มัสกัต
+Kabul	Kabul	คาบูล
+Karachi	Karachi	การาจี
+Dhaka	Dhaka	ธากา
+Bangkok	Bangkok	กรุงเทพฯ
+Shanghai	Shanghai	เซี่ยงไฮ้
+Tokyo	Tokyo	โตเกียว
+Adelaide	Adelaide	แอดิเลด
+Sydney	Sydney	ซิดนีย์
+Fiji	Fiji	ฟิจิ
+Marquesas	Marquesas	มาร์เคซัส
+South Georgia	South Georgia	เซาท์จอร์เจีย
+Colombo	Colombo	โคลัมโบ
+Kathmandu	Kathmandu	กาฐมาณฑุ
+Yangon	Yangon	ย่างกุ้ง
+Eucla	Eucla	ยูคลา
+L. Howe	L. Howe	ลอร์ดฮาว
+Noumea	Noumea	นูเมอา
+Chatham	Chatham	แชทัม
+Tongatapu	Tongatapu	ตองกาตาปู
+Kiritimati	Kiritimati	คิริติมาติ
+Chicago	Chicago	ชิคาโก
+Phoenix	Phoenix	ฟีนิกซ์
+Kolkata	Kolkata	โกลกาตา
+Brisbane	Brisbane	บริสเบน
+Auckland	Auckland	โอ๊คแลนด์

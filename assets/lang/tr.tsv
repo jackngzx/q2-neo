@@ -1,0 +1,1263 @@
+# Türkçe
+History_record	History record	Geçmiş kaydı
+about_cardcap	Card Capacity	Kart Kapasitesi
+about_cardremain	Remaining	Kalan
+about_ipaddr	IP Address	IP Adresi
+about_model	Model	Model
+about_more	*Our sincere thanks go to the DiamondBond team and all its enthusiasts for their ingenuity, outstanding solutions, and generous contributions.	*Yaratıcılıkları, üstün çözümleri ve değerli katkıları için DiamondBond ekibine ve tüm destekçilerine içten teşekkürlerimizle.
+about_sn	Serial Number	Seri Numarası
+about_version	Version	Sürüm
+about_wifimac	Wi-Fi MAC	Wi-Fi MAC
+album	Album	Albüm
+albumsinger	Album artist	Albüm sanatçısı
+allmusic	All Songs	Tüm Şarkılar
+audio_settings	Audio settings	Ses ayarları
+baidu_login	Log In	Giriş Yap
+baidu_login_tips1	Please use Baidu Netdisk or Baidu App to scan the code to login	Giriş yapmak için kodu Baidu Netdisk veya Baidu uygulamasıyla tarayın
+baidu_login_tips2	Baidu encryption technology protects your privacy and security	Baidu şifreleme teknolojisi gizliliğinizi ve güvenliğinizi korur
+baidu_loginout	Log Out	Çıkış Yap
+baidunet_floderinfo_failed	Failed to get file list	Dosya listesi alınamadı
+batch_addplaylist	Add to Playlist	Çalma Listesine Ekle
+bt_adjvol	Bluetooth Headset Volume Control	Bluetooth Kulaklık Ses Kontrolü
+bt_compatiabledev	Compatible Device	Uyumlu Cihaz
+bt_name	Bluetooth Name	Bluetooth Adı
+bt_paireddev	Paired Device	Eşleşmiş Cihaz
+bt_quality	Quality	Kalite
+bt_search	Scan now	Şimdi tara
+btcode_aac	AAC	AAC
+btcode_aptx	aptX	aptX
+btcode_aptxhd	aptX HD	aptX HD
+btcode_ldacauto	LDAC Connection (auto)	LDAC Bağlantısı (oto)
+btcode_ldachq	LDAC HQ	LDAC HQ
+btcode_ldacst	LDAC Standard	LDAC Standart
+btcode_sbc	SBC	SBC
+btcode_sbchq	SBC HQ	SBC HQ
+custom_eq	Custom	Özel
+display_backlight	Brightness	Parlaklık
+display_lighttime	Screen Off Time	Ekran Kapanma Süresi
+display_screenlock	Lock Screen	Kilit Ekranı
+dsdmode_d2p	D2P	D2P
+dsdmode_dop	DOP	DOP
+dsdmode_native	Native	Doğal
+eq_blues	Blues	Blues
+eq_classical	Classical	Klasik
+eq_club	Club	Kulüp
+eq_custom1	Custom1	Özel 1
+eq_custom2	Custom2	Özel 2
+eq_custom3	Custom3	Özel 3
+eq_dance	Dance	Dans
+eq_doublebass	Sub-bass	Alt Bas
+eq_jazz	Jazz	Caz
+eq_metal	Metal	Metal
+eq_only48kmsg	EQ only for files below 48kHz.	EQ yalnızca 48kHz altı dosyalar içindir.
+eq_pop	Pop	Pop
+eq_reset	Reset	Sıfırla
+eq_rock	Rock	Rock
+eq_vocal	Vocal	Vokal
+fav	Favourites	Favoriler
+filter_delayfast	Low Delay Fast Roll-off	Düşük Gecikme Hızlı Kesim
+filter_delayslow	Low Delay Slow Roll-off	Düşük Gecikme Yavaş Kesim
+filter_fast	Fast Roll-off	Hızlı Kesim
+filter_slow	Slow Roll-off	Yavaş Kesim
+frequentplay	Frequent	Sık Çalınanlar
+gain_high	High	Yüksek
+gain_low	Low	Düşük
+genre	Genre	Tür
+genre_statistics	Total %d songs	Toplam %d şarkı
+hr	Hi-Res	Hi-Res
+keyboard_keyword	Please enter keyword	Anahtar kelime girin
+keyboard_netname	Please enter network name	Ağ adını girin
+keyboard_password	Please enter password	Şifreyi girin
+keylock_all	Lock Volume & Buttons	Ses ve Tuşları Kilitle
+keylock_info	Only effective when the screen is off	Yalnızca ekran kapalıyken etkilidir
+keylock_info2	Effective on Lockscreen and when Screen Off	Kilit ekranında ve ekran kapalıyken etkilidir
+keylock_key	Lock Buttons Only	Yalnızca Tuşları Kilitle
+keylock_volume	Lock Volume Only	Yalnızca Sesi Kilitle
+lan_english	English	English
+lan_french	Français	Français
+lan_german	Deutsch	Deutsch
+lan_italian	Italiano	Italiano
+lan_japanese	日本語	日本語
+lan_korean	한국어	한국어
+lan_polish	Polski	Polski
+lan_russian	Русский	Русский
+lan_simplified	简体中文	简体中文
+lan_spanish	español	español
+lan_thai	ภาษาไทย	ภาษาไทย
+lan_traditional	繁體中文	繁體中文
+lan_ukrainian	Українська	Українська
+lighttime_15s	15s	15 sn
+lighttime_1min	1min	1 dk
+lighttime_2min	2min	2 dk
+lighttime_30min	30min	30 dk
+lighttime_30s	30s	30 sn
+lighttime_5min	5min	5 dk
+lighttime_lyricmode	Lyrics mode	Şarkı sözü modu
+lighttime_off	Off	Kapalı
+list_baidu	Baidu Netdisk	Baidu Netdisk
+list_tidal	TIDAL	TIDAL
+local_album	Albums	Albümler
+local_allmusic	Local Songs	Yerel Şarkılar
+local_allsongs	Songs	Şarkılar
+local_fav	Favourites	Favoriler
+local_frequentplay	Frequent	Sık Çalınanlar
+local_genre	Genres	Türler
+local_hr	Hi-Res	Hi-Res
+local_playlist	Playlists	Çalma Listeleri
+local_recentadd	Recently Added	Son Eklenenler
+local_recentplay	Recent	Son Çalınanlar
+local_songer	Artists	Sanatçılar
+local_upmusic	Update Library	Kütüphaneyi Güncelle
+login_out	Logout	Çıkış Yap
+memplay_location	Location	Konum
+memplay_off	Off	Kapalı
+memplay_track	Track	Parça
+msg_actionnotsupport	Non-local songs, not currently supported	Yerel olmayan şarkılar şu an desteklenmiyor
+msg_actionscan	Scan music?	Müzik taransın mı?
+msg_add_task	Please enter the URL of the file you want to download	İndirmek istediğiniz dosyanın URL'sini girin
+msg_addfailed	Adding Failed	Ekleme Başarısız
+msg_addfavsuccess	Added To Fav	Favorilere Eklendi
+msg_addplaylistsuccess	Added To Playlist	Çalma Listesine Eklendi
+msg_autoshutdown	Shutdown	Kapat
+msg_btabnormal	Bluetooth abnormal	Bluetooth hatası
+msg_btinit_run	Bluetooth Starting	Bluetooth Başlatılıyor
+msg_btreconnect	Reconnect Bluetooth?	Bluetooth yeniden bağlansın mı?
+msg_cardeject	Audio Disconnected	Ses Bağlantısı Kesildi
+msg_cardinsert	Audio Connected	Ses Bağlandı
+msg_checkfw	Checking FW	Yazılım Kontrol Ediliyor
+msg_checkfwerr	FW. Check Error	Yazılım Kontrol Hatası
+msg_closesynclink	Please close SyncLink	Lütfen SyncLink'i kapatın
+msg_confirmupdate	Confirm Update?	Güncelleme onaylansın mı?
+msg_connected	Connected	Bağlandı
+msg_connecting	Connecting	Bağlanıyor
+msg_delalbum	Delete Album?	Albüm silinsin mi?
+msg_delalbumfailed	Failed To Delete Album	Albüm Silinemedi
+msg_delalbumsuccess	Album Deleted	Albüm Silindi
+msg_delartist	Delete Artist?	Sanatçı silinsin mi?
+msg_delartistsuccess	Artist Deleted	Sanatçı Silindi
+msg_delete_task	Are you sure you want to delete the download task?	İndirme görevini silmek istediğinize emin misiniz?
+msg_deletesource	Also delete source file	Kaynak dosyayı da sil
+msg_delfile	Are you sure you want to delete this file?	Bu dosyayı silmek istediğinize emin misiniz?
+msg_delfile	Delete File?	Dosya silinsin mi?
+msg_delfilefailed	Failed To Delete File	Dosya Silinemedi
+msg_delfilesuccess	File Deleted	Dosya Silindi
+msg_delgenre	Delete Genre?	Tür silinsin mi?
+msg_delgenresuccess	Genre Deleted	Tür Silindi
+msg_delplaylist	Delete Playlist?	Çalma listesi silinsin mi?
+msg_delplaylistfailed	Failed To Delete Playlist	Çalma Listesi Silinemedi
+msg_delplaylistsuccess	Playlist Deleted	Çalma Listesi Silindi
+msg_delsong	Delete Song?	Şarkı silinsin mi?
+msg_delsongfailed	Failed To Delete Song	Şarkı Silinemedi
+msg_delsongsuccess	Song Deleted	Şarkı Silindi
+msg_disconnected	Disconnected	Bağlantı Kesildi
+msg_disonnectbt	Please disconnect the bluetooth device	Lütfen Bluetooth cihazının bağlantısını kesin
+msg_downloadpath	Download path is	İndirme yolu
+msg_exist_task	The download task already exists	İndirme görevi zaten var
+msg_exitairplay	Quit AirPlay?	AirPlay'den çıkılsın mı?
+msg_exportplaylist	Export Playlist?	Çalma listesi dışa aktarılsın mı?
+msg_exportsuccess	Export successful	Dışa aktarma başarılı
+msg_factorysuccess	Restore to factory settings succeeded	Fabrika ayarlarına sıfırlama başarılı
+msg_favsuccess	Added To Fav	Favorilere Eklendi
+msg_file_exist	The file already exists	Dosya zaten var
+msg_importplaylist	Import Playlists?	Çalma listeleri içe aktarılsın mı?
+msg_importsuccess	Successfully imported	Başarıyla içe aktarıldı
+msg_initsetsuccess	All settings initialized successfully	Tüm ayarlar başarıyla sıfırlandı
+msg_latestfw	Latest Fw. Installed	En Güncel Yazılım Yüklü
+msg_linkerror	WiFi Connection Error	Wi-Fi Bağlantı Hatası
+msg_lowarn	Line Out sets max volume, continue?	Line Out sesi en üste alır, devam edilsin mi?
+msg_lowpower	Low Battery	Düşük Pil
+msg_namenull	The name can't be empty	Ad boş bırakılamaz
+msg_netnameerr	Network Must Be Named	Ağ adı girilmelidir
+msg_no	Cancel	İptal
+msg_no_storage	Storage is full. Some songs couldn't be added.	Depolama dolu. Bazı şarkılar eklenemedi.
+msg_noheadset	Playback is disabled without headphones. Please insert headphones.	Kulaklıksız oynatma devre dışı. Lütfen kulaklık takın.
+msg_nosongs	No songs in this folder	Bu klasörde şarkı yok
+msg_notalbuminfo	This file has no Album data	Bu dosyada albüm bilgisi yok
+msg_notfile	File Not Found	Dosya Bulunamadı
+msg_notfolder	Folder not found	Klasör bulunamadı
+msg_notfoundfw	Fw. Not Found	Yazılım Bulunamadı
+msg_notmemory	Memory is not enough	Bellek yetersiz
+msg_notmemory	Out of memory	Bellek yetersiz
+msg_notnetwork	Network Disconnected	Ağ Bağlantısı Kesildi
+msg_nototg	No OTG Found	OTG Bulunamadı
+msg_notplaylist	Playlist Not Found	Çalma Listesi Bulunamadı
+msg_notsongerinfo	This file has no Artist data	Bu dosyada sanatçı bilgisi yok
+msg_notsonglist	No Song List	Şarkı Listesi Yok
+msg_notspecdir	Folder not specified	Klasör belirtilmedi
+msg_notsupport	Not Supported	Desteklenmiyor
+msg_notsupportdel	Can't be removed	Kaldırılamıyor
+msg_nottf	No TF Card Found	TF Kart Bulunamadı
+msg_otgeject	OTG Disconnected	OTG Bağlantısı Kesildi
+msg_otginfoerr	Failed To Get Version Info	Sürüm Bilgisi Alınamadı
+msg_otginsert	OTG Connected	OTG Bağlandı
+msg_paircode	Bluetooth Code	Bluetooth Kodu
+msg_paired	Paired	Eşleşti
+msg_playlistexist	Playlist Already Exists	Çalma Listesi Zaten Var
+msg_playlistfull	Could not create playlist	Çalma listesi oluşturulamadı
+msg_poweroff	Shut Down?	Kapatılsın mı?
+msg_resetdbsuccess	Reset completed	Sıfırlama tamamlandı
+msg_restarting	Restarting	Yeniden başlatılıyor
+msg_shortpasswd	8 Digits PIN At Least	En az 8 haneli PIN
+msg_start_download_task	start the download task	indirme görevini başlat
+msg_stop_download_task	stop the download task	indirme görevini durdur
+msg_testmode	Enter test mode?	Test moduna girilsin mi?
+msg_tfeject	TF Card Removed	TF Kart Çıkarıldı
+msg_tfinsert	TF Card Inserted	TF Kart Takıldı
+msg_unpaired	Unpaired	Eşleşme Kaldırıldı
+msg_unpairing	unpair?	eşleşme kaldırılsın mı?
+msg_unsupportformat	Unsupported format	Desteklenmeyen biçim
+msg_update	Confirmed	Onaylandı
+msg_wificancelsave	Delete Record?	Kayıt silinsin mi?
+msg_wifidisconnect	Disconnect Now?	Bağlantı kesilsin mi?
+msg_yes	OK	Tamam
+navigation_all	All	Tümü
+netservice_airplay	AirPlay	AirPlay
+netservice_dlna	DLNA	DLNA
+netservice_wifitrans	Wi-Fi File Transfer	Wi-Fi Dosya Aktarımı
+no_search	No search results	Arama sonucu yok
+not_allmusic	Currently no songs	Şu anda şarkı yok
+otgdownload_percent	FW Downloaded	Yazılım İndirildi
+outputway	Output Options	Çıkış Seçenekleri
+play_all	Play All	Tümünü Çal
+player_abrepeat	AB Repeat	A-B Tekrar
+player_albuminfo	Look up Album	Albüme Bak
+player_bitdepth	Bit Depth	Bit Derinliği
+player_bitrate	Bitrate	Bit Hızı
+player_delete	Delete Song	Şarkıyı Sil
+player_encoding	Encoding	Kodlama
+player_era	Year	Yıl
+player_filesize	File Size	Dosya Boyutu
+player_location	Location	Konum
+player_msgmul	*Affecting only files below 48khz	*Yalnızca 48kHz altı dosyaları etkiler
+player_multiple	Multiple Speed	Oynatma Hızı
+player_nolyric	No Lyrics	Şarkı Sözü Yok
+player_onlinesearch	Download Cover & Lyrics	Kapak ve Söz İndir
+player_playlist	Queue	Sıra
+player_samplerate	Sample Rate	Örnekleme Hızı
+player_songerinfo	Look up Artist	Sanatçıya Bak
+player_unknown	Unknown	Bilinmiyor
+player_unknown	Unknown Artist	Bilinmeyen Sanatçı
+playlist	Playlist	Çalma Listesi
+playlist_create	New playlist	Yeni çalma listesi
+playlist_export	Export playlist	Çalma listesini dışa aktar
+playlist_import	Import playlist	Çalma listesini içe aktar
+playmode_listplay	List Play	Sıralı Çal
+playmode_repeatall	Repeat All	Tümünü Tekrarla
+playmode_repeattrack	Repeat Track	Parçayı Tekrarla
+playmode_shuffle	Shuffle	Karıştır
+playset_balance	Channel Balance	Kanal Dengesi
+playset_bootvol	Default Volume	Varsayılan Ses
+playset_covermode	Enlarged Album Art	Büyük Albüm Kapağı
+playset_dsdoutput	DSD Output Mode	DSD Çıkış Modu
+playset_eq	EQ	Ekolayzer
+playset_filter	Digital Filters	Dijital Filtreler
+playset_foldercover	Folder Album Cover	Klasör Albüm Kapağı
+playset_folderjump	Folder Skip	Klasör Atlama
+playset_gain	Gain	Kazanç
+playset_gapless	Gapless	Kesintisiz
+playset_maxvol	Max Volume	Maks. Ses
+playset_memplay	Memory Playback	Hafızalı Oynatma
+playset_noplay	Require Output (Beta)	Çıkış Gerektir (Beta)
+playset_playmode	Play Mode	Oynatma Modu
+playset_replaygain	ReplayGain	ReplayGain
+playset_usbaudiovol	USB Audio Output	USB Ses Çıkışı
+playset_volcover	Volume and Album Display	Ses ve Albüm Görünümü
+powerm_deep_off	Standby	Bekleme
+powerm_sleep	Sleep Timer	Uyku Zamanlayıcı
+recentadd	Recently Added	Son Eklenenler
+recentplay	Recent	Son Çalınanlar
+rename	Rename	Yeniden Adlandır
+renamesuccess	Successfully renamed	Başarıyla yeniden adlandırıldı
+replaygain_track	Song	Şarkı
+reset_factory	Full Factory Reset	Tam Fabrika Sıfırlaması
+reset_initdatabase	Reset Database	Veritabanını Sıfırla
+reset_initset	Reset Settings Only	Yalnızca Ayarları Sıfırla
+scan_automatic	Automatic Update	Otomatik Güncelleme
+scan_now	Scan music now	Müziği şimdi tara
+scan_spec	Scan specified folders	Seçili klasörleri tara
+scan_startscan	Scan	Tara
+scan_updatefinish	Library Updated,%d Updated	Kütüphane Güncellendi, %d Güncellendi
+scan_updating	Updating No.%d	Güncelleniyor No.%d
+scover_cover	Cover	Kapak
+scover_lyric	Lyrics	Şarkı Sözleri
+screenlock_about	Custom Lock Screen	Özel Kilit Ekranı
+screenlock_info1	1. Put the pictures in a folder named "lockscreenimage" at the top of the card.	1. Resimleri kartın ana dizininde "lockscreenimage" klasörüne koyun.
+screenlock_info2	2. PNG or JPG, exactly 375 x 320 pixels, under 1 MB each.	2. PNG veya JPG, tam 375 x 320 piksel, her biri 1 MB altı.
+screenlock_info3	3. Up to 5 pictures.	3. En fazla 5 resim.
+screenlock_timeshow	Show Time	Saati Göster
+search_tips1	Search for music,artists,albums,genres	Müzik, sanatçı, albüm, tür ara
+search_track	Track	Parça
+singerbyalbum	Sort by album artist	Albüm sanatçısına göre sırala
+singerbysong	Sort by song artist	Şarkı sanatçısına göre sırala
+small_album	Albums	Albümler
+small_coverflow	Album Wall	Albüm Duvarı
+small_folder	Folder	Klasör
+small_local	Local Songs	Yerel Şarkılar
+small_playing	Now Playing	Şimdi Çalıyor
+small_playset	Playback	Oynatma
+small_stream	Streaming	Akış
+small_sysset	System	Sistem
+songer	Artist	Sanatçı
+sort_addtime	Time added	Eklenme zamanı
+sort_alphabet	Alphabetical	Alfabetik
+sort_filename	File name	Dosya adı
+sort_format	File format	Dosya biçimi
+sort_time_asc	Time added (ascending)	Eklenme zamanı (artan)
+sort_time_desc	Time added (descending)	Eklenme zamanı (azalan)
+standbyoff_10min	2 hours	2 saat
+standbyoff_1min	10 min	10 dk
+standbyoff_3min	30 min	30 dk
+standbyoff_5min	1 hour	1 saat
+standbyoff_deep	Auto-Standby	Otomatik Bekleme
+standbyoff_deepinfo	After 5 minute of idle,device will go into standby mode.	5 dakika boşta kaldıktan sonra cihaz bekleme moduna geçer.
+standbyoff_saver	Auto-Shutdown	Otomatik Kapanma
+synclink_off	Off	Kapalı
+system_about	About	Hakkında
+system_carmode	In-Vehicle Mode	Araç Modu
+system_display	Display	Ekran
+system_general	General	Genel
+system_keylock	Buttons Lock	Tuş Kilidi
+system_keytone	Key Tone	Tuş Sesi
+system_language	Language	Dil
+system_navshow	Show Navigation Bar	Gezinme Çubuğunu Göster
+system_netservice	Network	Ağ
+system_powermanager	Power	Güç
+system_prove	Certification	Sertifikalar
+system_reset	Reset Settings	Ayarları Sıfırla
+system_sys	System	Sistem
+system_time	Date & Time	Tarih ve Saat
+system_update	System Update	Sistem Güncelleme
+system_wheelmode	Wheel Function	Tekerlek İşlevi
+system_wifiset	Wireless	Kablosuz
+timedate_24h	24-Hour	24 Saat
+timedate_auto	Automatic Time Set	Otomatik Saat Ayarı
+timedate_manual	Set Time Manually	Saati Elle Ayarla
+timezone_gmt+1	(GMT+01:00)Europe/Amsterdam	(GMT+01:00)Avrupa/Amsterdam
+timezone_gmt+10	(GMT+10:00)Australia/Sydney	(GMT+10:00)Avustralya/Sidney
+timezone_gmt+12	(GMT+12:00)Pacific/Fiji	(GMT+12:00)Pasifik/Fiji
+timezone_gmt+2	(GMT+02:00)Europe/Bucharest	(GMT+02:00)Avrupa/Bükreş
+timezone_gmt+3	(GMT+03:00)Asia/Kuwait	(GMT+03:00)Asya/Kuveyt
+timezone_gmt+3_30	(GMT+03:30)Asia/Tehran	(GMT+03:30)Asya/Tahran
+timezone_gmt+4	(GMT+04:00)Asia/Muscat	(GMT+04:00)Asya/Maskat
+timezone_gmt+4_30	(GMT+04:30)Asia/Kabul	(GMT+04:30)Asya/Kabil
+timezone_gmt+5	(GMT+05:00)Asia/Karachi	(GMT+05:00)Asya/Karaçi
+timezone_gmt+6	(GMT+06:00)Asia/Almaty	(GMT+06:00)Asya/Almatı
+timezone_gmt+7	(GMT+07:00)Asia/Bangkok	(GMT+07:00)Asya/Bangkok
+timezone_gmt+8	(GMT+08:00)Asia/Shanghai	(GMT+08:00)Asya/Şanghay
+timezone_gmt+9	(GMT+09:00)Asia/Tokyo	(GMT+09:00)Asya/Tokyo
+timezone_gmt+9_30	(GMT+09:30)Australia/Adelaide	(GMT+09:30)Avustralya/Adelaide
+timezone_gmt-0	(GMT 00:00)Europe/London	(GMT 00:00)Avrupa/Londra
+timezone_gmt-1	(GMT-01:00)Atlantic/Azores	(GMT-01:00)Atlantik/Azorlar
+timezone_gmt-10	(GMT-10:00)Pacific/Honolulu	(GMT-10:00)Pasifik/Honolulu
+timezone_gmt-11	(GMT-11:00)Pacific/Midway	(GMT-11:00)Pasifik/Midway
+timezone_gmt-12	(GMT-12:00)Pacific/Kwajalein	(GMT-12:00)Pasifik/Kwajalein
+timezone_gmt-3	(GMT-03:00)America/Argentina/Buenos_Aires	(GMT-03:00)Amerika/Arjantin/Buenos_Aires
+timezone_gmt-3_30	(GMT-03:30)America/St_Johns	(GMT-03:30)Amerika/St_Johns
+timezone_gmt-4	(GMT-04:00)Canada/Atlantic	(GMT-04:00)Kanada/Atlantik
+timezone_gmt-5	(GMT-05:00)America/New_York	(GMT-05:00)Amerika/New_York
+timezone_gmt-6	(GMT-06:00)America/Mexico_City	(GMT-06:00)Amerika/Meksiko
+timezone_gmt-7	(GMT-07:00)America/Denver	(GMT-07:00)Amerika/Denver
+timezone_gmt-8	(GMT-08:00)America/Tijuana	(GMT-08:00)Amerika/Tijuana
+timezone_gmt-9	(GMT-09:00)America/Anchorage	(GMT-09:00)Amerika/Anchorage
+timezone_select	Time Zone Selection	Saat Dilimi Seçimi
+title_downloaded	Downloaded	İndirildi
+title_downloading	Downloading	İndiriliyor
+title_more	More	Daha Fazla
+title_sort	List sort order	Liste sıralaması
+update_online	Network update	Ağ güncellemesi
+update_tf	TF card update	TF kart güncellemesi
+usb_chargeswitch	USB DAC Charging	USB DAC Şarjı
+usbmode_audio	USB AUDIO	USB SES
+usbmode_connect	USB Connected	USB Bağlandı
+usbmode_dac	USB DAC	USB DAC
+usbmode_disconnect	USB Disconnected	USB Bağlantısı Kesildi
+usbmode_storge	USB Storage	USB Depolama
+usbvol_adjust	Volume Variable	Değişken Ses
+usbvol_fixed	Volume Fixed	Sabit Ses
+wheelmode_menu	Menu Mode	Menü Modu
+wheelmode_volume	Volume Mode	Ses Modu
+wifi_addnetwork	Add Network	Ağ Ekle
+wifi_choice	Select Network	Ağ Seç
+wifi_scan	Scanning	Taranıyor
+wifiset_bt	Bluetooth	Bluetooth
+wifiset_synclink	SyncLink	SyncLink
+wifiset_wifi	Wi-Fi	Wi-Fi
+wifits_info1	Enter the following URL into your internet browser:	Tarayıcınıza aşağıdaki adresi girin:
+%d song	%d song	%d şarkı
+%d songs	%d songs	%d şarkı
+%d min	%d min	%d dk
+Album	Album	Albüm
+Unknown Album	Unknown Album	Bilinmeyen Albüm
+All Songs	All Songs	Tüm Şarkılar
+%d album	%d album	%d albüm
+%d albums	%d albums	%d albüm
+AM	AM	ÖÖ
+PM	PM	ÖS
+The card is in use over USB	The card is in use over USB	Kart USB üzerinden kullanımda
+Storage unavailable	Storage unavailable	Depolama kullanılamıyor
+The card is full	The card is full	Kart dolu
+Couldn't save	Couldn't save	Kaydedilemedi
+Saved to battery-log.txt	Saved to battery-log.txt	battery-log.txt dosyasına kaydedildi
+Battery History	Battery History	Pil Geçmişi
+Unplug to start	Unplug to start	Başlamak için fişi çekin
+Export Log	Export Log	Günlüğü Dışa Aktar
+%d:%02d AM	%d:%02d AM	%d:%02d ÖÖ
+%d:%02d PM	%d:%02d PM	%d:%02d ÖS
+Jan	Jan	Oca
+Feb	Feb	Şub
+Mar	Mar	Mar
+Apr	Apr	Nis
+May	May	May
+Jun	Jun	Haz
+Jul	Jul	Tem
+Aug	Aug	Ağu
+Sep	Sep	Eyl
+Oct	Oct	Eki
+Nov	Nov	Kas
+Dec	Dec	Ara
+Save	Save	Kaydet
+Sort: Album	Sort: Album	Sırala: Albüm
+Sort: Artist	Sort: Artist	Sırala: Sanatçı
+Sort: Recently Added	Sort: Recently Added	Sırala: Son Eklenenler
+Sort: Most Played	Sort: Most Played	Sırala: En Çok Çalınan
+Sort: Random	Sort: Random	Sırala: Rastgele
+Sort: Year	Sort: Year	Sırala: Yıl
+%u song	%u song	%u şarkı
+%u songs	%u songs	%u şarkı
+All albums	All albums	Tüm albümler
+Albums	Albums	Albümler
+Preparing artwork… %d/%d	Preparing artwork… %d/%d	Kapaklar hazırlanıyor… %d/%d
+Update Library first	Update Library first	Önce kütüphaneyi güncelleyin
+Cancel	Cancel	İptal
+File not found	File not found	Dosya bulunamadı
+Missing	Missing	Eksik
+%u Song	%u Song	%u Şarkı
+%u Songs	%u Songs	%u Şarkı
+%u Album	%u Album	%u Albüm
+%u Albums	%u Albums	%u Albüm
+%u Service	%u Service	%u Servis
+%u Services	%u Services	%u Servis
+%u.%u GB Free	%u.%u GB Free	%u.%u GB Boş
+Library	Library	Kütüphane
+Streaming	Streaming	Akış
+Settings	Settings	Ayarlar
+Crossfade: %d s	Crossfade: %d s	Çapraz Geçiş: %d sn
+Crossfade: Off	Crossfade: Off	Çapraz Geçiş: Kapalı
+Wheel Sensitivity: %d%%	Wheel Sensitivity: %d%%	Tekerlek Hassasiyeti: %d%%
+Resume Songs: %d min	Resume Songs: %d min	Şarkıya Devam: %d dk
+Resume Songs: Off	Resume Songs: Off	Şarkıya Devam: Kapalı
+Night Shift: %dK	Night Shift: %dK	Gece Işığı: %dK
+Night Shift: Auto	Night Shift: Auto	Gece Işığı: Otomatik
+Night Shift: Off	Night Shift: Off	Gece Işığı: Kapalı
+Swap L/R	Swap L/R	Sol/Sağ Değiştir
+Mono Audio	Mono Audio	Mono Ses
+Crossfade needs Gapless	Crossfade needs Gapless	Çapraz Geçiş için Kesintisiz gerekir
+Off	Off	Kapalı
+Auto	Auto	Otomatik
+Night Shift	Night Shift	Gece Işığı
+Resume Songs	Resume Songs	Şarkıya Devam
+Wheel Sensitivity	Wheel Sensitivity	Tekerlek Hassasiyeti
+Crossfade	Crossfade	Çapraz Geçiş
+Measuring song lengths…	Measuring song lengths…	Şarkı süreleri ölçülüyor…
+Quick Library Scan	Quick Library Scan	Hızlı Kütüphane Tarama
+Full Library Scan	Full Library Scan	Tam Kütüphane Tarama
+On	On	Açık
+%d of %d songs	%d of %d songs	%d / %d şarkı
+Updating Library	Updating Library	Kütüphane Güncelleniyor
+Connected	Connected	Bağlandı
+Eject before disconnecting	Eject before disconnecting	Çıkarmadan önce bağlantıyı kesin
+Nothing playing	Nothing playing	Çalan şarkı yok
+Search	Search	Ara
+Shuffle	Shuffle	Karıştır
+Most Played	Most Played	En Çok Çalınanlar
+Link Last.fm	Link Last.fm	Last.fm Bağla
+Upload Scrobbles	Upload Scrobbles	Scrobble Yükle
+Tidal Downloads	Tidal Downloads	Tidal İndirmeleri
+Internet Radio	Internet Radio	İnternet Radyosu
+Configuration	Configuration	Yapılandırma
+Could not save to this card	Could not save to this card	Bu karta kaydedilemedi
+Retry	Retry	Tekrar Dene
+This code is no longer valid	This code is no longer valid	Bu kod artık geçerli değil
+New code	New code	Yeni kod
+Approve access on your phone first	Approve access on your phone first	Önce telefonunuzdan erişimi onaylayın
+Last.fm link failed	Last.fm link failed	Last.fm bağlantısı başarısız
+Done	Done	Bitti
+Scan and approve on your phone	Scan and approve on your phone	Telefonunuzla tarayıp onaylayın
+Could not display the code	Could not display the code	Kod görüntülenemedi
+Checking approval	Checking approval	Onay kontrol ediliyor
+Getting Last.fm code	Getting Last.fm code	Last.fm kodu alınıyor
+Finishing Last.fm request	Finishing Last.fm request	Last.fm isteği tamamlanıyor
+Check the Last.fm API key and secret	Check the Last.fm API key and secret	Last.fm API anahtarını ve gizli anahtarı kontrol edin
+Too many songs to shuffle	Too many songs to shuffle	Karıştırılacak çok fazla şarkı var
+Shuffle Songs	Shuffle Songs	Şarkıları Karıştır
+Shuffle Albums	Shuffle Albums	Albümleri Karıştır
+Shuffle Folders	Shuffle Folders	Klasörleri Karıştır
+Albums and folders take a moment to shuffle	Albums and folders take a moment to shuffle	Albüm ve klasörleri karıştırmak biraz zaman alır
+No plays yet	No plays yet	Henüz çalınmadı
+%u play	%u play	%u çalma
+%u plays	%u plays	%u çalma
+No downloads yet	No downloads yet	Henüz indirme yok
+Clear All Downloads…	Clear All Downloads…	Tüm İndirmeleri Temizle…
+%u track	%u track	%u parça
+%u tracks	%u tracks	%u parça
+Remove Downloads?	Remove Downloads?	İndirmeler silinsin mi?
+Keeps settings	Keeps settings	Ayarlar korunur
+Remove	Remove	Kaldır
+%02ds	%02ds	%02d sn
+%ds	%ds	%d sn
+Era unavailable	Era unavailable	Dönem bilgisi yok
+Album not found	Album not found	Albüm bulunamadı
+%u album	%u album	%u albüm
+%u albums	%u albums	%u albüm
+Play All	Play All	Tümünü Çal
+Every song, shuffled	Every song, shuffled	Tüm şarkılar, karışık
+Decades	Decades	On Yıllar
+Years	Years	Yıllar
+Era	Era	Dönem
+No dated albums yet	No dated albums yet	Henüz tarihli albüm yok
+Long Songs	Long Songs	Uzun Şarkılar
+No songs over 10 minutes	No songs over 10 minutes	10 dakikadan uzun şarkı yok
+Measuring songs… %d/%d	Measuring songs… %d/%d	Şarkılar ölçülüyor… %d/%d
+Measuring songs…	Measuring songs…	Şarkılar ölçülüyor…
+Name	Name	Ad
+Artist	Artist	Sanatçı
+Year Ascending	Year Ascending	Yıl (Artan)
+Year Descending	Year Descending	Yıl (Azalan)
+Recently Added	Recently Added	Son Eklenenler
+Title	Title	Başlık
+Modified	Modified	Değiştirilme
+Sort	Sort	Sırala
+Sort By	Sort By	Sıralama
+Sunday	Sunday	Pazar
+Monday	Monday	Pazartesi
+Tuesday	Tuesday	Salı
+Wednesday	Wednesday	Çarşamba
+Thursday	Thursday	Perşembe
+Friday	Friday	Cuma
+Saturday	Saturday	Cumartesi
+Sun	Sun	Paz
+Mon	Mon	Pzt
+Tue	Tue	Sal
+Wed	Wed	Çar
+Thu	Thu	Per
+Fri	Fri	Cum
+Sat	Sat	Cmt
+MD	MD	DM
+%u of %u	%u of %u	%u / %u
+slide to unlock	slide to unlock	kilidi açmak için kaydırın
+Release to search	Release to search	Aramak için bırakın
+Pull to search	Pull to search	Aramak için çekin
+Delete	Delete	Sil
+Sleep Timer	Sleep Timer	Uyku Zamanlayıcı
+Lock Screen	Lock Screen	Kilit Ekranı
+Colour	Colour	Renk
+Everything	Everything	Her Şey
+Buttons only	Buttons only	Yalnızca tuşlar
+Volume only	Volume only	Yalnızca ses
+Charge Limit (%u%%)	Charge Limit (%u%%)	Şarj Limiti (%u%%)
+Wake: Single Press	Wake: Single Press	Uyandırma: Tek Basış
+Wake: Double Press	Wake: Double Press	Uyandırma: Çift Basış
+Artist View: Grid	Artist View: Grid	Sanatçı Görünümü: Izgara
+Artist View: Cover Flow	Artist View: Cover Flow	Sanatçı Görünümü: Cover Flow
+Artist View: List	Artist View: List	Sanatçı Görünümü: Liste
+Year Order: Newest First	Year Order: Newest First	Yıl Sırası: Yeniden Eskiye
+Year Order: Oldest First	Year Order: Oldest First	Yıl Sırası: Eskiden Yeniye
+Artists: Artist	Artists: Artist	Sanatçılar: Sanatçı
+Artists: Album Artist	Artists: Album Artist	Sanatçılar: Albüm Sanatçısı
+Resume on Connect	Resume on Connect	Bağlanınca Devam Et
+Artist Album Order: Year	Artist Album Order: Year	Sanatçı Albüm Sırası: Yıl
+Artist Album Order: A–Z	Artist Album Order: A–Z	Sanatçı Albüm Sırası: A–Z
+Volume Guard	Volume Guard	Ses Koruması
+Hold Return: Now Playing	Hold Return: Now Playing	Geri Basılı: Şimdi Çalıyor
+Hold Return: Home	Hold Return: Home	Geri Basılı: Ana Ekran
+Standby Shutdown: Off	Standby Shutdown: Off	Beklemede Kapanma: Kapalı
+Standby Shutdown: %u h	Standby Shutdown: %u h	Beklemede Kapanma: %u sa
+Control Device Volume	Control Device Volume	Cihaz Sesini Kontrol Et
+Refresh Cover Flow	Refresh Cover Flow	Cover Flow'u Yenile
+Key Tone	Key Tone	Tuş Sesi
+In-Vehicle Mode	In-Vehicle Mode	Araç Modu
+Smart Wi-Fi	Smart Wi-Fi	Akıllı Wi-Fi
+Enlarged Album Art	Enlarged Album Art	Büyük Albüm Kapağı
+Folder Album Cover	Folder Album Cover	Klasör Albüm Kapağı
+Fast Navigation	Fast Navigation	Hızlı Gezinme
+Playlist View: List	Playlist View: List	Liste Görünümü: Liste
+Playlist View: Cover Flow	Playlist View: Cover Flow	Liste Görünümü: Cover Flow
+Scan Song Durations	Scan Song Durations	Şarkı Sürelerini Tara
+Position Bar	Position Bar	Konum Çubuğu
+Hide Streaming	Hide Streaming	Akışı Gizle
+Hide Folder	Hide Folder	Klasörü Gizle
+Update Notifications	Update Notifications	Güncelleme Bildirimleri
+Album View: List	Album View: List	Albüm Görünümü: Liste
+Album View: Grid	Album View: Grid	Albüm Görünümü: Izgara
+Hide Hi-Res	Hide Hi-Res	Hi-Res'i Gizle
+Receive Audio	Receive Audio	Ses Alıcısı
+Log Failed Artwork	Log Failed Artwork	Hatalı Kapakları Günlükle
+Hide Duplicate Albums	Hide Duplicate Albums	Yinelenen Albümleri Gizle
+Hide Duplicate Songs	Hide Duplicate Songs	Yinelenen Şarkıları Gizle
+Background: Cover Colour	Background: Cover Colour	Arka Plan: Kapak Rengi
+Background: Plain	Background: Plain	Arka Plan: Sade
+Background: Blurred Cover	Background: Blurred Cover	Arka Plan: Bulanık Kapak
+Classic Slider	Classic Slider	Klasik Kaydırıcı
+Return Unlocks	Return Unlocks	Geri Tuşu Kilidi Açar
+Wheel Unlocks	Wheel Unlocks	Tekerlek Kilidi Açar
+Hold Play: Queue Menu	Hold Play: Queue Menu	Oynat Basılı: Sıra Menüsü
+Hold Play: Now Playing	Hold Play: Now Playing	Oynat Basılı: Şimdi Çalıyor
+Hold Centre: Shut Down	Hold Centre: Shut Down	Orta Basılı: Kapat
+Hold Centre: Queue Menu	Hold Centre: Queue Menu	Orta Basılı: Sıra Menüsü
+Hold Centre: Options	Hold Centre: Options	Orta Basılı: Seçenekler
+Hold Play: Options	Hold Play: Options	Oynat Basılı: Seçenekler
+Hold Play: Lock Screen	Hold Play: Lock Screen	Oynat Basılı: Kilit Ekranı
+Settings Guide	Settings Guide	Ayar Rehberi
+Search: QWERTY	Search: QWERTY	Arama: QWERTY
+Search: Rotary	Search: Rotary	Arama: Tekerlek
+Cover Flow rebuilds artwork next time	Cover Flow rebuilds artwork next time	Cover Flow kapakları bir dahaki açılışta yeniler
+Turn Bluetooth off and on to apply	Turn Bluetooth off and on to apply	Uygulamak için Bluetooth'u kapatıp açın
+Sleep & Standby	Sleep & Standby	Uyku ve Bekleme
+Battery & System	Battery & System	Pil ve Sistem
+Folder Root: %s	Folder Root: %s	Kök Klasör: %s
+Folder Root: Card	Folder Root: Card	Kök Klasör: Kart
+Update Library	Update Library	Kütüphaneyi Güncelle
+Folders	Folders	Klasörler
+Audio & Output	Audio & Output	Ses ve Çıkış
+Level & Gain	Level & Gain	Seviye ve Kazanç
+Channels	Channels	Kanallar
+DAC & Output	DAC & Output	DAC ve Çıkış
+Playback	Playback	Oynatma
+Session	Session	Oturum
+Press Centre to Change Mode	Press Centre to Change Mode	Modu Değiştirmek İçin Orta Tuşa Basın
+Press Centre to Turn On or Off	Press Centre to Turn On or Off	Açmak veya Kapatmak İçin Orta Tuşa Basın
+Press Centre When Finished	Press Centre When Finished	Bitince Orta Tuşa Basın
+OK to Disconnect	OK to Disconnect	Bağlantıyı Kesebilirsiniz
+Shut Down	Shut Down	Kapat
+Now Playing	Now Playing	Şimdi Çalıyor
+Cover Flow	Cover Flow	Cover Flow
+EQ	EQ	EQ
+Balance	Balance	Denge
+Home: Split	Home: Split	Ana Ekran: Bölünmüş
+Home: Full	Home: Full	Ana Ekran: Tam
+Home: Carousel	Home: Carousel	Ana Ekran: Karusel
+Battery: Icon	Battery: Icon	Pil: Simge
+Battery: Percent	Battery: Percent	Pil: Yüzde
+Battery: Icon + Percent	Battery: Icon + Percent	Pil: Simge + Yüzde
+Battery: Percent Inside	Battery: Percent Inside	Pil: İçinde Yüzde
+Dark Theme: On	Dark Theme: On	Koyu Tema: Açık
+Dark Theme: Off	Dark Theme: Off	Koyu Tema: Kapalı
+Dark Theme: Auto	Dark Theme: Auto	Koyu Tema: Otomatik
+Shortcut: None	Shortcut: None	Kısayol: Yok
+Shortcut: %s	Shortcut: %s	Kısayol: %s
+Rounded Corners	Rounded Corners	Yuvarlatılmış Köşeler
+Smart Awake	Smart Awake	Akıllı Ekran
+Click With Headphones	Click With Headphones	Kulaklıkta Tıklama Sesi
+Single Press Scrub	Single Press Scrub	Tek Basışla Sarma
+Time in Title	Time in Title	Başlıkta Saat
+Restart to apply?	Restart to apply?	Uygulamak için yeniden başlatılsın mı?
+Restart	Restart	Yeniden Başlat
+Location	Location	Konum
+Unknown	Unknown	Bilinmiyor
+Appearance	Appearance	Görünüm
+Controls	Controls	Kontroller
+Home & Status Bar	Home & Status Bar	Ana Ekran ve Durum Çubuğu
+System	System	Sistem
+Shortcut	Shortcut	Kısayol
+Display & Lock	Display & Lock	Ekran ve Kilit
+Screen	Screen	Ekran
+Sorting & Display	Sorting & Display	Sıralama ve Görünüm
+Duplicates & Cache	Duplicates & Cache	Yinelemeler ve Önbellek
+Look & Feel	Look & Feel	Görünüm ve Stil
+Screens & Layout	Screens & Layout	Ekranlar ve Düzen
+Home	Home	Ana Ekran
+Status Bar	Status Bar	Durum Çubuğu
+Hide from Menus	Hide from Menus	Menülerden Gizle
+Wheel & Feedback	Wheel & Feedback	Tekerlek ve Geri Bildirim
+Button Holds	Button Holds	Basılı Tutma
+Lock & Wake	Lock & Wake	Kilit ve Uyandırma
+Wi-Fi	Wi-Fi	Wi-Fi
+Bluetooth	Bluetooth	Bluetooth
+SyncLink	SyncLink	SyncLink
+Music	Music	Müzik
+Interface	Interface	Arayüz
+Connections	Connections	Bağlantılar
+Device	Device	Cihaz
+No albums	No albums	Albüm yok
+No artists	No artists	Sanatçı yok
+No composers	No composers	Besteci yok
+No genres	No genres	Tür yok
+Chapter %d	Chapter %d	Bölüm %d
+Chapters	Chapters	Bölümler
+Could not read chapters	Could not read chapters	Bölümler okunamadı
+No embedded chapters	No embedded chapters	Gömülü bölüm yok
+Too long to read chapters on the Q2	Too long to read chapters on the Q2	Q2'de bölümleri okumak için çok uzun
+Loading chapters…	Loading chapters…	Bölümler yükleniyor…
+Tidal Cache: %s	Tidal Cache: %s	Tidal Önbellek: %s
+Could not save setting	Could not save setting	Ayar kaydedilemedi
+Streaming stopped	Streaming stopped	Akış durduruldu
+Stop Streaming Services	Stop Streaming Services	Akış Servislerini Durdur
+No %s folder on the card	No %s folder on the card	Kartta %s klasörü yok
+CFW. Version	CFW. Version	CFW Sürümü
+space	space	boşluk
+Update to %s	Update to %s	%s sürümüne güncelle
+Latest firmware installed	Latest firmware installed	En güncel yazılım yüklü
+Can't reach GitHub	Can't reach GitHub	GitHub'a ulaşılamıyor
+No update for this build	No update for this build	Bu yapı için güncelleme yok
+Can't write to the card	Can't write to the card	Karta yazılamıyor
+Download cancelled	Download cancelled	İndirme iptal edildi
+GitHub is busy, try later	GitHub is busy, try later	GitHub meşgul, sonra deneyin
+The download was damaged, try again	The download was damaged, try again	İndirme bozuk, tekrar deneyin
+Downloading %d%%	Downloading %d%%	İndiriliyor %d%%
+Cancelling…	Cancelling…	İptal ediliyor…
+Reconnecting…	Reconnecting…	Yeniden bağlanıyor…
+Verifying…	Verifying…	Doğrulanıyor…
+Checking…	Checking…	Kontrol ediliyor…
+Needs %u MB more space	Needs %u MB more space	%u MB daha yer gerekiyor
+Update downloaded: use TF card update	Update downloaded: use TF card update	Güncelleme indirildi: TF kart güncellemesini kullanın
+Charge the battery first	Charge the battery first	Önce pili şarj edin
+Can't start the download	Can't start the download	İndirme başlatılamadı
+Downloading…	Downloading…	İndiriliyor…
+Q2 Neo %s is out: System Update → Network update	Q2 Neo %s is out: System Update → Network update	Q2 Neo %s çıktı: Sistem Güncelleme → Ağ güncellemesi
+%d of %d	%d of %d	%d / %d
+Playback Speed: Podcasts & Audiobooks only	Playback Speed: Podcasts & Audiobooks only	Oynatma Hızı: Yalnızca Podcast ve Sesli Kitaplar
+PEQ	PEQ	PEQ
+3-Band	3-Band	3 Bant
+All	All	Tümü
+One	One	Tek
+Repeat	Repeat	Tekrarla
+Playback Speed	Playback Speed	Oynatma Hızı
+Brightness	Brightness	Parlaklık
+Cover Colors	Cover Colors	Kapak Renkleri
+Dark Theme	Dark Theme	Koyu Tema
+Night Mode	Night Mode	Gece Modu
+Folder not found	Folder not found	Klasör bulunamadı
+Options	Options	Seçenekler
+Up Next	Up Next	Sıradaki
+Go to Artist	Go to Artist	Sanatçıya Git
+Go to Album	Go to Album	Albüme Git
+Go to Folder	Go to Folder	Klasöre Git
+PLAYBACK	PLAYBACK	OYNATMA
+Add to Playlist	Add to Playlist	Çalma Listesine Ekle
+Download	Download	İndir
+SETTINGS	SETTINGS	AYARLAR
+Album lyrics	Album lyrics	Albüm şarkı sözleri
+LRCLIB stopped answering	LRCLIB stopped answering	LRCLIB yanıt vermeyi kesti
+Cancelled	Cancelled	İptal edildi
+%d saved	%d saved	%d kaydedildi
+%d not found	%d not found	%d bulunamadı
+%d already had lyrics	%d already had lyrics	%d şarkının sözü zaten vardı
+%d failed	%d failed	%d başarısız
+Album lyrics: no songs on the card	Album lyrics: no songs on the card	Albüm sözleri: kartta şarkı yok
+Can't reach LRCLIB	Can't reach LRCLIB	LRCLIB'e ulaşılamıyor
+Download Album Lyrics	Download Album Lyrics	Albüm Sözlerini İndir
+Downloading %d of %d	Downloading %d of %d	İndiriliyor %d / %d
+No album songs on the card	No album songs on the card	Kartta albüm şarkısı yok
+file exceeds 16384 bytes	file exceeds 16384 bytes	dosya 16384 baytı aşıyor
+line exceeds 512 bytes	line exceeds 512 bytes	satır 512 baytı aşıyor
+embedded NUL	embedded NUL	gömülü NUL
+unsupported filter form	unsupported filter form	desteklenmeyen filtre biçimi
+expected Preamp: <gain> dB	expected Preamp: <gain> dB	beklenen: Preamp: <kazanç> dB
+preamp outside -60..24 dB or invalid number	preamp outside -60..24 dB or invalid number	preamp -60..24 dB dışında veya geçersiz sayı
+expected Channel: L, R or all	expected Channel: L, R or all	beklenen: Channel: L, R veya all
+only channels L, R and all are supported	only channels L, R and all are supported	yalnızca L, R ve all kanalları desteklenir
+unsupported command	unsupported command	desteklenmeyen komut
+invalid filter label	invalid filter label	geçersiz filtre etiketi
+expected Filter [number]:	expected Filter [number]:	beklenen: Filter [sayı]:
+expected ON or OFF	expected ON or OFF	ON veya OFF bekleniyor
+unsupported filter type	unsupported filter type	desteklenmeyen filtre türü
+expected Fc <Hz> Hz Gain <dB> dB	expected Fc <Hz> Hz Gain <dB> dB	beklenen: Fc <Hz> Hz Gain <dB> dB
+invalid frequency or gain number	invalid frequency or gain number	geçersiz frekans veya kazanç sayısı
+expected Q <number>	expected Q <number>	beklenen: Q <sayı>
+peaking filter requires Q	peaking filter requires Q	peaking filtresi Q gerektirir
+range: 20..20000 Hz, -24..24 dB, Q 0.1..10	range: 20..20000 Hz, -24..24 dB, Q 0.1..10	aralık: 20..20000 Hz, -24..24 dB, Q 0.1..10
+more than 30 bands	more than 30 bands	30 banttan fazla
+summed preamp outside -60..24 dB	summed preamp outside -60..24 dB	toplam preamp -60..24 dB dışında
+L/R preamp differ by more than 12 dB	L/R preamp differ by more than 12 dB	L/R preamp farkı 12 dB'den fazla
+out of memory	out of memory	bellek yetersiz
+cannot open file	cannot open file	dosya açılamıyor
+file read failed	file read failed	dosya okuma başarısız
+EQ for 3.5 mm	EQ for 3.5 mm	3.5 mm için EQ
+EQ for 4.4 mm	EQ for 4.4 mm	4.4 mm için EQ
+EQ for USB	EQ for USB	USB için EQ
+EQ for this Bluetooth device	EQ for this Bluetooth device	Bu Bluetooth cihazı için EQ
+Auto (44.1: %.1f / 48: %.1f)	Auto (44.1: %.1f / 48: %.1f)	Oto (44.1: %.1f / 48: %.1f)
+Folder missing or unavailable	Folder missing or unavailable	Klasör eksik veya kullanılamıyor
+Out of memory; cannot list presets	Out of memory; cannot list presets	Bellek yetersiz; ön ayarlar listelenemedi
+No presets found	No presets found	Ön ayar bulunamadı
+Imported %u; %u already saved; %u failed%s	Imported %u; %u already saved; %u failed%s	%u içe aktarıldı; %u zaten kayıtlı; %u başarısız%s
+; storage full	; storage full	; depolama dolu
+Name not allowed; preset kept	Name not allowed; preset kept	Ad geçersiz; ön ayar korundu
+Name taken; preset kept	Name taken; preset kept	Ad kullanımda; ön ayar korundu
+Rename failed; preset kept	Rename failed; preset kept	Yeniden adlandırma başarısız; ön ayar korundu
+Renamed to %.100s	Renamed to %.100s	%.100s olarak adlandırıldı
+Pop	Pop	Pop
+Rock	Rock	Rock
+Dance	Dance	Dans
+Blues	Blues	Blues
+Metal	Metal	Metal
+Vocal	Vocal	Vokal
+Classical	Classical	Klasik
+Jazz	Jazz	Caz
+Preset loaded; choose Apply to activate	Preset loaded; choose Apply to activate	Ön ayar yüklendi; etkinleştirmek için Uygula seçin
+Preset saved; active EQ unchanged	Preset saved; active EQ unchanged	Ön ayar kaydedildi; etkin EQ değişmedi
+Save failed; settings unchanged	Save failed; settings unchanged	Kaydetme başarısız; ayarlar değişmedi
+Switch failed; EQ unchanged	Switch failed; EQ unchanged	Geçiş başarısız; EQ değişmedi
+Applied	Applied	Uygulandı
+Apply failed; active EQ unchanged	Apply failed; active EQ unchanged	Uygulama başarısız; etkin EQ değişmedi
+Reset; choose Apply to activate	Reset; choose Apply to activate	Sıfırlandı; etkinleştirmek için Uygula seçin
+Delete failed; preset kept	Delete failed; preset kept	Silme başarısız; ön ayar korundu
+Deleted %.100s; active EQ unchanged	Deleted %.100s; active EQ unchanged	%.100s silindi; etkin EQ değişmedi
+Line %u: %s	Line %u: %s	Satır %u: %s
+Cannot read preset; settings unchanged	Cannot read preset; settings unchanged	Ön ayar okunamadı; ayarlar değişmedi
+Peaking	Peaking	Tepe (Peaking)
+Low shelf	Low shelf	Alt raf
+High shelf	High shelf	Üst raf
+Apply changes	Apply changes	Değişiklikleri uygula
+Nothing to apply	Nothing to apply	Uygulanacak değişiklik yok
+Reset to defaults	Reset to defaults	Varsayılanlara sıfırla
+Enabled	Enabled	Etkin
+EQ per Output	EQ per Output	Çıkışa Göre EQ
+Centre	Centre	Merkez
+Preamp	Preamp	Preamp
+Presets	Presets	Ön Ayarlar
+Band	Band	Bant
+Both	Both	İkisi
+Left	Left	Sol
+Right	Right	Sağ
+Type	Type	Tür
+Frequency	Frequency	Frekans
+Gain	Gain	Kazanç
+Band %d Q	Band %d Q	Bant %d Q
+Band %d Frequency (Hz)	Band %d Frequency (Hz)	Bant %d Frekans (Hz)
+Raise	Raise	Artır
+Lower	Lower	Azalt
+Step	Step	Adım
+Rename	Rename	Yeniden Adlandır
+Delete %.100s? Confirm	Delete %.100s? Confirm	%.100s silinsin mi? Onayla
+Reset all bands? Confirm	Reset all bands? Confirm	Tüm bantlar sıfırlansın mı? Onayla
+Replace existing preset? Confirm	Replace existing preset? Confirm	Mevcut ön ayar değiştirilsin mi? Onayla
+Cancel replacement	Cancel replacement	Değiştirmeyi iptal et
+Save as Manual %02d	Save as Manual %02d	Manuel %02d olarak kaydet
+Stock presets	Stock presets	Hazır ön ayarlar
+Import from SD /EQ	Import from SD /EQ	SD /EQ'dan içe aktar
+Save editor preset	Save editor preset	Düzenleyici ön ayarını kaydet
+Rename a preset	Rename a preset	Ön ayarı yeniden adlandır
+Delete a preset	Delete a preset	Ön ayar sil
+Import this page	Import this page	Bu sayfayı içe aktar
+Import all	Import all	Tümünü içe aktar
+Previous page	Previous page	Önceki sayfa
+Next page	Next page	Sonraki sayfa
+Band %d	Band %d	Bant %d
+Band %d Gain	Band %d Gain	Bant %d Kazanç
+Presets %d/%d	Presets %d/%d	Ön Ayarlar %d/%d
+Save failed; EQ unchanged	Save failed; EQ unchanged	Kaydetme başarısız; EQ değişmedi
+Advanced	Advanced	Gelişmiş
+Enabled: On	Enabled: On	Etkin: Açık
+Enabled: Off	Enabled: Off	Etkin: Kapalı
+Low	Low	Bas
+Mid	Mid	Orta
+High	High	Tiz
+Simple	Simple	Basit
+Could not save folder speed	Could not save folder speed	Klasör hızı kaydedilemedi
+Too long to play on the Q2: split it into parts	Too long to play on the Q2: split it into parts	Q2'de çalmak için çok uzun: parçalara bölün
+Press again to restart	Press again to restart	Baştan başlatmak için tekrar basın
+Could not save playlist	Could not save playlist	Çalma listesi kaydedilemedi
+Already in playlist	Already in playlist	Zaten çalma listesinde
+Added to Playlist	Added to Playlist	Çalma Listesine Eklendi
+Search songs	Search songs	Şarkı ara
+Editing: %s	Editing: %s	Düzenleniyor: %s
+Add Songs: %s	Add Songs: %s	Şarkı Ekle: %s
+Song Actions: %s	Song Actions: %s	Şarkı İşlemleri: %s
+Remove song?: %s	Remove song?: %s	Şarkı kaldırılsın mı?: %s
+Add Songs	Add Songs	Şarkı Ekle
+Move Up	Move Up	Yukarı Taşı
+Move Down	Move Down	Aşağı Taşı
+Remove from Playlist	Remove from Playlist	Çalma Listesinden Kaldır
+Search: %s	Search: %s	Ara: %s
+No songs match	No songs match	Eşleşen şarkı yok
+Search for more songs	Search for more songs	Daha fazla şarkı ara
+Delete Playlist?	Delete Playlist?	Çalma listesi silinsin mi?
+Playlist deleted	Playlist deleted	Çalma listesi silindi
+Could not delete playlist	Could not delete playlist	Çalma listesi silinemedi
+Delete Playlist	Delete Playlist	Çalma Listesini Sil
+Edit Playlist	Edit Playlist	Çalma Listesini Düzenle
+Working…	Working…	İşleniyor…
+Queue unchanged	Queue unchanged	Sıra değişmedi
+Deselect All	Deselect All	Seçimi Kaldır
+Select All	Select All	Tümünü Seç
+Export %d Playlist	Export %d Playlist	%d Çalma Listesini Dışa Aktar
+Export %d Playlists	Export %d Playlists	%d Çalma Listesini Dışa Aktar
+Delete %d Playlist…	Delete %d Playlist…	%d Çalma Listesini Sil…
+Delete %d Playlists…	Delete %d Playlists…	%d Çalma Listesini Sil…
+%d Selected	%d Selected	%d Seçili
+Select Playlists	Select Playlists	Çalma Listelerini Seç
+Playlists	Playlists	Çalma Listeleri
+No Playlists	No Playlists	Çalma Listesi Yok
+New Playlist…	New Playlist…	Yeni Çalma Listesi…
+Select Playlists…	Select Playlists…	Çalma Listelerini Seç…
+Import Playlists	Import Playlists	Çalma Listelerini İçe Aktar
+Export	Export	Dışa Aktar
+No other group	No other group	Başka grup yok
+Too many songs to add	Too many songs to add	Eklenecek çok fazla şarkı var
+No songs yet	No songs yet	Henüz şarkı yok
+Songs in Album	Songs in Album	Albümdeki Şarkılar
+Albums and Songs	Albums and Songs	Albümler ve Şarkılar
+Songs in Folder	Songs in Folder	Klasördeki Şarkılar
+Folders and Songs	Folders and Songs	Klasörler ve Şarkılar
+Play One Song	Play One Song	Tek Şarkı Çal
+Play One Album	Play One Album	Tek Albüm Çal
+Repeat Song	Repeat Song	Şarkıyı Tekrarla
+Repeat Album	Repeat Album	Albümü Tekrarla
+Repeat All	Repeat All	Tümünü Tekrarla
+Play One Folder	Play One Folder	Tek Klasör Çal
+Repeat Folder	Repeat Folder	Klasörü Tekrarla
+Folder	Folder	Klasör
+Group by	Group by	Grupla
+Play Next	Play Next	Sonraki Çal
+Add to Queue	Add to Queue	Sıraya Ekle
+Add to Favourites	Add to Favourites	Favorilere Ekle
+Remove from Favourites	Remove from Favourites	Favorilerden Kaldır
+Next Album	Next Album	Sonraki Albüm
+Previous Album	Previous Album	Önceki Albüm
+Resume	Resume	Devam Et
+View Queue	View Queue	Sırayı Göster
+More…	More…	Daha Fazla…
+New Playlist	New Playlist	Yeni Çalma Listesi
+Sort By…	Sort By…	Sırala…
+Group by: Folder	Group by: Folder	Grupla: Klasör
+Group by: Album	Group by: Album	Grupla: Albüm
+Next Folder	Next Folder	Sonraki Klasör
+Previous Folder	Previous Folder	Önceki Klasör
+Wheel: Volume	Wheel: Volume	Tekerlek: Ses
+Wheel: Brightness	Wheel: Brightness	Tekerlek: Parlaklık
+Could not save Favourites	Could not save Favourites	Favoriler kaydedilemedi
+Added to Favourites	Added to Favourites	Favorilere Eklendi
+Removed from Favourites	Removed from Favourites	Favorilerden Kaldırıldı
+Stopped	Stopped	Durduruldu
+Can't play: %s	Can't play: %s	Çalınamıyor: %s
+Can't play this station	Can't play this station	Bu istasyon çalınamıyor
+Connecting…	Connecting…	Bağlanıyor…
+Search is too long	Search is too long	Arama çok uzun
+Search stations	Search stations	İstasyon ara
+Favourites	Favourites	Favoriler
+Featured	Featured	Öne Çıkanlar
+Top Stations	Top Stations	Popüler İstasyonlar
+By Country	By Country	Ülkeye Göre
+By Genre	By Genre	Türe Göre
+Genres	Genres	Türler
+Countries	Countries	Ülkeler
+Connecting to Wi-Fi…	Connecting to Wi-Fi…	Wi-Fi'ye bağlanıyor…
+Loading…	Loading…	Yükleniyor…
+Directory unavailable	Directory unavailable	Dizin kullanılamıyor
+No Wi-Fi	No Wi-Fi	Wi-Fi Yok
+No stations	No stations	İstasyon yok
+No favourites	No favourites	Favori yok
+Recent	Recent	Son Çalınanlar
+Artists	Artists	Sanatçılar
+Songs	Songs	Şarkılar
+No results	No results	Sonuç yok
+Search library...	Search library...	Kütüphanede ara...
+Turn wheel to spell	Turn wheel to spell	Yazmak için tekerleği çevirin
+>> to result	>> to result	Sonuç için >>
+<< as Backspace	<< as Backspace	Silmek için <<
+Song	Song	Şarkı
+Upload failed, %d sent	Upload failed, %d sent	Yükleme başarısız, %d gönderildi
+Scrobbles sent: %d	Scrobbles sent: %d	Gönderilen scrobble: %d
+Nothing to upload	Nothing to upload	Yüklenecek öğe yok
+Uploading scrobbles	Uploading scrobbles	Scrobble'lar yükleniyor
+Already uploading	Already uploading	Zaten yükleniyor
+Upload failed	Upload failed	Yükleme başarısız
+Standby Shutdown	Standby Shutdown	Beklemede Kapanma
+%u h	%u h	%u sa
+Idle Mode	Idle Mode	Boşta Modu
+Auto-Shutdown	Auto-Shutdown	Otomatik Kapanma
+Auto-Standby	Auto-Standby	Otomatik Bekleme
+Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	Oynatma Modu, EQ, Kesintisiz, Çapraz Geçiş, Hafıza ve Şarkıya Devam ayarları.
+Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	Kazanç, ReplayGain, ses sınırları, kanal dengesi, DAC filtreleri ve USB Ses ayarları.
+Update Library, configure Artists tag mode, Scan Song Durations and Folders.	Update Library, configure Artists tag mode, Scan Song Durations and Folders.	Kütüphaneyi güncelleyin, Sanatçı etiketi, Şarkı Süreleri ve Klasörleri yapılandırın.
+Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	Renkleri, Koyu Temayı, Şimdi Çalıyor'u, Ana Ekranı ve Ayar Rehberini özelleştirin.
+Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	Parlaklık, ekran süresi, Akıllı Ekran, Gece Işığı ve Kilit Ekranını ayarlayın.
+Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	Tekerlek hassasiyeti, basılı tutma kısayolları, Tuş Sesi ve uyandırma ayarları.
+Connect Wi-Fi networks and manage saved wireless connections.	Connect Wi-Fi networks and manage saved wireless connections.	Wi-Fi ağlarına bağlanın ve kayıtlı kablosuz bağlantıları yönetin.
+Pair Bluetooth headphones, speakers and manage audio options.	Pair Bluetooth headphones, speakers and manage audio options.	Bluetooth kulaklık ve hoparlör eşleştirin, ses seçeneklerini yönetin.
+Configure AirPlay, DLNA and Wi-Fi File Transfer.	Configure AirPlay, DLNA and Wi-Fi File Transfer.	AirPlay, DLNA ve Wi-Fi Dosya Aktarımını yapılandırın.
+Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	Oynatmayı Eddict Player uygulamasıyla Bluetooth veya Wi-Fi üzerinden kontrol edin.
+Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	Otomatik bekleme, uyku zamanlayıcı, şarj limiti ve Akıllı Wi-Fi ayarları.
+Set Date & Time, Language, Firmware Update, Reset and About device info.	Set Date & Time, Language, Firmware Update, Reset and About device info.	Tarih ve Saat, Dil, Yazılım Güncelleme, Sıfırlama ve cihaz bilgisi ayarları.
+Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	Wi-Fi ağlarına bağlanın, Bluetooth kulaklık veya hoparlör eşleştirin.
+Adjust brightness, backlight timeout, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Night Shift and Lock Screen.	Parlaklık, ekran süresi, Gece Işığı ve Kilit Ekranını ayarlayın.
+Set the clock, date, time zone and 12/24-hour time format.	Set the clock, date, time zone and 12/24-hour time format.	Saat, tarih, saat dilimi ve 12/24 saat biçimini ayarlayın.
+Choose the interface language.	Choose the interface language.	Arayüz dilini seçin.
+Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	Wi-Fi veya SD kart üzerinden Q2 Neo güncellemelerini kontrol edip yükleyin.
+Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	Günde bir kez Wi-Fi ile kontrol edip yeni Q2 Neo sürümü çıkınca bildirir.
+Restore firmware settings or clear cached library data.	Restore firmware settings or clear cached library data.	Yazılım ayarlarını sıfırlayın veya önbellekteki kütüphane verisini temizleyin.
+View stock firmware version, Q2 Neo version, storage and device info.	View stock firmware version, Q2 Neo version, storage and device info.	Fabrika yazılımı, Q2 Neo sürümü, depolama ve cihaz bilgilerini görüntüleyin.
+Adjust how far you spin the touch wheel to move one step.	Adjust how far you spin the touch wheel to move one step.	Tek adım ilerlemek için tekerleğin ne kadar döneceğini ayarlayın.
+Action when holding Return: go to Home or jump to Now Playing.	Action when holding Return: go to Home or jump to Now Playing.	Geri tuşuna basılı tutunca: Ana Ekran'a veya Şimdi Çalıyor'a geçer.
+Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	Oynat/Duraklat basılı: listelerde Şimdi Çalıyor/Sıra Menüsü; çalarken Kilit/Seçenekler.
+Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	Orta tuş basılı: listelerde Sıra Menüsü/Kapat; çalarken Seçenekler/Kapat.
+Play a soft click through the internal speaker as you scroll or press buttons.	Play a soft click through the internal speaker as you scroll or press buttons.	Kaydırırken veya tuşlara basarken dahili hoparlörden hafif tıklama sesi çalar.
+Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	Kulaklık, Bluetooth veya USB DAC bağlıyken de hoparlör tıklama sesini açık tutar.
+Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	Tekerlek (canlı arama) veya QWERTY (tekerlek ve dokunmatik 4 satır klavye) seçin.
+Choose which hardware buttons stay active while the screen is turned off.	Choose which hardware buttons stay active while the screen is turned off.	Ekran kapalıyken hangi fiziksel tuşların etkin kalacağını seçin.
+Require a single or double press of Centre to wake the screen while locked.	Require a single or double press of Centre to wake the screen while locked.	Kilitliyken ekranı uyandırmak için Orta tuşa tek veya çift basış gerektirir.
+Require extra wheel travel before changing volume while the screen is off.	Require extra wheel travel before changing volume while the screen is off.	Ekran kapalıyken sesi değiştirmek için tekerleğin biraz daha dönmesini ister.
+Adjust screen backlight brightness level.	Adjust screen backlight brightness level.	Ekran arka ışık parlaklık düzeyini ayarlayın.
+How long the screen stays lit before turning off automatically.	How long the screen stays lit before turning off automatically.	Ekranın otomatik kapanmadan önce ne kadar açık kalacağı.
+Keep the screen awake longer while music is actively playing.	Keep the screen awake longer while music is actively playing.	Müzik çalarken ekranı daha uzun süre açık tutar.
+Warm the display colour temperature in the evening to reduce glare.	Warm the display colour temperature in the evening to reduce glare.	Göz yorgunluğunu azaltmak için akşam ekran rengini ısıtır.
+Choose lock screen wallpaper, background style, slider and unlock gestures.	Choose lock screen wallpaper, background style, slider and unlock gestures.	Kilit ekranı duvar kağıdı, arka plan stili, kaydırıcı ve kilit açma hareketleri.
+Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	Kapak Renkleri, Açılı Kapak, Büyük Kapak ve Biçim rozetini özelleştirin.
+Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	Ana Ekran düzeni, Kısayol, Durum Çubuğu göstergeleri ve gizli menü öğeleri.
+Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	Çok Renkli her bölüme ayrı vurgu verir veya 13 tek renkten birini seçebilirsiniz.
+Tint surfaces, bands, hairlines and muted text with the active Neo colour.	Tint surfaces, bands, hairlines and muted text with the active Neo colour.	Yüzeyleri, çizgileri ve soluk metinleri etkin Neo rengiyle tonlar.
+Derive Now Playing accent, surfaces or full background fill from the playing album cover.	Derive Now Playing accent, surfaces or full background fill from the playing album cover.	Şimdi Çalıyor vurgusunu, yüzeylerini veya arka planını albüm kapağından alır.
+Show the Now Playing album cover angled in perspective above its reflection.	Show the Now Playing album cover angled in perspective above its reflection.	Şimdi Çalıyor albüm kapağını yansıması üzerinde perspektif açılı gösterir.
+Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	Şimdi Çalıyor ekranında kodek, örnekleme hızı, bit derinliği ve bit hızını gösterir.
+Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	Cover Flow sıralaması, Hızlı Gezinme, Konum Çubuğu ve yineleme gizleme ayarları.
+Switch between Dark, Light or automatic sunrise/sunset schedule.	Switch between Dark, Light or automatic sunrise/sunset schedule.	Koyu, Açık veya gün doğumu/batımına göre otomatik tema seçin.
+Round selection highlights and cards to match the Q2 screen corners.	Round selection highlights and cards to match the Q2 screen corners.	Seçim vurgularını ve kartları Q2 ekran köşelerine uyacak şekilde yuvarlar.
+Choose Split (menu + cover art), Full list or Carousel Home layout.	Choose Split (menu + cover art), Full list or Carousel Home layout.	Bölünmüş (menü + kapak), Tam liste veya Karusel Ana Ekran düzeni seçin.
+Pick the quick-access item shown on the Home menu.	Pick the quick-access item shown on the Home menu.	Ana Ekran menüsünde gösterilecek hızlı erişim öğesini seçin.
+Slide Library directly into Home's left pane in Split layout.	Slide Library directly into Home's left pane in Split layout.	Bölünmüş düzende Kütüphaneyi doğrudan Ana Ekranın sol bölmesinde açar.
+Update Home's right pane to preview the highlighted menu row.	Update Home's right pane to preview the highlighted menu row.	Seçili menü satırını önizlemek için Ana Ekranın sağ bölmesini günceller.
+Display Q2 Neo in the status bar title area on the Home screen.	Display Q2 Neo in the status bar title area on the Home screen.	Ana Ekranda durum çubuğu başlık alanında Q2 Neo yazısını gösterir.
+Show this description overlay after lingering 1.5 seconds on a settings option.	Show this description overlay after lingering 1.5 seconds on a settings option.	Bir ayar seçeneğinde 1,5 saniye bekleyince bu açıklama kutusunu gösterir.
+Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	Durum çubuğunda pil düzeyinin nasıl gösterileceğini seçin.
+Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	Durum çubuğu başlık alanında geçerli saati gösterir.
+Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	Akış veya Klasör gibi kullanılmayan bölümleri gizleyin.
+Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Sanatçı albümleri için Izgara, Cover Flow veya Liste görünümünü seçin.
+Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	Çalma listelerini klasik liste veya Cover Flow olarak gezin.
+Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	Cover Flow'da kullanılan albüm sıralamasını seçin.
+Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	Bir sonraki açılışta önbellekteki Cover Flow albüm kapaklarını yeniden oluşturur.
+Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	Büyük kütüphanelerde atlama harflerini gösterir ve kaydırmayı hızlandırır.
+Measure track lengths in the background for track lists and cues.	Measure track lengths in the background for track lists and cues.	Parça listeleri ve CUE dosyaları için süreleri arka planda ölçer.
+Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	Otomatik Güncelleme, Hızlı Tarama, Klasör Tarama ve Tam Tarama ayarları.
+Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	USB Depolama çıkarılınca veya SD kart takılınca Hızlı Taramayı otomatik çalıştırır.
+Fast diff scan: only checks added, removed or edited files and keeps existing tags.	Fast diff scan: only checks added, removed or edited files and keeps existing tags.	Hızlı fark taraması: yalnızca eklenen, silinen veya değişen dosyaları kontrol eder.
+Scan and refresh tags inside selected folders only.	Scan and refresh tags inside selected folders only.	Yalnızca seçili klasörlerdeki etiketleri tarar ve yeniler.
+Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	Tüm kütüphane veritabanını silip baştan oluşturur. Yavaştır; uyumsuzlukta kullanın.
+Display a position indicator bar along the bottom of Cover Flow.	Display a position indicator bar along the bottom of Cover Flow.	Cover Flow'un alt kısmında bir konum gösterge çubuğu gösterir.
+Hide duplicate album entries with matching title and artist.	Hide duplicate album entries with matching title and artist.	Aynı başlık ve sanatçıya sahip yinelenen albüm girişlerini gizler.
+Hide duplicate song entries inside Cover Flow album track lists.	Hide duplicate song entries inside Cover Flow album track lists.	Cover Flow albüm parça listelerindeki yinelenen şarkı girişlerini gizler.
+Write artwork decode failures to the SD card for troubleshooting.	Write artwork decode failures to the SD card for troubleshooting.	Sorun giderme için kapak çözme hatalarını SD karta kaydeder.
+Switch between sequential, repeat one, repeat all and shuffle modes.	Switch between sequential, repeat one, repeat all and shuffle modes.	Sıralı, tek tekrar, tümünü tekrar ve karışık çalma modları arasında geçin.
+Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	Basit 3 bant EQ veya AutoEQ ön ayarlı 30 bant Parametrik EQ'yu açar.
+Play consecutive tracks seamlessly with zero silence between them.	Play consecutive tracks seamlessly with zero silence between them.	Ardışık parçaları arada hiç sessizlik olmadan kesintisiz çalar.
+Smoothly fade between tracks for up to 15 seconds.	Smoothly fade between tracks for up to 15 seconds.	Parçalar arasında 15 saniyeye kadar yumuşak geçiş yapar.
+Restore your last queue and playback position after restarting.	Restore your last queue and playback position after restarting.	Yeniden başlatma sonrası son sırayı ve çalma konumunu geri yükler.
+Remember playback position inside long tracks, podcasts and audiobooks.	Remember playback position inside long tracks, podcasts and audiobooks.	Uzun parçalar, podcast'ler ve sesli kitaplarda kalınan yeri hatırlar.
+Pause or block playback when no headphones or audio output are connected.	Pause or block playback when no headphones or audio output are connected.	Kulaklık veya ses çıkışı bağlı değilken oynatmayı duraklatır veya engeller.
+Switch headphone amplifier output gain between Low and High.	Switch headphone amplifier output gain between Low and High.	Kulaklık amplifikatörü çıkış kazancını Düşük ve Yüksek arasında değiştirir.
+Normalize loudness automatically across tracks or albums using tags.	Normalize loudness automatically across tracks or albums using tags.	Etiketleri kullanarak parça veya albümler arasında ses düzeyini otomatik dengeler.
+Set an upper volume cap to protect your ears and sensitive IEMs.	Set an upper volume cap to protect your ears and sensitive IEMs.	Kulaklarınızı ve hassas kulaklıkları korumak için üst ses sınırı belirleyin.
+Set the volume level applied automatically at power-on.	Set the volume level applied automatically at power-on.	Cihaz açıldığında otomatik uygulanacak ses düzeyini belirleyin.
+Shift left/right stereo channel balance.	Shift left/right stereo channel balance.	Sol/sağ stereo kanal dengesini ayarlayın.
+Mix left and right audio channels together into mono output.	Mix left and right audio channels together into mono output.	Sol ve sağ ses kanallarını mono çıkışta birleştirir.
+Swap left and right stereo channels.	Swap left and right stereo channels.	Sol ve sağ stereo kanalların yerini değiştirir.
+Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-screen album artwork after 10 seconds idle on Now Playing.	Şimdi Çalıyor'da 10 saniye boşta kalınca tam ekran albüm kapağı gösterir.
+Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	DAC dijital yeniden yapılandırma filtresi karakteristiğini seçin.
+Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	DSD ses akışlarının nasıl çözülüp aktarılacağını seçin.
+Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	USB DAC ses çıkışını ve donanım ses seviyesi davranışını yapılandırın.
+Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	Sanatçı etiketleri, albüm görünümü, sıralama ve Kök Klasör ayarları.
+Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	Sanatçıları Parça Sanatçısı veya Albüm Sanatçısı etiketine göre gruplar.
+Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Kütüphane -> Albümler görünümünü Liste (Yıl · Sanatçı) ve Kapak Izgarası arasında değiştirir.
+Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sanatçı albümlerini Yıla göre kronolojik veya A-Z alfabetik sıralar.
+Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	Albümleri Yıla göre yeniden eskiye veya eskiden yeniye sıralar.
+Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Kütüphane -> Albümler varsayılan sıralaması: Ad, Sanatçı, Yıl veya Son Eklenen.
+Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	Kütüphane -> Şarkılar varsayılan sıralaması: Başlık, Sanatçı, Albüm veya Yıl.
+Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	Sanatçı albümleri için varsayılan sıralama: Yıl veya Ad.
+Default sort order for Playlists: Name or Modified.	Default sort order for Playlists: Name or Modified.	Çalma Listeleri için varsayılan sıralama: Ad veya Değiştirilme.
+Start Folder browsing directly inside a chosen top-level SD card folder.	Start Folder browsing directly inside a chosen top-level SD card folder.	Klasör gezintisini SD kartta seçilen bir üst klasörün içinden başlatır.
+Automatically continue playback into the next folder when one finishes.	Automatically continue playback into the next folder when one finishes.	Bir klasör bitince oynatmayı otomatik olarak sonraki klasörde sürdürür.
+Display embedded or folder artwork while browsing folders.	Display embedded or folder artwork while browsing folders.	Klasörlerde gezinirken gömülü veya klasör kapağını gösterir.
+Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	Oynatma boştayken Kapalı, Otomatik Kapanma veya Otomatik Bekleme (5 dk) seçin.
+Power the Q2 completely off after this idle duration (10 min to 2 hours).	Power the Q2 completely off after this idle duration (10 min to 2 hours).	Bu boşta kalma süresinden sonra Q2'yi tamamen kapatır (10 dk - 2 saat).
+Put the Q2 into low-power standby after idle playback stops.	Put the Q2 into low-power standby after idle playback stops.	Oynatma durup boşta kalınca Q2'yi düşük güç bekleme moduna alır.
+Power the Q2 completely off after an idle period.	Power the Q2 completely off after an idle period.	Belirli bir boşta kalma süresinden sonra Q2'yi tamamen kapatır.
+Automatically pause playback and power down after a countdown.	Automatically pause playback and power down after a countdown.	Geri sayım bitince oynatmayı otomatik duraklatır ve cihazı kapatır.
+Power off completely if the Q2 stays asleep in Standby past this hour limit.	Power off completely if the Q2 stays asleep in Standby past this hour limit.	Q2 Bekleme modunda bu saat sınırını aşarsa tamamen kapatır.
+Power off completely if the Q2 stays asleep past this hour limit.	Power off completely if the Q2 stays asleep past this hour limit.	Q2 uyku modunda bu saat sınırını aşarsa tamamen kapatır.
+Stop battery charging at 80%, preserving long-term battery health.	Stop battery charging at 80%, preserving long-term battery health.	Pil ömrünü korumak için şarjı yüzde 80 düzeyinde durdurur.
+Enable or limit battery charging while connected over USB.	Enable or limit battery charging while connected over USB.	USB ile bağlıyken pil şarjını etkinleştirir veya sınırlar.
+Power down the Wi-Fi radio when idle and wake it automatically on demand.	Power down the Wi-Fi radio when idle and wake it automatically on demand.	Boştayken Wi-Fi radyosunu kapatır, gerektiğinde otomatik açar.
+Start and stop playback automatically with USB power in a car.	Start and stop playback automatically with USB power in a car.	Araçta USB gücüyle oynatmayı otomatik başlatır ve durdurur.
+Inspect battery discharge history and runtime statistics.	Inspect battery discharge history and runtime statistics.	Pil deşarj geçmişini ve kullanım süresi istatistiklerini inceleyin.
+Automatically resume playback when a Bluetooth audio device connects.	Automatically resume playback when a Bluetooth audio device connects.	Bluetooth ses cihazı bağlandığında oynatmayı otomatik sürdürür.
+Sync the Q2's volume directly with connected Bluetooth headphones.	Sync the Q2's volume directly with connected Bluetooth headphones.	Q2 ses seviyesini bağlı Bluetooth kulaklıkla doğrudan eşzamanlar.
+Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	Q2'yi telefon veya bilgisayarınız için Bluetooth DAC alıcısı olarak kullanın.
+Choose Cover Colour, Plain or Blurred Cover for the lock screen.	Choose Cover Colour, Plain or Blurred Cover for the lock screen.	Kilit ekranı için Kapak Rengi, Sade veya Bulanık Kapak seçin.
+Use the classic glossy unlock slider on the lock screen.	Use the classic glossy unlock slider on the lock screen.	Kilit ekranında klasik parlak kilit açma kaydırıcısını kullanır.
+Allow pressing Return to dismiss the lock screen.	Allow pressing Return to dismiss the lock screen.	Kilit ekranını kapatmak için Geri tuşuna basmaya izin verir.
+Spin the wheel to slide the lock knob instead of adjusting volume.	Spin the wheel to slide the lock knob instead of adjusting volume.	Sesi ayarlamak yerine kilit sürgüsünü kaydırmak için tekerleği çevirin.
+Hide the Streaming entry from the Home menu.	Hide the Streaming entry from the Home menu.	Ana Ekran menüsünden Akış öğesini gizler.
+Hide the Folder entry from the Home menu.	Hide the Folder entry from the Home menu.	Ana Ekran menüsünden Klasör öğesini gizler.
+View and reorder tracks coming up in the playback queue.	View and reorder tracks coming up in the playback queue.	Çalma sırasındaki sonraki parçaları görüntüleyin ve yeniden sıralayın.
+Open the current track's artist page.	Open the current track's artist page.	Çalan parçanın sanatçı sayfasını açar.
+Open the current track's album page.	Open the current track's album page.	Çalan parçanın albüm sayfasını açar.
+Open the folder containing the current track.	Open the folder containing the current track.	Çalan parçanın bulunduğu klasörü açar.
+Toggle shuffled playback order for the current queue.	Toggle shuffled playback order for the current queue.	Geçerli sıra için karışık oynatmayı açar veya kapatır.
+Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode between Off, Repeat All and Repeat One.	Tekrar modunu Kapalı, Tümünü Tekrarla ve Tek Tekrar arasında değiştirir.
+Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Oynatma hızını ayarlar (1x, 1.25x, 1.5x, 2x). Yalnızca 48 kHz altı dosyaları etkiler.
+Add the current track to a playlist.	Add the current track to a playlist.	Çalan parçayı bir çalma listesine ekler.
+Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	Bu parça için albüm kapağı ve şarkı sözlerini arayıp indirir.
+Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	PEQ, 3 Bant veya hazır eğrileri ayarlamak için Ekolayzeri açar.
+Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	Gece ekran renklerini ısıtır (Kapalı, Açık veya Oto 19:00-7:00).
+Select a setting to adjust.	Select a setting to adjust.	Düzenlemek için bir ayar seçin.
+Sleep Timer: %d min	Sleep Timer: %d min	Uyku Zamanlayıcı: %d dk
+Sleep Timer: %d:%02d	Sleep Timer: %d:%02d	Uyku Zamanlayıcı: %d:%02d
+Connect to Wi-Fi first	Connect to Wi-Fi first	Önce Wi-Fi'ye bağlanın
+Charge Limit is not enforced while the Q2 is off.	Charge Limit is not enforced while the Q2 is off.	Q2 kapalıyken Şarj Limiti uygulanmaz.
+Enable Auto-shutdown?	Enable Auto-shutdown?	Otomatik kapanma açılsın mı?
+Standby may leave the Q2 unresponsive.	Standby may leave the Q2 unresponsive.	Bekleme modu Q2'yi yanıtsız bırakabilir.
+Use Auto-shutdown instead. Enable Standby?	Use Auto-shutdown instead. Enable Standby?	Bunun yerine Otomatik kapanma kullanın. Bekleme açılsın mı?
+Accept	Accept	Kabul Et
+Idle Mode: Off	Idle Mode: Off	Boşta Modu: Kapalı
+Idle Mode: Auto-Shutdown	Idle Mode: Auto-Shutdown	Boşta Modu: Otomatik Kapanma
+Idle Mode: Auto-Standby	Idle Mode: Auto-Standby	Boşta Modu: Otomatik Bekleme
+Shutdown Timer: 10 min	Shutdown Timer: 10 min	Kapanma Süresi: 10 dk
+Shutdown Timer: 30 min	Shutdown Timer: 30 min	Kapanma Süresi: 30 dk
+Shutdown Timer: 1 hour	Shutdown Timer: 1 hour	Kapanma Süresi: 1 saat
+Shutdown Timer: 2 hours	Shutdown Timer: 2 hours	Kapanma Süresi: 2 saat
+Enable Auto-Shutdown?	Enable Auto-Shutdown?	Otomatik Kapanma açılsın mı?
+Use Auto-Shutdown instead. Enable Standby?	Use Auto-Shutdown instead. Enable Standby?	Bunun yerine Otomatik Kapanma kullanın. Bekleme açılsın mı?
+Boot logo must be a 320x375 JPEG	Boot logo must be a 320x375 JPEG	Açılış logosu 320x375 JPEG olmalıdır
+Could not save boot logo	Could not save boot logo	Açılış logosu kaydedilemedi
+Multicolor	Multicolor	Çok Renkli
+Red	Red	Kırmızı
+Yellow	Yellow	Sarı
+Green	Green	Yeşil
+Teal	Teal	Deniz Mavisi
+Blue	Blue	Mavi
+Purple	Purple	Mor
+Pink	Pink	Pembe
+Orange	Orange	Turuncu
+Desert	Desert	Çöl
+Olive	Olive	Zeytin
+Glacier	Glacier	Buzul
+Deep Blue	Deep Blue	Lacivert
+Burgundy	Burgundy	Bordo
+Accent Only	Accent Only	Yalnızca Vurgu
+Whole Screen	Whole Screen	Tüm Ekran
+Fill	Fill	Dolgu
+Show Wordmark	Show Wordmark	Logo Yazısını Göster
+Tinted Background	Tinted Background	Tonlu Arka Plan
+Angled Cover	Angled Cover	Açılı Kapak
+Format & Bitrate	Format & Bitrate	Biçim ve Bit Hızı
+Library on Home	Library on Home	Ana Ekranda Kütüphane
+Row Preview	Row Preview	Satır Önizleme
+Rated Albums	Rated Albums	Puanlı Albümler
+Podcasts	Podcasts	Podcast'ler
+Audiobooks	Audiobooks	Sesli Kitaplar
+None	None	Yok
+Rated Artists	Rated Artists	Puanlı Sanatçılar
+Play a Tidal album or playlist first	Play a Tidal album or playlist first	Önce bir Tidal albümü veya çalma listesi çalın
+Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	İndiriliyor %u / %u. Durdurmak için basın
+Download Playing Songs	Download Playing Songs	Çalan Şarkıları İndir
+Tidal Cache full: %u of %u song saved	Tidal Cache full: %u of %u song saved	Tidal Önbellek dolu: %u / %u şarkı kaydedildi
+Tidal Cache full: %u of %u songs saved	Tidal Cache full: %u of %u songs saved	Tidal Önbellek dolu: %u / %u şarkı kaydedildi
+Downloaded %u of %u song	Downloaded %u of %u song	%u / %u şarkı indirildi
+Downloaded %u of %u songs	Downloaded %u of %u songs	%u / %u şarkı indirildi
+Nothing to play next	Nothing to play next	Sırada çalacak şarkı yok
+Next in Queue	Next in Queue	Sıradaki
+Next From List	Next From List	Listeden Sonraki
+Queue changed	Queue changed	Sıra değişti
+Never	Never	Asla
+USB DAC Charging: %s	USB DAC Charging: %s	USB DAC Şarjı: %s
+Spectrum	Spectrum	Spektrum
+Oscilloscope	Oscilloscope	Osiloskop
+VU Meters	VU Meters	VU Metreler
+Halo	Halo	Hale
+Pulsar	Pulsar	Pulsar
+Contour	Contour	Kontur
+More	More	Daha Fazla
+A-B Repeat	A-B Repeat	A-B Tekrar
+Speed	Speed	Hız
+*Only for 48 kHz and below	*Only for 48 kHz and below	*Yalnızca 48 kHz ve altı için
+No lyrics	No lyrics	Şarkı sözü yok
+Genre	Genre	Tür
+Size	Size	Boyut
+Year	Year	Yıl
+Format	Format	Biçim
+Bit Depth	Bit Depth	Bit Derinliği
+Bit Rate	Bit Rate	Bit Hızı
+Sample Rate	Sample Rate	Örnekleme Hızı
+Auto Scan	Auto Scan	Oto Tarama
+Update Library Now	Update Library Now	Kütüphaneyi Şimdi Güncelle
+Scan Folders	Scan Folders	Klasörleri Tara
+OK	OK	Tamam
+Key Lock	Key Lock	Tuş Kilidi
+Low Gain	Low Gain	Düşük Kazanç
+USB Storage	USB Storage	USB Depolama
+Custom	Custom	Özel
+Reset	Reset	Sıfırla
+Open this address in a browser:	Open this address in a browser:	Bu adresi tarayıcıda açın:
+Downloading	Downloading	İndiriliyor
+Downloaded	Downloaded	İndirildi
+Baidu Netdisk	Baidu Netdisk	Baidu Netdisk
+Sign Out	Sign Out	Çıkış Yap
+Sign In	Sign In	Giriş Yap
+Scan with the Baidu app to sign in	Scan with the Baidu app to sign in	Giriş için Baidu uygulamasıyla tarayın
+Baidu encryption protects your privacy	Baidu encryption protects your privacy	Baidu şifreleme gizliliğinizi korur
+Bluetooth RF test: connect from a computer	Bluetooth RF test: connect from a computer	Bluetooth RF testi: bilgisayardan bağlanın
+Press Next to exit	Press Next to exit	Çıkmak için Sonraki'ne basın
+Brightness Test	Brightness Test	Parlaklık Testi
+Next	Next	Sonraki
+Bluetooth Test	Bluetooth Test	Bluetooth Testi
+Down	Down	Aşağı
+Up	Up	Yukarı
+Swipe Left	Swipe Left	Sola Kaydır
+Swipe Right	Swipe Right	Sağa Kaydır
+Key Test	Key Test	Tuş Testi
+Headphone Test	Headphone Test	Kulaklık Testi
+Plug in single-ended headphones	Plug in single-ended headphones	Tek uçlu kulaklık takın
+Play (left male, right female)	Play (left male, right female)	Çal (sol erkek, sağ kadın)
+Bluetooth Receiver Test	Bluetooth Receiver Test	Bluetooth Alıcı Testi
+Battery Test	Battery Test	Pil Testi
+Battery:	Battery:	Pil:
+Charging:	Charging:	Şarj:
+microSD Test	microSD Test	microSD Testi
+Touch Test	Touch Test	Dokunmatik Testi
+Wi-Fi Test	Wi-Fi Test	Wi-Fi Testi
+Export Playlists	Export Playlists	Çalma Listelerini Dışa Aktar
+Playlist	Playlist	Çalma Listesi
+0 songs	0 songs	0 şarkı
+Baker Island	Baker Island	Baker Adası
+Midway	Midway	Midway
+Honolulu	Honolulu	Honolulu
+Anchorage	Anchorage	Anchorage
+Los Angeles	Los Angeles	Los Angeles
+Denver	Denver	Denver
+Mexico City	Mexico City	Meksiko
+New York	New York	New York
+Halifax	Halifax	Halifax
+St. John's	St. John's	St. John's
+Buenos Aires	Buenos Aires	Buenos Aires
+Azores	Azores	Azorlar
+London	London	Londra
+Amsterdam	Amsterdam	Amsterdam
+Bucharest	Bucharest	Bükreş
+Kuwait	Kuwait	Kuveyt
+Tehran	Tehran	Tahran
+Muscat	Muscat	Maskat
+Kabul	Kabul	Kabil
+Karachi	Karachi	Karaçi
+Dhaka	Dhaka	Dakka
+Bangkok	Bangkok	Bangkok
+Shanghai	Shanghai	Şanghay
+Tokyo	Tokyo	Tokyo
+Adelaide	Adelaide	Adelaide
+Sydney	Sydney	Sidney
+Fiji	Fiji	Fiji
+Marquesas	Marquesas	Markiz Adaları
+South Georgia	South Georgia	Güney Georgia
+Colombo	Colombo	Kolombo
+Kathmandu	Kathmandu	Katmandu
+Yangon	Yangon	Yangon
+Eucla	Eucla	Eucla
+L. Howe	L. Howe	Lord Howe
+Noumea	Noumea	Noumea
+Chatham	Chatham	Chatham
+Tongatapu	Tongatapu	Tongatapu
+Kiritimati	Kiritimati	Kiritimati
+Chicago	Chicago	Chicago
+Phoenix	Phoenix	Phoenix
+Kolkata	Kolkata	Kalküta
+Brisbane	Brisbane	Brisbane
+Auckland	Auckland	Auckland

@@ -446,6 +446,12 @@ def validate_assets(directory):
     assert read('rootfs.squashfs', CLASSIC_LIGHT_TTF) == subset_font(ROOT/'assets/fonts/texgyreheros-bold.otf', 'Q2 Neo Classic Light', 'CLASSIC_LIGHT_RANGES', CLASSIC_LIGHT_NOTICE)[0]
     for name in FONT_NOTICES:
         assert read('rootfs.squashfs', 'release/assets/default/raw/fonts/' + name) == (ROOT/'assets/fonts'/name).read_bytes()
+    from build import LANG_DIR, LANG_SRC
+    lang_files = sorted(LANG_SRC.glob('*.tsv')) if LANG_SRC.is_dir() else []
+    assert len(lang_files) == 14
+    for lf in lang_files:
+        assert read('rootfs.squashfs', f'{LANG_DIR}/{lf.name}') == lf.read_bytes(), lf.name
+    assert read('rootfs.squashfs', f'{LANG_DIR}/kanji.bin') == (LANG_SRC/'kanji.bin').read_bytes()
     # Curly quotes draw the straight glyphs, ♡ takes ♥'s box and advance, and the letters stock lacks are
     # added (font_letters); other tables keep their stock bytes (head: its checksum), but for the added
     # glyphs' counts in hhea and maxp, and post, which keeps no names.

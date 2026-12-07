@@ -1,5 +1,11 @@
 # Changelog
 
+- **1.2.0**:
+  - **15 Built-In Languages:** removes external SD-card / card-app language loading and bakes 14 complete translations directly into `/release/lang/` alongside English (`Deutsch`, `Español`, `Français`, `Italiano`, `日本語`, `한국어`, `Polski`, `Português`, `Русский`, `ไทย`, `Türkçe`, `Tiếng Việt`, `简体中文`, `繁體中文`), always available under **Settings → System → Language** with build-time validation and zero flash copies to `/mnt/data`.
+  - **Localized Settings Guide:** exports all **Settings Guide** descriptions for translation and matches rows by canonical `tr_text` key as well as active translations so linger descriptions work in every language.
+  - **Japanese & Korean Romaji / Hangul Search:** adds on-device ASCII romaji and Korean Revised Romanization matching across **Rotary Search**, the **QWERTY** live top-match strip, and **QWERTY** full search tabs (**Songs**, **Artists**, **Albums**), combining deterministic Hiragana/Katakana and Hangul decomposition with a compact built-in 4,003-character Kanji reading table (`/release/lang/kanji.bin`).
+  - **Rotary Search Songs Fix:** fixes Rotary Search and the QWERTY preview strip to query `songtable`'s `name` column so song title matches work reliably alongside filename matches.
+
 - **1.1.0**:
   - **Rotary Search:** adds a wheel-first Library search (default, configurable under **Settings → Interface → Controls**) pairing a circular character ribbon (`A–Z`, `0–9`, `↓`, `␣`, `⌫`) with instant grouped **Artists**, **Albums**, and **Songs** results, quick `<<` backspace / `>>` browse actions, and one-tap switching to QWERTY.
   - **Wheel-Navigable QWERTY Keyboard:** brings continuous scroll-wheel typing to the 4-row QWERTY keyboard (`lower`, `upper`, `123`, `sym`, and Pinyin) across Search, Wi-Fi passwords, TIDAL login, Scrobbling, and playlists, with a live 1-line top-match preview strip above the keys.

@@ -8,7 +8,7 @@ from typing import TypeVar
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ZIP_SHA = '4e298cab6c12d86cfc55565645f7e3ae11d3fb44677a93ca13991e7184ecec4e'
 DEMO_SHA = 'e65d638d6e70332b4c3193af8ac2044941ec0157d20e41e40233aac5b0c2c59f'
-VERSION = '1.1.0'  # major.minor.patch, single digits, shown as is (About and release tag)
+VERSION = '1.2.0'  # major.minor.patch, single digits, shown as is (About and release tag)
 BETA = 0  # a pre-release's beta number (1-9), 0 for the release itself
 REPO = 'jackngzx/q2-neo'  # whose releases Network Update fetches (--update-repo) and release.py publishes
 # The updater's identity (firmware_v20.info and demo's version literal) must be 5 characters and
@@ -330,6 +330,8 @@ BOOT_HOOK = (b'    /release/bin/demo &\n', '''    (
 # (LIGHT=1 in config.ini, also on /mnt/data) its light twin, which builds of the default logo ship.
 S11LOGO = 'etc/init.d/S11logo_display_shell'
 LOGO, LOGO_LIGHT = 'release/assets/default/raw/images/xx/logo.jpg', 'release/assets/default/raw/images/xx/logo-light.jpg'
+LANG_DIR = 'release/lang'
+LANG_SRC = ROOT/'assets/lang'
 REMOTE_HOOK = (b'/usr/bin/dbus-daemon --config-file=/etc/dbus-1/system.conf\n',
                b'/usr/bin/dbus-daemon --config-file=/etc/dbus-1/system.conf\n/usr/bin/q2remote &\n')
 # --dev only (docs/remote.md#log): demo's console output, and hciplayer's, which inherits it, in RAM, so
@@ -1778,6 +1780,7 @@ FUNCTIONS = {
  # Coverflow's Sort: another ORDER BY over getAllAlbum's grouping, filled by its own row callback
  'toolsQueryDbTable': ('int', 'const char *, const char *, void *, int'),  # db, sql, row, name sort
  'album_row': ('int', 'void *, int, char **, char **'),
+ 'artist_row': ('int', 'void *, int, char **, char **'),
  'db_song_row_callback': ('int', 'void *, int, char **, char **'),  # select * rows of songtable: a song record each (songs_by_path)
  'albumcoverinfo_init': ('int', 'void *'),  # a list's cover tasks, each a copy of its row's name and path
  'class_icon': ('int', 'widget_t *, int'),  # Artists, Composers and Genres rows' img_icon (CLASS_ICON)
@@ -1824,6 +1827,7 @@ PRIVATE_FUNCTIONS = {
     "btmenu_rows": HOOKS['btmenu_rows'][0],  # systemset_bluetooth_page's list: rows, paired, found
     "mcl_shuffle_pick": 0x5ba7d0,
     "album_row": 0x506e94,  # getAllAlbum's sqlite3_exec callback: id, album, songer, fileurl to a record
+    "artist_row": 0x506904,  # SearchSongerByName's sqlite3_exec callback: id, artist name to a record
     "db_song_row_callback": 0x506428,  # select * rows' sqlite3_exec callback: a song record from each songtable row
     "folder_refresh": 0x531efc,  # folder_page's navbar and table from p_deque_showlist (its init, back)
     # album_page's btn_albumswitch click (its window as ctx): flips album_modetype, saves PLAYSET ALBUMTYPE, forgets the
@@ -1941,7 +1945,7 @@ FLAGS = ['--target=mipsel-linux-gnu','-march=mips32r2','-mabi=32','-mfp64',
          '-Wshadow','-Wimplicit-int-conversion','-Wconditional-uninitialized','-Wmissing-variable-declarations',
          '-Wvla','-Wundef']
 # navigation.c and the files split out of it (patch/navigation.h), each its own object, linked in this order.
-NAVIGATION = ['navigation.c', 'theme_engine.c', 'playlists.c', 'home.c', 'np_bar.c', 'volume.c', 'smart_wifi.c', 'system.c', 'usb_charge.c', 'tags.c', 'scrobble_ui.c', 'lastfm_link.c', 'library_lists.c', 'durations.c', 'script.c', 'coverflow_position.c', 'scan_folders.c', 'folder_delete.c', 'battery.c', 'np_lyrics.c', 'quick_settings.c', 'flat.c', 'clock.c', 'queue_menu.c', 'np_marks.c', 'rotate.c', 'side_seek.c', 'language.c', 'bidi_text.c', 'sleep_row.c', 'shortcut_pick.c', 'name_sort.c', 'record_sort.c', 'bt_volume.c', 'btmeta.c', 'hold_custom.c', 'settings_ui.c', 'settings_pick.c', 'album_meta.c', 'neo.c', 'cover_colors.c', 'np_meta.c', 'np_modes.c', 'np_options.c', 'library_sort.c', 'album_detail.c', 'artists_ui.c', 'fast_scan.c', 'kb_wheel.c', 'rotary_search.c']
+NAVIGATION = ['navigation.c', 'theme_engine.c', 'playlists.c', 'home.c', 'np_bar.c', 'volume.c', 'smart_wifi.c', 'system.c', 'usb_charge.c', 'tags.c', 'scrobble_ui.c', 'lastfm_link.c', 'library_lists.c', 'durations.c', 'script.c', 'coverflow_position.c', 'scan_folders.c', 'folder_delete.c', 'battery.c', 'np_lyrics.c', 'quick_settings.c', 'flat.c', 'clock.c', 'queue_menu.c', 'np_marks.c', 'rotate.c', 'side_seek.c', 'language.c', 'bidi_text.c', 'sleep_row.c', 'shortcut_pick.c', 'name_sort.c', 'record_sort.c', 'bt_volume.c', 'btmeta.c', 'hold_custom.c', 'settings_ui.c', 'settings_pick.c', 'album_meta.c', 'neo.c', 'cover_colors.c', 'np_meta.c', 'np_modes.c', 'np_options.c', 'library_sort.c', 'album_detail.c', 'artists_ui.c', 'fast_scan.c', 'kb_wheel.c', 'romanize.c', 'rotary_search.c']
 
 # Hot per-pixel rendering and flush units compiled with -O2 instead of -Oz (well within payload_room).
 HOT_SOURCES = {'rotate.c', 'nightshift.c', 'coverflow.c', 'coverflow_letters.c'}
@@ -2586,6 +2590,45 @@ def build(zip_path, out, logo, dev=False, repo=REPO, stock_flac=False):  # pragm
         target.write_bytes(data)
         p = swap_inode(p, path.encode(), target)
         changed_assets[path] = dict(original_sha256=sha(original), sha256=sha(data))
+    lang_files = sorted(LANG_SRC.glob('*.tsv')) if LANG_SRC.is_dir() else []
+    kanji_src = LANG_SRC/'kanji.bin'
+    if lang_files or kanji_src.is_file():
+        from fontTools.ttLib import TTFont
+        import kanji_table
+        import langpack
+        en_rows = langpack.read_lines(langpack.template(out))
+        font_cmap = set(TTFont(str(out/'default.ttf'), lazy=True).getBestCmap() or {})
+        rel_dir = need(re.search(rb'^release D (\d+) (\d+) (\d+) (\d+)$', p, re.M), 'Missing stock release dir')
+        at = p.index(b'# START OF DATA')
+        dir_entry = LANG_DIR.encode() + b' D ' + b' '.join(rel_dir.groups()) + b'\n'
+        p = p[:at] + dir_entry + p[at:]
+        added.append([LANG_DIR.encode(), b'D', *rel_dir.groups()])
+        lang_stock = need(inode(p, b'etc/hosts'), 'Missing stock inode for languages')
+        (out/'lang').mkdir(exist_ok=True)
+        for lf in lang_files:
+            check(bool(re.fullmatch(r'[A-Za-z_]{2,11}\.tsv', lf.name)), f'Invalid language filename {lf.name}')
+            text = lf.read_text(encoding='utf-8')
+            first = text.splitlines()[0] if text.splitlines() else ''
+            check(first.startswith('# ') and len(first) > 2, f'{lf.name}: missing "# <Name>" header line')
+            problems, _left = langpack.check(en_rows, langpack.read_lines(text), font_cmap)
+            check(not problems, f'{lf.name}: ' + '; '.join(problems[:5]))
+            dst = out/'lang'/lf.name
+            dst.write_bytes(lf.read_bytes())
+            lpath = f'{LANG_DIR}/{lf.name}'.encode()
+            entry = lpath + b' F ' + b' '.join(lang_stock.groups()) + b' cat ' + shlex.quote(str(dst)).encode() + b'\n'
+            at = p.index(b'# START OF DATA')
+            p = p[:at] + entry + p[at:]
+            added.append([lpath, b'R', *lang_stock.groups()])
+        if kanji_src.is_file():
+            kblob = kanji_src.read_bytes()
+            kanji_table.unpack(kblob)
+            kdst = out/'lang'/'kanji.bin'
+            kdst.write_bytes(kblob)
+            kpath = f'{LANG_DIR}/kanji.bin'.encode()
+            entry = kpath + b' F ' + b' '.join(lang_stock.groups()) + b' cat ' + shlex.quote(str(kdst)).encode() + b'\n'
+            at = p.index(b'# START OF DATA')
+            p = p[:at] + entry + p[at:]
+            added.append([kpath, b'R', *lang_stock.groups()])
     pseudo.write_bytes(p)
     (out/'empty').mkdir(exist_ok=True)
     newsq = out/'rootfs.squashfs'

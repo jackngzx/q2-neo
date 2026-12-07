@@ -1,4 +1,4 @@
-"""language.c: the copy's lines and their English fallbacks, the card's language packs, Remove and sync."""
+"""language.c: bundled /release/lang/*.tsv tables, English fallbacks, picker, fonts and keyboard."""
 import ctypes as C
 import importlib
 import struct
@@ -9,7 +9,7 @@ from conftest import O, Config, Files
 
 langpack = importlib.import_module('tools.langpack')
 
-COPY = '/mnt/data/q2-lang-de.tsv'
+COPY = '/release/lang/de.tsv'
 
 
 TABLES = [('cmap', 12), ('head', 54), ('hhea', 36), ('hmtx', 4), ('loca', 4), ('glyf', 4), ('maxp', 32)]
@@ -43,7 +43,7 @@ def lines(*rows, name='Deutsch'):
 
 @pytest.fixture
 def lang(fw):
-    """The copy and the card as files; stock's table as en (key -> English, the key itself when absent)."""
+    """Bundled /release/lang tables as files; stock's table as en (key -> English, the key itself when absent)."""
     class Lang:
         files = {}
         en = {}
@@ -56,13 +56,11 @@ def lang(fw):
         def stock(self, key):
             return C.string_at(fw.fn('ringnav_locale_tr', C.c_void_p, C.c_void_p, C.c_char_p)(0, key.encode())).decode()
 
-        def pack(self, app='langs', tables=None, q2app='name=Languages\nhidden=1\nlang=1\n'):
-            self.files[f'/mnt/mmc/.{app}/q2app'] = q2app.encode()
-            self.dirs.setdefault('/mnt/mmc', []).append(f'.{app}')
-            self.dirs[f'/mnt/mmc/.{app}/lang'] = []
+        def bundle(self, tables=None):
+            entries = self.dirs.setdefault('/release/lang', [])
             for code, data in (tables or {}).items():
-                self.files[f'/mnt/mmc/.{app}/lang/{code}.tsv'] = data
-                self.dirs[f'/mnt/mmc/.{app}/lang'].append(f'{code}.tsv')
+                self.files[f'/release/lang/{code}.tsv'] = data
+                entries.append(f'{code}.tsv')
     s = Lang()
     s.files, s.en, s.dirs, s.written = {}, {}, {}, []
     Files(fw, s.files)
@@ -100,7 +98,7 @@ def lang(fw):
     return s
 
 
-def test_english_without_a_copy(fw, lang):
+def test_english_without_a_table(fw, lang):
     Config(fw)
     p = fw.fn('tr', C.c_void_p, C.c_void_p)
     s = C.create_string_buffer(b'Shuffle Songs')
@@ -142,6 +140,24 @@ def test_a_duplicate_key_takes_the_line_for_stocks_english(fw, lang):
     lang.files[COPY] = lines(('msg_delfile', 'Are you sure you want to delete this file?', 'Wirklich löschen?'),
                              ('msg_delfile', 'Delete File?', 'Datei löschen?'))
     assert lang.stock('msg_delfile') == 'Datei löschen?'
+
+
+def test_settings_guide_matches_translated_titles_and_stock_keys(fw, lang):
+    """settings_ui.c settings_desc_for: matches canonical keys, stock tr_text keys, and translated row labels."""
+    Config(fw, LANG='de')
+    lang.files[COPY] = lines(
+        ('Playback', 'Playback', 'Wiedergabe'),
+        ('Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.',
+         'Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.',
+         'Wiedergabemodus, EQ, Gapless, Crossfade und Fortsetzen einstellen.'),
+        ('Choose the interface language.',
+         'Choose the interface language.',
+         'Sprache der Oberfläche wählen.'),
+    )
+    desc_for = fw.fn('settings_desc_for', C.c_void_p, C.c_char_p)
+    assert C.string_at(desc_for(b'Wiedergabe')).decode() == 'Wiedergabemodus, EQ, Gapless, Crossfade und Fortsetzen einstellen.'
+    assert C.string_at(desc_for(b'Wiedergabe: Aus')).decode() == 'Wiedergabemodus, EQ, Gapless, Crossfade und Fortsetzen einstellen.'
+    assert C.string_at(desc_for(b'system_language')).decode() == 'Sprache der Oberfläche wählen.'
 
 
 CONVERSIONS = [
@@ -216,92 +232,56 @@ def picks(fw):
 
 def test_a_reset_or_a_bad_lang_is_english(fw, lang):
     lang.files[COPY] = lines(('Saved', 'Saved', 'Gespeichert'))
-    lang.files['/mnt/data/q2-lang-..tsv'] = lines(('Saved', 'Saved', 'x'))
+    lang.files['/release/lang/..tsv'] = lines(('Saved', 'Saved', 'x'))
     Config(fw)  # config.ini replaced: no LANG
     assert lang.tr('Saved') == 'Saved'
 
 
 @pytest.mark.parametrize('value', ['', '..', 'de/../x', 'd', 'abcdefghijkl', 'fr'])
-def test_lang_names_only_a_code_with_its_copy(fw, lang, value):
+def test_lang_names_only_a_bundled_code(fw, lang, value):
     lang.files[COPY] = lines(('Saved', 'Saved', 'Gespeichert'))
-    lang.files['/mnt/data/q2-lang-.tsv'] = lines(('Saved', 'Saved', 'x'))  # what LANG= would name
+    lang.files['/release/lang/.tsv'] = lines(('Saved', 'Saved', 'x'))  # what LANG= would name
     Config(fw, LANG=value)
     assert lang.tr('Saved') == 'Saved'
 
 
-def test_the_row_needs_a_pack_with_a_table(fw, lang):
+def test_the_row_needs_a_bundled_table(fw, lang):
     offered = fw.fn('language_offered', C.c_int)
     Config(fw)
     assert offered() == 0
-    lang.pack('other', {'de': lines()}, q2app='name=Other\n')
-    lang.pack('Bad', {'de': lines()})  # not an id
+    lang.dirs['/release/lang'] = ['README.md', 'de.tsv.bak', 'x.tsv']
     assert offered() == 0
-    lang.pack('empty')
-    assert offered() == 0
-    lang.pack('langs', {'de': lines(), 'zh_CN': lines(name='简体中文'), 'x': b'', 'notes': None or b'# no\n'})
-    lang.dirs['/mnt/mmc/.langs/lang'] += ['README.md', 'de.tsv.bak']
-    assert offered() == 1 and picks(fw) == 3  # de, zh_CN and notes
+    lang.bundle({'de': lines(), 'zh_CN': lines(name='简体中文'), 'notes': b'# no\n'})
+    assert offered() == 1 and picks(fw) == 3  # de, notes and zh_CN
 
 
-
-def test_every_table_of_a_big_pack_is_listed(fw, lang):
+def test_every_table_of_a_big_bundle_is_listed(fw, lang):
     Config(fw)
-    lang.pack('langs', {'l' + chr(97 + i // 26) + chr(97 + i % 26): lines() for i in range(40)})
+    lang.bundle({'l' + chr(97 + i // 26) + chr(97 + i % 26): lines() for i in range(40)})
     assert fw.fn('language_offered', C.c_int)() == 1 and picks(fw) == 40
 
-def test_the_page_reads_names(fw, lang):
+
+def test_the_page_reads_and_sorts_names(fw, lang):
     Config(fw)
-    lang.pack('langs', {'de': lines(), 'zh_CN': lines(name='简体中文') + b'x' * 5000, 'fr': b'# Fran\xc3\xa7ais\r\nk\te\tt\n'})
-    lang.pack('more', {'de': lines(name='Deutsch (2)'), 'it': lines(name='Italiano')})
-    assert fw.fn('language_offered', C.c_int)() == 1 and picks(fw) == 4  # de once, the first app's
+    lang.bundle({
+        'zh_CN': lines(name='简体中文') + b'x' * 5000,
+        'fr': b'# Fran\xc3\xa7ais\r\nk\te\tt\n',
+        'de': lines(),
+        'it': lines(name='Italiano'),
+    })
+    assert fw.fn('language_offered', C.c_int)() == 1 and picks(fw) == 4
     raw = bytes(fw.var('language__lg', C.c_char * 3000))
+    codes = [raw[28 + i * 12:28 + (i + 1) * 12].split(b'\0', 1)[0].decode() for i in range(4)]
+    assert codes == ['de', 'fr', 'it', 'zh_CN']  # sorted deterministically by code
     for name in ('Deutsch', '简体中文', 'Français', 'Italiano'):
         assert name.encode() + b'\0' in raw
-    assert b'Deutsch (2)' not in raw and b'Fran\xc3\xa7ais\r' not in raw
-
-
-def test_remove_takes_the_copy(fw, lang):
-    removing = fw.fn('language_removing', None, C.c_char_p)
-    Config(fw, LANG='de')
-    lang.pack('langs', {'de': lines()})
-    lang.pack('other', {}, q2app='name=Other\n')
-    lang.files[COPY] = lines(('a', 'a', 'b'))
-    lang.files['/mnt/data/q2-lang-fr.tsv'] = b'#'
-    lang.files['/mnt/data/config.ini'] = b'x'
-    lang.dirs['/mnt/data'] = ['config.ini', 'q2-lang-de.tsv', 'q2-lang-fr.tsv', 'q2-lang-.tsv', 'q2-lang-de.tsv.new']
-    removing(b'.other')
-    assert COPY in lang.files
-    removing(b'.langs')
-    assert COPY not in lang.files and '/mnt/data/q2-lang-fr.tsv' not in lang.files
-    assert '/mnt/data/config.ini' in lang.files
-    assert lang.written == []  # config.ini is the UI thread's
-
-
-def test_sync_copies_a_changed_table(fw, lang):
-    sync = fw.fn('language_sync', None)
-    Config(fw, LANG='de')
-    new = lines(('a', 'a', 'neu'))
-    lang.pack('langs', {'de': new, 'fr': lines(name='Français')})
-    lang.files[COPY] = lines(('a', 'a', 'alt'))
-    sync()
-    assert lang.files[COPY] == new and COPY + '.new' not in lang.files
-    del lang.files['/mnt/mmc/.langs/lang/de.tsv']
-    lang.dirs['/mnt/mmc/.langs/lang'].remove('de.tsv')
-    sync()
-    assert lang.files[COPY] == new  # a card without it: the copy is the Q2's
-
-
-def test_sync_leaves_english(fw, lang):
-    Config(fw, LANG='de')  # LANG without its copy (Remove) is English
-    lang.pack('langs', {'de': lines()})
-    fw.fn('language_sync', None)()
-    assert COPY not in lang.files
+    assert b'Fran\xc3\xa7ais\r' not in raw
 
 
 @pytest.fixture
 def picking(fw, lang):
-    """The page's tables read, the confirm answered yes, the restart counted."""
-    lang.pack('langs', {'de': lines(('Saved', 'Saved', 'Gespeichert')), 'fr': lines(name='Français')})
+    """The page's tables read (sorted: de=0, fr=1), the confirm answered yes."""
+    lang.bundle({'fr': lines(name='Français'), 'de': lines(('Saved', 'Saved', 'Gespeichert'))})
     answer = [10]
     fw.mock('navigator_to_with_context', lambda *_: answer[0])
     lang.answer = answer
@@ -313,66 +293,34 @@ def pick(fw, i):
     return fw.fn('language__lang_pick', C.c_int, C.c_long, C.c_void_p)(i, None)
 
 
-def test_a_pick_copies_then_names_then_restarts(fw, picking):
+def test_a_pick_writes_lang_and_restarts(fw, picking):
     Config(fw)
     pick(fw, 0)
-    assert picking.files[COPY] == picking.files['/mnt/mmc/.langs/lang/de.tsv'] and picking.written == [('LANG', 'de')]
+    assert picking.written == [('LANG', 'de')]
+    assert len(fw.calls('ringnav_reboot')) == 1
 
 
-def test_a_pick_replaces_the_copy_in_use(fw, picking):
+def test_a_pick_switches_from_another_language(fw, picking):
     Config(fw, LANG='de')
-    picking.files[COPY] = b'# Deutsch\n'
     pick(fw, 1)
-    assert '/mnt/data/q2-lang-fr.tsv' in picking.files and COPY not in picking.files
     assert picking.written == [('LANG', 'fr')]
+    assert len(fw.calls('ringnav_reboot')) == 1
 
 
-def test_an_empty_table_is_copied_empty(fw, picking):
-    Config(fw)
-    fw.fn('language_offered', C.c_int)()
-    picking.files['/mnt/mmc/.langs/lang/fr.tsv'] = b''  # emptied since the page was built
-    fw.fn('language__lang_pick', C.c_int, C.c_long, C.c_void_p)(1, None)
-    assert picking.files['/mnt/data/q2-lang-fr.tsv'] == b'' and picking.written == [('LANG', 'fr')]
-
-
-def test_english_takes_the_copy_away(fw, picking):
+def test_english_clears_lang_and_restarts(fw, picking):
     Config(fw, LANG='de')
-    picking.files[COPY] = b'# Deutsch\n'
     pick(fw, -1)
-    assert COPY not in picking.files and picking.written == [('LANG', '')]
+    assert picking.written == [('LANG', '')]
+    assert len(fw.calls('ringnav_reboot')) == 1
 
 
 def test_the_language_in_use_or_a_no_is_no_change(fw, picking):
     Config(fw, LANG='de')
-    picking.files[COPY] = b'# Deutsch\n'
     pick(fw, 0)
     picking.answer[0] = 0
     pick(fw, 1)
     pick(fw, 5)  # past the tables
-    assert picking.written == [] and set(picking.files) >= {COPY} and '/mnt/data/q2-lang-fr.tsv' not in picking.files
-
-
-def test_a_failed_copy_says_so_and_keeps_the_language(fw, picking):
-    Config(fw, LANG='de')
-    picking.files[COPY] = b'# Deutsch\n'
-    del picking.files['/mnt/mmc/.langs/lang/fr.tsv']  # gone since the page was built
-    fw.fn('language_offered', C.c_int)()
-    picking.dirs['/mnt/mmc/.langs/lang'] = ['de.tsv', 'fr.tsv']
-    fw.fn('language__lang_pick', C.c_int, C.c_long, C.c_void_p)(1, None)
-    assert picking.written == [] and COPY in picking.files  # and a toast says so
-
-
-def test_sync_copies_a_packs_font_in_any_language(fw, lang):
-    Config(fw)  # English: right-to-left titles want it all the same
-    lang.pack('langs', {})
-    lang.files['/mnt/mmc/.langs/lang/font.ttf'] = sfnt() + b'2'
-    lang.dirs['/mnt/mmc/.langs/lang'].append('font.ttf')
-    lang.files['/mnt/data/q2-font.ttf'] = sfnt() + b'1'
-    fw.fn('language_sync', None)()
-    assert lang.files['/mnt/data/q2-font.ttf'] == sfnt() + b'2' and lang.dirs['/mnt/mmc/.langs/lang'] == ['font.ttf']
-    lang.dirs['/mnt/data'] = []
-    fw.fn('language_removing', None, C.c_char_p)(b'.langs')
-    assert '/mnt/data/q2-font.ttf' not in lang.files
+    assert picking.written == [] and not fw.calls('ringnav_reboot')
 
 
 GLYPH = C.CFUNCTYPE(C.c_int, C.c_void_p, C.c_uint, C.c_uint, C.c_void_p)
@@ -434,19 +382,6 @@ def test_a_flash_font_that_is_cut_short_never_reaches_the_loader_and_goes(fw, la
     assert made == [] and '/mnt/data/q2-font.ttf' not in lang.files
 
 
-@pytest.mark.parametrize('bad', BAD_FONTS, ids=range(len(BAD_FONTS)))
-def test_sync_never_copies_a_font_that_is_cut_short(fw, lang, bad):
-    Config(fw)
-    lang.pack('langs', {})
-    lang.files['/mnt/mmc/.langs/lang/font.ttf'] = bad
-    lang.dirs['/mnt/mmc/.langs/lang'].append('font.ttf')
-    fw.fn('language_sync', None)()
-    assert '/mnt/data/q2-font.ttf' not in lang.files
-    lang.files['/mnt/data/q2-font.ttf'] = sfnt() + b'1'  # the flash copy stays
-    fw.fn('language_sync', None)()
-    assert lang.files['/mnt/data/q2-font.ttf'] == sfnt() + b'1'
-
-
 def test_a_cut_face_takes_a_letter_it_lacks_from_stock_s(fw):
     """script.c ringnav_font_glyph: bold.ttf's and classic-light.ttf's missing characters come from
     default.ttf; what they have, and other faces, stay theirs."""
@@ -499,7 +434,6 @@ def test_an_era_and_a_playlist_s_delete_button_say_the_language_s_words(fw, lang
     assert lang.stock('Delete Playlist') == 'Playlist löschen'
 
 
-
 class Keyboard:
     """Stock's kb_default_t9 as language_keyboard looks it up (its panel, the capitals' page and its case key), and the
     input method's box, of input_type kind, in a window named window, marked to keep the letters or not."""
@@ -533,11 +467,11 @@ class Keyboard:
 
 
 def chinese(fw, lang, code='zh_CN'):
-    lang.files[f'/mnt/data/q2-lang-{code}.tsv'] = lines(('OK', 'OK', '确定'), name='中文')
+    lang.files[f'/release/lang/{code}.tsv'] = lines(('OK', 'OK', '确定'), name='中文')
     Config(fw, LANG=code)
 
 
-@pytest.mark.parametrize('code', ['zh_CN', 'zh_HK'])
+@pytest.mark.parametrize('code', ['zh_CN', 'zh_TW'])
 def test_a_chinese_packs_keyboard_starts_in_pinyin_and_its_case_key_leads_there(fw, lang, code):
     chinese(fw, lang, code)
     kb = Keyboard(fw)
@@ -547,7 +481,7 @@ def test_a_chinese_packs_keyboard_starts_in_pinyin_and_its_case_key_leads_there(
 
 @pytest.mark.parametrize('code, copy', [('', None), ('de', COPY), ('zh_CN', None)])
 def test_any_other_keyboard_stays_letters(fw, lang, code, copy):
-    """No pack, a German one, or a Chinese LANG whose copy is gone (English): nothing called, nothing renamed."""
+    """No pack, a German one, or a Chinese LANG whose table is missing (English): nothing called, nothing renamed."""
     if copy:
         lang.files[copy] = lines(('OK', 'OK', 'OK DE'))
     Config(fw, LANG=code)
@@ -564,8 +498,8 @@ def test_a_password_box_keeps_the_letters(fw, lang, kind, window):
     assert kb.open() == ([], []) and not kb.renamed and not kb.text
 
 
-def test_a_card_apps_field_keeps_the_letters(fw, lang):
-    """addon.c marks a field (a sign-in's name, password or address) _ringnav_letters; its Search isn't."""
+def test_a_marked_field_keeps_the_letters(fw, lang):
+    """A field marked _ringnav_letters keeps Latin input."""
     chinese(fw, lang)
     kb = Keyboard(fw, letters=1)
     assert kb.open() == ([], []) and not kb.renamed and not kb.text

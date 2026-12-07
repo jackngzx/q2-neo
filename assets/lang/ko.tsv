@@ -1,0 +1,1263 @@
+# 한국어
+History_record	History record	재생 기록
+about_cardcap	Card Capacity	카드 용량
+about_cardremain	Remaining	남은 용량
+about_ipaddr	IP Address	IP 주소
+about_model	Model	모델
+about_more	*Our sincere thanks go to the DiamondBond team and all its enthusiasts for their ingenuity, outstanding solutions, and generous contributions.	*독창적인 아이디어와 뛰어난 해결책, 아낌없는 기여를 보내주신 DiamondBond 팀과 모든 커뮤니티 참여자분들께 진심으로 감사드립니다.
+about_sn	Serial Number	일련번호
+about_version	Version	버전
+about_wifimac	Wi-Fi MAC	Wi-Fi MAC
+album	Album	앨범
+albumsinger	Album artist	앨범 아티스트
+allmusic	All Songs	전체 곡
+audio_settings	Audio settings	오디오 설정
+baidu_login	Log In	로그인
+baidu_login_tips1	Please use Baidu Netdisk or Baidu App to scan the code to login	바이두 넷디스크 또는 바이두 앱으로 QR 코드를 스캔하여 로그인하세요
+baidu_login_tips2	Baidu encryption technology protects your privacy and security	바이두 암호화 기술로 개인정보와 보안을 보호합니다
+baidu_loginout	Log Out	로그아웃
+baidunet_floderinfo_failed	Failed to get file list	파일 목록을 불러오지 못했습니다
+batch_addplaylist	Add to Playlist	재생목록에 추가
+bt_adjvol	Bluetooth Headset Volume Control	블루투스 이어폰 볼륨 제어
+bt_compatiabledev	Compatible Device	호환 기기
+bt_name	Bluetooth Name	블루투스 이름
+bt_paireddev	Paired Device	페어링된 기기
+bt_quality	Quality	음질
+bt_search	Scan now	지금 검색
+btcode_aac	AAC	AAC
+btcode_aptx	aptX	aptX
+btcode_aptxhd	aptX HD	aptX HD
+btcode_ldacauto	LDAC Connection (auto)	LDAC 연결 (자동)
+btcode_ldachq	LDAC HQ	LDAC HQ
+btcode_ldacst	LDAC Standard	LDAC 표준
+btcode_sbc	SBC	SBC
+btcode_sbchq	SBC HQ	SBC HQ
+custom_eq	Custom	사용자 설정
+display_backlight	Brightness	밝기
+display_lighttime	Screen Off Time	화면 꺼짐 시간
+display_screenlock	Lock Screen	잠금 화면
+dsdmode_d2p	D2P	D2P
+dsdmode_dop	DOP	DOP
+dsdmode_native	Native	네이티브
+eq_blues	Blues	블루스
+eq_classical	Classical	클래식
+eq_club	Club	클럽
+eq_custom1	Custom1	사용자1
+eq_custom2	Custom2	사용자2
+eq_custom3	Custom3	사용자3
+eq_dance	Dance	댄스
+eq_doublebass	Sub-bass	서브 베이스
+eq_jazz	Jazz	재즈
+eq_metal	Metal	메탈
+eq_only48kmsg	EQ only for files below 48kHz.	EQ는 48kHz 이하 파일에만 적용됩니다.
+eq_pop	Pop	팝
+eq_reset	Reset	초기화
+eq_rock	Rock	록
+eq_vocal	Vocal	보컬
+fav	Favourites	즐겨찾기
+filter_delayfast	Low Delay Fast Roll-off	저지연 패스트 롤오프
+filter_delayslow	Low Delay Slow Roll-off	저지연 슬로우 롤오프
+filter_fast	Fast Roll-off	패스트 롤오프
+filter_slow	Slow Roll-off	슬로우 롤오프
+frequentplay	Frequent	자주 재생
+gain_high	High	높음
+gain_low	Low	낮음
+genre	Genre	장르
+genre_statistics	Total %d songs	총 %d곡
+hr	Hi-Res	Hi-Res
+keyboard_keyword	Please enter keyword	검색어를 입력하세요
+keyboard_netname	Please enter network name	네트워크 이름을 입력하세요
+keyboard_password	Please enter password	비밀번호를 입력하세요
+keylock_all	Lock Volume & Buttons	볼륨 및 버튼 잠금
+keylock_info	Only effective when the screen is off	화면이 꺼져 있을 때만 적용됩니다
+keylock_info2	Effective on Lockscreen and when Screen Off	잠금 화면 및 화면 꺼짐 시 적용됩니다
+keylock_key	Lock Buttons Only	버튼만 잠금
+keylock_volume	Lock Volume Only	볼륨만 잠금
+lan_english	English	English
+lan_french	Français	Français
+lan_german	Deutsch	Deutsch
+lan_italian	Italiano	Italiano
+lan_japanese	日本語	日本語
+lan_korean	한국어	한국어
+lan_polish	Polski	Polski
+lan_russian	Русский	Русский
+lan_simplified	简体中文	简体中文
+lan_spanish	español	español
+lan_thai	ภาษาไทย	ภาษาไทย
+lan_traditional	繁體中文	繁體中文
+lan_ukrainian	Українська	Українська
+lighttime_15s	15s	15초
+lighttime_1min	1min	1분
+lighttime_2min	2min	2분
+lighttime_30min	30min	30분
+lighttime_30s	30s	30초
+lighttime_5min	5min	5분
+lighttime_lyricmode	Lyrics mode	가사 모드
+lighttime_off	Off	끔
+list_baidu	Baidu Netdisk	바이두 넷디스크
+list_tidal	TIDAL	TIDAL
+local_album	Albums	앨범
+local_allmusic	Local Songs	로컬 곡
+local_allsongs	Songs	곡
+local_fav	Favourites	즐겨찾기
+local_frequentplay	Frequent	자주 재생
+local_genre	Genres	장르
+local_hr	Hi-Res	Hi-Res
+local_playlist	Playlists	재생목록
+local_recentadd	Recently Added	최근 추가
+local_recentplay	Recent	최근 재생
+local_songer	Artists	아티스트
+local_upmusic	Update Library	라이브러리 업데이트
+login_out	Logout	로그아웃
+memplay_location	Location	재생 위치
+memplay_off	Off	끔
+memplay_track	Track	트랙
+msg_actionnotsupport	Non-local songs, not currently supported	로컬 곡이 아니므로 현재 지원되지 않습니다
+msg_actionscan	Scan music?	음악을 스캔할까요?
+msg_add_task	Please enter the URL of the file you want to download	다운로드할 파일의 URL을 입력하세요
+msg_addfailed	Adding Failed	추가 실패
+msg_addfavsuccess	Added To Fav	즐겨찾기에 추가됨
+msg_addplaylistsuccess	Added To Playlist	재생목록에 추가됨
+msg_autoshutdown	Shutdown	전원 끄기
+msg_btabnormal	Bluetooth abnormal	블루투스 오류
+msg_btinit_run	Bluetooth Starting	블루투스 시작 중
+msg_btreconnect	Reconnect Bluetooth?	블루투스를 다시 연결할까요?
+msg_cardeject	Audio Disconnected	오디오 연결 해제됨
+msg_cardinsert	Audio Connected	오디오 연결됨
+msg_checkfw	Checking FW	펌웨어 확인 중
+msg_checkfwerr	FW. Check Error	펌웨어 확인 오류
+msg_closesynclink	Please close SyncLink	SyncLink를 종료하세요
+msg_confirmupdate	Confirm Update?	업데이트할까요?
+msg_connected	Connected	연결됨
+msg_connecting	Connecting	연결 중
+msg_delalbum	Delete Album?	앨범을 삭제할까요?
+msg_delalbumfailed	Failed To Delete Album	앨범 삭제 실패
+msg_delalbumsuccess	Album Deleted	앨범 삭제됨
+msg_delartist	Delete Artist?	아티스트를 삭제할까요?
+msg_delartistsuccess	Artist Deleted	아티스트 삭제됨
+msg_delete_task	Are you sure you want to delete the download task?	다운로드 작업을 삭제할까요?
+msg_deletesource	Also delete source file	원본 파일도 함께 삭제
+msg_delfile	Are you sure you want to delete this file?	이 파일을 삭제할까요?
+msg_delfile	Delete File?	파일을 삭제할까요?
+msg_delfilefailed	Failed To Delete File	파일 삭제 실패
+msg_delfilesuccess	File Deleted	파일 삭제됨
+msg_delgenre	Delete Genre?	장르를 삭제할까요?
+msg_delgenresuccess	Genre Deleted	장르 삭제됨
+msg_delplaylist	Delete Playlist?	재생목록을 삭제할까요?
+msg_delplaylistfailed	Failed To Delete Playlist	재생목록 삭제 실패
+msg_delplaylistsuccess	Playlist Deleted	재생목록 삭제됨
+msg_delsong	Delete Song?	곡을 삭제할까요?
+msg_delsongfailed	Failed To Delete Song	곡 삭제 실패
+msg_delsongsuccess	Song Deleted	곡 삭제됨
+msg_disconnected	Disconnected	연결 해제됨
+msg_disonnectbt	Please disconnect the bluetooth device	블루투스 기기 연결을 해제하세요
+msg_downloadpath	Download path is	다운로드 경로:
+msg_exist_task	The download task already exists	이미 존재하는 다운로드 작업입니다
+msg_exitairplay	Quit AirPlay?	AirPlay를 종료할까요?
+msg_exportplaylist	Export Playlist?	재생목록을 내보낼까요?
+msg_exportsuccess	Export successful	내보내기 완료
+msg_factorysuccess	Restore to factory settings succeeded	공장 초기화 완료
+msg_favsuccess	Added To Fav	즐겨찾기에 추가됨
+msg_file_exist	The file already exists	파일이 이미 존재합니다
+msg_importplaylist	Import Playlists?	재생목록을 가져올까요?
+msg_importsuccess	Successfully imported	가져오기 완료
+msg_initsetsuccess	All settings initialized successfully	모든 설정이 초기화되었습니다
+msg_latestfw	Latest Fw. Installed	최신 펌웨어 설치됨
+msg_linkerror	WiFi Connection Error	Wi-Fi 연결 오류
+msg_lowarn	Line Out sets max volume, continue?	라인아웃은 최대 볼륨으로 출력됩니다. 계속할까요?
+msg_lowpower	Low Battery	배터리 부족
+msg_namenull	The name can't be empty	이름은 비워둘 수 없습니다
+msg_netnameerr	Network Must Be Named	네트워크 이름을 입력하세요
+msg_no	Cancel	취소
+msg_no_storage	Storage is full. Some songs couldn't be added.	저장 공간이 가득 차 일부 곡을 추가할 수 없습니다.
+msg_noheadset	Playback is disabled without headphones. Please insert headphones.	헤드폰이 연결되지 않아 재생할 수 없습니다. 헤드폰을 연결하세요.
+msg_nosongs	No songs in this folder	이 폴더에 곡이 없습니다
+msg_notalbuminfo	This file has no Album data	이 파일에 앨범 정보가 없습니다
+msg_notfile	File Not Found	파일을 찾을 수 없음
+msg_notfolder	Folder not found	폴더를 찾을 수 없음
+msg_notfoundfw	Fw. Not Found	펌웨어를 찾을 수 없음
+msg_notmemory	Memory is not enough	메모리가 부족합니다
+msg_notmemory	Out of memory	메모리 부족
+msg_notnetwork	Network Disconnected	네트워크 연결 끊김
+msg_nototg	No OTG Found	OTG 기기 없음
+msg_notplaylist	Playlist Not Found	재생목록을 찾을 수 없음
+msg_notsongerinfo	This file has no Artist data	이 파일에 아티스트 정보가 없습니다
+msg_notsonglist	No Song List	곡 목록 없음
+msg_notspecdir	Folder not specified	지정된 폴더 없음
+msg_notsupport	Not Supported	지원하지 않음
+msg_notsupportdel	Can't be removed	삭제할 수 없음
+msg_nottf	No TF Card Found	TF 카드 없음
+msg_otgeject	OTG Disconnected	OTG 연결 해제됨
+msg_otginfoerr	Failed To Get Version Info	버전 정보를 가져오지 못했습니다
+msg_otginsert	OTG Connected	OTG 연결됨
+msg_paircode	Bluetooth Code	블루투스 코드
+msg_paired	Paired	페어링됨
+msg_playlistexist	Playlist Already Exists	이미 존재하는 재생목록입니다
+msg_playlistfull	Could not create playlist	재생목록을 만들 수 없습니다
+msg_poweroff	Shut Down?	전원을 끌까요?
+msg_resetdbsuccess	Reset completed	초기화 완료
+msg_restarting	Restarting	재시작 중
+msg_shortpasswd	8 Digits PIN At Least	비밀번호는 8자 이상이어야 합니다
+msg_start_download_task	start the download task	다운로드 시작
+msg_stop_download_task	stop the download task	다운로드 중지
+msg_testmode	Enter test mode?	테스트 모드로 들어갈까요?
+msg_tfeject	TF Card Removed	TF 카드 제거됨
+msg_tfinsert	TF Card Inserted	TF 카드 삽입됨
+msg_unpaired	Unpaired	페어링 해제됨
+msg_unpairing	unpair?	페어링을 해제할까요?
+msg_unsupportformat	Unsupported format	지원하지 않는 형식
+msg_update	Confirmed	확인됨
+msg_wificancelsave	Delete Record?	기록을 삭제할까요?
+msg_wifidisconnect	Disconnect Now?	지금 연결을 해제할까요?
+msg_yes	OK	확인
+navigation_all	All	전체
+netservice_airplay	AirPlay	AirPlay
+netservice_dlna	DLNA	DLNA
+netservice_wifitrans	Wi-Fi File Transfer	Wi-Fi 파일 전송
+no_search	No search results	검색 결과 없음
+not_allmusic	Currently no songs	현재 곡이 없습니다
+otgdownload_percent	FW Downloaded	펌웨어 다운로드됨
+outputway	Output Options	출력 옵션
+play_all	Play All	전체 재생
+player_abrepeat	AB Repeat	구간 반복
+player_albuminfo	Look up Album	앨범 보기
+player_bitdepth	Bit Depth	비트 심도
+player_bitrate	Bitrate	비트레이트
+player_delete	Delete Song	곡 삭제
+player_encoding	Encoding	인코딩
+player_era	Year	연도
+player_filesize	File Size	파일 크기
+player_location	Location	위치
+player_msgmul	*Affecting only files below 48khz	*48kHz 이하 파일에만 적용
+player_multiple	Multiple Speed	재생 속도
+player_nolyric	No Lyrics	가사 없음
+player_onlinesearch	Download Cover & Lyrics	커버 및 가사 다운로드
+player_playlist	Queue	대기열
+player_samplerate	Sample Rate	샘플레이트
+player_songerinfo	Look up Artist	아티스트 보기
+player_unknown	Unknown	알 수 없음
+player_unknown	Unknown Artist	알 수 없는 아티스트
+playlist	Playlist	재생목록
+playlist_create	New playlist	새 재생목록
+playlist_export	Export playlist	재생목록 내보내기
+playlist_import	Import playlist	재생목록 가져오기
+playmode_listplay	List Play	순차 재생
+playmode_repeatall	Repeat All	전체 반복
+playmode_repeattrack	Repeat Track	한 곡 반복
+playmode_shuffle	Shuffle	셔플
+playset_balance	Channel Balance	채널 밸런스
+playset_bootvol	Default Volume	기본 볼륨
+playset_covermode	Enlarged Album Art	앨범 아트 확대
+playset_dsdoutput	DSD Output Mode	DSD 출력 모드
+playset_eq	EQ	EQ
+playset_filter	Digital Filters	디지털 필터
+playset_foldercover	Folder Album Cover	폴더 앨범 커버
+playset_folderjump	Folder Skip	폴더 건너뛰기
+playset_gain	Gain	게인
+playset_gapless	Gapless	갭리스
+playset_maxvol	Max Volume	최대 볼륨
+playset_memplay	Memory Playback	기억 재생
+playset_noplay	Require Output (Beta)	출력 장치 필요 (베타)
+playset_playmode	Play Mode	재생 모드
+playset_replaygain	ReplayGain	리플레이 게인
+playset_usbaudiovol	USB Audio Output	USB 오디오 출력
+playset_volcover	Volume and Album Display	볼륨 및 앨범 표시
+powerm_deep_off	Standby	대기
+powerm_sleep	Sleep Timer	취침 타이머
+recentadd	Recently Added	최근 추가
+recentplay	Recent	최근 재생
+rename	Rename	이름 변경
+renamesuccess	Successfully renamed	이름 변경 완료
+replaygain_track	Song	곡
+reset_factory	Full Factory Reset	전체 공장 초기화
+reset_initdatabase	Reset Database	데이터베이스 초기화
+reset_initset	Reset Settings Only	설정만 초기화
+scan_automatic	Automatic Update	자동 업데이트
+scan_now	Scan music now	지금 음악 스캔
+scan_spec	Scan specified folders	지정 폴더 스캔
+scan_startscan	Scan	스캔
+scan_updatefinish	Library Updated,%d Updated	라이브러리 업데이트 완료 (%d곡)
+scan_updating	Updating No.%d	업데이트 중 (%d)
+scover_cover	Cover	커버
+scover_lyric	Lyrics	가사
+screenlock_about	Custom Lock Screen	사용자 잠금 화면
+screenlock_info1	1. Put the pictures in a folder named "lockscreenimage" at the top of the card.	1. 카드 최상위에 "lockscreenimage" 폴더를 만들고 이미지를 넣으세요.
+screenlock_info2	2. PNG or JPG, exactly 375 x 320 pixels, under 1 MB each.	2. PNG 또는 JPG, 정확히 375 x 320픽셀, 각 1 MB 미만.
+screenlock_info3	3. Up to 5 pictures.	3. 최대 5장까지 지원합니다.
+screenlock_timeshow	Show Time	시간 표시
+search_tips1	Search for music,artists,albums,genres	곡, 아티스트, 앨범, 장르 검색
+search_track	Track	트랙
+singerbyalbum	Sort by album artist	앨범 아티스트순 정렬
+singerbysong	Sort by song artist	곡 아티스트순 정렬
+small_album	Albums	앨범
+small_coverflow	Album Wall	앨범 월
+small_folder	Folder	폴더
+small_local	Local Songs	로컬 곡
+small_playing	Now Playing	재생 중
+small_playset	Playback	재생
+small_stream	Streaming	스트리밍
+small_sysset	System	시스템
+songer	Artist	아티스트
+sort_addtime	Time added	추가 시간순
+sort_alphabet	Alphabetical	가나다순
+sort_filename	File name	파일 이름순
+sort_format	File format	파일 형식순
+sort_time_asc	Time added (ascending)	추가 시간 (오름차순)
+sort_time_desc	Time added (descending)	추가 시간 (내림차순)
+standbyoff_10min	2 hours	2시간
+standbyoff_1min	10 min	10분
+standbyoff_3min	30 min	30분
+standbyoff_5min	1 hour	1시간
+standbyoff_deep	Auto-Standby	자동 대기
+standbyoff_deepinfo	After 5 minute of idle,device will go into standby mode.	5분간 유휴 상태가 지속되면 대기 모드로 전환됩니다.
+standbyoff_saver	Auto-Shutdown	자동 종료
+synclink_off	Off	끔
+system_about	About	기기 정보
+system_carmode	In-Vehicle Mode	차량용 모드
+system_display	Display	디스플레이
+system_general	General	일반
+system_keylock	Buttons Lock	버튼 잠금
+system_keytone	Key Tone	키음
+system_language	Language	언어
+system_navshow	Show Navigation Bar	탐색 모음 표시
+system_netservice	Network	네트워크
+system_powermanager	Power	전원
+system_prove	Certification	인증 정보
+system_reset	Reset Settings	설정 초기화
+system_sys	System	시스템
+system_time	Date & Time	날짜 및 시간
+system_update	System Update	시스템 업데이트
+system_wheelmode	Wheel Function	휠 기능
+system_wifiset	Wireless	무선
+timedate_24h	24-Hour	24시간제
+timedate_auto	Automatic Time Set	자동 시간 설정
+timedate_manual	Set Time Manually	수동 시간 설정
+timezone_gmt+1	(GMT+01:00)Europe/Amsterdam	(GMT+01:00)유럽/암스테르담
+timezone_gmt+10	(GMT+10:00)Australia/Sydney	(GMT+10:00)오스트레일리아/시드니
+timezone_gmt+12	(GMT+12:00)Pacific/Fiji	(GMT+12:00)태평양/피지
+timezone_gmt+2	(GMT+02:00)Europe/Bucharest	(GMT+02:00)유럽/부쿠레슈티
+timezone_gmt+3	(GMT+03:00)Asia/Kuwait	(GMT+03:00)아시아/쿠웨이트
+timezone_gmt+3_30	(GMT+03:30)Asia/Tehran	(GMT+03:30)아시아/테헤란
+timezone_gmt+4	(GMT+04:00)Asia/Muscat	(GMT+04:00)아시아/무스카트
+timezone_gmt+4_30	(GMT+04:30)Asia/Kabul	(GMT+04:30)아시아/카불
+timezone_gmt+5	(GMT+05:00)Asia/Karachi	(GMT+05:00)아시아/카라치
+timezone_gmt+6	(GMT+06:00)Asia/Almaty	(GMT+06:00)아시아/알마티
+timezone_gmt+7	(GMT+07:00)Asia/Bangkok	(GMT+07:00)아시아/방콕
+timezone_gmt+8	(GMT+08:00)Asia/Shanghai	(GMT+08:00)아시아/상하이
+timezone_gmt+9	(GMT+09:00)Asia/Tokyo	(GMT+09:00)아시아/도쿄
+timezone_gmt+9_30	(GMT+09:30)Australia/Adelaide	(GMT+09:30)오스트레일리아/애들레이드
+timezone_gmt-0	(GMT 00:00)Europe/London	(GMT 00:00)유럽/런던
+timezone_gmt-1	(GMT-01:00)Atlantic/Azores	(GMT-01:00)대서양/아조레스
+timezone_gmt-10	(GMT-10:00)Pacific/Honolulu	(GMT-10:00)태평양/호놀룰루
+timezone_gmt-11	(GMT-11:00)Pacific/Midway	(GMT-11:00)태평양/미드웨이
+timezone_gmt-12	(GMT-12:00)Pacific/Kwajalein	(GMT-12:00)태평양/콰잘레인
+timezone_gmt-3	(GMT-03:00)America/Argentina/Buenos_Aires	(GMT-03:00)아메리카/아르헨티나/부에노스아이레스
+timezone_gmt-3_30	(GMT-03:30)America/St_Johns	(GMT-03:30)아메리카/세인트존스
+timezone_gmt-4	(GMT-04:00)Canada/Atlantic	(GMT-04:00)캐나다/대서양
+timezone_gmt-5	(GMT-05:00)America/New_York	(GMT-05:00)아메리카/뉴욕
+timezone_gmt-6	(GMT-06:00)America/Mexico_City	(GMT-06:00)아메리카/멕시코시티
+timezone_gmt-7	(GMT-07:00)America/Denver	(GMT-07:00)아메리카/덴버
+timezone_gmt-8	(GMT-08:00)America/Tijuana	(GMT-08:00)아메리카/티후아나
+timezone_gmt-9	(GMT-09:00)America/Anchorage	(GMT-09:00)아메리카/앵커리지
+timezone_select	Time Zone Selection	시간대 선택
+title_downloaded	Downloaded	다운로드됨
+title_downloading	Downloading	다운로드 중
+title_more	More	더 보기
+title_sort	List sort order	목록 정렬 순서
+update_online	Network update	네트워크 업데이트
+update_tf	TF card update	TF 카드 업데이트
+usb_chargeswitch	USB DAC Charging	USB DAC 충전
+usbmode_audio	USB AUDIO	USB 오디오
+usbmode_connect	USB Connected	USB 연결됨
+usbmode_dac	USB DAC	USB DAC
+usbmode_disconnect	USB Disconnected	USB 연결 해제됨
+usbmode_storge	USB Storage	USB 저장소
+usbvol_adjust	Volume Variable	가변 볼륨
+usbvol_fixed	Volume Fixed	고정 볼륨
+wheelmode_menu	Menu Mode	메뉴 모드
+wheelmode_volume	Volume Mode	볼륨 모드
+wifi_addnetwork	Add Network	네트워크 추가
+wifi_choice	Select Network	네트워크 선택
+wifi_scan	Scanning	검색 중
+wifiset_bt	Bluetooth	블루투스
+wifiset_synclink	SyncLink	SyncLink
+wifiset_wifi	Wi-Fi	Wi-Fi
+wifits_info1	Enter the following URL into your internet browser:	웹 브라우저에 다음 URL을 입력하세요:
+%d song	%d song	%d곡
+%d songs	%d songs	%d곡
+%d min	%d min	%d분
+Album	Album	앨범
+Unknown Album	Unknown Album	알 수 없는 앨범
+All Songs	All Songs	전체 곡
+%d album	%d album	%d개 앨범
+%d albums	%d albums	%d개 앨범
+AM	AM	오전
+PM	PM	오후
+The card is in use over USB	The card is in use over USB	USB로 카드를 사용 중입니다
+Storage unavailable	Storage unavailable	저장소를 사용할 수 없음
+The card is full	The card is full	카드가 가득 찼습니다
+Couldn't save	Couldn't save	저장할 수 없음
+Saved to battery-log.txt	Saved to battery-log.txt	battery-log.txt에 저장됨
+Battery History	Battery History	배터리 기록
+Unplug to start	Unplug to start	케이블 분리 시 시작
+Export Log	Export Log	로그 내보내기
+%d:%02d AM	%d:%02d AM	오전 %d:%02d
+%d:%02d PM	%d:%02d PM	오후 %d:%02d
+Jan	Jan	1월
+Feb	Feb	2월
+Mar	Mar	3월
+Apr	Apr	4월
+May	May	5월
+Jun	Jun	6월
+Jul	Jul	7월
+Aug	Aug	8월
+Sep	Sep	9월
+Oct	Oct	10월
+Nov	Nov	11월
+Dec	Dec	12월
+Save	Save	저장
+Sort: Album	Sort: Album	정렬: 앨범
+Sort: Artist	Sort: Artist	정렬: 아티스트
+Sort: Recently Added	Sort: Recently Added	정렬: 최근 추가
+Sort: Most Played	Sort: Most Played	정렬: 최다 재생
+Sort: Random	Sort: Random	정렬: 무작위
+Sort: Year	Sort: Year	정렬: 연도
+%u song	%u song	%u곡
+%u songs	%u songs	%u곡
+All albums	All albums	전체 앨범
+Albums	Albums	앨범
+Preparing artwork… %d/%d	Preparing artwork… %d/%d	아트워크 준비 중… %d/%d
+Update Library first	Update Library first	먼저 라이브러리를 업데이트하세요
+Cancel	Cancel	취소
+File not found	File not found	파일을 찾을 수 없음
+Missing	Missing	없음
+%u Song	%u Song	%u곡
+%u Songs	%u Songs	%u곡
+%u Album	%u Album	%u개 앨범
+%u Albums	%u Albums	%u개 앨범
+%u Service	%u Service	%u개 서비스
+%u Services	%u Services	%u개 서비스
+%u.%u GB Free	%u.%u GB Free	%u.%u GB 남음
+Library	Library	라이브러리
+Streaming	Streaming	스트리밍
+Settings	Settings	설정
+Crossfade: %d s	Crossfade: %d s	크로스페이드: %d초
+Crossfade: Off	Crossfade: Off	크로스페이드: 끔
+Wheel Sensitivity: %d%%	Wheel Sensitivity: %d%%	휠 감도: %d%%
+Resume Songs: %d min	Resume Songs: %d min	이어서 재생: %d분
+Resume Songs: Off	Resume Songs: Off	이어서 재생: 끔
+Night Shift: %dK	Night Shift: %dK	나이트 시프트: %dK
+Night Shift: Auto	Night Shift: Auto	나이트 시프트: 자동
+Night Shift: Off	Night Shift: Off	나이트 시프트: 끔
+Swap L/R	Swap L/R	좌/우 반전
+Mono Audio	Mono Audio	모노 오디오
+Crossfade needs Gapless	Crossfade needs Gapless	크로스페이드는 갭리스가 필요합니다
+Off	Off	끔
+Auto	Auto	자동
+Night Shift	Night Shift	나이트 시프트
+Resume Songs	Resume Songs	이어서 재생
+Wheel Sensitivity	Wheel Sensitivity	휠 감도
+Crossfade	Crossfade	크로스페이드
+Measuring song lengths…	Measuring song lengths…	곡 길이 측정 중…
+Quick Library Scan	Quick Library Scan	빠른 라이브러리 스캔
+Full Library Scan	Full Library Scan	전체 라이브러리 스캔
+On	On	켬
+%d of %d songs	%d of %d songs	%d/%d곡
+Updating Library	Updating Library	라이브러리 업데이트 중
+Connected	Connected	연결됨
+Eject before disconnecting	Eject before disconnecting	연결 해제 전 안전하게 꺼내세요
+Nothing playing	Nothing playing	재생 중인 곡 없음
+Search	Search	검색
+Shuffle	Shuffle	셔플
+Most Played	Most Played	최다 재생
+Link Last.fm	Link Last.fm	Last.fm 연동
+Upload Scrobbles	Upload Scrobbles	스크로블 업로드
+Tidal Downloads	Tidal Downloads	TIDAL 다운로드
+Internet Radio	Internet Radio	인터넷 라디오
+Configuration	Configuration	환경 설정
+Could not save to this card	Could not save to this card	이 카드에 저장할 수 없음
+Retry	Retry	다시 시도
+This code is no longer valid	This code is no longer valid	이 코드는 더 이상 유효하지 않습니다
+New code	New code	새 코드
+Approve access on your phone first	Approve access on your phone first	먼저 휴대폰에서 접근을 승인하세요
+Last.fm link failed	Last.fm link failed	Last.fm 연동 실패
+Done	Done	완료
+Scan and approve on your phone	Scan and approve on your phone	휴대폰으로 스캔 후 승인하세요
+Could not display the code	Could not display the code	코드를 표시할 수 없음
+Checking approval	Checking approval	승인 확인 중
+Getting Last.fm code	Getting Last.fm code	Last.fm 코드 가져오는 중
+Finishing Last.fm request	Finishing Last.fm request	Last.fm 요청 완료 중
+Check the Last.fm API key and secret	Check the Last.fm API key and secret	Last.fm API 키와 시크릿을 확인하세요
+Too many songs to shuffle	Too many songs to shuffle	셔플할 곡이 너무 많습니다
+Shuffle Songs	Shuffle Songs	곡 셔플
+Shuffle Albums	Shuffle Albums	앨범 셔플
+Shuffle Folders	Shuffle Folders	폴더 셔플
+Albums and folders take a moment to shuffle	Albums and folders take a moment to shuffle	앨범 및 폴더 셔플은 잠시 시간이 걸립니다
+No plays yet	No plays yet	재생 기록 없음
+%u play	%u play	%u회 재생
+%u plays	%u plays	%u회 재생
+No downloads yet	No downloads yet	다운로드 없음
+Clear All Downloads…	Clear All Downloads…	모든 다운로드 지우기…
+%u track	%u track	%u트랙
+%u tracks	%u tracks	%u트랙
+Remove Downloads?	Remove Downloads?	다운로드를 삭제할까요?
+Keeps settings	Keeps settings	설정은 유지됩니다
+Remove	Remove	삭제
+%02ds	%02ds	%02d초
+%ds	%ds	%d초
+Era unavailable	Era unavailable	시대 정보 없음
+Album not found	Album not found	앨범을 찾을 수 없음
+%u album	%u album	%u개 앨범
+%u albums	%u albums	%u개 앨범
+Play All	Play All	전체 재생
+Every song, shuffled	Every song, shuffled	모든 곡 무작위 재생
+Decades	Decades	연대별
+Years	Years	연도별
+Era	Era	시대별
+No dated albums yet	No dated albums yet	연도 정보가 있는 앨범 없음
+Long Songs	Long Songs	긴 곡
+No songs over 10 minutes	No songs over 10 minutes	10분 이상 곡 없음
+Measuring songs… %d/%d	Measuring songs… %d/%d	곡 길이 측정 중… %d/%d
+Measuring songs…	Measuring songs…	곡 길이 측정 중…
+Name	Name	이름
+Artist	Artist	아티스트
+Year Ascending	Year Ascending	연도 오름차순
+Year Descending	Year Descending	연도 내림차순
+Recently Added	Recently Added	최근 추가
+Title	Title	제목
+Modified	Modified	수정일
+Sort	Sort	정렬
+Sort By	Sort By	정렬 기준
+Sunday	Sunday	일요일
+Monday	Monday	월요일
+Tuesday	Tuesday	화요일
+Wednesday	Wednesday	수요일
+Thursday	Thursday	목요일
+Friday	Friday	금요일
+Saturday	Saturday	토요일
+Sun	Sun	일
+Mon	Mon	월
+Tue	Tue	화
+Wed	Wed	수
+Thu	Thu	목
+Fri	Fri	금
+Sat	Sat	토
+MD	MD	MD
+%u of %u	%u of %u	%u / %u
+slide to unlock	slide to unlock	밀어서 잠금 해제
+Release to search	Release to search	놓아서 검색
+Pull to search	Pull to search	당겨서 검색
+Delete	Delete	삭제
+Sleep Timer	Sleep Timer	취침 타이머
+Lock Screen	Lock Screen	잠금 화면
+Colour	Colour	색상
+Everything	Everything	모두
+Buttons only	Buttons only	버튼만
+Volume only	Volume only	볼륨만
+Charge Limit (%u%%)	Charge Limit (%u%%)	충전 제한 (%u%%)
+Wake: Single Press	Wake: Single Press	화면 켜기: 한 번 누르기
+Wake: Double Press	Wake: Double Press	화면 켜기: 두 번 누르기
+Artist View: Grid	Artist View: Grid	아티스트 보기: 그리드
+Artist View: Cover Flow	Artist View: Cover Flow	아티스트 보기: 커버 플로우
+Artist View: List	Artist View: List	아티스트 보기: 목록
+Year Order: Newest First	Year Order: Newest First	연도 정렬: 최신순
+Year Order: Oldest First	Year Order: Oldest First	연도 정렬: 오래된순
+Artists: Artist	Artists: Artist	아티스트 기준: 아티스트
+Artists: Album Artist	Artists: Album Artist	아티스트 기준: 앨범 아티스트
+Resume on Connect	Resume on Connect	연결 시 자동 재생
+Artist Album Order: Year	Artist Album Order: Year	아티스트 앨범 정렬: 연도
+Artist Album Order: A–Z	Artist Album Order: A–Z	아티스트 앨범 정렬: A–Z
+Volume Guard	Volume Guard	볼륨 보호
+Hold Return: Now Playing	Hold Return: Now Playing	뒤로 길게 누르기: 재생 중
+Hold Return: Home	Hold Return: Home	뒤로 길게 누르기: 홈
+Standby Shutdown: Off	Standby Shutdown: Off	대기 중 종료: 끔
+Standby Shutdown: %u h	Standby Shutdown: %u h	대기 중 종료: %u시간
+Control Device Volume	Control Device Volume	기기 볼륨 제어
+Refresh Cover Flow	Refresh Cover Flow	커버 플로우 새로고침
+Key Tone	Key Tone	키음
+In-Vehicle Mode	In-Vehicle Mode	차량용 모드
+Smart Wi-Fi	Smart Wi-Fi	스마트 Wi-Fi
+Enlarged Album Art	Enlarged Album Art	앨범 아트 확대
+Folder Album Cover	Folder Album Cover	폴더 앨범 커버
+Fast Navigation	Fast Navigation	빠른 탐색
+Playlist View: List	Playlist View: List	재생목록 보기: 목록
+Playlist View: Cover Flow	Playlist View: Cover Flow	재생목록 보기: 커버 플로우
+Scan Song Durations	Scan Song Durations	곡 길이 스캔
+Position Bar	Position Bar	위치 막대
+Hide Streaming	Hide Streaming	스트리밍 숨기기
+Hide Folder	Hide Folder	폴더 숨기기
+Update Notifications	Update Notifications	업데이트 알림
+Album View: List	Album View: List	앨범 보기: 목록
+Album View: Grid	Album View: Grid	앨범 보기: 그리드
+Hide Hi-Res	Hide Hi-Res	Hi-Res 숨기기
+Receive Audio	Receive Audio	오디오 수신
+Log Failed Artwork	Log Failed Artwork	아트워크 오류 기록
+Hide Duplicate Albums	Hide Duplicate Albums	중복 앨범 숨기기
+Hide Duplicate Songs	Hide Duplicate Songs	중복 곡 숨기기
+Background: Cover Colour	Background: Cover Colour	배경: 커버 색상
+Background: Plain	Background: Plain	배경: 단색
+Background: Blurred Cover	Background: Blurred Cover	배경: 흐린 커버
+Classic Slider	Classic Slider	클래식 슬라이더
+Return Unlocks	Return Unlocks	뒤로 버튼으로 잠금 해제
+Wheel Unlocks	Wheel Unlocks	휠로 잠금 해제
+Hold Play: Queue Menu	Hold Play: Queue Menu	재생 길게 누르기: 대기열 메뉴
+Hold Play: Now Playing	Hold Play: Now Playing	재생 길게 누르기: 재생 중
+Hold Centre: Shut Down	Hold Centre: Shut Down	중앙 길게 누르기: 전원 끄기
+Hold Centre: Queue Menu	Hold Centre: Queue Menu	중앙 길게 누르기: 대기열 메뉴
+Hold Centre: Options	Hold Centre: Options	중앙 길게 누르기: 옵션
+Hold Play: Options	Hold Play: Options	재생 길게 누르기: 옵션
+Hold Play: Lock Screen	Hold Play: Lock Screen	재생 길게 누르기: 잠금 화면
+Settings Guide	Settings Guide	설정 안내
+Search: QWERTY	Search: QWERTY	검색: QWERTY
+Search: Rotary	Search: Rotary	검색: 휠 검색
+Cover Flow rebuilds artwork next time	Cover Flow rebuilds artwork next time	다음 열기 시 커버 플로우 아트워크를 다시 생성합니다
+Turn Bluetooth off and on to apply	Turn Bluetooth off and on to apply	적용하려면 블루투스를 껐다 켜세요
+Sleep & Standby	Sleep & Standby	취침 및 대기
+Battery & System	Battery & System	배터리 및 시스템
+Folder Root: %s	Folder Root: %s	폴더 루트: %s
+Folder Root: Card	Folder Root: Card	폴더 루트: 카드
+Update Library	Update Library	라이브러리 업데이트
+Folders	Folders	폴더
+Audio & Output	Audio & Output	오디오 및 출력
+Level & Gain	Level & Gain	레벨 및 게인
+Channels	Channels	채널
+DAC & Output	DAC & Output	DAC 및 출력
+Playback	Playback	재생
+Session	Session	세션
+Press Centre to Change Mode	Press Centre to Change Mode	중앙 버튼을 눌러 모드 변경
+Press Centre to Turn On or Off	Press Centre to Turn On or Off	중앙 버튼을 눌러 켜기/끄기
+Press Centre When Finished	Press Centre When Finished	완료되면 중앙 버튼을 누르세요
+OK to Disconnect	OK to Disconnect	안전하게 연결 해제 가능
+Shut Down	Shut Down	전원 끄기
+Now Playing	Now Playing	재생 중
+Cover Flow	Cover Flow	커버 플로우
+EQ	EQ	EQ
+Balance	Balance	밸런스
+Home: Split	Home: Split	홈: 분할
+Home: Full	Home: Full	홈: 전체
+Home: Carousel	Home: Carousel	홈: 캐러셀
+Battery: Icon	Battery: Icon	배터리: 아이콘
+Battery: Percent	Battery: Percent	배터리: 백분율
+Battery: Icon + Percent	Battery: Icon + Percent	배터리: 아이콘 + 백분율
+Battery: Percent Inside	Battery: Percent Inside	배터리: 아이콘 내 표시
+Dark Theme: On	Dark Theme: On	다크 테마: 켬
+Dark Theme: Off	Dark Theme: Off	다크 테마: 끔
+Dark Theme: Auto	Dark Theme: Auto	다크 테마: 자동
+Shortcut: None	Shortcut: None	바로가기: 없음
+Shortcut: %s	Shortcut: %s	바로가기: %s
+Rounded Corners	Rounded Corners	둥근 모서리
+Smart Awake	Smart Awake	스마트 화면 유지
+Click With Headphones	Click With Headphones	헤드폰 연결 시 키음
+Single Press Scrub	Single Press Scrub	한 번 눌러 탐색
+Time in Title	Time in Title	제목에 시간 표시
+Restart to apply?	Restart to apply?	적용하려면 재시작할까요?
+Restart	Restart	재시작
+Location	Location	위치
+Unknown	Unknown	알 수 없음
+Appearance	Appearance	화면 테마
+Controls	Controls	조작
+Home & Status Bar	Home & Status Bar	홈 및 상태 표시줄
+System	System	시스템
+Shortcut	Shortcut	바로가기
+Display & Lock	Display & Lock	화면 및 잠금
+Screen	Screen	화면
+Sorting & Display	Sorting & Display	정렬 및 표시
+Duplicates & Cache	Duplicates & Cache	중복 및 캐시
+Look & Feel	Look & Feel	디자인
+Screens & Layout	Screens & Layout	화면 및 레이아웃
+Home	Home	홈
+Status Bar	Status Bar	상태 표시줄
+Hide from Menus	Hide from Menus	메뉴에서 숨기기
+Wheel & Feedback	Wheel & Feedback	휠 및 피드백
+Button Holds	Button Holds	버튼 길게 누르기
+Lock & Wake	Lock & Wake	잠금 및 화면 켜기
+Wi-Fi	Wi-Fi	Wi-Fi
+Bluetooth	Bluetooth	블루투스
+SyncLink	SyncLink	SyncLink
+Music	Music	음악
+Interface	Interface	인터페이스
+Connections	Connections	연결
+Device	Device	기기
+No albums	No albums	앨범 없음
+No artists	No artists	아티스트 없음
+No composers	No composers	작곡가 없음
+No genres	No genres	장르 없음
+Chapter %d	Chapter %d	챕터 %d
+Chapters	Chapters	챕터
+Could not read chapters	Could not read chapters	챕터를 읽을 수 없음
+No embedded chapters	No embedded chapters	내장 챕터 없음
+Too long to read chapters on the Q2	Too long to read chapters on the Q2	Q2에서 챕터를 읽기에 너무 깁니다
+Loading chapters…	Loading chapters…	챕터 불러오는 중…
+Tidal Cache: %s	Tidal Cache: %s	TIDAL 캐시: %s
+Could not save setting	Could not save setting	설정을 저장할 수 없음
+Streaming stopped	Streaming stopped	스트리밍 중지됨
+Stop Streaming Services	Stop Streaming Services	스트리밍 서비스 중지
+No %s folder on the card	No %s folder on the card	카드에 %s 폴더가 없습니다
+CFW. Version	CFW. Version	CFW 버전
+space	space	공백
+Update to %s	Update to %s	%s(으)로 업데이트
+Latest firmware installed	Latest firmware installed	최신 펌웨어가 설치되어 있습니다
+Can't reach GitHub	Can't reach GitHub	GitHub에 연결할 수 없음
+No update for this build	No update for this build	이 빌드의 업데이트 없음
+Can't write to the card	Can't write to the card	카드에 쓸 수 없음
+Download cancelled	Download cancelled	다운로드 취소됨
+GitHub is busy, try later	GitHub is busy, try later	GitHub 혼잡, 나중에 다시 시도
+The download was damaged, try again	The download was damaged, try again	다운로드 파일이 손상되었습니다. 다시 시도하세요
+Downloading %d%%	Downloading %d%%	다운로드 중 %d%%
+Cancelling…	Cancelling…	취소 중…
+Reconnecting…	Reconnecting…	다시 연결 중…
+Verifying…	Verifying…	확인 중…
+Checking…	Checking…	확인 중…
+Needs %u MB more space	Needs %u MB more space	공간이 %u MB 더 필요합니다
+Update downloaded: use TF card update	Update downloaded: use TF card update	업데이트 다운로드 완료: TF 카드 업데이트를 사용하세요
+Charge the battery first	Charge the battery first	먼저 배터리를 충전하세요
+Can't start the download	Can't start the download	다운로드를 시작할 수 없음
+Downloading…	Downloading…	다운로드 중…
+Q2 Neo %s is out: System Update → Network update	Q2 Neo %s is out: System Update → Network update	Q2 Neo %s 출시: 시스템 업데이트 → 네트워크 업데이트
+%d of %d	%d of %d	%d / %d
+Playback Speed: Podcasts & Audiobooks only	Playback Speed: Podcasts & Audiobooks only	재생 속도: 팟캐스트 및 오디오북 전용
+PEQ	PEQ	PEQ
+3-Band	3-Band	3밴드
+All	All	전체
+One	One	한 곡
+Repeat	Repeat	반복
+Playback Speed	Playback Speed	재생 속도
+Brightness	Brightness	밝기
+Cover Colors	Cover Colors	커버 색상
+Dark Theme	Dark Theme	다크 테마
+Night Mode	Night Mode	야간 모드
+Folder not found	Folder not found	폴더를 찾을 수 없음
+Options	Options	옵션
+Up Next	Up Next	다음 재생
+Go to Artist	Go to Artist	아티스트로 이동
+Go to Album	Go to Album	앨범으로 이동
+Go to Folder	Go to Folder	폴더로 이동
+PLAYBACK	PLAYBACK	재생
+Add to Playlist	Add to Playlist	재생목록에 추가
+Download	Download	다운로드
+SETTINGS	SETTINGS	설정
+Album lyrics	Album lyrics	앨범 가사
+LRCLIB stopped answering	LRCLIB stopped answering	LRCLIB 응답 중단됨
+Cancelled	Cancelled	취소됨
+%d saved	%d saved	%d곡 저장됨
+%d not found	%d not found	%d곡 찾지 못함
+%d already had lyrics	%d already had lyrics	%d곡 이미 가사 있음
+%d failed	%d failed	%d곡 실패
+Album lyrics: no songs on the card	Album lyrics: no songs on the card	앨범 가사: 카드에 곡 없음
+Can't reach LRCLIB	Can't reach LRCLIB	LRCLIB에 연결할 수 없음
+Download Album Lyrics	Download Album Lyrics	앨범 가사 다운로드
+Downloading %d of %d	Downloading %d of %d	다운로드 중 (%d/%d)
+No album songs on the card	No album songs on the card	카드에 앨범 곡이 없습니다
+file exceeds 16384 bytes	file exceeds 16384 bytes	파일이 16384바이트 초과
+line exceeds 512 bytes	line exceeds 512 bytes	줄이 512바이트 초과
+embedded NUL	embedded NUL	NUL 문자 포함됨
+unsupported filter form	unsupported filter form	지원하지 않는 필터 형식
+expected Preamp: <gain> dB	expected Preamp: <gain> dB	Preamp: <게인> dB 형식 필요
+preamp outside -60..24 dB or invalid number	preamp outside -60..24 dB or invalid number	프리앰프 범위(-60..24 dB) 초과 또는 잘못된 숫자
+expected Channel: L, R or all	expected Channel: L, R or all	Channel: L, R 또는 all 필요
+only channels L, R and all are supported	only channels L, R and all are supported	채널은 L, R, all만 지원
+unsupported command	unsupported command	지원하지 않는 명령
+invalid filter label	invalid filter label	잘못된 필터 라벨
+expected Filter [number]:	expected Filter [number]:	Filter [번호]: 형식 필요
+expected ON or OFF	expected ON or OFF	ON 또는 OFF 필요
+unsupported filter type	unsupported filter type	지원하지 않는 필터 유형
+expected Fc <Hz> Hz Gain <dB> dB	expected Fc <Hz> Hz Gain <dB> dB	Fc <Hz> Hz Gain <dB> dB 형식 필요
+invalid frequency or gain number	invalid frequency or gain number	잘못된 주파수 또는 게인 값
+expected Q <number>	expected Q <number>	Q <숫자> 형식 필요
+peaking filter requires Q	peaking filter requires Q	피킹 필터에는 Q 값 필요
+range: 20..20000 Hz, -24..24 dB, Q 0.1..10	range: 20..20000 Hz, -24..24 dB, Q 0.1..10	범위: 20..20000 Hz, -24..24 dB, Q 0.1..10
+more than 30 bands	more than 30 bands	30밴드 초과
+summed preamp outside -60..24 dB	summed preamp outside -60..24 dB	합산 프리앰프가 -60..24 dB 범위 초과
+L/R preamp differ by more than 12 dB	L/R preamp differ by more than 12 dB	좌/우 프리앰프 차이가 12 dB 초과
+out of memory	out of memory	메모리 부족
+cannot open file	cannot open file	파일을 열 수 없음
+file read failed	file read failed	파일 읽기 실패
+EQ for 3.5 mm	EQ for 3.5 mm	3.5 mm용 EQ
+EQ for 4.4 mm	EQ for 4.4 mm	4.4 mm용 EQ
+EQ for USB	EQ for USB	USB용 EQ
+EQ for this Bluetooth device	EQ for this Bluetooth device	이 블루투스 기기용 EQ
+Auto (44.1: %.1f / 48: %.1f)	Auto (44.1: %.1f / 48: %.1f)	자동 (44.1: %.1f / 48: %.1f)
+Folder missing or unavailable	Folder missing or unavailable	폴더가 없거나 사용할 수 없음
+Out of memory; cannot list presets	Out of memory; cannot list presets	메모리 부족으로 프리셋 목록을 불러올 수 없음
+No presets found	No presets found	프리셋을 찾을 수 없음
+Imported %u; %u already saved; %u failed%s	Imported %u; %u already saved; %u failed%s	%u개 가져옴; %u개 이미 저장됨; %u개 실패%s
+; storage full	; storage full	; 저장 공간 부족
+Name not allowed; preset kept	Name not allowed; preset kept	허용되지 않는 이름; 프리셋 유지
+Name taken; preset kept	Name taken; preset kept	이미 사용 중인 이름; 프리셋 유지
+Rename failed; preset kept	Rename failed; preset kept	이름 변경 실패; 프리셋 유지
+Renamed to %.100s	Renamed to %.100s	%.100s(으)로 이름 변경됨
+Pop	Pop	팝
+Rock	Rock	록
+Dance	Dance	댄스
+Blues	Blues	블루스
+Metal	Metal	메탈
+Vocal	Vocal	보컬
+Classical	Classical	클래식
+Jazz	Jazz	재즈
+Preset loaded; choose Apply to activate	Preset loaded; choose Apply to activate	프리셋 불러옴; 적용을 선택해 활성화하세요
+Preset saved; active EQ unchanged	Preset saved; active EQ unchanged	프리셋 저장됨; 활성 EQ 유지
+Save failed; settings unchanged	Save failed; settings unchanged	저장 실패; 설정 유지
+Switch failed; EQ unchanged	Switch failed; EQ unchanged	전환 실패; EQ 유지
+Applied	Applied	적용됨
+Apply failed; active EQ unchanged	Apply failed; active EQ unchanged	적용 실패; 활성 EQ 유지
+Reset; choose Apply to activate	Reset; choose Apply to activate	초기화됨; 적용을 선택해 활성화하세요
+Delete failed; preset kept	Delete failed; preset kept	삭제 실패; 프리셋 유지
+Deleted %.100s; active EQ unchanged	Deleted %.100s; active EQ unchanged	%.100s 삭제됨; 활성 EQ 유지
+Line %u: %s	Line %u: %s	%u행: %s
+Cannot read preset; settings unchanged	Cannot read preset; settings unchanged	프리셋 읽기 실패; 설정 유지
+Peaking	Peaking	피킹
+Low shelf	Low shelf	로우 쉘프
+High shelf	High shelf	하이 쉘프
+Apply changes	Apply changes	변경 사항 적용
+Nothing to apply	Nothing to apply	적용할 항목 없음
+Reset to defaults	Reset to defaults	기본값으로 초기화
+Enabled	Enabled	사용
+EQ per Output	EQ per Output	출력별 EQ
+Centre	Centre	중앙
+Preamp	Preamp	프리앰프
+Presets	Presets	프리셋
+Band	Band	밴드
+Both	Both	양쪽
+Left	Left	왼쪽
+Right	Right	오른쪽
+Type	Type	유형
+Frequency	Frequency	주파수
+Gain	Gain	게인
+Band %d Q	Band %d Q	밴드 %d Q
+Band %d Frequency (Hz)	Band %d Frequency (Hz)	밴드 %d 주파수 (Hz)
+Raise	Raise	올리기
+Lower	Lower	내리기
+Step	Step	단계
+Rename	Rename	이름 변경
+Delete %.100s? Confirm	Delete %.100s? Confirm	%.100s을(를) 삭제할까요? 확인
+Reset all bands? Confirm	Reset all bands? Confirm	모든 밴드를 초기화할까요? 확인
+Replace existing preset? Confirm	Replace existing preset? Confirm	기존 프리셋을 덮어쓸까요? 확인
+Cancel replacement	Cancel replacement	덮어쓰기 취소
+Save as Manual %02d	Save as Manual %02d	수동 %02d(으)로 저장
+Stock presets	Stock presets	기본 프리셋
+Import from SD /EQ	Import from SD /EQ	SD /EQ에서 가져오기
+Save editor preset	Save editor preset	편집 프리셋 저장
+Rename a preset	Rename a preset	프리셋 이름 변경
+Delete a preset	Delete a preset	프리셋 삭제
+Import this page	Import this page	이 페이지 가져오기
+Import all	Import all	모두 가져오기
+Previous page	Previous page	이전 페이지
+Next page	Next page	다음 페이지
+Band %d	Band %d	밴드 %d
+Band %d Gain	Band %d Gain	밴드 %d 게인
+Presets %d/%d	Presets %d/%d	프리셋 %d/%d
+Save failed; EQ unchanged	Save failed; EQ unchanged	저장 실패; EQ 유지
+Advanced	Advanced	고급
+Enabled: On	Enabled: On	사용: 켬
+Enabled: Off	Enabled: Off	사용: 끔
+Low	Low	저음
+Mid	Mid	중음
+High	High	고음
+Simple	Simple	간편
+Could not save folder speed	Could not save folder speed	폴더 재생 속도를 저장할 수 없음
+Too long to play on the Q2: split it into parts	Too long to play on the Q2: split it into parts	Q2에서 재생하기에 너무 깁니다: 파일을 분할하세요
+Press again to restart	Press again to restart	처음부터 재생하려면 다시 누르세요
+Could not save playlist	Could not save playlist	재생목록을 저장할 수 없음
+Already in playlist	Already in playlist	이미 재생목록에 있습니다
+Added to Playlist	Added to Playlist	재생목록에 추가됨
+Search songs	Search songs	곡 검색
+Editing: %s	Editing: %s	편집: %s
+Add Songs: %s	Add Songs: %s	곡 추가: %s
+Song Actions: %s	Song Actions: %s	곡 작업: %s
+Remove song?: %s	Remove song?: %s	곡을 삭제할까요?: %s
+Add Songs	Add Songs	곡 추가
+Move Up	Move Up	위로 이동
+Move Down	Move Down	아래로 이동
+Remove from Playlist	Remove from Playlist	재생목록에서 제거
+Search: %s	Search: %s	검색: %s
+No songs match	No songs match	일치하는 곡 없음
+Search for more songs	Search for more songs	더 많은 곡 검색
+Delete Playlist?	Delete Playlist?	재생목록을 삭제할까요?
+Playlist deleted	Playlist deleted	재생목록 삭제됨
+Could not delete playlist	Could not delete playlist	재생목록을 삭제할 수 없음
+Delete Playlist	Delete Playlist	재생목록 삭제
+Edit Playlist	Edit Playlist	재생목록 편집
+Working…	Working…	작업 중…
+Queue unchanged	Queue unchanged	대기열 변경 없음
+Deselect All	Deselect All	모두 선택 해제
+Select All	Select All	모두 선택
+Export %d Playlist	Export %d Playlist	재생목록 %d개 내보내기
+Export %d Playlists	Export %d Playlists	재생목록 %d개 내보내기
+Delete %d Playlist…	Delete %d Playlist…	재생목록 %d개 삭제…
+Delete %d Playlists…	Delete %d Playlists…	재생목록 %d개 삭제…
+%d Selected	%d Selected	%d개 선택됨
+Select Playlists	Select Playlists	재생목록 선택
+Playlists	Playlists	재생목록
+No Playlists	No Playlists	재생목록 없음
+New Playlist…	New Playlist…	새 재생목록…
+Select Playlists…	Select Playlists…	재생목록 선택…
+Import Playlists	Import Playlists	재생목록 가져오기
+Export	Export	내보내기
+No other group	No other group	다른 그룹 없음
+Too many songs to add	Too many songs to add	추가할 곡이 너무 많습니다
+No songs yet	No songs yet	아직 곡이 없습니다
+Songs in Album	Songs in Album	앨범 내 곡
+Albums and Songs	Albums and Songs	앨범 및 곡
+Songs in Folder	Songs in Folder	폴더 내 곡
+Folders and Songs	Folders and Songs	폴더 및 곡
+Play One Song	Play One Song	한 곡만 재생
+Play One Album	Play One Album	한 앨범만 재생
+Repeat Song	Repeat Song	한 곡 반복
+Repeat Album	Repeat Album	앨범 반복
+Repeat All	Repeat All	전체 반복
+Play One Folder	Play One Folder	한 폴더만 재생
+Repeat Folder	Repeat Folder	폴더 반복
+Folder	Folder	폴더
+Group by	Group by	묶음 기준
+Play Next	Play Next	다음에 재생
+Add to Queue	Add to Queue	대기열에 추가
+Add to Favourites	Add to Favourites	즐겨찾기에 추가
+Remove from Favourites	Remove from Favourites	즐겨찾기에서 제거
+Next Album	Next Album	다음 앨범
+Previous Album	Previous Album	이전 앨범
+Resume	Resume	이어서 재생
+View Queue	View Queue	대기열 보기
+More…	More…	더 보기…
+New Playlist	New Playlist	새 재생목록
+Sort By…	Sort By…	정렬 기준…
+Group by: Folder	Group by: Folder	묶음 기준: 폴더
+Group by: Album	Group by: Album	묶음 기준: 앨범
+Next Folder	Next Folder	다음 폴더
+Previous Folder	Previous Folder	이전 폴더
+Wheel: Volume	Wheel: Volume	휠: 볼륨
+Wheel: Brightness	Wheel: Brightness	휠: 밝기
+Could not save Favourites	Could not save Favourites	즐겨찾기를 저장할 수 없음
+Added to Favourites	Added to Favourites	즐겨찾기에 추가됨
+Removed from Favourites	Removed from Favourites	즐겨찾기에서 제거됨
+Stopped	Stopped	중지됨
+Can't play: %s	Can't play: %s	재생 불가: %s
+Can't play this station	Can't play this station	이 방송국을 재생할 수 없음
+Connecting…	Connecting…	연결 중…
+Search is too long	Search is too long	검색어가 너무 깁니다
+Search stations	Search stations	방송국 검색
+Favourites	Favourites	즐겨찾기
+Featured	Featured	추천
+Top Stations	Top Stations	인기 방송국
+By Country	By Country	국가별
+By Genre	By Genre	장르별
+Genres	Genres	장르
+Countries	Countries	국가
+Connecting to Wi-Fi…	Connecting to Wi-Fi…	Wi-Fi 연결 중…
+Loading…	Loading…	불러오는 중…
+Directory unavailable	Directory unavailable	목록을 불러올 수 없음
+No Wi-Fi	No Wi-Fi	Wi-Fi 없음
+No stations	No stations	방송국 없음
+No favourites	No favourites	즐겨찾기 없음
+Recent	Recent	최근
+Artists	Artists	아티스트
+Songs	Songs	곡
+No results	No results	결과 없음
+Search library...	Search library...	라이브러리 검색...
+Turn wheel to spell	Turn wheel to spell	휠을 돌려 입력
+>> to result	>> to result	>> 결과로 이동
+<< as Backspace	<< as Backspace	<< 지우기
+Song	Song	곡
+Upload failed, %d sent	Upload failed, %d sent	업로드 실패, %d건 전송됨
+Scrobbles sent: %d	Scrobbles sent: %d	전송된 스크로블: %d
+Nothing to upload	Nothing to upload	업로드할 항목 없음
+Uploading scrobbles	Uploading scrobbles	스크로블 업로드 중
+Already uploading	Already uploading	이미 업로드 중
+Upload failed	Upload failed	업로드 실패
+Standby Shutdown	Standby Shutdown	대기 중 종료
+%u h	%u h	%u시간
+Idle Mode	Idle Mode	유휴 모드
+Auto-Shutdown	Auto-Shutdown	자동 종료
+Auto-Standby	Auto-Standby	자동 대기
+Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	재생 모드, EQ, 갭리스, 크로스페이드, 기억 재생 및 이어서 재생을 설정합니다.
+Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	게인, 리플레이 게인, 볼륨 제한, 채널 밸런스, DAC 필터 및 USB 오디오를 조절합니다.
+Update Library, configure Artists tag mode, Scan Song Durations and Folders.	Update Library, configure Artists tag mode, Scan Song Durations and Folders.	라이브러리 업데이트, 아티스트 태그 기준, 곡 길이 스캔 및 폴더를 설정합니다.
+Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	색상, 다크 테마, 재생 중 화면, 홈 레이아웃 및 설정 안내를 꾸밉니다.
+Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	밝기, 화면 꺼짐 시간, 스마트 화면 유지, 나이트 시프트 및 잠금 화면을 조절합니다.
+Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	휠 감도, 버튼 길게 누르기, 키음 및 잠금 화면 켜기를 설정합니다.
+Connect Wi-Fi networks and manage saved wireless connections.	Connect Wi-Fi networks and manage saved wireless connections.	Wi-Fi 네트워크에 연결하고 저장된 무선 연결을 관리합니다.
+Pair Bluetooth headphones, speakers and manage audio options.	Pair Bluetooth headphones, speakers and manage audio options.	블루투스 헤드폰과 스피커를 페어링하고 오디오 옵션을 관리합니다.
+Configure AirPlay, DLNA and Wi-Fi File Transfer.	Configure AirPlay, DLNA and Wi-Fi File Transfer.	AirPlay, DLNA 및 Wi-Fi 파일 전송을 설정합니다.
+Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	블루투스 또는 Wi-Fi로 Eddict Player 앱에서 재생을 원격 제어합니다.
+Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	자동 대기, 취침 타이머, 충전 제한 및 스마트 Wi-Fi를 관리합니다.
+Set Date & Time, Language, Firmware Update, Reset and About device info.	Set Date & Time, Language, Firmware Update, Reset and About device info.	날짜 및 시간, 언어, 펌웨어 업데이트, 초기화 및 기기 정보를 설정합니다.
+Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	Wi-Fi 네트워크 연결 및 블루투스 헤드폰·스피커를 페어링합니다.
+Adjust brightness, backlight timeout, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Night Shift and Lock Screen.	밝기, 화면 꺼짐 시간, 나이트 시프트 및 잠금 화면을 조절합니다.
+Set the clock, date, time zone and 12/24-hour time format.	Set the clock, date, time zone and 12/24-hour time format.	시계, 날짜, 시간대 및 12/24시간 형식을 설정합니다.
+Choose the interface language.	Choose the interface language.	인터페이스 언어를 선택합니다.
+Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	Wi-Fi 또는 SD 카드로 Q2 Neo 업데이트를 확인하고 설치합니다.
+Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	하루 한 번 Wi-Fi로 확인해 새 Q2 Neo 버전이 있으면 알립니다.
+Restore firmware settings or clear cached library data.	Restore firmware settings or clear cached library data.	펌웨어 설정을 초기화하거나 캐시된 라이브러리 데이터를 지웁니다.
+View stock firmware version, Q2 Neo version, storage and device info.	View stock firmware version, Q2 Neo version, storage and device info.	기본 펌웨어 버전, Q2 Neo 버전, 저장 공간 및 기기 정보를 확인합니다.
+Adjust how far you spin the touch wheel to move one step.	Adjust how far you spin the touch wheel to move one step.	터치 휠을 한 단계 이동할 때 필요한 회전량을 조절합니다.
+Action when holding Return: go to Home or jump to Now Playing.	Action when holding Return: go to Home or jump to Now Playing.	뒤로 버튼을 길게 누를 때 동작: 홈 또는 재생 중으로 이동.
+Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	재생/일시정지 길게 누르기: 목록에서 재생 중/대기열 메뉴, 재생 중에서 잠금 화면/옵션.
+Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	중앙 버튼 길게 누르기: 목록에서 대기열 메뉴/전원 끄기, 재생 중에서 옵션/전원 끄기.
+Play a soft click through the internal speaker as you scroll or press buttons.	Play a soft click through the internal speaker as you scroll or press buttons.	스크롤하거나 버튼을 누를 때 내장 스피커로 부드러운 클릭음을 냅니다.
+Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	헤드폰, 블루투스 또는 USB DAC 연결 중에도 스피커 키음을 유지합니다.
+Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	휠 검색(실시간 휠 입력) 또는 QWERTY(휠·터치 4열 키보드)를 선택합니다.
+Choose which hardware buttons stay active while the screen is turned off.	Choose which hardware buttons stay active while the screen is turned off.	화면이 꺼진 상태에서 작동할 물리 버튼을 선택합니다.
+Require a single or double press of Centre to wake the screen while locked.	Require a single or double press of Centre to wake the screen while locked.	잠금 상태에서 중앙 버튼을 한 번 또는 두 번 눌러 화면을 켭니다.
+Require extra wheel travel before changing volume while the screen is off.	Require extra wheel travel before changing volume while the screen is off.	화면 꺼짐 시 오작동 방지를 위해 휠을 더 돌려야 볼륨이 변합니다.
+Adjust screen backlight brightness level.	Adjust screen backlight brightness level.	화면 백라이트 밝기를 조절합니다.
+How long the screen stays lit before turning off automatically.	How long the screen stays lit before turning off automatically.	화면이 자동으로 꺼지기 전까지 켜져 있는 시간입니다.
+Keep the screen awake longer while music is actively playing.	Keep the screen awake longer while music is actively playing.	음악 재생 중 화면이 더 오래 켜져 있도록 유지합니다.
+Warm the display colour temperature in the evening to reduce glare.	Warm the display colour temperature in the evening to reduce glare.	저녁에 화면 색온도를 따뜻하게 조절해 눈부심을 줄입니다.
+Choose lock screen wallpaper, background style, slider and unlock gestures.	Choose lock screen wallpaper, background style, slider and unlock gestures.	잠금 화면 배경, 스타일, 슬라이더 및 잠금 해제 방식을 선택합니다.
+Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	커버 색상, 기울어진 커버, 앨범 아트 확대 및 포맷 배지를 설정합니다.
+Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	홈 레이아웃, 바로가기, 상태 표시줄 및 숨길 메뉴 항목을 설정합니다.
+Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	멀티컬러는 음악·팟캐스트·오디오북·시스템별 색상을 적용하며, 13가지 단색도 선택할 수 있습니다.
+Tint surfaces, bands, hairlines and muted text with the active Neo colour.	Tint surfaces, bands, hairlines and muted text with the active Neo colour.	현재 Neo 색상으로 배경, 구분선 및 보조 텍스트에 은은한 색감을 입힙니다.
+Derive Now Playing accent, surfaces or full background fill from the playing album cover.	Derive Now Playing accent, surfaces or full background fill from the playing album cover.	재생 중인 앨범 커버에서 재생 중 화면의 강조색이나 전체 배경색을 추출합니다.
+Show the Now Playing album cover angled in perspective above its reflection.	Show the Now Playing album cover angled in perspective above its reflection.	재생 중 화면의 앨범 커버를 반사 효과와 함께 입체적으로 기울여 표시합니다.
+Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	재생 중 화면에 코덱 배지, 샘플레이트, 비트 심도 및 비트레이트를 표시합니다.
+Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	커버 플로우 정렬, 빠른 탐색, 위치 막대 및 중복 숨기기를 설정합니다.
+Switch between Dark, Light or automatic sunrise/sunset schedule.	Switch between Dark, Light or automatic sunrise/sunset schedule.	다크, 라이트 또는 일출/일몰 자동 전환 모드를 선택합니다.
+Round selection highlights and cards to match the Q2 screen corners.	Round selection highlights and cards to match the Q2 screen corners.	Q2 화면 모서리에 맞춰 선택 강조와 카드 모서리를 둥글게 표시합니다.
+Choose Split (menu + cover art), Full list or Carousel Home layout.	Choose Split (menu + cover art), Full list or Carousel Home layout.	분할(메뉴+커버 아트), 전체 목록 또는 캐러셀 홈 레이아웃을 선택합니다.
+Pick the quick-access item shown on the Home menu.	Pick the quick-access item shown on the Home menu.	홈 메뉴에 표시할 빠른 실행 항목을 선택합니다.
+Slide Library directly into Home's left pane in Split layout.	Slide Library directly into Home's left pane in Split layout.	분할 레이아웃에서 홈 왼쪽 패널에 라이브러리를 바로 표시합니다.
+Update Home's right pane to preview the highlighted menu row.	Update Home's right pane to preview the highlighted menu row.	선택한 메뉴 항목에 따라 홈 오른쪽 패널의 미리보기를 업데이트합니다.
+Display Q2 Neo in the status bar title area on the Home screen.	Display Q2 Neo in the status bar title area on the Home screen.	홈 화면 상태 표시줄 제목 영역에 Q2 Neo 문구를 표시합니다.
+Show this description overlay after lingering 1.5 seconds on a settings option.	Show this description overlay after lingering 1.5 seconds on a settings option.	설정 항목에 1.5초 머무르면 이 설명 안내를 표시합니다.
+Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	상태 표시줄의 배터리 잔량 표시 방식을 선택합니다.
+Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	상태 표시줄 제목 영역에 현재 시각을 표시합니다.
+Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	스트리밍이나 폴더 등 사용하지 않는 항목을 숨깁니다.
+Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	아티스트의 앨범을 볼 때 그리드, 커버 플로우 또는 목록을 선택합니다.
+Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	재생목록을 기본 목록 또는 커버 플로우로 탐색합니다.
+Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	커버 플로우에서 사용할 앨범 정렬 순서를 선택합니다.
+Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	다음에 열 때 캐시된 커버 플로우 앨범 아트워크를 다시 생성합니다.
+Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	큰 라이브러리에서 빠른 이동 글자를 표시하고 스크롤 속도를 높입니다.
+Measure track lengths in the background for track lists and cues.	Measure track lengths in the background for track lists and cues.	트랙 목록과 큐를 위해 백그라운드에서 곡 길이를 측정합니다.
+Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	자동 업데이트, 빠른 스캔, 폴더 스캔 및 전체 라이브러리 스캔을 설정합니다.
+Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	USB 저장소 분리 또는 SD 카드 삽입 시 빠른 라이브러리 스캔을 자동 실행합니다.
+Fast diff scan: only checks added, removed or edited files and keeps existing tags.	Fast diff scan: only checks added, removed or edited files and keeps existing tags.	빠른 변경 스캔: 추가·삭제·수정된 파일만 확인하고 기존 태그를 유지합니다.
+Scan and refresh tags inside selected folders only.	Scan and refresh tags inside selected folders only.	선택한 폴더 내의 파일만 스캔하고 태그를 새로고침합니다.
+Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	전체 라이브러리 DB를 지우고 처음부터 다시 구축합니다. 동기화 오류 시 사용하세요.
+Display a position indicator bar along the bottom of Cover Flow.	Display a position indicator bar along the bottom of Cover Flow.	커버 플로우 하단에 위치 표시 막대를 보여줍니다.
+Hide duplicate album entries with matching title and artist.	Hide duplicate album entries with matching title and artist.	제목과 아티스트가 같은 중복 앨범 항목을 숨깁니다.
+Hide duplicate song entries inside Cover Flow album track lists.	Hide duplicate song entries inside Cover Flow album track lists.	커버 플로우 앨범 트랙 목록의 중복 곡을 숨깁니다.
+Write artwork decode failures to the SD card for troubleshooting.	Write artwork decode failures to the SD card for troubleshooting.	문제 해결을 위해 아트워크 디코딩 실패 기록을 SD 카드에 저장합니다.
+Switch between sequential, repeat one, repeat all and shuffle modes.	Switch between sequential, repeat one, repeat all and shuffle modes.	순차, 한 곡 반복, 전체 반복 및 셔플 모드를 전환합니다.
+Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	간편 3밴드 EQ 또는 AutoEQ 프리셋 지원 30밴드 파라메트릭 EQ를 엽니다.
+Play consecutive tracks seamlessly with zero silence between them.	Play consecutive tracks seamlessly with zero silence between them.	연속된 트랙 사이를 무음 없이 매끄럽게 이어서 재생합니다.
+Smoothly fade between tracks for up to 15 seconds.	Smoothly fade between tracks for up to 15 seconds.	트랙 전환 시 최대 15초까지 부드럽게 페이드합니다.
+Restore your last queue and playback position after restarting.	Restore your last queue and playback position after restarting.	재시작 후 마지막 대기열과 재생 위치를 복원합니다.
+Remember playback position inside long tracks, podcasts and audiobooks.	Remember playback position inside long tracks, podcasts and audiobooks.	긴 트랙, 팟캐스트 및 오디오북의 재생 위치를 기억합니다.
+Pause or block playback when no headphones or audio output are connected.	Pause or block playback when no headphones or audio output are connected.	헤드폰이나 오디오 출력이 연결되지 않으면 재생을 일시정지하거나 차단합니다.
+Switch headphone amplifier output gain between Low and High.	Switch headphone amplifier output gain between Low and High.	헤드폰 앰프 출력 게인을 낮음/높음으로 전환합니다.
+Normalize loudness automatically across tracks or albums using tags.	Normalize loudness automatically across tracks or albums using tags.	태그 정보를 이용해 트랙이나 앨범 간 음량을 자동으로 일정하게 맞춥니다.
+Set an upper volume cap to protect your ears and sensitive IEMs.	Set an upper volume cap to protect your ears and sensitive IEMs.	청력과 고감도 이어폰 보호를 위해 최대 볼륨 상한을 설정합니다.
+Set the volume level applied automatically at power-on.	Set the volume level applied automatically at power-on.	전원을 켤 때 자동으로 적용되는 기본 볼륨을 설정합니다.
+Shift left/right stereo channel balance.	Shift left/right stereo channel balance.	좌/우 스테레오 채널 밸런스를 조절합니다.
+Mix left and right audio channels together into mono output.	Mix left and right audio channels together into mono output.	좌/우 오디오 채널을 합쳐 모노로 출력합니다.
+Swap left and right stereo channels.	Swap left and right stereo channels.	좌/우 스테레오 채널을 서로 바꿉니다.
+Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-screen album artwork after 10 seconds idle on Now Playing.	재생 중 화면에서 10초간 조작이 없으면 앨범 아트를 전체 화면으로 표시합니다.
+Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	DAC 디지털 필터 특성을 선택합니다.
+Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	DSD 오디오 스트림의 디코딩 및 출력 방식을 선택합니다.
+Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	USB DAC 오디오 출력과 하드웨어 볼륨 동작을 설정합니다.
+Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	아티스트 태그, 앨범 보기 방식, 정렬 및 폴더 루트를 설정합니다.
+Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	트랙 아티스트 또는 앨범 아티스트 태그 기준으로 아티스트를 묶습니다.
+Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	라이브러리 -> 앨범을 목록(연도 · 아티스트) 또는 커버 그리드로 전환합니다.
+Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	아티스트의 앨범을 연도순 또는 이름순(A-Z)으로 정렬합니다.
+Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	앨범의 연도 정렬을 최신순 또는 오래된순으로 설정합니다.
+Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	라이브러리 -> 앨범 기본 정렬: 이름, 아티스트, 연도 또는 최근 추가.
+Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	라이브러리 -> 곡 기본 정렬: 제목, 아티스트, 앨범 또는 연도.
+Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	아티스트 앨범의 기본 정렬: 연도 또는 이름.
+Default sort order for Playlists: Name or Modified.	Default sort order for Playlists: Name or Modified.	재생목록 기본 정렬: 이름 또는 수정일.
+Start Folder browsing directly inside a chosen top-level SD card folder.	Start Folder browsing directly inside a chosen top-level SD card folder.	선택한 SD 카드 최상위 폴더에서 폴더 탐색을 바로 시작합니다.
+Automatically continue playback into the next folder when one finishes.	Automatically continue playback into the next folder when one finishes.	한 폴더 재생이 끝나면 다음 폴더로 자동 이어서 재생합니다.
+Display embedded or folder artwork while browsing folders.	Display embedded or folder artwork while browsing folders.	폴더 탐색 시 내장 아트워크나 폴더 커버 이미지를 표시합니다.
+Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	재생 유휴 시 끔, 자동 종료 또는 자동 대기(5분)를 선택합니다.
+Power the Q2 completely off after this idle duration (10 min to 2 hours).	Power the Q2 completely off after this idle duration (10 min to 2 hours).	설정한 유휴 시간(10분~2시간) 후 Q2 전원을 완전히 끕니다.
+Put the Q2 into low-power standby after idle playback stops.	Put the Q2 into low-power standby after idle playback stops.	재생 중지 후 유휴 상태가 되면 Q2를 저전력 대기 모드로 전환합니다.
+Power the Q2 completely off after an idle period.	Power the Q2 completely off after an idle period.	일정 시간 유휴 상태가 지속되면 Q2 전원을 완전히 끕니다.
+Automatically pause playback and power down after a countdown.	Automatically pause playback and power down after a countdown.	설정한 시간이 지나면 자동으로 재생을 멈추고 전원을 끕니다.
+Power off completely if the Q2 stays asleep in Standby past this hour limit.	Power off completely if the Q2 stays asleep in Standby past this hour limit.	Q2가 대기 상태로 이 시간을 초과하면 전원을 완전히 끕니다.
+Power off completely if the Q2 stays asleep past this hour limit.	Power off completely if the Q2 stays asleep past this hour limit.	Q2가 절전 상태로 이 시간을 초과하면 전원을 완전히 끕니다.
+Stop battery charging at 80%, preserving long-term battery health.	Stop battery charging at 80%, preserving long-term battery health.	배터리 수명 연장을 위해 80%에서 충전을 중단합니다.
+Enable or limit battery charging while connected over USB.	Enable or limit battery charging while connected over USB.	USB 연결 중 배터리 충전을 허용하거나 제한합니다.
+Power down the Wi-Fi radio when idle and wake it automatically on demand.	Power down the Wi-Fi radio when idle and wake it automatically on demand.	유휴 시 Wi-Fi를 끄고 필요할 때 자동으로 다시 켭니다.
+Start and stop playback automatically with USB power in a car.	Start and stop playback automatically with USB power in a car.	차량에서 USB 전원에 따라 재생을 자동으로 시작하고 중지합니다.
+Inspect battery discharge history and runtime statistics.	Inspect battery discharge history and runtime statistics.	배터리 방전 기록과 사용 시간 통계를 확인합니다.
+Automatically resume playback when a Bluetooth audio device connects.	Automatically resume playback when a Bluetooth audio device connects.	블루투스 오디오 기기가 연결되면 자동으로 재생을 재개합니다.
+Sync the Q2's volume directly with connected Bluetooth headphones.	Sync the Q2's volume directly with connected Bluetooth headphones.	연결된 블루투스 헤드폰과 Q2의 볼륨을 직접 동기화합니다.
+Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	휴대폰이나 컴퓨터용 블루투스 DAC 수신기로 Q2를 사용합니다.
+Choose Cover Colour, Plain or Blurred Cover for the lock screen.	Choose Cover Colour, Plain or Blurred Cover for the lock screen.	잠금 화면 배경으로 커버 색상, 단색 또는 흐린 커버를 선택합니다.
+Use the classic glossy unlock slider on the lock screen.	Use the classic glossy unlock slider on the lock screen.	잠금 화면에 클래식 유광 잠금 해제 슬라이더를 사용합니다.
+Allow pressing Return to dismiss the lock screen.	Allow pressing Return to dismiss the lock screen.	뒤로 버튼을 눌러 잠금 화면을 해제할 수 있습니다.
+Spin the wheel to slide the lock knob instead of adjusting volume.	Spin the wheel to slide the lock knob instead of adjusting volume.	볼륨 조절 대신 휠을 돌려 잠금 슬라이더를 밀어 해제합니다.
+Hide the Streaming entry from the Home menu.	Hide the Streaming entry from the Home menu.	홈 메뉴에서 스트리밍 항목을 숨깁니다.
+Hide the Folder entry from the Home menu.	Hide the Folder entry from the Home menu.	홈 메뉴에서 폴더 항목을 숨깁니다.
+View and reorder tracks coming up in the playback queue.	View and reorder tracks coming up in the playback queue.	재생 대기열에 예정된 트랙을 확인하고 순서를 바꿉니다.
+Open the current track's artist page.	Open the current track's artist page.	현재 트랙의 아티스트 페이지를 엽니다.
+Open the current track's album page.	Open the current track's album page.	현재 트랙의 앨범 페이지를 엽니다.
+Open the folder containing the current track.	Open the folder containing the current track.	현재 트랙이 들어 있는 폴더를 엽니다.
+Toggle shuffled playback order for the current queue.	Toggle shuffled playback order for the current queue.	현재 대기열의 셔플 재생을 켜거나 끕니다.
+Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode between Off, Repeat All and Repeat One.	반복 모드를 끔, 전체 반복, 한 곡 반복 순으로 전환합니다.
+Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	재생 속도(1x, 1.25x, 1.5x, 2x)를 조절합니다. 48 kHz 이하 파일에만 적용됩니다.
+Add the current track to a playlist.	Add the current track to a playlist.	현재 트랙을 재생목록에 추가합니다.
+Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	이 트랙의 커버 아트와 가사를 검색해 다운로드합니다.
+Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	이퀄라이저를 열어 PEQ, 3밴드 또는 프리셋을 설정합니다.
+Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	야간에 화면 색감을 따뜻하게 조절합니다 (끔, 켬, 자동 19:00-7:00).
+Select a setting to adjust.	Select a setting to adjust.	조절할 설정을 선택하세요.
+Sleep Timer: %d min	Sleep Timer: %d min	취침 타이머: %d분
+Sleep Timer: %d:%02d	Sleep Timer: %d:%02d	취침 타이머: %d:%02d
+Connect to Wi-Fi first	Connect to Wi-Fi first	먼저 Wi-Fi에 연결하세요
+Charge Limit is not enforced while the Q2 is off.	Charge Limit is not enforced while the Q2 is off.	Q2 전원이 꺼져 있을 때는 충전 제한이 적용되지 않습니다.
+Enable Auto-shutdown?	Enable Auto-shutdown?	자동 종료를 켤까요?
+Standby may leave the Q2 unresponsive.	Standby may leave the Q2 unresponsive.	대기 모드에서 Q2가 응답하지 않을 수 있습니다.
+Use Auto-shutdown instead. Enable Standby?	Use Auto-shutdown instead. Enable Standby?	자동 종료 사용을 권장합니다. 대기 모드를 켤까요?
+Accept	Accept	확인
+Idle Mode: Off	Idle Mode: Off	유휴 모드: 끔
+Idle Mode: Auto-Shutdown	Idle Mode: Auto-Shutdown	유휴 모드: 자동 종료
+Idle Mode: Auto-Standby	Idle Mode: Auto-Standby	유휴 모드: 자동 대기
+Shutdown Timer: 10 min	Shutdown Timer: 10 min	종료 타이머: 10분
+Shutdown Timer: 30 min	Shutdown Timer: 30 min	종료 타이머: 30분
+Shutdown Timer: 1 hour	Shutdown Timer: 1 hour	종료 타이머: 1시간
+Shutdown Timer: 2 hours	Shutdown Timer: 2 hours	종료 타이머: 2시간
+Enable Auto-Shutdown?	Enable Auto-Shutdown?	자동 종료를 켤까요?
+Use Auto-Shutdown instead. Enable Standby?	Use Auto-Shutdown instead. Enable Standby?	자동 종료 사용을 권장합니다. 대기 모드를 켤까요?
+Boot logo must be a 320x375 JPEG	Boot logo must be a 320x375 JPEG	부팅 로고는 320x375 JPEG 파일이어야 합니다
+Could not save boot logo	Could not save boot logo	부팅 로고를 저장할 수 없음
+Multicolor	Multicolor	멀티컬러
+Red	Red	레드
+Yellow	Yellow	옐로우
+Green	Green	그린
+Teal	Teal	틸
+Blue	Blue	블루
+Purple	Purple	퍼플
+Pink	Pink	핑크
+Orange	Orange	오렌지
+Desert	Desert	데저트
+Olive	Olive	올리브
+Glacier	Glacier	글래시어
+Deep Blue	Deep Blue	딥 블루
+Burgundy	Burgundy	버건디
+Accent Only	Accent Only	강조색만
+Whole Screen	Whole Screen	전체 화면
+Fill	Fill	채우기
+Show Wordmark	Show Wordmark	워드마크 표시
+Tinted Background	Tinted Background	틴트 배경
+Angled Cover	Angled Cover	기울어진 커버
+Format & Bitrate	Format & Bitrate	포맷 및 비트레이트
+Library on Home	Library on Home	홈에 라이브러리 표시
+Row Preview	Row Preview	항목 미리보기
+Rated Albums	Rated Albums	별점 앨범
+Podcasts	Podcasts	팟캐스트
+Audiobooks	Audiobooks	오디오북
+None	None	없음
+Rated Artists	Rated Artists	별점 아티스트
+Play a Tidal album or playlist first	Play a Tidal album or playlist first	먼저 TIDAL 앨범이나 재생목록을 재생하세요
+Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	다운로드 중 (%u/%u). 눌러서 중지
+Download Playing Songs	Download Playing Songs	재생 중인 곡 다운로드
+Tidal Cache full: %u of %u song saved	Tidal Cache full: %u of %u song saved	TIDAL 캐시 가득 참: %u/%u곡 저장됨
+Tidal Cache full: %u of %u songs saved	Tidal Cache full: %u of %u songs saved	TIDAL 캐시 가득 참: %u/%u곡 저장됨
+Downloaded %u of %u song	Downloaded %u of %u song	%u/%u곡 다운로드됨
+Downloaded %u of %u songs	Downloaded %u of %u songs	%u/%u곡 다운로드됨
+Nothing to play next	Nothing to play next	다음에 재생할 곡 없음
+Next in Queue	Next in Queue	대기열 다음 곡
+Next From List	Next From List	목록 다음 곡
+Queue changed	Queue changed	대기열 변경됨
+Never	Never	안 함
+USB DAC Charging: %s	USB DAC Charging: %s	USB DAC 충전: %s
+Spectrum	Spectrum	스펙트럼
+Oscilloscope	Oscilloscope	오실로스코프
+VU Meters	VU Meters	VU 미터
+Halo	Halo	헤일로
+Pulsar	Pulsar	펄사
+Contour	Contour	컨투어
+More	More	더 보기
+A-B Repeat	A-B Repeat	A-B 반복
+Speed	Speed	속도
+*Only for 48 kHz and below	*Only for 48 kHz and below	*48 kHz 이하 파일만 지원
+No lyrics	No lyrics	가사 없음
+Genre	Genre	장르
+Size	Size	크기
+Year	Year	연도
+Format	Format	형식
+Bit Depth	Bit Depth	비트 심도
+Bit Rate	Bit Rate	비트레이트
+Sample Rate	Sample Rate	샘플레이트
+Auto Scan	Auto Scan	자동 스캔
+Update Library Now	Update Library Now	지금 라이브러리 업데이트
+Scan Folders	Scan Folders	폴더 스캔
+OK	OK	확인
+Key Lock	Key Lock	키 잠금
+Low Gain	Low Gain	낮은 게인
+USB Storage	USB Storage	USB 저장소
+Custom	Custom	사용자 설정
+Reset	Reset	초기화
+Open this address in a browser:	Open this address in a browser:	브라우저에서 다음 주소를 여세요:
+Downloading	Downloading	다운로드 중
+Downloaded	Downloaded	다운로드됨
+Baidu Netdisk	Baidu Netdisk	바이두 넷디스크
+Sign Out	Sign Out	로그아웃
+Sign In	Sign In	로그인
+Scan with the Baidu app to sign in	Scan with the Baidu app to sign in	바이두 앱으로 스캔하여 로그인하세요
+Baidu encryption protects your privacy	Baidu encryption protects your privacy	바이두 암호화로 개인정보를 보호합니다
+Bluetooth RF test: connect from a computer	Bluetooth RF test: connect from a computer	블루투스 RF 테스트: 컴퓨터에서 연결하세요
+Press Next to exit	Press Next to exit	종료하려면 다음을 누르세요
+Brightness Test	Brightness Test	밝기 테스트
+Next	Next	다음
+Bluetooth Test	Bluetooth Test	블루투스 테스트
+Down	Down	아래
+Up	Up	위
+Swipe Left	Swipe Left	왼쪽으로 밀기
+Swipe Right	Swipe Right	오른쪽으로 밀기
+Key Test	Key Test	키 테스트
+Headphone Test	Headphone Test	헤드폰 테스트
+Plug in single-ended headphones	Plug in single-ended headphones	싱글엔드 헤드폰을 연결하세요
+Play (left male, right female)	Play (left male, right female)	재생 (왼쪽 남성, 오른쪽 여성)
+Bluetooth Receiver Test	Bluetooth Receiver Test	블루투스 수신기 테스트
+Battery Test	Battery Test	배터리 테스트
+Battery:	Battery:	배터리:
+Charging:	Charging:	충전 중:
+microSD Test	microSD Test	microSD 테스트
+Touch Test	Touch Test	터치 테스트
+Wi-Fi Test	Wi-Fi Test	Wi-Fi 테스트
+Export Playlists	Export Playlists	재생목록 내보내기
+Playlist	Playlist	재생목록
+0 songs	0 songs	0곡
+Baker Island	Baker Island	베이커 섬
+Midway	Midway	미드웨이
+Honolulu	Honolulu	호놀룰루
+Anchorage	Anchorage	앵커리지
+Los Angeles	Los Angeles	로스앤젤레스
+Denver	Denver	덴버
+Mexico City	Mexico City	멕시코시티
+New York	New York	뉴욕
+Halifax	Halifax	핼리팩스
+St. John's	St. John's	세인트존스
+Buenos Aires	Buenos Aires	부에노스아이레스
+Azores	Azores	아조레스
+London	London	런던
+Amsterdam	Amsterdam	암스테르담
+Bucharest	Bucharest	부쿠레슈티
+Kuwait	Kuwait	쿠웨이트
+Tehran	Tehran	테헤란
+Muscat	Muscat	무스카트
+Kabul	Kabul	카불
+Karachi	Karachi	카라치
+Dhaka	Dhaka	다카
+Bangkok	Bangkok	방콕
+Shanghai	Shanghai	상하이
+Tokyo	Tokyo	도쿄
+Adelaide	Adelaide	애들레이드
+Sydney	Sydney	시드니
+Fiji	Fiji	피지
+Marquesas	Marquesas	마르키즈
+South Georgia	South Georgia	사우스조지아
+Colombo	Colombo	콜롬보
+Kathmandu	Kathmandu	카트만두
+Yangon	Yangon	양곤
+Eucla	Eucla	유클라
+L. Howe	L. Howe	로드하우
+Noumea	Noumea	누메아
+Chatham	Chatham	채텀
+Tongatapu	Tongatapu	통가타푸
+Kiritimati	Kiritimati	키리티마티
+Chicago	Chicago	시카고
+Phoenix	Phoenix	피닉스
+Kolkata	Kolkata	콜카타
+Brisbane	Brisbane	브리즈번
+Auckland	Auckland	오클랜드

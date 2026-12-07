@@ -1,0 +1,1263 @@
+# Português
+History_record	History record	Histórico
+about_cardcap	Card Capacity	Capacidade do cartão
+about_cardremain	Remaining	Disponível
+about_ipaddr	IP Address	Endereço IP
+about_model	Model	Modelo
+about_more	*Our sincere thanks go to the DiamondBond team and all its enthusiasts for their ingenuity, outstanding solutions, and generous contributions.	*Nossos sinceros agradecimentos à equipe DiamondBond e a todos os entusiastas por sua criatividade, excelentes soluções e generosas contribuições.
+about_sn	Serial Number	Número de série
+about_version	Version	Versão
+about_wifimac	Wi-Fi MAC	MAC Wi-Fi
+album	Album	Álbum
+albumsinger	Album artist	Artista do álbum
+allmusic	All Songs	Todas as músicas
+audio_settings	Audio settings	Ajustes de áudio
+baidu_login	Log In	Entrar
+baidu_login_tips1	Please use Baidu Netdisk or Baidu App to scan the code to login	Use o Baidu Netdisk ou o app Baidu para escanear o código e entrar
+baidu_login_tips2	Baidu encryption technology protects your privacy and security	A criptografia Baidu protege sua privacidade e segurança
+baidu_loginout	Log Out	Sair
+baidunet_floderinfo_failed	Failed to get file list	Falha ao obter lista de arquivos
+batch_addplaylist	Add to Playlist	Adicionar à playlist
+bt_adjvol	Bluetooth Headset Volume Control	Controle de volume Bluetooth
+bt_compatiabledev	Compatible Device	Dispositivos disponíveis
+bt_name	Bluetooth Name	Nome Bluetooth
+bt_paireddev	Paired Device	Dispositivos pareados
+bt_quality	Quality	Qualidade
+bt_search	Scan now	Buscar agora
+btcode_aac	AAC	AAC
+btcode_aptx	aptX	aptX
+btcode_aptxhd	aptX HD	aptX HD
+btcode_ldacauto	LDAC Connection (auto)	Conexão LDAC (auto)
+btcode_ldachq	LDAC HQ	LDAC HQ
+btcode_ldacst	LDAC Standard	LDAC Padrão
+btcode_sbc	SBC	SBC
+btcode_sbchq	SBC HQ	SBC HQ
+custom_eq	Custom	Personalizado
+display_backlight	Brightness	Brilho
+display_lighttime	Screen Off Time	Tempo de tela
+display_screenlock	Lock Screen	Tela de bloqueio
+dsdmode_d2p	D2P	D2P
+dsdmode_dop	DOP	DOP
+dsdmode_native	Native	Nativo
+eq_blues	Blues	Blues
+eq_classical	Classical	Clássica
+eq_club	Club	Club
+eq_custom1	Custom1	Person. 1
+eq_custom2	Custom2	Person. 2
+eq_custom3	Custom3	Person. 3
+eq_dance	Dance	Dance
+eq_doublebass	Sub-bass	Subgraves
+eq_jazz	Jazz	Jazz
+eq_metal	Metal	Metal
+eq_only48kmsg	EQ only for files below 48kHz.	EQ apenas para arquivos abaixo de 48 kHz.
+eq_pop	Pop	Pop
+eq_reset	Reset	Redefinir
+eq_rock	Rock	Rock
+eq_vocal	Vocal	Vocal
+fav	Favourites	Favoritos
+filter_delayfast	Low Delay Fast Roll-off	Baixo atraso, corte rápido
+filter_delayslow	Low Delay Slow Roll-off	Baixo atraso, corte lento
+filter_fast	Fast Roll-off	Corte rápido
+filter_slow	Slow Roll-off	Corte lento
+frequentplay	Frequent	Mais tocadas
+gain_high	High	Alto
+gain_low	Low	Baixo
+genre	Genre	Gênero
+genre_statistics	Total %d songs	Total: %d músicas
+hr	Hi-Res	Hi-Res
+keyboard_keyword	Please enter keyword	Digite a palavra-chave
+keyboard_netname	Please enter network name	Digite o nome da rede
+keyboard_password	Please enter password	Digite a senha
+keylock_all	Lock Volume & Buttons	Bloquear volume e botões
+keylock_info	Only effective when the screen is off	Ativo apenas com a tela desligada
+keylock_info2	Effective on Lockscreen and when Screen Off	Ativo na tela de bloqueio e tela desligada
+keylock_key	Lock Buttons Only	Bloquear apenas botões
+keylock_volume	Lock Volume Only	Bloquear apenas volume
+lan_english	English	English
+lan_french	Français	Français
+lan_german	Deutsch	Deutsch
+lan_italian	Italiano	Italiano
+lan_japanese	日本語	日本語
+lan_korean	한국어	한국어
+lan_polish	Polski	Polski
+lan_russian	Русский	Русский
+lan_simplified	简体中文	简体中文
+lan_spanish	español	español
+lan_thai	ภาษาไทย	ภาษาไทย
+lan_traditional	繁體中文	繁體中文
+lan_ukrainian	Українська	Українська
+lighttime_15s	15s	15s
+lighttime_1min	1min	1min
+lighttime_2min	2min	2min
+lighttime_30min	30min	30min
+lighttime_30s	30s	30s
+lighttime_5min	5min	5min
+lighttime_lyricmode	Lyrics mode	Modo letras
+lighttime_off	Off	Desligado
+list_baidu	Baidu Netdisk	Baidu Netdisk
+list_tidal	TIDAL	TIDAL
+local_album	Albums	Álbuns
+local_allmusic	Local Songs	Músicas locais
+local_allsongs	Songs	Músicas
+local_fav	Favourites	Favoritos
+local_frequentplay	Frequent	Mais tocadas
+local_genre	Genres	Gêneros
+local_hr	Hi-Res	Hi-Res
+local_playlist	Playlists	Playlists
+local_recentadd	Recently Added	Adicionadas recentemente
+local_recentplay	Recent	Recentes
+local_songer	Artists	Artistas
+local_upmusic	Update Library	Atualizar biblioteca
+login_out	Logout	Sair
+memplay_location	Location	Posição
+memplay_off	Off	Desligado
+memplay_track	Track	Faixa
+msg_actionnotsupport	Non-local songs, not currently supported	Músicas não locais ainda não suportadas
+msg_actionscan	Scan music?	Buscar músicas?
+msg_add_task	Please enter the URL of the file you want to download	Digite a URL do arquivo para baixar
+msg_addfailed	Adding Failed	Falha ao adicionar
+msg_addfavsuccess	Added To Fav	Adicionado aos favoritos
+msg_addplaylistsuccess	Added To Playlist	Adicionado à playlist
+msg_autoshutdown	Shutdown	Desligar
+msg_btabnormal	Bluetooth abnormal	Erro no Bluetooth
+msg_btinit_run	Bluetooth Starting	Iniciando Bluetooth
+msg_btreconnect	Reconnect Bluetooth?	Reconectar Bluetooth?
+msg_cardeject	Audio Disconnected	Áudio desconectado
+msg_cardinsert	Audio Connected	Áudio conectado
+msg_checkfw	Checking FW	Verificando firmware
+msg_checkfwerr	FW. Check Error	Erro ao verificar firmware
+msg_closesynclink	Please close SyncLink	Feche o SyncLink
+msg_confirmupdate	Confirm Update?	Confirmar atualização?
+msg_connected	Connected	Conectado
+msg_connecting	Connecting	Conectando
+msg_delalbum	Delete Album?	Excluir álbum?
+msg_delalbumfailed	Failed To Delete Album	Falha ao excluir álbum
+msg_delalbumsuccess	Album Deleted	Álbum excluído
+msg_delartist	Delete Artist?	Excluir artista?
+msg_delartistsuccess	Artist Deleted	Artista excluído
+msg_delete_task	Are you sure you want to delete the download task?	Deseja excluir a tarefa de download?
+msg_deletesource	Also delete source file	Excluir também o arquivo original
+msg_delfile	Are you sure you want to delete this file?	Deseja excluir este arquivo?
+msg_delfile	Delete File?	Excluir arquivo?
+msg_delfilefailed	Failed To Delete File	Falha ao excluir arquivo
+msg_delfilesuccess	File Deleted	Arquivo excluído
+msg_delgenre	Delete Genre?	Excluir gênero?
+msg_delgenresuccess	Genre Deleted	Gênero excluído
+msg_delplaylist	Delete Playlist?	Excluir playlist?
+msg_delplaylistfailed	Failed To Delete Playlist	Falha ao excluir playlist
+msg_delplaylistsuccess	Playlist Deleted	Playlist excluída
+msg_delsong	Delete Song?	Excluir música?
+msg_delsongfailed	Failed To Delete Song	Falha ao excluir música
+msg_delsongsuccess	Song Deleted	Música excluída
+msg_disconnected	Disconnected	Desconectado
+msg_disonnectbt	Please disconnect the bluetooth device	Desconecte o dispositivo Bluetooth
+msg_downloadpath	Download path is	Pasta de download:
+msg_exist_task	The download task already exists	A tarefa de download já existe
+msg_exitairplay	Quit AirPlay?	Sair do AirPlay?
+msg_exportplaylist	Export Playlist?	Exportar playlist?
+msg_exportsuccess	Export successful	Exportação concluída
+msg_factorysuccess	Restore to factory settings succeeded	Padrões de fábrica restaurados
+msg_favsuccess	Added To Fav	Adicionado aos favoritos
+msg_file_exist	The file already exists	O arquivo já existe
+msg_importplaylist	Import Playlists?	Importar playlists?
+msg_importsuccess	Successfully imported	Importação concluída
+msg_initsetsuccess	All settings initialized successfully	Todos os ajustes foram redefinidos
+msg_latestfw	Latest Fw. Installed	Firmware mais recente instalado
+msg_linkerror	WiFi Connection Error	Erro de conexão Wi-Fi
+msg_lowarn	Line Out sets max volume, continue?	Saída de linha usa volume máximo. Continuar?
+msg_lowpower	Low Battery	Bateria fraca
+msg_namenull	The name can't be empty	O nome não pode ficar vazio
+msg_netnameerr	Network Must Be Named	A rede precisa de um nome
+msg_no	Cancel	Cancelar
+msg_no_storage	Storage is full. Some songs couldn't be added.	Armazenamento cheio. Algumas músicas não foram adicionadas.
+msg_noheadset	Playback is disabled without headphones. Please insert headphones.	Reprodução bloqueada sem fones. Conecte os fones.
+msg_nosongs	No songs in this folder	Nenhuma música nesta pasta
+msg_notalbuminfo	This file has no Album data	Este arquivo não tem dados de álbum
+msg_notfile	File Not Found	Arquivo não encontrado
+msg_notfolder	Folder not found	Pasta não encontrada
+msg_notfoundfw	Fw. Not Found	Firmware não encontrado
+msg_notmemory	Memory is not enough	Memória insuficiente
+msg_notmemory	Out of memory	Sem memória
+msg_notnetwork	Network Disconnected	Rede desconectada
+msg_nototg	No OTG Found	Nenhum OTG encontrado
+msg_notplaylist	Playlist Not Found	Playlist não encontrada
+msg_notsongerinfo	This file has no Artist data	Este arquivo não tem dados de artista
+msg_notsonglist	No Song List	Sem lista de músicas
+msg_notspecdir	Folder not specified	Pasta não especificada
+msg_notsupport	Not Supported	Não suportado
+msg_notsupportdel	Can't be removed	Não pode ser removido
+msg_nottf	No TF Card Found	Nenhum cartão TF encontrado
+msg_otgeject	OTG Disconnected	OTG desconectado
+msg_otginfoerr	Failed To Get Version Info	Falha ao obter informações da versão
+msg_otginsert	OTG Connected	OTG conectado
+msg_paircode	Bluetooth Code	Código Bluetooth
+msg_paired	Paired	Pareado
+msg_playlistexist	Playlist Already Exists	A playlist já existe
+msg_playlistfull	Could not create playlist	Não foi possível criar a playlist
+msg_poweroff	Shut Down?	Desligar?
+msg_resetdbsuccess	Reset completed	Redefinição concluída
+msg_restarting	Restarting	Reiniciando
+msg_shortpasswd	8 Digits PIN At Least	Mínimo de 8 dígitos
+msg_start_download_task	start the download task	iniciar a tarefa de download
+msg_stop_download_task	stop the download task	parar a tarefa de download
+msg_testmode	Enter test mode?	Entrar no modo de teste?
+msg_tfeject	TF Card Removed	Cartão TF removido
+msg_tfinsert	TF Card Inserted	Cartão TF inserido
+msg_unpaired	Unpaired	Despareado
+msg_unpairing	unpair?	desparear?
+msg_unsupportformat	Unsupported format	Formato não suportado
+msg_update	Confirmed	Confirmado
+msg_wificancelsave	Delete Record?	Excluir registro?
+msg_wifidisconnect	Disconnect Now?	Desconectar agora?
+msg_yes	OK	OK
+navigation_all	All	Tudo
+netservice_airplay	AirPlay	AirPlay
+netservice_dlna	DLNA	DLNA
+netservice_wifitrans	Wi-Fi File Transfer	Transferência via Wi-Fi
+no_search	No search results	Nenhum resultado encontrado
+not_allmusic	Currently no songs	Nenhuma música no momento
+otgdownload_percent	FW Downloaded	Firmware baixado
+outputway	Output Options	Opções de saída
+play_all	Play All	Tocar tudo
+player_abrepeat	AB Repeat	Repetição A-B
+player_albuminfo	Look up Album	Ver álbum
+player_bitdepth	Bit Depth	Profundidade de bits
+player_bitrate	Bitrate	Taxa de bits
+player_delete	Delete Song	Excluir música
+player_encoding	Encoding	Codificação
+player_era	Year	Ano
+player_filesize	File Size	Tamanho do arquivo
+player_location	Location	Local
+player_msgmul	*Affecting only files below 48khz	*Afeta apenas arquivos abaixo de 48 kHz
+player_multiple	Multiple Speed	Velocidade
+player_nolyric	No Lyrics	Sem letras
+player_onlinesearch	Download Cover & Lyrics	Baixar capa e letras
+player_playlist	Queue	Fila
+player_samplerate	Sample Rate	Taxa de amostragem
+player_songerinfo	Look up Artist	Ver artista
+player_unknown	Unknown	Desconhecido
+player_unknown	Unknown Artist	Artista desconhecido
+playlist	Playlist	Playlist
+playlist_create	New playlist	Nova playlist
+playlist_export	Export playlist	Exportar playlist
+playlist_import	Import playlist	Importar playlist
+playmode_listplay	List Play	Sequencial
+playmode_repeatall	Repeat All	Repetir tudo
+playmode_repeattrack	Repeat Track	Repetir faixa
+playmode_shuffle	Shuffle	Aleatório
+playset_balance	Channel Balance	Balanço de canais
+playset_bootvol	Default Volume	Volume inicial
+playset_covermode	Enlarged Album Art	Capa ampliada
+playset_dsdoutput	DSD Output Mode	Modo de saída DSD
+playset_eq	EQ	EQ
+playset_filter	Digital Filters	Filtros digitais
+playset_foldercover	Folder Album Cover	Capa da pasta
+playset_folderjump	Folder Skip	Pular pasta
+playset_gain	Gain	Ganho
+playset_gapless	Gapless	Sem pausas
+playset_maxvol	Max Volume	Volume máximo
+playset_memplay	Memory Playback	Memória de reprodução
+playset_noplay	Require Output (Beta)	Exigir saída (Beta)
+playset_playmode	Play Mode	Modo de reprodução
+playset_replaygain	ReplayGain	ReplayGain
+playset_usbaudiovol	USB Audio Output	Saída de áudio USB
+playset_volcover	Volume and Album Display	Exibir volume e capa
+powerm_deep_off	Standby	Espera
+powerm_sleep	Sleep Timer	Temporizador
+recentadd	Recently Added	Adicionadas recentemente
+recentplay	Recent	Recentes
+rename	Rename	Renomear
+renamesuccess	Successfully renamed	Renomeado com sucesso
+replaygain_track	Song	Música
+reset_factory	Full Factory Reset	Redefinição de fábrica
+reset_initdatabase	Reset Database	Redefinir banco de dados
+reset_initset	Reset Settings Only	Redefinir apenas ajustes
+scan_automatic	Automatic Update	Atualização automática
+scan_now	Scan music now	Buscar músicas agora
+scan_spec	Scan specified folders	Buscar pastas escolhidas
+scan_startscan	Scan	Buscar
+scan_updatefinish	Library Updated,%d Updated	Biblioteca atualizada, %d itens
+scan_updating	Updating No.%d	Atualizando nº %d
+scover_cover	Cover	Capa
+scover_lyric	Lyrics	Letras
+screenlock_about	Custom Lock Screen	Tela de bloqueio person.
+screenlock_info1	1. Put the pictures in a folder named "lockscreenimage" at the top of the card.	1. Coloque as imagens na pasta "lockscreenimage" na raiz do cartão.
+screenlock_info2	2. PNG or JPG, exactly 375 x 320 pixels, under 1 MB each.	2. PNG ou JPG, exatamente 375 x 320 pixels, abaixo de 1 MB cada.
+screenlock_info3	3. Up to 5 pictures.	3. Até 5 imagens.
+screenlock_timeshow	Show Time	Mostrar hora
+search_tips1	Search for music,artists,albums,genres	Buscar músicas, artistas, álbuns, gêneros
+search_track	Track	Faixa
+singerbyalbum	Sort by album artist	Ordenar por artista do álbum
+singerbysong	Sort by song artist	Ordenar por artista da música
+small_album	Albums	Álbuns
+small_coverflow	Album Wall	Mural de álbuns
+small_folder	Folder	Pasta
+small_local	Local Songs	Músicas locais
+small_playing	Now Playing	Reproduzindo
+small_playset	Playback	Reprodução
+small_stream	Streaming	Streaming
+small_sysset	System	Sistema
+songer	Artist	Artista
+sort_addtime	Time added	Data de adição
+sort_alphabet	Alphabetical	Alfabética
+sort_filename	File name	Nome do arquivo
+sort_format	File format	Formato do arquivo
+sort_time_asc	Time added (ascending)	Data de adição (crescente)
+sort_time_desc	Time added (descending)	Data de adição (decrescente)
+standbyoff_10min	2 hours	2 horas
+standbyoff_1min	10 min	10 min
+standbyoff_3min	30 min	30 min
+standbyoff_5min	1 hour	1 hora
+standbyoff_deep	Auto-Standby	Espera automática
+standbyoff_deepinfo	After 5 minute of idle,device will go into standby mode.	Após 5 min inativo, o aparelho entrará em espera.
+standbyoff_saver	Auto-Shutdown	Deslig. automático
+synclink_off	Off	Desligado
+system_about	About	Sobre
+system_carmode	In-Vehicle Mode	Modo Veicular
+system_display	Display	Tela
+system_general	General	Geral
+system_keylock	Buttons Lock	Bloqueio de botões
+system_keytone	Key Tone	Som das teclas
+system_language	Language	Idioma
+system_navshow	Show Navigation Bar	Mostrar barra de navegação
+system_netservice	Network	Rede
+system_powermanager	Power	Energia
+system_prove	Certification	Certificação
+system_reset	Reset Settings	Redefinir ajustes
+system_sys	System	Sistema
+system_time	Date & Time	Data e hora
+system_update	System Update	Atualização do sistema
+system_wheelmode	Wheel Function	Função da roda
+system_wifiset	Wireless	Sem fio
+timedate_24h	24-Hour	24 horas
+timedate_auto	Automatic Time Set	Hora automática
+timedate_manual	Set Time Manually	Definir hora manualmente
+timezone_gmt+1	(GMT+01:00)Europe/Amsterdam	(GMT+01:00)Europa/Amsterdã
+timezone_gmt+10	(GMT+10:00)Australia/Sydney	(GMT+10:00)Austrália/Sydney
+timezone_gmt+12	(GMT+12:00)Pacific/Fiji	(GMT+12:00)Pacífico/Fiji
+timezone_gmt+2	(GMT+02:00)Europe/Bucharest	(GMT+02:00)Europa/Bucareste
+timezone_gmt+3	(GMT+03:00)Asia/Kuwait	(GMT+03:00)Ásia/Kuwait
+timezone_gmt+3_30	(GMT+03:30)Asia/Tehran	(GMT+03:30)Ásia/Teerã
+timezone_gmt+4	(GMT+04:00)Asia/Muscat	(GMT+04:00)Ásia/Mascate
+timezone_gmt+4_30	(GMT+04:30)Asia/Kabul	(GMT+04:30)Ásia/Cabul
+timezone_gmt+5	(GMT+05:00)Asia/Karachi	(GMT+05:00)Ásia/Carachi
+timezone_gmt+6	(GMT+06:00)Asia/Almaty	(GMT+06:00)Ásia/Almaty
+timezone_gmt+7	(GMT+07:00)Asia/Bangkok	(GMT+07:00)Ásia/Bangcoc
+timezone_gmt+8	(GMT+08:00)Asia/Shanghai	(GMT+08:00)Ásia/Xangai
+timezone_gmt+9	(GMT+09:00)Asia/Tokyo	(GMT+09:00)Ásia/Tóquio
+timezone_gmt+9_30	(GMT+09:30)Australia/Adelaide	(GMT+09:30)Austrália/Adelaide
+timezone_gmt-0	(GMT 00:00)Europe/London	(GMT 00:00)Europa/Londres
+timezone_gmt-1	(GMT-01:00)Atlantic/Azores	(GMT-01:00)Atlântico/Açores
+timezone_gmt-10	(GMT-10:00)Pacific/Honolulu	(GMT-10:00)Pacífico/Honolulu
+timezone_gmt-11	(GMT-11:00)Pacific/Midway	(GMT-11:00)Pacífico/Midway
+timezone_gmt-12	(GMT-12:00)Pacific/Kwajalein	(GMT-12:00)Pacífico/Kwajalein
+timezone_gmt-3	(GMT-03:00)America/Argentina/Buenos_Aires	(GMT-03:00)América/Argentina/Buenos Aires
+timezone_gmt-3_30	(GMT-03:30)America/St_Johns	(GMT-03:30)América/St. John's
+timezone_gmt-4	(GMT-04:00)Canada/Atlantic	(GMT-04:00)Canadá/Atlântico
+timezone_gmt-5	(GMT-05:00)America/New_York	(GMT-05:00)América/Nova York
+timezone_gmt-6	(GMT-06:00)America/Mexico_City	(GMT-06:00)América/Cidade do México
+timezone_gmt-7	(GMT-07:00)America/Denver	(GMT-07:00)América/Denver
+timezone_gmt-8	(GMT-08:00)America/Tijuana	(GMT-08:00)América/Tijuana
+timezone_gmt-9	(GMT-09:00)America/Anchorage	(GMT-09:00)América/Anchorage
+timezone_select	Time Zone Selection	Selecionar fuso horário
+title_downloaded	Downloaded	Baixadas
+title_downloading	Downloading	Baixando
+title_more	More	Mais
+title_sort	List sort order	Ordem da lista
+update_online	Network update	Atualização via rede
+update_tf	TF card update	Atualização via cartão TF
+usb_chargeswitch	USB DAC Charging	Carga no modo USB DAC
+usbmode_audio	USB AUDIO	ÁUDIO USB
+usbmode_connect	USB Connected	USB conectado
+usbmode_dac	USB DAC	USB DAC
+usbmode_disconnect	USB Disconnected	USB desconectado
+usbmode_storge	USB Storage	Armazenamento USB
+usbvol_adjust	Volume Variable	Volume variável
+usbvol_fixed	Volume Fixed	Volume fixo
+wheelmode_menu	Menu Mode	Modo Menu
+wheelmode_volume	Volume Mode	Modo Volume
+wifi_addnetwork	Add Network	Adicionar rede
+wifi_choice	Select Network	Selecionar rede
+wifi_scan	Scanning	Buscando
+wifiset_bt	Bluetooth	Bluetooth
+wifiset_synclink	SyncLink	SyncLink
+wifiset_wifi	Wi-Fi	Wi-Fi
+wifits_info1	Enter the following URL into your internet browser:	Digite o endereço abaixo no navegador:
+%d song	%d song	%d música
+%d songs	%d songs	%d músicas
+%d min	%d min	%d min
+Album	Album	Álbum
+Unknown Album	Unknown Album	Álbum desconhecido
+All Songs	All Songs	Todas as músicas
+%d album	%d album	%d álbum
+%d albums	%d albums	%d álbuns
+AM	AM	AM
+PM	PM	PM
+The card is in use over USB	The card is in use over USB	O cartão está em uso via USB
+Storage unavailable	Storage unavailable	Armazenamento indisponível
+The card is full	The card is full	O cartão está cheio
+Couldn't save	Couldn't save	Não foi possível salvar
+Saved to battery-log.txt	Saved to battery-log.txt	Salvo em battery-log.txt
+Battery History	Battery History	Histórico da bateria
+Unplug to start	Unplug to start	Desconecte para iniciar
+Export Log	Export Log	Exportar registro
+%d:%02d AM	%d:%02d AM	%d:%02d AM
+%d:%02d PM	%d:%02d PM	%d:%02d PM
+Jan	Jan	Jan
+Feb	Feb	Fev
+Mar	Mar	Mar
+Apr	Apr	Abr
+May	May	Mai
+Jun	Jun	Jun
+Jul	Jul	Jul
+Aug	Aug	Ago
+Sep	Sep	Set
+Oct	Oct	Out
+Nov	Nov	Nov
+Dec	Dec	Dez
+Save	Save	Salvar
+Sort: Album	Sort: Album	Ordenar: Álbum
+Sort: Artist	Sort: Artist	Ordenar: Artista
+Sort: Recently Added	Sort: Recently Added	Ordenar: Recentes
+Sort: Most Played	Sort: Most Played	Ordenar: Mais tocadas
+Sort: Random	Sort: Random	Ordenar: Aleatório
+Sort: Year	Sort: Year	Ordenar: Ano
+%u song	%u song	%u música
+%u songs	%u songs	%u músicas
+All albums	All albums	Todos os álbuns
+Albums	Albums	Álbuns
+Preparing artwork… %d/%d	Preparing artwork… %d/%d	Preparando capas… %d/%d
+Update Library first	Update Library first	Atualize a biblioteca antes
+Cancel	Cancel	Cancelar
+File not found	File not found	Arquivo não encontrado
+Missing	Missing	Ausente
+%u Song	%u Song	%u música
+%u Songs	%u Songs	%u músicas
+%u Album	%u Album	%u álbum
+%u Albums	%u Albums	%u álbuns
+%u Service	%u Service	%u serviço
+%u Services	%u Services	%u serviços
+%u.%u GB Free	%u.%u GB Free	%u.%u GB livres
+Library	Library	Biblioteca
+Streaming	Streaming	Streaming
+Settings	Settings	Ajustes
+Crossfade: %d s	Crossfade: %d s	Crossfade: %d s
+Crossfade: Off	Crossfade: Off	Crossfade: Desligado
+Wheel Sensitivity: %d%%	Wheel Sensitivity: %d%%	Sensib. da roda: %d%%
+Resume Songs: %d min	Resume Songs: %d min	Retomar músicas: %d min
+Resume Songs: Off	Resume Songs: Off	Retomar músicas: Desligado
+Night Shift: %dK	Night Shift: %dK	Luz Noturna: %dK
+Night Shift: Auto	Night Shift: Auto	Luz Noturna: Auto
+Night Shift: Off	Night Shift: Off	Luz Noturna: Desligado
+Swap L/R	Swap L/R	Inverter E/D
+Mono Audio	Mono Audio	Áudio mono
+Crossfade needs Gapless	Crossfade needs Gapless	Crossfade exige Sem pausas
+Off	Off	Desligado
+Auto	Auto	Auto
+Night Shift	Night Shift	Luz Noturna
+Resume Songs	Resume Songs	Retomar músicas
+Wheel Sensitivity	Wheel Sensitivity	Sensib. da roda
+Crossfade	Crossfade	Crossfade
+Measuring song lengths…	Measuring song lengths…	Medindo durações…
+Quick Library Scan	Quick Library Scan	Busca rápida
+Full Library Scan	Full Library Scan	Busca completa
+On	On	Ligado
+%d of %d songs	%d of %d songs	%d de %d músicas
+Updating Library	Updating Library	Atualizando biblioteca
+Connected	Connected	Conectado
+Eject before disconnecting	Eject before disconnecting	Ejete antes de desconectar
+Nothing playing	Nothing playing	Nada em reprodução
+Search	Search	Buscar
+Shuffle	Shuffle	Aleatório
+Most Played	Most Played	Mais tocadas
+Link Last.fm	Link Last.fm	Vincular Last.fm
+Upload Scrobbles	Upload Scrobbles	Enviar scrobbles
+Tidal Downloads	Tidal Downloads	Downloads do Tidal
+Internet Radio	Internet Radio	Rádio online
+Configuration	Configuration	Configuração
+Could not save to this card	Could not save to this card	Não foi possível salvar no cartão
+Retry	Retry	Tentar novamente
+This code is no longer valid	This code is no longer valid	Este código expirou
+New code	New code	Novo código
+Approve access on your phone first	Approve access on your phone first	Aprove o acesso no celular primeiro
+Last.fm link failed	Last.fm link failed	Falha ao vincular Last.fm
+Done	Done	Concluído
+Scan and approve on your phone	Scan and approve on your phone	Escaneie e aprove no celular
+Could not display the code	Could not display the code	Não foi possível exibir o código
+Checking approval	Checking approval	Verificando aprovação
+Getting Last.fm code	Getting Last.fm code	Obtendo código Last.fm
+Finishing Last.fm request	Finishing Last.fm request	Concluindo solicitação Last.fm
+Check the Last.fm API key and secret	Check the Last.fm API key and secret	Verifique a chave e o segredo da API Last.fm
+Too many songs to shuffle	Too many songs to shuffle	Músicas demais para embaralhar
+Shuffle Songs	Shuffle Songs	Embaralhar músicas
+Shuffle Albums	Shuffle Albums	Embaralhar álbuns
+Shuffle Folders	Shuffle Folders	Embaralhar pastas
+Albums and folders take a moment to shuffle	Albums and folders take a moment to shuffle	Álbuns e pastas levam um instante para embaralhar
+No plays yet	No plays yet	Nenhuma reprodução ainda
+%u play	%u play	%u reprodução
+%u plays	%u plays	%u reproduções
+No downloads yet	No downloads yet	Nenhum download ainda
+Clear All Downloads…	Clear All Downloads…	Limpar todos os downloads…
+%u track	%u track	%u faixa
+%u tracks	%u tracks	%u faixas
+Remove Downloads?	Remove Downloads?	Remover downloads?
+Keeps settings	Keeps settings	Mantém os ajustes
+Remove	Remove	Remover
+%02ds	%02ds	%02ds
+%ds	%ds	%ds
+Era unavailable	Era unavailable	Época indisponível
+Album not found	Album not found	Álbum não encontrado
+%u album	%u album	%u álbum
+%u albums	%u albums	%u álbuns
+Play All	Play All	Tocar tudo
+Every song, shuffled	Every song, shuffled	Todas as músicas em ordem aleatória
+Decades	Decades	Décadas
+Years	Years	Anos
+Era	Era	Época
+No dated albums yet	No dated albums yet	Nenhum álbum com ano ainda
+Long Songs	Long Songs	Músicas longas
+No songs over 10 minutes	No songs over 10 minutes	Nenhuma música com mais de 10 min
+Measuring songs… %d/%d	Measuring songs… %d/%d	Medindo músicas… %d/%d
+Measuring songs…	Measuring songs…	Medindo músicas…
+Name	Name	Nome
+Artist	Artist	Artista
+Year Ascending	Year Ascending	Ano crescente
+Year Descending	Year Descending	Ano decrescente
+Recently Added	Recently Added	Adicionadas recentemente
+Title	Title	Título
+Modified	Modified	Modificada
+Sort	Sort	Ordenar
+Sort By	Sort By	Ordenar por
+Sunday	Sunday	Domingo
+Monday	Monday	Segunda
+Tuesday	Tuesday	Terça
+Wednesday	Wednesday	Quarta
+Thursday	Thursday	Quinta
+Friday	Friday	Sexta
+Saturday	Saturday	Sábado
+Sun	Sun	Dom
+Mon	Mon	Seg
+Tue	Tue	Ter
+Wed	Wed	Qua
+Thu	Thu	Qui
+Fri	Fri	Sex
+Sat	Sat	Sáb
+MD	MD	DM
+%u of %u	%u of %u	%u de %u
+slide to unlock	slide to unlock	deslize para desbloquear
+Release to search	Release to search	Solte para buscar
+Pull to search	Pull to search	Puxe para buscar
+Delete	Delete	Excluir
+Sleep Timer	Sleep Timer	Temporizador
+Lock Screen	Lock Screen	Tela de bloqueio
+Colour	Colour	Cor
+Everything	Everything	Tudo
+Buttons only	Buttons only	Só botões
+Volume only	Volume only	Só volume
+Charge Limit (%u%%)	Charge Limit (%u%%)	Limite de carga (%u%%)
+Wake: Single Press	Wake: Single Press	Acordar: 1 toque
+Wake: Double Press	Wake: Double Press	Acordar: 2 toques
+Artist View: Grid	Artist View: Grid	Artistas: Grade
+Artist View: Cover Flow	Artist View: Cover Flow	Artistas: Cover Flow
+Artist View: List	Artist View: List	Artistas: Lista
+Year Order: Newest First	Year Order: Newest First	Ordem do ano: Mais novos
+Year Order: Oldest First	Year Order: Oldest First	Ordem do ano: Mais antigos
+Artists: Artist	Artists: Artist	Artistas: Artista
+Artists: Album Artist	Artists: Album Artist	Artistas: Artista do álbum
+Resume on Connect	Resume on Connect	Retomar ao conectar
+Artist Album Order: Year	Artist Album Order: Year	Álbuns do artista: Ano
+Artist Album Order: A–Z	Artist Album Order: A–Z	Álbuns do artista: A–Z
+Volume Guard	Volume Guard	Proteção de volume
+Hold Return: Now Playing	Hold Return: Now Playing	Segurar Voltar: Reproduzindo
+Hold Return: Home	Hold Return: Home	Segurar Voltar: Início
+Standby Shutdown: Off	Standby Shutdown: Off	Desligar em espera: Desligado
+Standby Shutdown: %u h	Standby Shutdown: %u h	Desligar em espera: %u h
+Control Device Volume	Control Device Volume	Controlar volume do aparelho
+Refresh Cover Flow	Refresh Cover Flow	Atualizar Cover Flow
+Key Tone	Key Tone	Som das teclas
+In-Vehicle Mode	In-Vehicle Mode	Modo Veicular
+Smart Wi-Fi	Smart Wi-Fi	Wi-Fi Inteligente
+Enlarged Album Art	Enlarged Album Art	Capa ampliada
+Folder Album Cover	Folder Album Cover	Capa da pasta
+Fast Navigation	Fast Navigation	Navegação rápida
+Playlist View: List	Playlist View: List	Playlists: Lista
+Playlist View: Cover Flow	Playlist View: Cover Flow	Playlists: Cover Flow
+Scan Song Durations	Scan Song Durations	Medir durações
+Position Bar	Position Bar	Barra de posição
+Hide Streaming	Hide Streaming	Ocultar Streaming
+Hide Folder	Hide Folder	Ocultar Pasta
+Update Notifications	Update Notifications	Avisos de atualização
+Album View: List	Album View: List	Álbuns: Lista
+Album View: Grid	Album View: Grid	Álbuns: Grade
+Hide Hi-Res	Hide Hi-Res	Ocultar Hi-Res
+Receive Audio	Receive Audio	Receber áudio
+Log Failed Artwork	Log Failed Artwork	Registrar capas falhas
+Hide Duplicate Albums	Hide Duplicate Albums	Ocultar álbuns duplicados
+Hide Duplicate Songs	Hide Duplicate Songs	Ocultar músicas duplicadas
+Background: Cover Colour	Background: Cover Colour	Fundo: Cor da capa
+Background: Plain	Background: Plain	Fundo: Simples
+Background: Blurred Cover	Background: Blurred Cover	Fundo: Capa desfocada
+Classic Slider	Classic Slider	Deslizador clássico
+Return Unlocks	Return Unlocks	Voltar desbloqueia
+Wheel Unlocks	Wheel Unlocks	Roda desbloqueia
+Hold Play: Queue Menu	Hold Play: Queue Menu	Segurar Play: Menu da fila
+Hold Play: Now Playing	Hold Play: Now Playing	Segurar Play: Reproduzindo
+Hold Centre: Shut Down	Hold Centre: Shut Down	Segurar Centro: Desligar
+Hold Centre: Queue Menu	Hold Centre: Queue Menu	Segurar Centro: Menu da fila
+Hold Centre: Options	Hold Centre: Options	Segurar Centro: Opções
+Hold Play: Options	Hold Play: Options	Segurar Play: Opções
+Hold Play: Lock Screen	Hold Play: Lock Screen	Segurar Play: Bloqueio
+Settings Guide	Settings Guide	Guia de ajustes
+Search: QWERTY	Search: QWERTY	Busca: QWERTY
+Search: Rotary	Search: Rotary	Busca: Giratória
+Cover Flow rebuilds artwork next time	Cover Flow rebuilds artwork next time	O Cover Flow recriará as capas ao abrir
+Turn Bluetooth off and on to apply	Turn Bluetooth off and on to apply	Desligue e ligue o Bluetooth para aplicar
+Sleep & Standby	Sleep & Standby	Timer e espera
+Battery & System	Battery & System	Bateria e sistema
+Folder Root: %s	Folder Root: %s	Pasta inicial: %s
+Folder Root: Card	Folder Root: Card	Pasta inicial: Cartão
+Update Library	Update Library	Atualizar biblioteca
+Folders	Folders	Pastas
+Audio & Output	Audio & Output	Áudio e saída
+Level & Gain	Level & Gain	Nível e ganho
+Channels	Channels	Canais
+DAC & Output	DAC & Output	DAC e saída
+Playback	Playback	Reprodução
+Session	Session	Sessão
+Press Centre to Change Mode	Press Centre to Change Mode	Pressione Centro para mudar o modo
+Press Centre to Turn On or Off	Press Centre to Turn On or Off	Pressione Centro para ligar ou desligar
+Press Centre When Finished	Press Centre When Finished	Pressione Centro ao concluir
+OK to Disconnect	OK to Disconnect	Seguro desconectar
+Shut Down	Shut Down	Desligar
+Now Playing	Now Playing	Reproduzindo
+Cover Flow	Cover Flow	Cover Flow
+EQ	EQ	EQ
+Balance	Balance	Balanço
+Home: Split	Home: Split	Início: Dividido
+Home: Full	Home: Full	Início: Lista
+Home: Carousel	Home: Carousel	Início: Carrossel
+Battery: Icon	Battery: Icon	Bateria: Ícone
+Battery: Percent	Battery: Percent	Bateria: Porcentagem
+Battery: Icon + Percent	Battery: Icon + Percent	Bateria: Ícone + Porc.
+Battery: Percent Inside	Battery: Percent Inside	Bateria: Porc. no ícone
+Dark Theme: On	Dark Theme: On	Tema Escuro: Ligado
+Dark Theme: Off	Dark Theme: Off	Tema Escuro: Desligado
+Dark Theme: Auto	Dark Theme: Auto	Tema Escuro: Auto
+Shortcut: None	Shortcut: None	Atalho: Nenhum
+Shortcut: %s	Shortcut: %s	Atalho: %s
+Rounded Corners	Rounded Corners	Cantos arredondados
+Smart Awake	Smart Awake	Tela Inteligente
+Click With Headphones	Click With Headphones	Clique com fones
+Single Press Scrub	Single Press Scrub	Avançar com 1 toque
+Time in Title	Time in Title	Hora no título
+Restart to apply?	Restart to apply?	Reiniciar para aplicar?
+Restart	Restart	Reiniciar
+Location	Location	Posição
+Unknown	Unknown	Desconhecido
+Appearance	Appearance	Aparência
+Controls	Controls	Controles
+Home & Status Bar	Home & Status Bar	Início e barra
+System	System	Sistema
+Shortcut	Shortcut	Atalho
+Display & Lock	Display & Lock	Tela e bloqueio
+Screen	Screen	Tela
+Sorting & Display	Sorting & Display	Ordem e exibição
+Duplicates & Cache	Duplicates & Cache	Duplicados e cache
+Look & Feel	Look & Feel	Visual
+Screens & Layout	Screens & Layout	Telas e layout
+Home	Home	Início
+Status Bar	Status Bar	Barra de status
+Hide from Menus	Hide from Menus	Ocultar nos menus
+Wheel & Feedback	Wheel & Feedback	Roda e resposta
+Button Holds	Button Holds	Botões pressionados
+Lock & Wake	Lock & Wake	Bloqueio e despertar
+Wi-Fi	Wi-Fi	Wi-Fi
+Bluetooth	Bluetooth	Bluetooth
+SyncLink	SyncLink	SyncLink
+Music	Music	Música
+Interface	Interface	Interface
+Connections	Connections	Conexões
+Device	Device	Dispositivo
+No albums	No albums	Sem álbuns
+No artists	No artists	Sem artistas
+No composers	No composers	Sem compositores
+No genres	No genres	Sem gêneros
+Chapter %d	Chapter %d	Capítulo %d
+Chapters	Chapters	Capítulos
+Could not read chapters	Could not read chapters	Não foi possível ler os capítulos
+No embedded chapters	No embedded chapters	Sem capítulos incorporados
+Too long to read chapters on the Q2	Too long to read chapters on the Q2	Longo demais para ler capítulos no Q2
+Loading chapters…	Loading chapters…	Carregando capítulos…
+Tidal Cache: %s	Tidal Cache: %s	Cache Tidal: %s
+Could not save setting	Could not save setting	Não foi possível salvar o ajuste
+Streaming stopped	Streaming stopped	Streaming parado
+Stop Streaming Services	Stop Streaming Services	Parar serviços de streaming
+No %s folder on the card	No %s folder on the card	Sem pasta %s no cartão
+CFW. Version	CFW. Version	Versão CFW
+space	space	espaço
+Update to %s	Update to %s	Atualizar para %s
+Latest firmware installed	Latest firmware installed	Firmware mais recente instalado
+Can't reach GitHub	Can't reach GitHub	Não foi possível acessar o GitHub
+No update for this build	No update for this build	Sem atualização para esta compilação
+Can't write to the card	Can't write to the card	Não foi possível gravar no cartão
+Download cancelled	Download cancelled	Download cancelado
+GitHub is busy, try later	GitHub is busy, try later	GitHub ocupado, tente depois
+The download was damaged, try again	The download was damaged, try again	Download corrompido, tente novamente
+Downloading %d%%	Downloading %d%%	Baixando %d%%
+Cancelling…	Cancelling…	Cancelando…
+Reconnecting…	Reconnecting…	Reconectando…
+Verifying…	Verifying…	Verificando…
+Checking…	Checking…	Verificando…
+Needs %u MB more space	Needs %u MB more space	Faltam %u MB de espaço
+Update downloaded: use TF card update	Update downloaded: use TF card update	Baixado: use Atualização via cartão TF
+Charge the battery first	Charge the battery first	Carregue a bateria primeiro
+Can't start the download	Can't start the download	Não foi possível iniciar o download
+Downloading…	Downloading…	Baixando…
+Q2 Neo %s is out: System Update → Network update	Q2 Neo %s is out: System Update → Network update	Q2 Neo %s disponível: Atualização do sistema → Rede
+%d of %d	%d of %d	%d de %d
+Playback Speed: Podcasts & Audiobooks only	Playback Speed: Podcasts & Audiobooks only	Velocidade: só Podcasts e Audiolivros
+PEQ	PEQ	PEQ
+3-Band	3-Band	3 bandas
+All	All	Tudo
+One	One	Uma
+Repeat	Repeat	Repetir
+Playback Speed	Playback Speed	Velocidade
+Brightness	Brightness	Brilho
+Cover Colors	Cover Colors	Cores da capa
+Dark Theme	Dark Theme	Tema Escuro
+Night Mode	Night Mode	Modo Noturno
+Folder not found	Folder not found	Pasta não encontrada
+Options	Options	Opções
+Up Next	Up Next	A seguir
+Go to Artist	Go to Artist	Ir para artista
+Go to Album	Go to Album	Ir para álbum
+Go to Folder	Go to Folder	Ir para pasta
+PLAYBACK	PLAYBACK	REPRODUÇÃO
+Add to Playlist	Add to Playlist	Adicionar à playlist
+Download	Download	Baixar
+SETTINGS	SETTINGS	AJUSTES
+Album lyrics	Album lyrics	Letras do álbum
+LRCLIB stopped answering	LRCLIB stopped answering	LRCLIB parou de responder
+Cancelled	Cancelled	Cancelado
+%d saved	%d saved	%d salvas
+%d not found	%d not found	%d não encontradas
+%d already had lyrics	%d already had lyrics	%d já tinham letras
+%d failed	%d failed	%d falharam
+Album lyrics: no songs on the card	Album lyrics: no songs on the card	Letras do álbum: sem músicas no cartão
+Can't reach LRCLIB	Can't reach LRCLIB	Não foi possível acessar LRCLIB
+Download Album Lyrics	Download Album Lyrics	Baixar letras do álbum
+Downloading %d of %d	Downloading %d of %d	Baixando %d de %d
+No album songs on the card	No album songs on the card	Nenhuma música do álbum no cartão
+file exceeds 16384 bytes	file exceeds 16384 bytes	arquivo excede 16384 bytes
+line exceeds 512 bytes	line exceeds 512 bytes	linha excede 512 bytes
+embedded NUL	embedded NUL	NUL incorporado
+unsupported filter form	unsupported filter form	forma de filtro não suportada
+expected Preamp: <gain> dB	expected Preamp: <gain> dB	esperado Preamp: <ganho> dB
+preamp outside -60..24 dB or invalid number	preamp outside -60..24 dB or invalid number	pré-amp fora de -60..24 dB ou número inválido
+expected Channel: L, R or all	expected Channel: L, R or all	esperado Channel: L, R ou all
+only channels L, R and all are supported	only channels L, R and all are supported	apenas canais L, R e all são suportados
+unsupported command	unsupported command	comando não suportado
+invalid filter label	invalid filter label	rótulo de filtro inválido
+expected Filter [number]:	expected Filter [number]:	esperado Filter [número]:
+expected ON or OFF	expected ON or OFF	esperado ON ou OFF
+unsupported filter type	unsupported filter type	tipo de filtro não suportado
+expected Fc <Hz> Hz Gain <dB> dB	expected Fc <Hz> Hz Gain <dB> dB	esperado Fc <Hz> Hz Gain <dB> dB
+invalid frequency or gain number	invalid frequency or gain number	frequência ou ganho inválido
+expected Q <number>	expected Q <number>	esperado Q <número>
+peaking filter requires Q	peaking filter requires Q	filtro de pico exige Q
+range: 20..20000 Hz, -24..24 dB, Q 0.1..10	range: 20..20000 Hz, -24..24 dB, Q 0.1..10	faixa: 20..20000 Hz, -24..24 dB, Q 0.1..10
+more than 30 bands	more than 30 bands	mais de 30 bandas
+summed preamp outside -60..24 dB	summed preamp outside -60..24 dB	pré-amp somado fora de -60..24 dB
+L/R preamp differ by more than 12 dB	L/R preamp differ by more than 12 dB	pré-amp E/D difere em mais de 12 dB
+out of memory	out of memory	sem memória
+cannot open file	cannot open file	não foi possível abrir o arquivo
+file read failed	file read failed	falha ao ler arquivo
+EQ for 3.5 mm	EQ for 3.5 mm	EQ para 3,5 mm
+EQ for 4.4 mm	EQ for 4.4 mm	EQ para 4,4 mm
+EQ for USB	EQ for USB	EQ para USB
+EQ for this Bluetooth device	EQ for this Bluetooth device	EQ para este Bluetooth
+Auto (44.1: %.1f / 48: %.1f)	Auto (44.1: %.1f / 48: %.1f)	Auto (44,1: %.1f / 48: %.1f)
+Folder missing or unavailable	Folder missing or unavailable	Pasta ausente ou indisponível
+Out of memory; cannot list presets	Out of memory; cannot list presets	Sem memória; não foi possível listar presets
+No presets found	No presets found	Nenhum preset encontrado
+Imported %u; %u already saved; %u failed%s	Imported %u; %u already saved; %u failed%s	Importados %u; %u já salvos; %u falharam%s
+; storage full	; storage full	; armazenamento cheio
+Name not allowed; preset kept	Name not allowed; preset kept	Nome não permitido; preset mantido
+Name taken; preset kept	Name taken; preset kept	Nome em uso; preset mantido
+Rename failed; preset kept	Rename failed; preset kept	Falha ao renomear; preset mantido
+Renamed to %.100s	Renamed to %.100s	Renomeado para %.100s
+Pop	Pop	Pop
+Rock	Rock	Rock
+Dance	Dance	Dance
+Blues	Blues	Blues
+Metal	Metal	Metal
+Vocal	Vocal	Vocal
+Classical	Classical	Clássica
+Jazz	Jazz	Jazz
+Preset loaded; choose Apply to activate	Preset loaded; choose Apply to activate	Preset carregado; escolha Aplicar para ativar
+Preset saved; active EQ unchanged	Preset saved; active EQ unchanged	Preset salvo; EQ ativo inalterado
+Save failed; settings unchanged	Save failed; settings unchanged	Falha ao salvar; ajustes inalterados
+Switch failed; EQ unchanged	Switch failed; EQ unchanged	Falha ao alternar; EQ inalterado
+Applied	Applied	Aplicado
+Apply failed; active EQ unchanged	Apply failed; active EQ unchanged	Falha ao aplicar; EQ ativo inalterado
+Reset; choose Apply to activate	Reset; choose Apply to activate	Redefinido; escolha Aplicar para ativar
+Delete failed; preset kept	Delete failed; preset kept	Falha ao excluir; preset mantido
+Deleted %.100s; active EQ unchanged	Deleted %.100s; active EQ unchanged	Excluído %.100s; EQ ativo inalterado
+Line %u: %s	Line %u: %s	Linha %u: %s
+Cannot read preset; settings unchanged	Cannot read preset; settings unchanged	Erro ao ler preset; ajustes inalterados
+Peaking	Peaking	Pico
+Low shelf	Low shelf	Prateleira baixa
+High shelf	High shelf	Prateleira alta
+Apply changes	Apply changes	Aplicar alterações
+Nothing to apply	Nothing to apply	Nada para aplicar
+Reset to defaults	Reset to defaults	Restaurar padrões
+Enabled	Enabled	Ativado
+EQ per Output	EQ per Output	EQ por saída
+Centre	Centre	Centro
+Preamp	Preamp	Pré-amp
+Presets	Presets	Presets
+Band	Band	Banda
+Both	Both	Ambos
+Left	Left	Esquerda
+Right	Right	Direita
+Type	Type	Tipo
+Frequency	Frequency	Frequência
+Gain	Gain	Ganho
+Band %d Q	Band %d Q	Banda %d Q
+Band %d Frequency (Hz)	Band %d Frequency (Hz)	Frequência banda %d (Hz)
+Raise	Raise	Aumentar
+Lower	Lower	Diminuir
+Step	Step	Passo
+Rename	Rename	Renomear
+Delete %.100s? Confirm	Delete %.100s? Confirm	Excluir %.100s? Confirmar
+Reset all bands? Confirm	Reset all bands? Confirm	Redefinir todas as bandas? Confirmar
+Replace existing preset? Confirm	Replace existing preset? Confirm	Substituir preset existente? Confirmar
+Cancel replacement	Cancel replacement	Cancelar substituição
+Save as Manual %02d	Save as Manual %02d	Salvar como Manual %02d
+Stock presets	Stock presets	Presets originais
+Import from SD /EQ	Import from SD /EQ	Importar do SD /EQ
+Save editor preset	Save editor preset	Salvar preset do editor
+Rename a preset	Rename a preset	Renomear um preset
+Delete a preset	Delete a preset	Excluir um preset
+Import this page	Import this page	Importar esta página
+Import all	Import all	Importar tudo
+Previous page	Previous page	Página anterior
+Next page	Next page	Próxima página
+Band %d	Band %d	Banda %d
+Band %d Gain	Band %d Gain	Ganho da banda %d
+Presets %d/%d	Presets %d/%d	Presets %d/%d
+Save failed; EQ unchanged	Save failed; EQ unchanged	Falha ao salvar; EQ inalterado
+Advanced	Advanced	Avançado
+Enabled: On	Enabled: On	Ativado: Ligado
+Enabled: Off	Enabled: Off	Ativado: Desligado
+Low	Low	Graves
+Mid	Mid	Médios
+High	High	Agudos
+Simple	Simple	Simples
+Could not save folder speed	Could not save folder speed	Não foi possível salvar a velocidade da pasta
+Too long to play on the Q2: split it into parts	Too long to play on the Q2: split it into parts	Longo demais para o Q2: divida em partes
+Press again to restart	Press again to restart	Pressione de novo para reiniciar
+Could not save playlist	Could not save playlist	Não foi possível salvar a playlist
+Already in playlist	Already in playlist	Já está na playlist
+Added to Playlist	Added to Playlist	Adicionado à playlist
+Search songs	Search songs	Buscar músicas
+Editing: %s	Editing: %s	Editando: %s
+Add Songs: %s	Add Songs: %s	Adicionar músicas: %s
+Song Actions: %s	Song Actions: %s	Ações da música: %s
+Remove song?: %s	Remove song?: %s	Remover música?: %s
+Add Songs	Add Songs	Adicionar músicas
+Move Up	Move Up	Mover para cima
+Move Down	Move Down	Mover para baixo
+Remove from Playlist	Remove from Playlist	Remover da playlist
+Search: %s	Search: %s	Busca: %s
+No songs match	No songs match	Nenhuma música encontrada
+Search for more songs	Search for more songs	Buscar mais músicas
+Delete Playlist?	Delete Playlist?	Excluir playlist?
+Playlist deleted	Playlist deleted	Playlist excluída
+Could not delete playlist	Could not delete playlist	Não foi possível excluir a playlist
+Delete Playlist	Delete Playlist	Excluir playlist
+Edit Playlist	Edit Playlist	Editar playlist
+Working…	Working…	Processando…
+Queue unchanged	Queue unchanged	Fila inalterada
+Deselect All	Deselect All	Desmarcar tudo
+Select All	Select All	Selecionar tudo
+Export %d Playlist	Export %d Playlist	Exportar %d playlist
+Export %d Playlists	Export %d Playlists	Exportar %d playlists
+Delete %d Playlist…	Delete %d Playlist…	Excluir %d playlist…
+Delete %d Playlists…	Delete %d Playlists…	Excluir %d playlists…
+%d Selected	%d Selected	%d selecionadas
+Select Playlists	Select Playlists	Selecionar playlists
+Playlists	Playlists	Playlists
+No Playlists	No Playlists	Sem playlists
+New Playlist…	New Playlist…	Nova playlist…
+Select Playlists…	Select Playlists…	Selecionar playlists…
+Import Playlists	Import Playlists	Importar playlists
+Export	Export	Exportar
+No other group	No other group	Nenhum outro grupo
+Too many songs to add	Too many songs to add	Músicas demais para adicionar
+No songs yet	No songs yet	Nenhuma música ainda
+Songs in Album	Songs in Album	Músicas no álbum
+Albums and Songs	Albums and Songs	Álbuns e músicas
+Songs in Folder	Songs in Folder	Músicas na pasta
+Folders and Songs	Folders and Songs	Pastas e músicas
+Play One Song	Play One Song	Tocar uma música
+Play One Album	Play One Album	Tocar um álbum
+Repeat Song	Repeat Song	Repetir música
+Repeat Album	Repeat Album	Repetir álbum
+Repeat All	Repeat All	Repetir tudo
+Play One Folder	Play One Folder	Tocar uma pasta
+Repeat Folder	Repeat Folder	Repetir pasta
+Folder	Folder	Pasta
+Group by	Group by	Agrupar por
+Play Next	Play Next	Tocar a seguir
+Add to Queue	Add to Queue	Adicionar à fila
+Add to Favourites	Add to Favourites	Adicionar aos favoritos
+Remove from Favourites	Remove from Favourites	Remover dos favoritos
+Next Album	Next Album	Próximo álbum
+Previous Album	Previous Album	Álbum anterior
+Resume	Resume	Retomar
+View Queue	View Queue	Ver fila
+More…	More…	Mais…
+New Playlist	New Playlist	Nova playlist
+Sort By…	Sort By…	Ordenar por…
+Group by: Folder	Group by: Folder	Agrupar por: Pasta
+Group by: Album	Group by: Album	Agrupar por: Álbum
+Next Folder	Next Folder	Próxima pasta
+Previous Folder	Previous Folder	Pasta anterior
+Wheel: Volume	Wheel: Volume	Roda: Volume
+Wheel: Brightness	Wheel: Brightness	Roda: Brilho
+Could not save Favourites	Could not save Favourites	Não foi possível salvar favoritos
+Added to Favourites	Added to Favourites	Adicionado aos favoritos
+Removed from Favourites	Removed from Favourites	Removido dos favoritos
+Stopped	Stopped	Parado
+Can't play: %s	Can't play: %s	Erro ao tocar: %s
+Can't play this station	Can't play this station	Não foi possível tocar esta estação
+Connecting…	Connecting…	Conectando…
+Search is too long	Search is too long	Busca longa demais
+Search stations	Search stations	Buscar estações
+Favourites	Favourites	Favoritos
+Featured	Featured	Destaques
+Top Stations	Top Stations	Mais ouvidas
+By Country	By Country	Por país
+By Genre	By Genre	Por gênero
+Genres	Genres	Gêneros
+Countries	Countries	Países
+Connecting to Wi-Fi…	Connecting to Wi-Fi…	Conectando ao Wi-Fi…
+Loading…	Loading…	Carregando…
+Directory unavailable	Directory unavailable	Diretório indisponível
+No Wi-Fi	No Wi-Fi	Sem Wi-Fi
+No stations	No stations	Sem estações
+No favourites	No favourites	Sem favoritos
+Recent	Recent	Recentes
+Artists	Artists	Artistas
+Songs	Songs	Músicas
+No results	No results	Sem resultados
+Search library...	Search library...	Buscar na biblioteca...
+Turn wheel to spell	Turn wheel to spell	Gire a roda para digitar
+>> to result	>> to result	>> ir ao resultado
+<< as Backspace	<< as Backspace	<< para apagar
+Song	Song	Música
+Upload failed, %d sent	Upload failed, %d sent	Falha no envio, %d enviados
+Scrobbles sent: %d	Scrobbles sent: %d	Scrobbles enviados: %d
+Nothing to upload	Nothing to upload	Nada para enviar
+Uploading scrobbles	Uploading scrobbles	Enviando scrobbles
+Already uploading	Already uploading	Já está enviando
+Upload failed	Upload failed	Falha no envio
+Standby Shutdown	Standby Shutdown	Desligar em espera
+%u h	%u h	%u h
+Idle Mode	Idle Mode	Modo inativo
+Auto-Shutdown	Auto-Shutdown	Deslig. automático
+Auto-Standby	Auto-Standby	Espera automática
+Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	Configure modo de reprodução, EQ, Sem pausas, Crossfade, Memória e Retomar músicas.
+Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	Ajuste ganho, ReplayGain, limites de volume, balanço, filtros DAC e Áudio USB.
+Update Library, configure Artists tag mode, Scan Song Durations and Folders.	Update Library, configure Artists tag mode, Scan Song Durations and Folders.	Atualize a biblioteca e configure tags de Artistas, medição de durações e pastas.
+Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	Personalize cores, Tema Escuro, Reproduzindo, layout do Início e Guia de ajustes.
+Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	Ajuste brilho, tempo de tela, Tela Inteligente, Luz Noturna e Tela de bloqueio.
+Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	Configure sensibilidade da roda, atalhos ao segurar botões, som das teclas e despertar.
+Connect Wi-Fi networks and manage saved wireless connections.	Connect Wi-Fi networks and manage saved wireless connections.	Conecte-se a redes Wi-Fi e gerencie conexões salvas.
+Pair Bluetooth headphones, speakers and manage audio options.	Pair Bluetooth headphones, speakers and manage audio options.	Pareie fones ou caixas Bluetooth e ajuste opções de áudio.
+Configure AirPlay, DLNA and Wi-Fi File Transfer.	Configure AirPlay, DLNA and Wi-Fi File Transfer.	Configure AirPlay, DLNA e Transferência via Wi-Fi.
+Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	Controle a reprodução pelo app Eddict Player via Bluetooth ou Wi-Fi.
+Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	Gerencie espera automática, temporizador, limite de carga e Wi-Fi Inteligente.
+Set Date & Time, Language, Firmware Update, Reset and About device info.	Set Date & Time, Language, Firmware Update, Reset and About device info.	Defina data e hora, idioma, atualização de firmware, redefinição e informações do aparelho.
+Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	Conecte redes Wi-Fi e pareie fones ou caixas Bluetooth.
+Adjust brightness, backlight timeout, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Night Shift and Lock Screen.	Ajuste brilho, tempo de tela, Luz Noturna e Tela de bloqueio.
+Set the clock, date, time zone and 12/24-hour time format.	Set the clock, date, time zone and 12/24-hour time format.	Defina relógio, data, fuso horário e formato 12/24 horas.
+Choose the interface language.	Choose the interface language.	Escolha o idioma da interface.
+Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	Verifique e instale atualizações do Q2 Neo via Wi-Fi ou cartão SD.
+Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	Verifica uma vez ao dia via Wi-Fi e avisa quando houver nova versão do Q2 Neo.
+Restore firmware settings or clear cached library data.	Restore firmware settings or clear cached library data.	Restaure os ajustes do firmware ou limpe o cache da biblioteca.
+View stock firmware version, Q2 Neo version, storage and device info.	View stock firmware version, Q2 Neo version, storage and device info.	Veja versões do firmware original e Q2 Neo, armazenamento e dados do aparelho.
+Adjust how far you spin the touch wheel to move one step.	Adjust how far you spin the touch wheel to move one step.	Ajuste o quanto girar a roda para mover um passo.
+Action when holding Return: go to Home or jump to Now Playing.	Action when holding Return: go to Home or jump to Now Playing.	Ação ao segurar Voltar: ir para o Início ou para Reproduzindo.
+Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	Ação ao segurar Play/Pausa: Reproduzindo ou Fila em listas; Bloqueio ou Opções em Reproduzindo.
+Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	Ação ao segurar Centro: Fila ou Desligar em listas; Opções ou Desligar em Reproduzindo.
+Play a soft click through the internal speaker as you scroll or press buttons.	Play a soft click through the internal speaker as you scroll or press buttons.	Emite um clique suave no alto-falante ao girar a roda ou pressionar botões.
+Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	Mantém o clique no alto-falante mesmo com fones, Bluetooth ou USB DAC conectados.
+Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	Escolha Giratória (busca com a roda) ou QWERTY (teclado de 4 linhas por roda e toque).
+Choose which hardware buttons stay active while the screen is turned off.	Choose which hardware buttons stay active while the screen is turned off.	Escolha quais botões físicos ficam ativos com a tela desligada.
+Require a single or double press of Centre to wake the screen while locked.	Require a single or double press of Centre to wake the screen while locked.	Exige 1 ou 2 toques em Centro para acordar a tela bloqueada.
+Require extra wheel travel before changing volume while the screen is off.	Require extra wheel travel before changing volume while the screen is off.	Exige girar mais a roda antes de mudar o volume com a tela desligada.
+Adjust screen backlight brightness level.	Adjust screen backlight brightness level.	Ajusta o nível de brilho da tela.
+How long the screen stays lit before turning off automatically.	How long the screen stays lit before turning off automatically.	Tempo que a tela permanece acesa antes de apagar automaticamente.
+Keep the screen awake longer while music is actively playing.	Keep the screen awake longer while music is actively playing.	Mantém a tela acesa por mais tempo durante a reprodução.
+Warm the display colour temperature in the evening to reduce glare.	Warm the display colour temperature in the evening to reduce glare.	Aquece as cores da tela à noite para reduzir o brilho intenso.
+Choose lock screen wallpaper, background style, slider and unlock gestures.	Choose lock screen wallpaper, background style, slider and unlock gestures.	Escolha papel de parede, fundo, deslizador e gestos da tela de bloqueio.
+Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	Personalize Cores da capa, Capa inclinada, Capa ampliada e selo de formato.
+Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	Configure layout do Início, atalho, barra de status e itens ocultos.
+Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	Multicor dá destaque próprio a Música, Podcasts, Audiolivros e Sistema, ou escolha uma das 13 cores.
+Tint surfaces, bands, hairlines and muted text with the active Neo colour.	Tint surfaces, bands, hairlines and muted text with the active Neo colour.	Aplica um tom da cor ativa do Neo aos fundos, faixas, linhas e textos secundários.
+Derive Now Playing accent, surfaces or full background fill from the playing album cover.	Derive Now Playing accent, surfaces or full background fill from the playing album cover.	Extrai destaque, superfícies ou fundo de Reproduzindo a partir da capa do álbum.
+Show the Now Playing album cover angled in perspective above its reflection.	Show the Now Playing album cover angled in perspective above its reflection.	Exibe a capa do álbum em perspectiva sobre seu reflexo em Reproduzindo.
+Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	Mostra codec, taxa de amostragem, bits e taxa de bits em Reproduzindo.
+Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	Configure ordenação do Cover Flow, Navegação rápida, Barra de posição e duplicados.
+Switch between Dark, Light or automatic sunrise/sunset schedule.	Switch between Dark, Light or automatic sunrise/sunset schedule.	Alterna entre tema Escuro, Claro ou automático conforme nascer/pôr do sol.
+Round selection highlights and cards to match the Q2 screen corners.	Round selection highlights and cards to match the Q2 screen corners.	Arredonda destaques e cartões para combinar com os cantos da tela do Q2.
+Choose Split (menu + cover art), Full list or Carousel Home layout.	Choose Split (menu + cover art), Full list or Carousel Home layout.	Escolha Dividido (menu + capa), Lista completa ou Carrossel para o Início.
+Pick the quick-access item shown on the Home menu.	Pick the quick-access item shown on the Home menu.	Escolha o item de acesso rápido exibido no menu Início.
+Slide Library directly into Home's left pane in Split layout.	Slide Library directly into Home's left pane in Split layout.	Desliza a Biblioteca diretamente no painel esquerdo do Início no modo Dividido.
+Update Home's right pane to preview the highlighted menu row.	Update Home's right pane to preview the highlighted menu row.	Atualiza o painel direito do Início para pré-visualizar o item selecionado.
+Display Q2 Neo in the status bar title area on the Home screen.	Display Q2 Neo in the status bar title area on the Home screen.	Exibe Q2 Neo no título da barra de status na tela inicial.
+Show this description overlay after lingering 1.5 seconds on a settings option.	Show this description overlay after lingering 1.5 seconds on a settings option.	Exibe esta descrição após parar por 1,5 s em uma opção de ajuste.
+Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	Escolha como o nível da bateria aparece na barra de status.
+Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	Mostra a hora atual na área de título da barra de status.
+Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	Oculta seções não usadas, como Streaming ou Pasta.
+Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Escolha Grade, Cover Flow ou Lista ao ver os álbuns de um artista.
+Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	Navegue pelas playlists em lista clássica ou Cover Flow.
+Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	Escolha a ordem dos álbuns usada no Cover Flow.
+Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	Recria o cache de capas do Cover Flow na próxima abertura.
+Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	Mostra letras de salto e acelera a rolagem em bibliotecas grandes.
+Measure track lengths in the background for track lists and cues.	Measure track lengths in the background for track lists and cues.	Mede a duração das faixas em segundo plano para listas e arquivos CUE.
+Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	Configure Atualização automática, Busca rápida, Buscar pastas e Busca completa.
+Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	Executa a Busca rápida ao desconectar o USB ou inserir o cartão SD.
+Fast diff scan: only checks added, removed or edited files and keeps existing tags.	Fast diff scan: only checks added, removed or edited files and keeps existing tags.	Busca incremental: verifica só arquivos novos, removidos ou editados mantendo as tags.
+Scan and refresh tags inside selected folders only.	Scan and refresh tags inside selected folders only.	Verifica e atualiza tags apenas dentro das pastas selecionadas.
+Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	Apaga e recria todo o banco de dados do zero. Mais lento; use se dessincronizar.
+Display a position indicator bar along the bottom of Cover Flow.	Display a position indicator bar along the bottom of Cover Flow.	Exibe uma barra de posição na parte inferior do Cover Flow.
+Hide duplicate album entries with matching title and artist.	Hide duplicate album entries with matching title and artist.	Oculta álbuns duplicados com mesmo título e artista.
+Hide duplicate song entries inside Cover Flow album track lists.	Hide duplicate song entries inside Cover Flow album track lists.	Oculta músicas duplicadas nas listas de faixas do Cover Flow.
+Write artwork decode failures to the SD card for troubleshooting.	Write artwork decode failures to the SD card for troubleshooting.	Grava erros de decodificação de capas no cartão SD para diagnóstico.
+Switch between sequential, repeat one, repeat all and shuffle modes.	Switch between sequential, repeat one, repeat all and shuffle modes.	Alterna entre sequencial, repetir uma, repetir tudo e aleatório.
+Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	Abre o EQ simples de 3 bandas ou EQ paramétrico de 30 bandas com presets AutoEQ.
+Play consecutive tracks seamlessly with zero silence between them.	Play consecutive tracks seamlessly with zero silence between them.	Reproduz faixas consecutivas sem nenhuma pausa entre elas.
+Smoothly fade between tracks for up to 15 seconds.	Smoothly fade between tracks for up to 15 seconds.	Transição suave entre faixas por até 15 segundos.
+Restore your last queue and playback position after restarting.	Restore your last queue and playback position after restarting.	Restaura a última fila e posição de reprodução ao reiniciar.
+Remember playback position inside long tracks, podcasts and audiobooks.	Remember playback position inside long tracks, podcasts and audiobooks.	Lembra a posição de reprodução em faixas longas, podcasts e audiolivros.
+Pause or block playback when no headphones or audio output are connected.	Pause or block playback when no headphones or audio output are connected.	Pausa ou bloqueia a reprodução sem fones ou saída de áudio conectados.
+Switch headphone amplifier output gain between Low and High.	Switch headphone amplifier output gain between Low and High.	Alterna o ganho do amplificador de fones entre Baixo e Alto.
+Normalize loudness automatically across tracks or albums using tags.	Normalize loudness automatically across tracks or albums using tags.	Normaliza o volume automaticamente entre faixas ou álbuns usando tags.
+Set an upper volume cap to protect your ears and sensitive IEMs.	Set an upper volume cap to protect your ears and sensitive IEMs.	Define um limite máximo de volume para proteger ouvidos e fones sensíveis.
+Set the volume level applied automatically at power-on.	Set the volume level applied automatically at power-on.	Define o volume aplicado automaticamente ao ligar o aparelho.
+Shift left/right stereo channel balance.	Shift left/right stereo channel balance.	Ajusta o balanço entre os canais estéreo esquerdo e direito.
+Mix left and right audio channels together into mono output.	Mix left and right audio channels together into mono output.	Combina os canais esquerdo e direito em saída mono.
+Swap left and right stereo channels.	Swap left and right stereo channels.	Inverte os canais estéreo esquerdo e direito.
+Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-screen album artwork after 10 seconds idle on Now Playing.	Mostra a capa em tela cheia após 10 s inativo em Reproduzindo.
+Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	Seleciona a característica do filtro digital do DAC.
+Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	Escolha como fluxos de áudio DSD são decodificados e enviados.
+Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	Configure a saída de áudio USB DAC e o controle de volume.
+Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	Configure tags de artista, visualização de álbuns, ordenação e Pasta inicial.
+Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	Agrupa Artistas pela tag Artista da faixa ou Artista do álbum.
+Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Alterna Biblioteca -> Álbuns entre Lista (com Ano · Artista) e Grade de capas.
+Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	Ordena os álbuns de um artista por Ano ou em ordem alfabética A-Z.
+Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	Ordena álbuns por Ano, dos mais novos ou dos mais antigos primeiro.
+Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Ordem padrão em Biblioteca -> Álbuns: Nome, Artista, Ano ou Recentes.
+Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	Ordem padrão em Biblioteca -> Músicas: Título, Artista, Álbum ou Ano.
+Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	Ordem padrão dos álbuns de um artista: Ano ou Nome.
+Default sort order for Playlists: Name or Modified.	Default sort order for Playlists: Name or Modified.	Ordem padrão das Playlists: Nome ou Modificada.
+Start Folder browsing directly inside a chosen top-level SD card folder.	Start Folder browsing directly inside a chosen top-level SD card folder.	Inicia a navegação de Pastas direto em uma pasta principal do cartão SD.
+Automatically continue playback into the next folder when one finishes.	Automatically continue playback into the next folder when one finishes.	Continua a reprodução na próxima pasta ao terminar a atual.
+Display embedded or folder artwork while browsing folders.	Display embedded or folder artwork while browsing folders.	Exibe capas incorporadas ou da pasta ao navegar pelas pastas.
+Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	Escolha Desligado, Deslig. automático ou Espera (5 min) quando inativo.
+Power the Q2 completely off after this idle duration (10 min to 2 hours).	Power the Q2 completely off after this idle duration (10 min to 2 hours).	Desliga totalmente o Q2 após este tempo inativo (10 min a 2 horas).
+Put the Q2 into low-power standby after idle playback stops.	Put the Q2 into low-power standby after idle playback stops.	Coloca o Q2 em espera de baixo consumo após pausar a reprodução.
+Power the Q2 completely off after an idle period.	Power the Q2 completely off after an idle period.	Desliga totalmente o Q2 após um período inativo.
+Automatically pause playback and power down after a countdown.	Automatically pause playback and power down after a countdown.	Pausa a reprodução e desliga automaticamente ao fim da contagem.
+Power off completely if the Q2 stays asleep in Standby past this hour limit.	Power off completely if the Q2 stays asleep in Standby past this hour limit.	Desliga totalmente se o Q2 ficar em Espera além deste limite de horas.
+Power off completely if the Q2 stays asleep past this hour limit.	Power off completely if the Q2 stays asleep past this hour limit.	Desliga totalmente se o Q2 permanecer inativo além deste limite de horas.
+Stop battery charging at 80%, preserving long-term battery health.	Stop battery charging at 80%, preserving long-term battery health.	Interrompe a carga em 80%, prolongando a vida útil da bateria.
+Enable or limit battery charging while connected over USB.	Enable or limit battery charging while connected over USB.	Ativa ou limita o carregamento da bateria ao conectar via USB.
+Power down the Wi-Fi radio when idle and wake it automatically on demand.	Power down the Wi-Fi radio when idle and wake it automatically on demand.	Desliga o Wi-Fi quando ocioso e religa automaticamente quando necessário.
+Start and stop playback automatically with USB power in a car.	Start and stop playback automatically with USB power in a car.	Inicia e para a reprodução automaticamente com a energia USB do carro.
+Inspect battery discharge history and runtime statistics.	Inspect battery discharge history and runtime statistics.	Veja o histórico de descarga da bateria e estatísticas de autonomia.
+Automatically resume playback when a Bluetooth audio device connects.	Automatically resume playback when a Bluetooth audio device connects.	Retoma a reprodução automaticamente ao conectar um dispositivo Bluetooth.
+Sync the Q2's volume directly with connected Bluetooth headphones.	Sync the Q2's volume directly with connected Bluetooth headphones.	Sincroniza o volume do Q2 diretamente com fones Bluetooth conectados.
+Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	Usa o Q2 como receptor DAC Bluetooth para celular ou computador.
+Choose Cover Colour, Plain or Blurred Cover for the lock screen.	Choose Cover Colour, Plain or Blurred Cover for the lock screen.	Escolha Cor da capa, Simples ou Capa desfocada para a tela de bloqueio.
+Use the classic glossy unlock slider on the lock screen.	Use the classic glossy unlock slider on the lock screen.	Usa o deslizador clássico brilhante na tela de bloqueio.
+Allow pressing Return to dismiss the lock screen.	Allow pressing Return to dismiss the lock screen.	Permite pressionar Voltar para sair da tela de bloqueio.
+Spin the wheel to slide the lock knob instead of adjusting volume.	Spin the wheel to slide the lock knob instead of adjusting volume.	Gire a roda para deslizar o botão de bloqueio em vez de mudar o volume.
+Hide the Streaming entry from the Home menu.	Hide the Streaming entry from the Home menu.	Oculta a opção Streaming do menu Início.
+Hide the Folder entry from the Home menu.	Hide the Folder entry from the Home menu.	Oculta a opção Pasta do menu Início.
+View and reorder tracks coming up in the playback queue.	View and reorder tracks coming up in the playback queue.	Veja e reordene as próximas faixas na fila de reprodução.
+Open the current track's artist page.	Open the current track's artist page.	Abre a página do artista da faixa atual.
+Open the current track's album page.	Open the current track's album page.	Abre a página do álbum da faixa atual.
+Open the folder containing the current track.	Open the folder containing the current track.	Abre a pasta onde está a faixa atual.
+Toggle shuffled playback order for the current queue.	Toggle shuffled playback order for the current queue.	Ativa ou desativa a reprodução aleatória na fila atual.
+Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode between Off, Repeat All and Repeat One.	Alterna a repetição entre Desligado, Repetir tudo e Repetir uma.
+Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Ajusta a velocidade (1x, 1,25x, 1,5x, 2x). Só para arquivos abaixo de 48 kHz.
+Add the current track to a playlist.	Add the current track to a playlist.	Adiciona a faixa atual a uma playlist.
+Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	Busca e baixa capa e letras para esta faixa.
+Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	Abre o Equalizador para configurar PEQ, 3 bandas ou presets.
+Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	Aquece as cores da tela à noite (Desligado, Ligado ou Auto 19:00-7:00).
+Select a setting to adjust.	Select a setting to adjust.	Selecione um ajuste para configurar.
+Sleep Timer: %d min	Sleep Timer: %d min	Temporizador: %d min
+Sleep Timer: %d:%02d	Sleep Timer: %d:%02d	Temporizador: %d:%02d
+Connect to Wi-Fi first	Connect to Wi-Fi first	Conecte-se ao Wi-Fi primeiro
+Charge Limit is not enforced while the Q2 is off.	Charge Limit is not enforced while the Q2 is off.	O limite de carga não atua com o Q2 desligado.
+Enable Auto-shutdown?	Enable Auto-shutdown?	Ativar desligamento automático?
+Standby may leave the Q2 unresponsive.	Standby may leave the Q2 unresponsive.	O modo Espera pode travar o Q2.
+Use Auto-shutdown instead. Enable Standby?	Use Auto-shutdown instead. Enable Standby?	Use Deslig. automático. Ativar Espera?
+Accept	Accept	Aceitar
+Idle Mode: Off	Idle Mode: Off	Modo inativo: Desligado
+Idle Mode: Auto-Shutdown	Idle Mode: Auto-Shutdown	Modo inativo: Deslig. auto.
+Idle Mode: Auto-Standby	Idle Mode: Auto-Standby	Modo inativo: Espera auto.
+Shutdown Timer: 10 min	Shutdown Timer: 10 min	Desligar após: 10 min
+Shutdown Timer: 30 min	Shutdown Timer: 30 min	Desligar após: 30 min
+Shutdown Timer: 1 hour	Shutdown Timer: 1 hour	Desligar após: 1 hora
+Shutdown Timer: 2 hours	Shutdown Timer: 2 hours	Desligar após: 2 horas
+Enable Auto-Shutdown?	Enable Auto-Shutdown?	Ativar desligamento automático?
+Use Auto-Shutdown instead. Enable Standby?	Use Auto-Shutdown instead. Enable Standby?	Use Deslig. automático. Ativar Espera?
+Boot logo must be a 320x375 JPEG	Boot logo must be a 320x375 JPEG	O logo de boot deve ser JPEG 320x375
+Could not save boot logo	Could not save boot logo	Não foi possível salvar o logo de boot
+Multicolor	Multicolor	Multicor
+Red	Red	Vermelho
+Yellow	Yellow	Amarelo
+Green	Green	Verde
+Teal	Teal	Turquesa
+Blue	Blue	Azul
+Purple	Purple	Roxo
+Pink	Pink	Rosa
+Orange	Orange	Laranja
+Desert	Desert	Deserto
+Olive	Olive	Oliva
+Glacier	Glacier	Geleira
+Deep Blue	Deep Blue	Azul-marinho
+Burgundy	Burgundy	Bordô
+Accent Only	Accent Only	Só destaque
+Whole Screen	Whole Screen	Tela inteira
+Fill	Fill	Preencher
+Show Wordmark	Show Wordmark	Mostrar logotipo
+Tinted Background	Tinted Background	Fundo colorido
+Angled Cover	Angled Cover	Capa inclinada
+Format & Bitrate	Format & Bitrate	Formato e bitrate
+Library on Home	Library on Home	Biblioteca no Início
+Row Preview	Row Preview	Prévia da linha
+Rated Albums	Rated Albums	Álbuns avaliados
+Podcasts	Podcasts	Podcasts
+Audiobooks	Audiobooks	Audiolivros
+None	None	Nenhum
+Rated Artists	Rated Artists	Artistas avaliados
+Play a Tidal album or playlist first	Play a Tidal album or playlist first	Toque um álbum ou playlist do Tidal antes
+Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	Baixando %u de %u. Pressione para parar
+Download Playing Songs	Download Playing Songs	Baixar músicas em reprodução
+Tidal Cache full: %u of %u song saved	Tidal Cache full: %u of %u song saved	Cache Tidal cheio: %u de %u música salva
+Tidal Cache full: %u of %u songs saved	Tidal Cache full: %u of %u songs saved	Cache Tidal cheio: %u de %u músicas salvas
+Downloaded %u of %u song	Downloaded %u of %u song	Baixada %u de %u música
+Downloaded %u of %u songs	Downloaded %u of %u songs	Baixadas %u de %u músicas
+Nothing to play next	Nothing to play next	Nada a tocar a seguir
+Next in Queue	Next in Queue	Próxima na fila
+Next From List	Next From List	Próxima da lista
+Queue changed	Queue changed	Fila alterada
+Never	Never	Nunca
+USB DAC Charging: %s	USB DAC Charging: %s	Carga USB DAC: %s
+Spectrum	Spectrum	Espectro
+Oscilloscope	Oscilloscope	Osciloscópio
+VU Meters	VU Meters	Medidores VU
+Halo	Halo	Halo
+Pulsar	Pulsar	Pulsar
+Contour	Contour	Contorno
+More	More	Mais
+A-B Repeat	A-B Repeat	Repetição A-B
+Speed	Speed	Velocidade
+*Only for 48 kHz and below	*Only for 48 kHz and below	*Apenas para 48 kHz ou menos
+No lyrics	No lyrics	Sem letras
+Genre	Genre	Gênero
+Size	Size	Tamanho
+Year	Year	Ano
+Format	Format	Formato
+Bit Depth	Bit Depth	Profundidade de bits
+Bit Rate	Bit Rate	Taxa de bits
+Sample Rate	Sample Rate	Taxa de amostragem
+Auto Scan	Auto Scan	Busca automática
+Update Library Now	Update Library Now	Atualizar biblioteca agora
+Scan Folders	Scan Folders	Buscar pastas
+OK	OK	OK
+Key Lock	Key Lock	Bloq. de teclas
+Low Gain	Low Gain	Ganho baixo
+USB Storage	USB Storage	Armazenamento USB
+Custom	Custom	Personalizado
+Reset	Reset	Redefinir
+Open this address in a browser:	Open this address in a browser:	Abra este endereço no navegador:
+Downloading	Downloading	Baixando
+Downloaded	Downloaded	Baixadas
+Baidu Netdisk	Baidu Netdisk	Baidu Netdisk
+Sign Out	Sign Out	Sair
+Sign In	Sign In	Entrar
+Scan with the Baidu app to sign in	Scan with the Baidu app to sign in	Escaneie com o app Baidu para entrar
+Baidu encryption protects your privacy	Baidu encryption protects your privacy	A criptografia Baidu protege sua privacidade
+Bluetooth RF test: connect from a computer	Bluetooth RF test: connect from a computer	Teste RF Bluetooth: conecte de um PC
+Press Next to exit	Press Next to exit	Pressione Avançar para sair
+Brightness Test	Brightness Test	Teste de brilho
+Next	Next	Avançar
+Bluetooth Test	Bluetooth Test	Teste de Bluetooth
+Down	Down	Abaixo
+Up	Up	Acima
+Swipe Left	Swipe Left	Deslize à esquerda
+Swipe Right	Swipe Right	Deslize à direita
+Key Test	Key Test	Teste de teclas
+Headphone Test	Headphone Test	Teste de fones
+Plug in single-ended headphones	Plug in single-ended headphones	Conecte fones 3,5 mm
+Play (left male, right female)	Play (left male, right female)	Tocar (esq. masc., dir. fem.)
+Bluetooth Receiver Test	Bluetooth Receiver Test	Teste de receptor Bluetooth
+Battery Test	Battery Test	Teste de bateria
+Battery:	Battery:	Bateria:
+Charging:	Charging:	Carregando:
+microSD Test	microSD Test	Teste microSD
+Touch Test	Touch Test	Teste de toque
+Wi-Fi Test	Wi-Fi Test	Teste de Wi-Fi
+Export Playlists	Export Playlists	Exportar playlists
+Playlist	Playlist	Playlist
+0 songs	0 songs	0 músicas
+Baker Island	Baker Island	Ilha Baker
+Midway	Midway	Midway
+Honolulu	Honolulu	Honolulu
+Anchorage	Anchorage	Anchorage
+Los Angeles	Los Angeles	Los Angeles
+Denver	Denver	Denver
+Mexico City	Mexico City	Cidade do México
+New York	New York	Nova York
+Halifax	Halifax	Halifax
+St. John's	St. John's	St. John's
+Buenos Aires	Buenos Aires	Buenos Aires
+Azores	Azores	Açores
+London	London	Londres
+Amsterdam	Amsterdam	Amsterdã
+Bucharest	Bucharest	Bucareste
+Kuwait	Kuwait	Kuwait
+Tehran	Tehran	Teerã
+Muscat	Muscat	Mascate
+Kabul	Kabul	Cabul
+Karachi	Karachi	Carachi
+Dhaka	Dhaka	Daca
+Bangkok	Bangkok	Bangcoc
+Shanghai	Shanghai	Xangai
+Tokyo	Tokyo	Tóquio
+Adelaide	Adelaide	Adelaide
+Sydney	Sydney	Sydney
+Fiji	Fiji	Fiji
+Marquesas	Marquesas	Marquesas
+South Georgia	South Georgia	Geórgia do Sul
+Colombo	Colombo	Colombo
+Kathmandu	Kathmandu	Katmandu
+Yangon	Yangon	Yangon
+Eucla	Eucla	Eucla
+L. Howe	L. Howe	L. Howe
+Noumea	Noumea	Numeá
+Chatham	Chatham	Chatham
+Tongatapu	Tongatapu	Tongatapu
+Kiritimati	Kiritimati	Kiritimati
+Chicago	Chicago	Chicago
+Phoenix	Phoenix	Phoenix
+Kolkata	Kolkata	Calcutá
+Brisbane	Brisbane	Brisbane
+Auckland	Auckland	Auckland

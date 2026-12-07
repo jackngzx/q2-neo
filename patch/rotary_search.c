@@ -380,6 +380,82 @@ static void rs_rebuild_rows(void) {
     widget_invalidate_force(rs.page, (void *)0);
 }
 
+typedef struct {
+    const char *sql;
+    const char *col1;
+    const char *col2;
+    const char *query;
+    int c1, c2;
+    unsigned found, limit;
+    int min_rank;
+} rs_rom_ctx_t;
+
+static int rs_rom_cb(void *vctx, int ncol, char **vals, char **cols) {
+    rs_rom_ctx_t *c = vctx;
+    if (c->found >= c->limit) return 0;
+    if (c->c1 < 0) {
+        for (int i = 0; i < ncol; ++i) {
+            if (cols[i] && c->col1 && !strcmp(cols[i], c->col1)) c->c1 = i;
+            if (cols[i] && c->col2 && !strcmp(cols[i], c->col2)) c->c2 = i;
+        }
+        if (c->c1 < 0) c->c1 = 9999;
+    }
+    int m = 0;
+    if (c->c1 < ncol && vals[c->c1]) m = romanize_match(vals[c->c1], c->query);
+    if (m < c->min_rank && c->c2 >= 0 && c->c2 < ncol && vals[c->c2]) {
+        int m2 = romanize_match(vals[c->c2], c->query);
+        if (m2 > m) m = m2;
+    }
+    if (m >= c->min_rank) {
+        db_song_row_callback((void *)0, ncol, vals, cols);
+        c->found++;
+    }
+    return 0;
+}
+
+static int rs_rom_sql(void *vctx) {
+    rs_rom_ctx_t *c = vctx;
+    return !c->sql || era_sql(c->sql, rs_rom_cb, c) ? 0 : -1;
+}
+
+static int rs_has_dup(void *dst, void *row, int kind) {
+    unsigned n = deque_size(dst);
+    int atype = I(artist_type, 0) == 1;
+    for (unsigned i = 0; i < n; ++i) {
+        void *e = deque_at(dst, i);
+        if (kind == RS_ROW_ARTIST) {
+            const char *a = atype ? P(row, REC_ALBUM_ARTIST) : P(row, REC_ARTIST);
+            const char *b = atype ? P(e, REC_ALBUM_ARTIST) : P(e, REC_ARTIST);
+            if (a && b && !strcasecmp(a, b)) return 1;
+        } else if (kind == RS_ROW_ALBUM) {
+            const char *a1 = P(row, REC_ALBUM), *b1 = P(e, REC_ALBUM);
+            const char *a2 = P(row, REC_ALBUM_ARTIST), *b2 = P(e, REC_ALBUM_ARTIST);
+            if (a1 && b1 && !strcasecmp(a1, b1) && !strcasecmp(a2 ? a2 : "", b2 ? b2 : ""))
+                return 1;
+        } else {
+            const char *a = P(row, REC_PATH), *b = P(e, REC_PATH);
+            if (a && b && !strcmp(a, b) && I(row, REC_CUE_START) == I(e, REC_CUE_START)) return 1;
+        }
+    }
+    return 0;
+}
+
+/* Append romanized matches (Japanese Kana/Kanji + Korean Hangul) from a non-ASCII SQLite scan. */
+static void rs_rom_append(void *dst, const char *sql, const char *col1, const char *col2,
+                          const char *query, unsigned limit, int kind, int min_rank) {
+    if (!dst || !romanize_ascii_query(query)) return;
+    if (deque_size(dst) >= limit) return;
+    void *extra = song_list();
+    if (!extra) return;
+    rs_rom_ctx_t ctx = { sql, col1, col2, query, -1, -1, 0, limit, min_rank };
+    staged_into(extra, rs_rom_sql, &ctx);
+    for (unsigned i = 0, n = deque_size(extra); i < n && deque_size(dst) < limit; ++i) {
+        void *r = deque_at(extra, i);
+        if (!rs_has_dup(dst, r, kind)) _deque_push_back(dst, r);
+    }
+    deque_destroy(extra);
+}
+
 static void rs_run_query(void) {
     stop_timer(&rs.query_timer);
     rs_free_lists();
@@ -394,6 +470,7 @@ static void rs_run_query(void) {
         return;
     }
     const char *acol = I(artist_type, 0) == 1 ? "albumsonger" : "songer";
+    int rom = romanize_ascii_query(rs.query);
     char sql[1024];
 
     rs.artists = song_list();
@@ -404,6 +481,15 @@ static void rs_run_query(void) {
                     "group by %s collate nocase order by %s collate nocase limit %d",
                     MUSIC_WHERE, acol, acol, esc, acol, acol, RS_MAX_ARTISTS);
         staged_into(rs.artists, rs_sql_rows, sql);
+        if (rom && deque_size(rs.artists) < RS_MAX_ARTISTS) {
+            tk_snprintf(sql, sizeof sql,
+                        "select * from songtable where %s"
+                        " and ifnull(%s,'')<>'' and %s glob '*[^ -~]*' "
+                        "group by %s collate nocase order by %s collate nocase",
+                        MUSIC_WHERE, acol, acol, acol, acol);
+            rs_rom_append(rs.artists, sql, acol, (void *)0, rs.query, RS_MAX_ARTISTS, RS_ROW_ARTIST,
+                          1);
+        }
     }
 
     rs.albums = song_list();
@@ -415,16 +501,35 @@ static void rs_run_query(void) {
                     "order by album collate nocase limit %d",
                     MUSIC_WHERE, esc, RS_MAX_ALBUMS);
         staged_into(rs.albums, rs_sql_rows, sql);
+        if (rom && deque_size(rs.albums) < RS_MAX_ALBUMS) {
+            tk_snprintf(sql, sizeof sql,
+                        "select * from songtable where %s"
+                        " and ifnull(album,'')<>'' and album glob '*[^ -~]*' "
+                        "group by album collate nocase, ifnull(albumsonger,'') collate nocase "
+                        "order by album collate nocase",
+                        MUSIC_WHERE);
+            rs_rom_append(rs.albums, sql, "album", (void *)0, rs.query, RS_MAX_ALBUMS, RS_ROW_ALBUM,
+                          1);
+        }
     }
 
     rs.songs = song_list();
     if (rs.songs) {
         tk_snprintf(sql, sizeof sql,
                     "select * from songtable where %s"
-                    " and (title like '%%%s%%' escape '\\' or filename like '%%%s%%' escape '\\') "
-                    "order by title collate nocase limit %d",
+                    " and (name like '%%%s%%' escape '\\' or filename like '%%%s%%' escape '\\') "
+                    "order by name collate nocase limit %d",
                     MUSIC_WHERE, esc, esc, RS_MAX_SONGS);
         staged_into(rs.songs, rs_sql_rows, sql);
+        if (rom && deque_size(rs.songs) < RS_MAX_SONGS) {
+            tk_snprintf(sql, sizeof sql,
+                        "select * from songtable where %s"
+                        " and (name glob '*[^ -~]*' or filename glob '*[^ -~]*') "
+                        "order by name collate nocase",
+                        MUSIC_WHERE);
+            rs_rom_append(rs.songs, sql, "name", "filename", rs.query, RS_MAX_SONGS, RS_ROW_SONG,
+                          1);
+        }
     }
 
     rs_rebuild_rows();
@@ -722,11 +827,77 @@ static void rsq_query_top(const char *q) {
     if (dq) {
         tk_snprintf(sql, sizeof sql,
                     "select * from songtable where %s "
-                    "and (title like '%%%s%%' escape '\\' or filename like '%%%s%%' escape '\\') "
-                    "order by case when title like '%s%%' escape '\\' then 0 else 1 end, "
-                    "title collate nocase limit 1",
+                    "and (name like '%%%s%%' escape '\\' or filename like '%%%s%%' escape '\\') "
+                    "order by case when name like '%s%%' escape '\\' then 0 else 1 end, "
+                    "name collate nocase limit 1",
                     MUSIC_WHERE, esc, esc, esc);
         staged_into(dq, rs_sql_rows, sql);
+        if (deque_size(dq) > 0) {
+            void *r = deque_at(dq, 0);
+            char tbuf[512];
+            const char *who = P(r, REC_ARTIST);
+            rsq.rec_list = dq;
+            rsq.kind = RS_ROW_SONG;
+            tk_snprintf(rsq.title, sizeof rsq.title, "%s", track_name(tbuf, sizeof tbuf, r));
+            tk_snprintf(rsq.sub, sizeof rsq.sub, "%s", who ? who : "");
+            return;
+        }
+        deque_destroy(dq);
+    }
+
+    /* 4. Romaji / Hangul romanized fallback (Artist -> Album -> Song). */
+    if (!romanize_ascii_query(q)) return;
+    dq = song_list();
+    if (dq) {
+        tk_snprintf(sql, sizeof sql,
+                    "select * from songtable where %s and ifnull(%s,'')<>'' "
+                    "and %s glob '*[^ -~]*' group by %s collate nocase order by %s collate nocase",
+                    MUSIC_WHERE, acol, acol, acol, acol);
+        rs_rom_append(dq, sql, acol, (void *)0, q, 1, RS_ROW_ARTIST, 2);
+        if (!deque_size(dq)) rs_rom_append(dq, sql, acol, (void *)0, q, 1, RS_ROW_ARTIST, 1);
+        if (deque_size(dq) > 0) {
+            void *r = deque_at(dq, 0);
+            const char *who = I(artist_type, 0) == 1 ? P(r, REC_ALBUM_ARTIST) : P(r, REC_ARTIST);
+            if (!who || !*who) who = P(r, REC_ARTIST);
+            rsq.rec_list = dq;
+            rsq.kind = RS_ROW_ARTIST;
+            tk_snprintf(rsq.title, sizeof rsq.title, "%s", who ? who : "");
+            return;
+        }
+        deque_destroy(dq);
+    }
+    dq = song_list();
+    if (dq) {
+        tk_snprintf(sql, sizeof sql,
+                    "select * from songtable where %s and ifnull(album,'')<>'' "
+                    "and album glob '*[^ -~]*' "
+                    "group by album collate nocase, ifnull(albumsonger,'') collate nocase "
+                    "order by album collate nocase",
+                    MUSIC_WHERE);
+        rs_rom_append(dq, sql, "album", (void *)0, q, 1, RS_ROW_ALBUM, 2);
+        if (!deque_size(dq)) rs_rom_append(dq, sql, "album", (void *)0, q, 1, RS_ROW_ALBUM, 1);
+        if (deque_size(dq) > 0) {
+            void *r = deque_at(dq, 0);
+            const char *alb = P(r, REC_ALBUM);
+            const char *who = P(r, REC_ALBUM_ARTIST);
+            if (!who || !*who) who = P(r, REC_ARTIST);
+            rsq.rec_list = dq;
+            rsq.kind = RS_ROW_ALBUM;
+            tk_snprintf(rsq.title, sizeof rsq.title, "%s", alb ? alb : "");
+            tk_snprintf(rsq.sub, sizeof rsq.sub, "%s", who ? who : "");
+            return;
+        }
+        deque_destroy(dq);
+    }
+    dq = song_list();
+    if (dq) {
+        tk_snprintf(sql, sizeof sql,
+                    "select * from songtable where %s "
+                    "and (name glob '*[^ -~]*' or filename glob '*[^ -~]*') "
+                    "order by name collate nocase",
+                    MUSIC_WHERE);
+        rs_rom_append(dq, sql, "name", "filename", q, 1, RS_ROW_SONG, 2);
+        if (!deque_size(dq)) rs_rom_append(dq, sql, "name", "filename", q, 1, RS_ROW_SONG, 1);
         if (deque_size(dq) > 0) {
             void *r = deque_at(dq, 0);
             char tbuf[512];

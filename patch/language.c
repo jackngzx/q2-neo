@@ -1,26 +1,21 @@
-/* Languages (docs/internals.md#languages). Q2 Pod is English. A card app whose q2app says lang=1
- * carries translations, lang/<code>.tsv: a first line "# " and the language's own name, then a line
- * a text, three fields tab apart: its key, the English it was written for and the translation
- * (\n, \t and \\ escaped). System settings' Language row shows while such an app is on the card;
- * its page (stock's, its rows replaced) lists English and each table, and a pick copies the table
- * to /mnt/data, names it in config.ini and restarts. Every start reads the copy, so the card can
- * go. Stock's keys, and the
- * assets' tr_text, reach it through locale_info_tr (ringnav_locale_tr); Q2 Pod's own English
- * through tr(), its key the English itself. A line counts only for the English it was written
- * for, with the same printf conversions and a text: a relabelled row, a changed sentence or a key
- * the pack hasn't caught up with shows English. */
+/* Languages (docs/internals.md#languages). Q2 Neo ships built-in translations under /release/lang
+ * as <code>.tsv files: a first line "# " and the language's own name, then one line per text,
+ * three tab-separated fields: its key, the English it was written for, and the translation (\n,
+ * \t and \\ escaped). Settings -> System -> Language (stock's page, its rows replaced) lists
+ * English and every bundled table; a pick writes LANG under [Q2POD] in /mnt/data/config.ini and
+ * restarts. Stock's keys and asset tr_text reach it through locale_info_tr (ringnav_locale_tr);
+ * Q2 Neo's own English reaches it through tr(), its key the English itself. A line counts only
+ * for the English it was written for, with matching printf conversions and non-empty text: any
+ * relabelled row, changed sentence, or missing key falls back to English. */
 #include "navigation.h"
 
-#define LANG_DATA PEQ_ROOT "/mnt/data" /* the copy, q2-lang-<code>.tsv */
-#define LANG_CARD PEQ_ROOT "/mnt/mmc"
-#define LANG_BYTES (1u << 20)              /* a table's most */
-#define LANG_FONT LANG_DATA "/q2-font.ttf" /* script.c's GLYPH_FONT, a pack's lang/font.ttf */
-#define LANG_FONT_BYTES (4u << 20)
-#define LANG_PICKS 48 /* the page's tables */
+#define LANG_DIR PEQ_ROOT "/release/lang" /* bundled tables, <code>.tsv */
+#define LANG_BYTES (1u << 20)             /* a table's most */
+#define LANG_PICKS 48                     /* max tables listed on Language page */
 
 extern const char *stock_locale_tr_trampoline(void *, const char *);
 extern int stock_language_trampoline(widget_t *, void *), ringnav_reboot(void);
-static int active(char *code, char *copy, unsigned n);
+static int active(char *code, char *path, unsigned n);
 
 typedef struct {
     const char *key, *en, *text;
@@ -30,8 +25,8 @@ static struct {
     unsigned n;
     char *raw;
     lang_line_t *line;
-    int picks; /* the page's tables: code, own name, the card file */
-    char code[LANG_PICKS][12], name[LANG_PICKS][48], file[LANG_PICKS][96];
+    int picks; /* the page's tables: code and native display name */
+    char code[LANG_PICKS][12], name[LANG_PICKS][48];
     int zh; /* the language in use is Chinese: its code starts "zh" */
 } lg;
 
@@ -129,14 +124,14 @@ static const char *find(const char *key, const char *en) {
     return 0;
 }
 
-/* The copy read once, on the first text asked for (the UI thread's, as stock builds Home). A line
- * without three fields, a key or a text, or with other conversions than its English, is skipped.
- * ponytail: the whole file stays in RAM, LANG_BYTES at most. */
+/* Read the active table once on the first text asked for (the UI thread's, as stock builds Home).
+ * A line without three fields, a key or a text, or with other conversions than its English, is
+ * skipped. ponytail: the whole file stays in RAM, LANG_BYTES at most. */
 static void lang_load(void) {
     unsigned n = 0, lines = 1, m = 0;
-    char code[256], copy[96];
+    char code[256], path[96];
     lg.loaded = 1;
-    char *raw = active(code, copy, sizeof copy) ? read_all(copy, LANG_BYTES, &n) : 0;
+    char *raw = active(code, path, sizeof path) ? read_all(path, LANG_BYTES, &n) : 0;
     if (!raw) return;
     for (unsigned i = 0; i < n; ++i) lines += raw[i] == '\n';
     lang_line_t *line = calloc(lines, sizeof *line);
@@ -172,7 +167,7 @@ static void lang_load(void) {
  * thread, 0 before the first text is asked for. */
 int language_zh(void) { return lg.zh; }
 
-/* Q2 Pod's own English, translated: the same pointer when the language has no line for it. */
+/* Q2 Neo's own English, translated: the same pointer when the language has no line for it. */
 const char *tr(const char *en) {
     if (!lg.loaded) lang_load();
     const char *t = en && lg.n ? find(en, en) : 0;
@@ -180,7 +175,7 @@ const char *tr(const char *en) {
 }
 
 /* locale_info_tr: stock's text for key (its en_US table's, or key itself when the table has
- * none, as an asset's English tr_text), then the copy's line for that key and that English. */
+ * none, as an asset's English tr_text), then the active table's line for that key and English. */
 const char *ringnav_locale_tr(void *info, const char *key) {
     const char *en = stock_locale_tr_trampoline(info, key);
     if (!lg.loaded) lang_load();
@@ -195,11 +190,10 @@ const char *ringnav_locale_tr(void *info, const char *key) {
  * free text starts there: a text box (input_type 0, as stock reads it at 0x69f77c). A sign-in
  * keeps the letters: a password box (kbwifipass_dialog and searchbox_dialog name kb_default_t9
  * for theirs), Wi-Fi's editwifi_dialog, whose one text box takes a network's name or its
- * password, and a card app's field (addon.c marks it _ringnav_letters).
+ * password, and fields marked _ringnav_letters.
  * ponytail: stock's engine has Simplified pinyin alone (0x6b1060: zh_cn or en_us), so a
  * Traditional pack gets Simplified candidates and Japanese or Korean have no method; another
- * needs an engine of its own. A box is a sign-in only by those marks: q2app has no password
- * field, so a card app's field rows all keep the letters, a Chinese user name too. */
+ * needs an engine of its own. */
 void language_keyboard(widget_t *kb) {
     if (tk_strcmp(widget_get_prop_str(kb, "name", ""), "kb_default_t9")) return;
     input_method_t *im = input_method();
@@ -236,53 +230,33 @@ static int table_code(const char *name, char *code) {
 }
 
 /* The language in use: LANG under Q2POD names it (code holds 256, stock's config line) and its
- * copy, /mnt/data/q2-lang-<code>.tsv, into copy, is there. A config.ini replaced (Reset) or
- * emptied, or a copy gone (Remove), is English: 0, code "". */
-static int active(char *code, char *copy, unsigned n) {
+ * bundled table, /release/lang/<code>.tsv, into path, is there. A config.ini replaced (Reset) or
+ * emptied, or an unknown code, is English: 0, code "". */
+static int active(char *code, char *path, unsigned n) {
     toolsReadConfig("/mnt/data/config.ini", "Q2POD", "LANG", code, "");
     code[255] = 0;
     if (*code && code_len(code) == strlen(code)) {
-        tk_snprintf(copy, n, LANG_DATA "/q2-lang-%s.tsv", code);
-        if (!access(copy, 0)) return 1;
+        tk_snprintf(path, n, LANG_DIR "/%s.tsv", code);
+        if (!access(path, 0)) return 1;
     }
     *code = 0;
     return 0;
 }
 
-static int valid_id(const char *s) {
-    unsigned k = 0;
-    for (; s[k]; ++k)
-        if (k + 1 >= 16 ||
-            !((s[k] >= 'a' && s[k] <= 'z') || (s[k] >= '0' && s[k] <= '9') || s[k] == '-'))
-            return 0;
-    return k > 0;
-}
-
-/* Each language pack directory on the card whose q2app says lang=1: fn(its lang folder, ctx). */
-static void lang_apps(int (*fn)(const char *dir, void *ctx), void *ctx) {
-    char raw[512], path[96];
-    void *d = opendir(LANG_CARD);
-    for (struct dirent *e; d && (e = readdir(d));) {
-        if (e->d_name[0] != '.' || !valid_id(e->d_name + 1)) continue;
-        tk_snprintf(path, sizeof path, LANG_CARD "/%s/q2app", e->d_name);
-        if (!state_read(path, raw, sizeof raw) || number(raw, "lang") != 1) continue;
-        tk_snprintf(path, sizeof path, LANG_CARD "/%s/lang", e->d_name);
-        if (fn(path, ctx)) break;
-    }
-    if (d) closedir(d);
-}
-
-/* A lang folder's tables into lg's picks (the UI thread's: the page's rows), a code once, the
- * first app's; the name its first line's, after "# ", else the code. */
-static int picks_add(const char *dir, void *unused) {
-    void *t = opendir(dir);
+/* Scan bundled tables in LANG_DIR into lg's picks (sorted by code), reading each table's native
+ * display name from its first "# " line (falling back to the code). Returns 1 when any table is
+ * present. */
+int language_offered(void) {
+    lg.picks = 0;
+    void *t = opendir(LANG_DIR);
     for (struct dirent *f; t && (f = readdir(t)) && lg.picks < LANG_PICKS;) {
         int i = lg.picks, dup = 0;
         if (!table_code(f->d_name, lg.code[i])) continue;
         for (int j = 0; j < i; ++j) dup |= !strcmp(lg.code[j], lg.code[i]);
-        tk_snprintf(lg.file[i], sizeof lg.file[i], "%s/%s", dir, f->d_name);
-        char head[sizeof lg.name[i] + 2] = "";
-        void *h = dup ? 0 : fopen(lg.file[i], "rb");
+        if (dup) continue;
+        char path[96], head[sizeof lg.name[i] + 2] = "";
+        tk_snprintf(path, sizeof path, LANG_DIR "/%s", f->d_name);
+        void *h = fopen(path, "rb");
         if (!h) continue;
         head[fread(head, 1, sizeof head - 1, h)] = 0;
         fclose(h);
@@ -293,60 +267,43 @@ static int picks_add(const char *dir, void *unused) {
         lg.picks++;
     }
     if (t) closedir(t);
-    return 0;
-}
-
-/* System settings' Language row (navigation.c ringnav_systemset): shown while the card has a
- * table to pick. */
-int language_offered(void) {
-    lg.picks = 0;
-    lang_apps(picks_add, 0);
+    for (int i = 1; i < lg.picks; ++i) {
+        char tc[12], tn[48];
+        memcpy(tc, lg.code[i], sizeof tc);
+        memcpy(tn, lg.name[i], sizeof tn);
+        int j = i - 1;
+        while (j >= 0 && strcmp(lg.code[j], tc) > 0) {
+            memcpy(lg.code[j + 1], lg.code[j], sizeof tc);
+            memcpy(lg.name[j + 1], lg.name[j], sizeof tn);
+            --j;
+        }
+        memcpy(lg.code[j + 1], tc, sizeof tc);
+        memcpy(lg.name[j + 1], tn, sizeof tn);
+    }
     return lg.picks > 0;
 }
 
-/* b (n bytes) into dst whole, through a .new and a rename, so a cut leaves the old copy or none; an
- * empty b too, which blob_io's one-item write counts as failed. */
-static int copy_buf(const char *dst, void *b, unsigned n) {
-    char tmp[100];
-    tk_snprintf(tmp, sizeof tmp, "%s.new", dst);
-    if (blob_io(dst, tmp, b, n, 1) || (!n && !rename(tmp, dst))) return 1;
-    unlink(tmp);
-    return 0;
-}
-
-/* A pick: the new table's copy, then LANG, then the old copy gone, so a cut keeps the old
- * language, or English. */
+/* A pick: write LANG under [Q2POD] in config.ini and restart. */
 static int lang_pick(void *ctx, event_t *event) {
+    (void)event;
     int i = (int)(long)ctx; /* -1 English */
-    char was[256], old[96], copy[96];
-    int had = active(was, old, sizeof old);
+    char was[256], path[96];
+    active(was, path, sizeof path);
     if (i >= lg.picks || !strcmp(was, i < 0 ? "" : lg.code[i])) return 0;
     if (!restart_asked()) return 0;
-    if (i >= 0) {
-        tk_snprintf(copy, sizeof copy, LANG_DATA "/q2-lang-%s.tsv", lg.code[i]);
-        unsigned n = 0; /* lg.file[i] (LANG_BYTES at most) whole into copy, as copy_buf */
-        char *b = read_all(lg.file[i], LANG_BYTES, &n);
-        int ok = b && copy_buf(copy, b, n);
-        free(b);
-        if (!ok) {
-            toast(tr("Couldn't copy the language"));
-            return 0;
-        }
-    }
     toolsWriteConfig("/mnt/data/config.ini", "Q2POD", "LANG", i < 0 ? "" : lg.code[i]);
-    if (had) unlink(old);
     ringnav_reboot();
     return 0;
 }
 
 /* systemset_language_page_init: stock's list of its own tables gives way to English and the
- * card's, the one in use ticked, as Theme's rows are. */
+ * bundled tables, the one in use ticked. */
 int ringnav_language(widget_t *win, void *ctx) {
     int result = stock_language_trampoline(win, ctx);
     widget_t *view = win ? widget_lookup(win, "scroll_view_language", 1) : (void *)0;
     if (!view) return result;
-    char was[256], copy[96];
-    active(was, copy, sizeof copy);
+    char was[256], path[96];
+    active(was, path, sizeof path);
     language_offered();
     widget_destroy_children(view);
     for (int i = -1; i < lg.picks; ++i)
@@ -355,60 +312,4 @@ int ringnav_language(widget_t *win, void *ctx) {
                                       lang_pick, (void *)(long)i),
                              i < 0 ? "English" : lg.name[i]);
     return result;
-}
-
-typedef struct {
-    char name[24], file[96];
-} lang_find_t;
-static int file_in(const char *dir, void *ctx) {
-    lang_find_t *f = ctx;
-    tk_snprintf(f->file, sizeof f->file, "%s/%s", dir, f->name);
-    if (!access(f->file, 0)) return 1;
-    *f->file = 0;
-    return 0;
-}
-
-/* The first lang folder's name (the table or the font) copied to dst when it differs; none on the
- * card changes nothing: the copy is the Q2's. */
-static void refresh(lang_find_t *f, const char *dst, unsigned max) {
-    unsigned a = 0;
-    lang_apps(file_in, f);
-    char *card = *f->file ? read_all(f->file, max, &a) : 0;
-    int font = !strcmp(dst, LANG_FONT);
-    if (card && !(font && !sfnt_whole((unsigned char *)card, a)) && !file_holds(dst, card, a, max))
-        copy_buf(dst, card, a);
-    free(card);
-}
-
-/* The card mounted (system.c's logo thread) or an app installed (netupdate.c's worker): the table
- * in use and a pack's font, for right-to-left titles in any language (script.c), copied again when
- * the card's differ, so a pack's update shows from the next start. Its own scan: lg's picks are
- * the UI thread's. */
-void language_sync(void) {
-    char code[256], copy[96];
-    lang_find_t f = { "font.ttf", "" };
-    refresh(&f, LANG_FONT, LANG_FONT_BYTES);
-    if (!active(code, copy, sizeof copy)) return;
-    tk_snprintf(f.name, sizeof f.name, "%s.tsv", code);
-    refresh(&f, copy, LANG_BYTES);
-}
-
-/* The App Store's Remove of the app in the card folder dir (netupdate.c's worker, before its
- * files go): when its q2app says lang=1, every copy and the font go, so the next start is English.
- * Only the copies: config.ini is the UI thread's to write, and LANG without its copy reads as
- * English. */
-void language_removing(const char *dir) {
-    char raw[512], path[128];
-    tk_snprintf(path, sizeof path, LANG_CARD "/%s/q2app", dir);
-    if (!state_read(path, raw, sizeof raw) || number(raw, "lang") != 1) return;
-    unlink(LANG_FONT);
-    void *d = opendir(LANG_DATA);
-    for (struct dirent *e; d && (e = readdir(d));) {
-        unsigned k = strlen(e->d_name);
-        if (strncmp(e->d_name, "q2-lang-", 8) || k < 12 || strcmp(e->d_name + k - 4, ".tsv"))
-            continue;
-        tk_snprintf(path, sizeof path, LANG_DATA "/%s", e->d_name);
-        unlink(path);
-    }
-    if (d) closedir(d);
 }

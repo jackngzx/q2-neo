@@ -1,0 +1,1263 @@
+# Русский
+History_record	History record	История
+about_cardcap	Card Capacity	Ёмкость карты
+about_cardremain	Remaining	Свободно
+about_ipaddr	IP Address	IP-адрес
+about_model	Model	Модель
+about_more	*Our sincere thanks go to the DiamondBond team and all its enthusiasts for their ingenuity, outstanding solutions, and generous contributions.	*Искренняя благодарность команде DiamondBond и всем энтузиастам за изобретательность, блестящие решения и щедрый вклад.
+about_sn	Serial Number	Серийный номер
+about_version	Version	Версия
+about_wifimac	Wi-Fi MAC	MAC-адрес Wi-Fi
+album	Album	Альбом
+albumsinger	Album artist	Исполнитель альбома
+allmusic	All Songs	Все песни
+audio_settings	Audio settings	Настройки звука
+baidu_login	Log In	Войти
+baidu_login_tips1	Please use Baidu Netdisk or Baidu App to scan the code to login	Отсканируйте код в Baidu Netdisk или приложении Baidu для входа
+baidu_login_tips2	Baidu encryption technology protects your privacy and security	Технология шифрования Baidu защищает вашу конфиденциальность
+baidu_loginout	Log Out	Выйти
+baidunet_floderinfo_failed	Failed to get file list	Не удалось получить список файлов
+batch_addplaylist	Add to Playlist	В плейлист
+bt_adjvol	Bluetooth Headset Volume Control	Громкость BT-наушников
+bt_compatiabledev	Compatible Device	Доступные устройства
+bt_name	Bluetooth Name	Имя Bluetooth
+bt_paireddev	Paired Device	Сопряжённые устройства
+bt_quality	Quality	Качество
+bt_search	Scan now	Поиск устройств
+btcode_aac	AAC	AAC
+btcode_aptx	aptX	aptX
+btcode_aptxhd	aptX HD	aptX HD
+btcode_ldacauto	LDAC Connection (auto)	LDAC (авто)
+btcode_ldachq	LDAC HQ	LDAC HQ
+btcode_ldacst	LDAC Standard	LDAC стандарт
+btcode_sbc	SBC	SBC
+btcode_sbchq	SBC HQ	SBC HQ
+custom_eq	Custom	Свой
+display_backlight	Brightness	Яркость
+display_lighttime	Screen Off Time	Таймер экрана
+display_screenlock	Lock Screen	Экран блокировки
+dsdmode_d2p	D2P	D2P
+dsdmode_dop	DOP	DOP
+dsdmode_native	Native	Нативный
+eq_blues	Blues	Блюз
+eq_classical	Classical	Классика
+eq_club	Club	Клубная
+eq_custom1	Custom1	Свой 1
+eq_custom2	Custom2	Свой 2
+eq_custom3	Custom3	Свой 3
+eq_dance	Dance	Танцевальная
+eq_doublebass	Sub-bass	Саб-бас
+eq_jazz	Jazz	Джаз
+eq_metal	Metal	Метал
+eq_only48kmsg	EQ only for files below 48kHz.	Эквалайзер только для файлов ниже 48 кГц.
+eq_pop	Pop	Поп
+eq_reset	Reset	Сброс
+eq_rock	Rock	Рок
+eq_vocal	Vocal	Вокал
+fav	Favourites	Избранное
+filter_delayfast	Low Delay Fast Roll-off	Быстрый спад (мал. зад.)
+filter_delayslow	Low Delay Slow Roll-off	Плавный спад (мал. зад.)
+filter_fast	Fast Roll-off	Быстрый спад
+filter_slow	Slow Roll-off	Плавный спад
+frequentplay	Frequent	Частые
+gain_high	High	Высокое
+gain_low	Low	Низкое
+genre	Genre	Жанр
+genre_statistics	Total %d songs	Всего песен: %d
+hr	Hi-Res	Hi-Res
+keyboard_keyword	Please enter keyword	Введите запрос
+keyboard_netname	Please enter network name	Введите имя сети
+keyboard_password	Please enter password	Введите пароль
+keylock_all	Lock Volume & Buttons	Блок. громкости и кнопок
+keylock_info	Only effective when the screen is off	Действует только при выключенном экране
+keylock_info2	Effective on Lockscreen and when Screen Off	Действует на экране блокировки и при выкл. экране
+keylock_key	Lock Buttons Only	Блок. только кнопок
+keylock_volume	Lock Volume Only	Блок. только громкости
+lan_english	English	English
+lan_french	Français	Français
+lan_german	Deutsch	Deutsch
+lan_italian	Italiano	Italiano
+lan_japanese	日本語	日本語
+lan_korean	한국어	한국어
+lan_polish	Polski	Polski
+lan_russian	Русский	Русский
+lan_simplified	简体中文	简体中文
+lan_spanish	español	español
+lan_thai	ภาษาไทย	ภาษาไทย
+lan_traditional	繁體中文	繁體中文
+lan_ukrainian	Українська	Українська
+lighttime_15s	15s	15 с
+lighttime_1min	1min	1 мин
+lighttime_2min	2min	2 мин
+lighttime_30min	30min	30 мин
+lighttime_30s	30s	30 с
+lighttime_5min	5min	5 мин
+lighttime_lyricmode	Lyrics mode	Режим текста
+lighttime_off	Off	Выкл.
+list_baidu	Baidu Netdisk	Baidu Netdisk
+list_tidal	TIDAL	TIDAL
+local_album	Albums	Альбомы
+local_allmusic	Local Songs	Локальные песни
+local_allsongs	Songs	Песни
+local_fav	Favourites	Избранное
+local_frequentplay	Frequent	Частые
+local_genre	Genres	Жанры
+local_hr	Hi-Res	Hi-Res
+local_playlist	Playlists	Плейлисты
+local_recentadd	Recently Added	Недавно добавленные
+local_recentplay	Recent	Недавние
+local_songer	Artists	Исполнители
+local_upmusic	Update Library	Обновить медиатеку
+login_out	Logout	Выйти
+memplay_location	Location	Позиция
+memplay_off	Off	Выкл.
+memplay_track	Track	Трек
+msg_actionnotsupport	Non-local songs, not currently supported	Нелокальные песни пока не поддерживаются
+msg_actionscan	Scan music?	Сканировать музыку?
+msg_add_task	Please enter the URL of the file you want to download	Введите URL файла для загрузки
+msg_addfailed	Adding Failed	Ошибка добавления
+msg_addfavsuccess	Added To Fav	Добавлено в избранное
+msg_addplaylistsuccess	Added To Playlist	Добавлено в плейлист
+msg_autoshutdown	Shutdown	Выключение
+msg_btabnormal	Bluetooth abnormal	Сбой Bluetooth
+msg_btinit_run	Bluetooth Starting	Запуск Bluetooth
+msg_btreconnect	Reconnect Bluetooth?	Переподключить Bluetooth?
+msg_cardeject	Audio Disconnected	Аудио отключено
+msg_cardinsert	Audio Connected	Аудио подключено
+msg_checkfw	Checking FW	Проверка прошивки
+msg_checkfwerr	FW. Check Error	Ошибка проверки прошивки
+msg_closesynclink	Please close SyncLink	Закройте SyncLink
+msg_confirmupdate	Confirm Update?	Подтвердить обновление?
+msg_connected	Connected	Подключено
+msg_connecting	Connecting	Подключение
+msg_delalbum	Delete Album?	Удалить альбом?
+msg_delalbumfailed	Failed To Delete Album	Не удалось удалить альбом
+msg_delalbumsuccess	Album Deleted	Альбом удалён
+msg_delartist	Delete Artist?	Удалить исполнителя?
+msg_delartistsuccess	Artist Deleted	Исполнитель удалён
+msg_delete_task	Are you sure you want to delete the download task?	Удалить задачу загрузки?
+msg_deletesource	Also delete source file	Также удалить исходный файл
+msg_delfile	Are you sure you want to delete this file?	Удалить этот файл?
+msg_delfile	Delete File?	Удалить файл?
+msg_delfilefailed	Failed To Delete File	Не удалось удалить файл
+msg_delfilesuccess	File Deleted	Файл удалён
+msg_delgenre	Delete Genre?	Удалить жанр?
+msg_delgenresuccess	Genre Deleted	Жанр удалён
+msg_delplaylist	Delete Playlist?	Удалить плейлист?
+msg_delplaylistfailed	Failed To Delete Playlist	Не удалось удалить плейлист
+msg_delplaylistsuccess	Playlist Deleted	Плейлист удалён
+msg_delsong	Delete Song?	Удалить песню?
+msg_delsongfailed	Failed To Delete Song	Не удалось удалить песню
+msg_delsongsuccess	Song Deleted	Песня удалена
+msg_disconnected	Disconnected	Отключено
+msg_disonnectbt	Please disconnect the bluetooth device	Отключите устройство Bluetooth
+msg_downloadpath	Download path is	Путь загрузки:
+msg_exist_task	The download task already exists	Задача загрузки уже существует
+msg_exitairplay	Quit AirPlay?	Выйти из AirPlay?
+msg_exportplaylist	Export Playlist?	Экспортировать плейлист?
+msg_exportsuccess	Export successful	Экспорт выполнен
+msg_factorysuccess	Restore to factory settings succeeded	Заводские настройки восстановлены
+msg_favsuccess	Added To Fav	Добавлено в избранное
+msg_file_exist	The file already exists	Файл уже существует
+msg_importplaylist	Import Playlists?	Импортировать плейлисты?
+msg_importsuccess	Successfully imported	Импорт выполнен
+msg_initsetsuccess	All settings initialized successfully	Настройки сброшены
+msg_latestfw	Latest Fw. Installed	Установлена последняя прошивка
+msg_linkerror	WiFi Connection Error	Ошибка подключения Wi-Fi
+msg_lowarn	Line Out sets max volume, continue?	Линейный выход включит макс. громкость. Продолжить?
+msg_lowpower	Low Battery	Низкий заряд батареи
+msg_namenull	The name can't be empty	Имя не может быть пустым
+msg_netnameerr	Network Must Be Named	Укажите имя сети
+msg_no	Cancel	Отмена
+msg_no_storage	Storage is full. Some songs couldn't be added.	Память заполнена. Часть песен не добавлена.
+msg_noheadset	Playback is disabled without headphones. Please insert headphones.	Воспроизведение без наушников отключено. Подключите наушники.
+msg_nosongs	No songs in this folder	В этой папке нет песен
+msg_notalbuminfo	This file has no Album data	В файле нет данных об альбоме
+msg_notfile	File Not Found	Файл не найден
+msg_notfolder	Folder not found	Папка не найдена
+msg_notfoundfw	Fw. Not Found	Прошивка не найдена
+msg_notmemory	Memory is not enough	Недостаточно памяти
+msg_notmemory	Out of memory	Недостаточно памяти
+msg_notnetwork	Network Disconnected	Сеть отключена
+msg_nototg	No OTG Found	OTG не найден
+msg_notplaylist	Playlist Not Found	Плейлист не найден
+msg_notsongerinfo	This file has no Artist data	В файле нет данных об исполнителе
+msg_notsonglist	No Song List	Нет списка песен
+msg_notspecdir	Folder not specified	Папка не указана
+msg_notsupport	Not Supported	Не поддерживается
+msg_notsupportdel	Can't be removed	Нельзя удалить
+msg_nottf	No TF Card Found	Карта памяти не найдена
+msg_otgeject	OTG Disconnected	OTG отключён
+msg_otginfoerr	Failed To Get Version Info	Не удалось получить версию
+msg_otginsert	OTG Connected	OTG подключён
+msg_paircode	Bluetooth Code	Код Bluetooth
+msg_paired	Paired	Сопряжено
+msg_playlistexist	Playlist Already Exists	Плейлист уже существует
+msg_playlistfull	Could not create playlist	Не удалось создать плейлист
+msg_poweroff	Shut Down?	Выключить?
+msg_resetdbsuccess	Reset completed	Сброс выполнен
+msg_restarting	Restarting	Перезагрузка
+msg_shortpasswd	8 Digits PIN At Least	Минимум 8 символов
+msg_start_download_task	start the download task	запустить загрузку
+msg_stop_download_task	stop the download task	остановить загрузку
+msg_testmode	Enter test mode?	Войти в тестовый режим?
+msg_tfeject	TF Card Removed	Карта памяти извлечена
+msg_tfinsert	TF Card Inserted	Карта памяти вставлена
+msg_unpaired	Unpaired	Сопряжение удалено
+msg_unpairing	unpair?	Удалить сопряжение?
+msg_unsupportformat	Unsupported format	Формат не поддерживается
+msg_update	Confirmed	Подтверждено
+msg_wificancelsave	Delete Record?	Удалить сеть?
+msg_wifidisconnect	Disconnect Now?	Отключиться сейчас?
+msg_yes	OK	ОК
+navigation_all	All	Все
+netservice_airplay	AirPlay	AirPlay
+netservice_dlna	DLNA	DLNA
+netservice_wifitrans	Wi-Fi File Transfer	Передача по Wi-Fi
+no_search	No search results	Ничего не найдено
+not_allmusic	Currently no songs	Пока нет песен
+otgdownload_percent	FW Downloaded	Прошивка загружена
+outputway	Output Options	Параметры выхода
+play_all	Play All	Воспроизвести всё
+player_abrepeat	AB Repeat	Повтор A-B
+player_albuminfo	Look up Album	Открыть альбом
+player_bitdepth	Bit Depth	Разрядность
+player_bitrate	Bitrate	Битрейт
+player_delete	Delete Song	Удалить песню
+player_encoding	Encoding	Кодировка
+player_era	Year	Год
+player_filesize	File Size	Размер файла
+player_location	Location	Расположение
+player_msgmul	*Affecting only files below 48khz	*Только для файлов ниже 48 кГц
+player_multiple	Multiple Speed	Скорость воспроизв.
+player_nolyric	No Lyrics	Нет текста
+player_onlinesearch	Download Cover & Lyrics	Скачать обложку и текст
+player_playlist	Queue	Очередь
+player_samplerate	Sample Rate	Дискретизация
+player_songerinfo	Look up Artist	Открыть исполнителя
+player_unknown	Unknown	Неизвестно
+player_unknown	Unknown Artist	Неизвестный исполнитель
+playlist	Playlist	Плейлист
+playlist_create	New playlist	Новый плейлист
+playlist_export	Export playlist	Экспорт плейлиста
+playlist_import	Import playlist	Импорт плейлиста
+playmode_listplay	List Play	По порядку
+playmode_repeatall	Repeat All	Повтор всех
+playmode_repeattrack	Repeat Track	Повтор трека
+playmode_shuffle	Shuffle	Вперемешку
+playset_balance	Channel Balance	Баланс каналов
+playset_bootvol	Default Volume	Начальная громкость
+playset_covermode	Enlarged Album Art	Крупная обложка
+playset_dsdoutput	DSD Output Mode	Режим выхода DSD
+playset_eq	EQ	Эквалайзер
+playset_filter	Digital Filters	Цифровые фильтры
+playset_foldercover	Folder Album Cover	Обложки в папках
+playset_folderjump	Folder Skip	Переход между папками
+playset_gain	Gain	Усиление
+playset_gapless	Gapless	Без пауз
+playset_maxvol	Max Volume	Макс. громкость
+playset_memplay	Memory Playback	Память воспроизведения
+playset_noplay	Require Output (Beta)	Требовать выход (бета)
+playset_playmode	Play Mode	Режим воспроизведения
+playset_replaygain	ReplayGain	ReplayGain
+playset_usbaudiovol	USB Audio Output	Аудиовыход USB
+playset_volcover	Volume and Album Display	Громкость и обложка
+powerm_deep_off	Standby	Режим ожидания
+powerm_sleep	Sleep Timer	Таймер сна
+recentadd	Recently Added	Недавно добавленные
+recentplay	Recent	Недавние
+rename	Rename	Переименовать
+renamesuccess	Successfully renamed	Переименовано
+replaygain_track	Song	Песня
+reset_factory	Full Factory Reset	Полный сброс
+reset_initdatabase	Reset Database	Сброс базы данных
+reset_initset	Reset Settings Only	Сброс только настроек
+scan_automatic	Automatic Update	Автообновление
+scan_now	Scan music now	Сканировать сейчас
+scan_spec	Scan specified folders	Сканировать папки
+scan_startscan	Scan	Сканировать
+scan_updatefinish	Library Updated,%d Updated	Медиатека обновлена: %d
+scan_updating	Updating No.%d	Обновление %d
+scover_cover	Cover	Обложка
+scover_lyric	Lyrics	Тексты
+screenlock_about	Custom Lock Screen	Свой экран блокировки
+screenlock_info1	1. Put the pictures in a folder named "lockscreenimage" at the top of the card.	1. Поместите картинки в папку "lockscreenimage" в корне карты.
+screenlock_info2	2. PNG or JPG, exactly 375 x 320 pixels, under 1 MB each.	2. PNG или JPG, ровно 375 x 320 пикс., до 1 МБ каждый.
+screenlock_info3	3. Up to 5 pictures.	3. До 5 изображений.
+screenlock_timeshow	Show Time	Показывать время
+search_tips1	Search for music,artists,albums,genres	Поиск музыки, исполнителей, альбомов, жанров
+search_track	Track	Трек
+singerbyalbum	Sort by album artist	По исполнителю альбома
+singerbysong	Sort by song artist	По исполнителю песни
+small_album	Albums	Альбомы
+small_coverflow	Album Wall	Стена альбомов
+small_folder	Folder	Папки
+small_local	Local Songs	Локальные песни
+small_playing	Now Playing	Сейчас играет
+small_playset	Playback	Воспроизведение
+small_stream	Streaming	Стриминг
+small_sysset	System	Система
+songer	Artist	Исполнитель
+sort_addtime	Time added	По дате добавления
+sort_alphabet	Alphabetical	По алфавиту
+sort_filename	File name	По имени файла
+sort_format	File format	По формату
+sort_time_asc	Time added (ascending)	По дате (сначала старые)
+sort_time_desc	Time added (descending)	По дате (сначала новые)
+standbyoff_10min	2 hours	2 часа
+standbyoff_1min	10 min	10 мин
+standbyoff_3min	30 min	30 мин
+standbyoff_5min	1 hour	1 час
+standbyoff_deep	Auto-Standby	Автоожидание
+standbyoff_deepinfo	After 5 minute of idle,device will go into standby mode.	Через 5 мин простоя плеер перейдёт в режим ожидания.
+standbyoff_saver	Auto-Shutdown	Автовыключение
+synclink_off	Off	Выкл.
+system_about	About	Об устройстве
+system_carmode	In-Vehicle Mode	Автомобильный режим
+system_display	Display	Экран
+system_general	General	Основные
+system_keylock	Buttons Lock	Блокировка кнопок
+system_keytone	Key Tone	Звук кнопок
+system_language	Language	Язык
+system_navshow	Show Navigation Bar	Панель навигации
+system_netservice	Network	Сеть
+system_powermanager	Power	Питание
+system_prove	Certification	Сертификация
+system_reset	Reset Settings	Сброс настроек
+system_sys	System	Система
+system_time	Date & Time	Дата и время
+system_update	System Update	Обновление системы
+system_wheelmode	Wheel Function	Функция колеса
+system_wifiset	Wireless	Беспроводные сети
+timedate_24h	24-Hour	24-часовой формат
+timedate_auto	Automatic Time Set	Автонастройка времени
+timedate_manual	Set Time Manually	Настроить вручную
+timezone_gmt+1	(GMT+01:00)Europe/Amsterdam	(GMT+01:00) Европа/Амстердам
+timezone_gmt+10	(GMT+10:00)Australia/Sydney	(GMT+10:00) Австралия/Сидней
+timezone_gmt+12	(GMT+12:00)Pacific/Fiji	(GMT+12:00) Океания/Фиджи
+timezone_gmt+2	(GMT+02:00)Europe/Bucharest	(GMT+02:00) Европа/Бухарест
+timezone_gmt+3	(GMT+03:00)Asia/Kuwait	(GMT+03:00) Азия/Кувейт
+timezone_gmt+3_30	(GMT+03:30)Asia/Tehran	(GMT+03:30) Азия/Тегеран
+timezone_gmt+4	(GMT+04:00)Asia/Muscat	(GMT+04:00) Азия/Маскат
+timezone_gmt+4_30	(GMT+04:30)Asia/Kabul	(GMT+04:30) Азия/Кабул
+timezone_gmt+5	(GMT+05:00)Asia/Karachi	(GMT+05:00) Азия/Карачи
+timezone_gmt+6	(GMT+06:00)Asia/Almaty	(GMT+06:00) Азия/Алматы
+timezone_gmt+7	(GMT+07:00)Asia/Bangkok	(GMT+07:00) Азия/Бангкок
+timezone_gmt+8	(GMT+08:00)Asia/Shanghai	(GMT+08:00) Азия/Шанхай
+timezone_gmt+9	(GMT+09:00)Asia/Tokyo	(GMT+09:00) Азия/Токио
+timezone_gmt+9_30	(GMT+09:30)Australia/Adelaide	(GMT+09:30) Австралия/Аделаида
+timezone_gmt-0	(GMT 00:00)Europe/London	(GMT 00:00) Европа/Лондон
+timezone_gmt-1	(GMT-01:00)Atlantic/Azores	(GMT-01:00) Атлантика/Азоры
+timezone_gmt-10	(GMT-10:00)Pacific/Honolulu	(GMT-10:00) Океания/Гонолулу
+timezone_gmt-11	(GMT-11:00)Pacific/Midway	(GMT-11:00) Океания/Мидуэй
+timezone_gmt-12	(GMT-12:00)Pacific/Kwajalein	(GMT-12:00) Океания/Кваджалейн
+timezone_gmt-3	(GMT-03:00)America/Argentina/Buenos_Aires	(GMT-03:00) Америка/Буэнос-Айрес
+timezone_gmt-3_30	(GMT-03:30)America/St_Johns	(GMT-03:30) Америка/Сент-Джонс
+timezone_gmt-4	(GMT-04:00)Canada/Atlantic	(GMT-04:00) Канада/Атлантическое
+timezone_gmt-5	(GMT-05:00)America/New_York	(GMT-05:00) Америка/Нью-Йорк
+timezone_gmt-6	(GMT-06:00)America/Mexico_City	(GMT-06:00) Америка/Мехико
+timezone_gmt-7	(GMT-07:00)America/Denver	(GMT-07:00) Америка/Денвер
+timezone_gmt-8	(GMT-08:00)America/Tijuana	(GMT-08:00) Америка/Тихуана
+timezone_gmt-9	(GMT-09:00)America/Anchorage	(GMT-09:00) Америка/Анкоридж
+timezone_select	Time Zone Selection	Часовой пояс
+title_downloaded	Downloaded	Загружено
+title_downloading	Downloading	Загрузка
+title_more	More	Ещё
+title_sort	List sort order	Сортировка списка
+update_online	Network update	Обновление по сети
+update_tf	TF card update	Обновление с карты
+usb_chargeswitch	USB DAC Charging	Зарядка USB DAC
+usbmode_audio	USB AUDIO	USB AUDIO
+usbmode_connect	USB Connected	USB подключён
+usbmode_dac	USB DAC	USB DAC
+usbmode_disconnect	USB Disconnected	USB отключён
+usbmode_storge	USB Storage	USB-накопитель
+usbvol_adjust	Volume Variable	Регулируемая громкость
+usbvol_fixed	Volume Fixed	Фиксированная громкость
+wheelmode_menu	Menu Mode	Режим меню
+wheelmode_volume	Volume Mode	Режим громкости
+wifi_addnetwork	Add Network	Добавить сеть
+wifi_choice	Select Network	Выбор сети
+wifi_scan	Scanning	Поиск сетей
+wifiset_bt	Bluetooth	Bluetooth
+wifiset_synclink	SyncLink	SyncLink
+wifiset_wifi	Wi-Fi	Wi-Fi
+wifits_info1	Enter the following URL into your internet browser:	Откройте этот адрес в браузере:
+%d song	%d song	%d песня
+%d songs	%d songs	%d песен
+%d min	%d min	%d мин
+Album	Album	Альбом
+Unknown Album	Unknown Album	Неизвестный альбом
+All Songs	All Songs	Все песни
+%d album	%d album	%d альбом
+%d albums	%d albums	%d альбомов
+AM	AM	AM
+PM	PM	PM
+The card is in use over USB	The card is in use over USB	Карта используется по USB
+Storage unavailable	Storage unavailable	Накопитель недоступен
+The card is full	The card is full	Карта заполнена
+Couldn't save	Couldn't save	Не удалось сохранить
+Saved to battery-log.txt	Saved to battery-log.txt	Сохранено в battery-log.txt
+Battery History	Battery History	История батареи
+Unplug to start	Unplug to start	Отключите кабель для начала
+Export Log	Export Log	Экспорт журнала
+%d:%02d AM	%d:%02d AM	%d:%02d AM
+%d:%02d PM	%d:%02d PM	%d:%02d PM
+Jan	Jan	Янв
+Feb	Feb	Фев
+Mar	Mar	Мар
+Apr	Apr	Апр
+May	May	Май
+Jun	Jun	Июн
+Jul	Jul	Июл
+Aug	Aug	Авг
+Sep	Sep	Сен
+Oct	Oct	Окт
+Nov	Nov	Ноя
+Dec	Dec	Дек
+Save	Save	Сохранить
+Sort: Album	Sort: Album	Сортировка: Альбом
+Sort: Artist	Sort: Artist	Сортировка: Исполнитель
+Sort: Recently Added	Sort: Recently Added	Сортировка: Недавние
+Sort: Most Played	Sort: Most Played	Сортировка: Частые
+Sort: Random	Sort: Random	Сортировка: Случайно
+Sort: Year	Sort: Year	Сортировка: Год
+%u song	%u song	%u песня
+%u songs	%u songs	%u песен
+All albums	All albums	Все альбомы
+Albums	Albums	Альбомы
+Preparing artwork… %d/%d	Preparing artwork… %d/%d	Подготовка обложек… %d/%d
+Update Library first	Update Library first	Сначала обновите медиатеку
+Cancel	Cancel	Отмена
+File not found	File not found	Файл не найден
+Missing	Missing	Отсутствует
+%u Song	%u Song	%u песня
+%u Songs	%u Songs	%u песен
+%u Album	%u Album	%u альбом
+%u Albums	%u Albums	%u альбомов
+%u Service	%u Service	%u сервис
+%u Services	%u Services	%u сервисов
+%u.%u GB Free	%u.%u GB Free	Свободно %u.%u ГБ
+Library	Library	Медиатека
+Streaming	Streaming	Стриминг
+Settings	Settings	Настройки
+Crossfade: %d s	Crossfade: %d s	Кроссфейд: %d с
+Crossfade: Off	Crossfade: Off	Кроссфейд: Выкл.
+Wheel Sensitivity: %d%%	Wheel Sensitivity: %d%%	Чувств. колеса: %d%%
+Resume Songs: %d min	Resume Songs: %d min	Продолжать от: %d мин
+Resume Songs: Off	Resume Songs: Off	Продолжать треки: Выкл.
+Night Shift: %dK	Night Shift: %dK	Ночной свет: %dK
+Night Shift: Auto	Night Shift: Auto	Ночной свет: Авто
+Night Shift: Off	Night Shift: Off	Ночной свет: Выкл.
+Swap L/R	Swap L/R	Поменять Л/П
+Mono Audio	Mono Audio	Монозвук
+Crossfade needs Gapless	Crossfade needs Gapless	Для кроссфейда нужно «Без пауз»
+Off	Off	Выкл.
+Auto	Auto	Авто
+Night Shift	Night Shift	Ночной свет
+Resume Songs	Resume Songs	Продолжать треки
+Wheel Sensitivity	Wheel Sensitivity	Чувствительность колеса
+Crossfade	Crossfade	Кроссфейд
+Measuring song lengths…	Measuring song lengths…	Измерение длительности…
+Quick Library Scan	Quick Library Scan	Быстрое сканирование
+Full Library Scan	Full Library Scan	Полное сканирование
+On	On	Вкл.
+%d of %d songs	%d of %d songs	%d из %d песен
+Updating Library	Updating Library	Обновление медиатеки
+Connected	Connected	Подключено
+Eject before disconnecting	Eject before disconnecting	Извлеките перед отключением
+Nothing playing	Nothing playing	Ничего не играет
+Search	Search	Поиск
+Shuffle	Shuffle	Вперемешку
+Most Played	Most Played	Часто слушаемые
+Link Last.fm	Link Last.fm	Привязать Last.fm
+Upload Scrobbles	Upload Scrobbles	Отправить скробблы
+Tidal Downloads	Tidal Downloads	Загрузки Tidal
+Internet Radio	Internet Radio	Интернет-радио
+Configuration	Configuration	Конфигурация
+Could not save to this card	Could not save to this card	Не удалось сохранить на карту
+Retry	Retry	Повторить
+This code is no longer valid	This code is no longer valid	Код больше недействителен
+New code	New code	Новый код
+Approve access on your phone first	Approve access on your phone first	Сначала подтвердите доступ на телефоне
+Last.fm link failed	Last.fm link failed	Ошибка привязки Last.fm
+Done	Done	Готово
+Scan and approve on your phone	Scan and approve on your phone	Отсканируйте и подтвердите на телефоне
+Could not display the code	Could not display the code	Не удалось показать код
+Checking approval	Checking approval	Проверка подтверждения
+Getting Last.fm code	Getting Last.fm code	Получение кода Last.fm
+Finishing Last.fm request	Finishing Last.fm request	Завершение запроса Last.fm
+Check the Last.fm API key and secret	Check the Last.fm API key and secret	Проверьте API-ключ и секрет Last.fm
+Too many songs to shuffle	Too many songs to shuffle	Слишком много песен для перемешивания
+Shuffle Songs	Shuffle Songs	Перемешать песни
+Shuffle Albums	Shuffle Albums	Перемешать альбомы
+Shuffle Folders	Shuffle Folders	Перемешать папки
+Albums and folders take a moment to shuffle	Albums and folders take a moment to shuffle	Перемешивание альбомов и папок займёт немного времени
+No plays yet	No plays yet	Пока нет прослушиваний
+%u play	%u play	%u воспр.
+%u plays	%u plays	%u воспр.
+No downloads yet	No downloads yet	Пока нет загрузок
+Clear All Downloads…	Clear All Downloads…	Очистить все загрузки…
+%u track	%u track	%u трек
+%u tracks	%u tracks	%u треков
+Remove Downloads?	Remove Downloads?	Удалить загрузки?
+Keeps settings	Keeps settings	Настройки сохранятся
+Remove	Remove	Удалить
+%02ds	%02ds	%02dс
+%ds	%ds	%dс
+Era unavailable	Era unavailable	Эпоха недоступна
+Album not found	Album not found	Альбом не найден
+%u album	%u album	%u альбом
+%u albums	%u albums	%u альбомов
+Play All	Play All	Воспроизвести всё
+Every song, shuffled	Every song, shuffled	Все песни вперемешку
+Decades	Decades	Десятилетия
+Years	Years	Годы
+Era	Era	Эпоха
+No dated albums yet	No dated albums yet	Нет альбомов с указанием года
+Long Songs	Long Songs	Длинные треки
+No songs over 10 minutes	No songs over 10 minutes	Нет песен длиннее 10 минут
+Measuring songs… %d/%d	Measuring songs… %d/%d	Измерение песен… %d/%d
+Measuring songs…	Measuring songs…	Измерение песен…
+Name	Name	Название
+Artist	Artist	Исполнитель
+Year Ascending	Year Ascending	Год (по возрастанию)
+Year Descending	Year Descending	Год (по убыванию)
+Recently Added	Recently Added	Недавно добавленные
+Title	Title	Название
+Modified	Modified	Изменён
+Sort	Sort	Сортировка
+Sort By	Sort By	Сортировать
+Sunday	Sunday	Воскресенье
+Monday	Monday	Понедельник
+Tuesday	Tuesday	Вторник
+Wednesday	Wednesday	Среда
+Thursday	Thursday	Четверг
+Friday	Friday	Пятница
+Saturday	Saturday	Суббота
+Sun	Sun	Вс
+Mon	Mon	Пн
+Tue	Tue	Вт
+Wed	Wed	Ср
+Thu	Thu	Чт
+Fri	Fri	Пт
+Sat	Sat	Сб
+MD	MD	DM
+%u of %u	%u of %u	%u из %u
+slide to unlock	slide to unlock	разблокировать
+Release to search	Release to search	Отпустите для поиска
+Pull to search	Pull to search	Потяните для поиска
+Delete	Delete	Удалить
+Sleep Timer	Sleep Timer	Таймер сна
+Lock Screen	Lock Screen	Экран блокировки
+Colour	Colour	Цвет
+Everything	Everything	Всё
+Buttons only	Buttons only	Только кнопки
+Volume only	Volume only	Только громкость
+Charge Limit (%u%%)	Charge Limit (%u%%)	Лимит заряда (%u%%)
+Wake: Single Press	Wake: Single Press	Пробуждение: 1 нажатие
+Wake: Double Press	Wake: Double Press	Пробуждение: 2 нажатия
+Artist View: Grid	Artist View: Grid	Вид исполнит.: Сетка
+Artist View: Cover Flow	Artist View: Cover Flow	Вид исполнит.: Cover Flow
+Artist View: List	Artist View: List	Вид исполнит.: Список
+Year Order: Newest First	Year Order: Newest First	По году: Сначала новые
+Year Order: Oldest First	Year Order: Oldest First	По году: Сначала старые
+Artists: Artist	Artists: Artist	Исполнители: Исполнитель
+Artists: Album Artist	Artists: Album Artist	Исполнители: Исп. альбома
+Resume on Connect	Resume on Connect	Автовоспр. при подкл.
+Artist Album Order: Year	Artist Album Order: Year	Альбомы исполн.: По году
+Artist Album Order: A–Z	Artist Album Order: A–Z	Альбомы исполн.: А–Я
+Volume Guard	Volume Guard	Защита громкости
+Hold Return: Now Playing	Hold Return: Now Playing	Удерж. Назад: Сейчас играет
+Hold Return: Home	Hold Return: Home	Удерж. Назад: Главная
+Standby Shutdown: Off	Standby Shutdown: Off	Выкл. из ожидания: Выкл.
+Standby Shutdown: %u h	Standby Shutdown: %u h	Выкл. из ожидания: %u ч
+Control Device Volume	Control Device Volume	Громкость устройства
+Refresh Cover Flow	Refresh Cover Flow	Обновить Cover Flow
+Key Tone	Key Tone	Звук кнопок
+In-Vehicle Mode	In-Vehicle Mode	Автомобильный режим
+Smart Wi-Fi	Smart Wi-Fi	Умный Wi-Fi
+Enlarged Album Art	Enlarged Album Art	Крупная обложка
+Folder Album Cover	Folder Album Cover	Обложки в папках
+Fast Navigation	Fast Navigation	Быстрая прокрутка
+Playlist View: List	Playlist View: List	Вид плейлистов: Список
+Playlist View: Cover Flow	Playlist View: Cover Flow	Вид плейлистов: Cover Flow
+Scan Song Durations	Scan Song Durations	Сканир. длительность
+Position Bar	Position Bar	Полоса позиции
+Hide Streaming	Hide Streaming	Скрыть Стриминг
+Hide Folder	Hide Folder	Скрыть Папки
+Update Notifications	Update Notifications	Уведомл. об обновлениях
+Album View: List	Album View: List	Вид альбомов: Список
+Album View: Grid	Album View: Grid	Вид альбомов: Сетка
+Hide Hi-Res	Hide Hi-Res	Скрыть Hi-Res
+Receive Audio	Receive Audio	Приём аудио
+Log Failed Artwork	Log Failed Artwork	Лог ошибок обложек
+Hide Duplicate Albums	Hide Duplicate Albums	Скрыть дубли альбомов
+Hide Duplicate Songs	Hide Duplicate Songs	Скрыть дубли песен
+Background: Cover Colour	Background: Cover Colour	Фон: Цвет обложки
+Background: Plain	Background: Plain	Фон: Однотонный
+Background: Blurred Cover	Background: Blurred Cover	Фон: Размытая обложка
+Classic Slider	Classic Slider	Классический ползунок
+Return Unlocks	Return Unlocks	Разблок. кнопкой Назад
+Wheel Unlocks	Wheel Unlocks	Разблок. колесом
+Hold Play: Queue Menu	Hold Play: Queue Menu	Удерж. Пуск: Меню очереди
+Hold Play: Now Playing	Hold Play: Now Playing	Удерж. Пуск: Сейчас играет
+Hold Centre: Shut Down	Hold Centre: Shut Down	Удерж. Центр: Выключение
+Hold Centre: Queue Menu	Hold Centre: Queue Menu	Удерж. Центр: Меню очереди
+Hold Centre: Options	Hold Centre: Options	Удерж. Центр: Опции
+Hold Play: Options	Hold Play: Options	Удерж. Пуск: Опции
+Hold Play: Lock Screen	Hold Play: Lock Screen	Удерж. Пуск: Блокировка
+Settings Guide	Settings Guide	Подсказки настроек
+Search: QWERTY	Search: QWERTY	Поиск: QWERTY
+Search: Rotary	Search: Rotary	Поиск: Колесом
+Cover Flow rebuilds artwork next time	Cover Flow rebuilds artwork next time	Cover Flow пересоберёт обложки при следующем открытии
+Turn Bluetooth off and on to apply	Turn Bluetooth off and on to apply	Выключите и включите Bluetooth для применения
+Sleep & Standby	Sleep & Standby	Сон и ожидание
+Battery & System	Battery & System	Батарея и система
+Folder Root: %s	Folder Root: %s	Корневая папка: %s
+Folder Root: Card	Folder Root: Card	Корневая папка: Карта
+Update Library	Update Library	Обновить медиатеку
+Folders	Folders	Папки
+Audio & Output	Audio & Output	Звук и выходы
+Level & Gain	Level & Gain	Уровень и усиление
+Channels	Channels	Каналы
+DAC & Output	DAC & Output	ЦАП и выходы
+Playback	Playback	Воспроизведение
+Session	Session	Сеанс
+Press Centre to Change Mode	Press Centre to Change Mode	Нажмите Центр для смены режима
+Press Centre to Turn On or Off	Press Centre to Turn On or Off	Нажмите Центр для вкл./выкл.
+Press Centre When Finished	Press Centre When Finished	Нажмите Центр по завершении
+OK to Disconnect	OK to Disconnect	Можно отключить
+Shut Down	Shut Down	Выключить
+Now Playing	Now Playing	Сейчас играет
+Cover Flow	Cover Flow	Cover Flow
+EQ	EQ	Эквалайзер
+Balance	Balance	Баланс
+Home: Split	Home: Split	Главная: Разделённый
+Home: Full	Home: Full	Главная: Полный
+Home: Carousel	Home: Carousel	Главная: Карусель
+Battery: Icon	Battery: Icon	Батарея: Значок
+Battery: Percent	Battery: Percent	Батарея: Проценты
+Battery: Icon + Percent	Battery: Icon + Percent	Батарея: Значок и проц.
+Battery: Percent Inside	Battery: Percent Inside	Батарея: Проц. внутри
+Dark Theme: On	Dark Theme: On	Тёмная тема: Вкл.
+Dark Theme: Off	Dark Theme: Off	Тёмная тема: Выкл.
+Dark Theme: Auto	Dark Theme: Auto	Тёмная тема: Авто
+Shortcut: None	Shortcut: None	Ярлык: Нет
+Shortcut: %s	Shortcut: %s	Ярлык: %s
+Rounded Corners	Rounded Corners	Скруглённые углы
+Smart Awake	Smart Awake	Умный экран
+Click With Headphones	Click With Headphones	Щелчок в наушниках
+Single Press Scrub	Single Press Scrub	Перемотка 1 нажатием
+Time in Title	Time in Title	Время в заголовке
+Restart to apply?	Restart to apply?	Перезагрузить для применения?
+Restart	Restart	Перезагрузка
+Location	Location	Расположение
+Unknown	Unknown	Неизвестно
+Appearance	Appearance	Оформление
+Controls	Controls	Управление
+Home & Status Bar	Home & Status Bar	Главная и строка сост.
+System	System	Система
+Shortcut	Shortcut	Ярлык
+Display & Lock	Display & Lock	Экран и блокировка
+Screen	Screen	Экран
+Sorting & Display	Sorting & Display	Сортировка и вид
+Duplicates & Cache	Duplicates & Cache	Дубли и кэш
+Look & Feel	Look & Feel	Внешний вид
+Screens & Layout	Screens & Layout	Экраны и макет
+Home	Home	Главная
+Status Bar	Status Bar	Строка состояния
+Hide from Menus	Hide from Menus	Скрыть из меню
+Wheel & Feedback	Wheel & Feedback	Колесо и отклик
+Button Holds	Button Holds	Удержание кнопок
+Lock & Wake	Lock & Wake	Блокировка и пробуждение
+Wi-Fi	Wi-Fi	Wi-Fi
+Bluetooth	Bluetooth	Bluetooth
+SyncLink	SyncLink	SyncLink
+Music	Music	Музыка
+Interface	Interface	Интерфейс
+Connections	Connections	Подключения
+Device	Device	Устройство
+No albums	No albums	Нет альбомов
+No artists	No artists	Нет исполнителей
+No composers	No composers	Нет композиторов
+No genres	No genres	Нет жанров
+Chapter %d	Chapter %d	Глава %d
+Chapters	Chapters	Главы
+Could not read chapters	Could not read chapters	Не удалось прочитать главы
+No embedded chapters	No embedded chapters	Нет встроенных глав
+Too long to read chapters on the Q2	Too long to read chapters on the Q2	Слишком длинный файл для чтения глав на Q2
+Loading chapters…	Loading chapters…	Загрузка глав…
+Tidal Cache: %s	Tidal Cache: %s	Кэш Tidal: %s
+Could not save setting	Could not save setting	Не удалось сохранить настройку
+Streaming stopped	Streaming stopped	Стриминг остановлен
+Stop Streaming Services	Stop Streaming Services	Остановить сервисы стриминга
+No %s folder on the card	No %s folder on the card	На карте нет папки %s
+CFW. Version	CFW. Version	Версия CFW
+space	space	пробел
+Update to %s	Update to %s	Обновить до %s
+Latest firmware installed	Latest firmware installed	Установлена последняя прошивка
+Can't reach GitHub	Can't reach GitHub	Нет доступа к GitHub
+No update for this build	No update for this build	Нет обновлений для этой сборки
+Can't write to the card	Can't write to the card	Ошибка записи на карту
+Download cancelled	Download cancelled	Загрузка отменена
+GitHub is busy, try later	GitHub is busy, try later	GitHub перегружен, попробуйте позже
+The download was damaged, try again	The download was damaged, try again	Файл повреждён, попробуйте снова
+Downloading %d%%	Downloading %d%%	Загрузка %d%%
+Cancelling…	Cancelling…	Отмена…
+Reconnecting…	Reconnecting…	Переподключение…
+Verifying…	Verifying…	Проверка…
+Checking…	Checking…	Проверка…
+Needs %u MB more space	Needs %u MB more space	Нужно ещё %u МБ свободного места
+Update downloaded: use TF card update	Update downloaded: use TF card update	Обновление загружено: обновите с карты
+Charge the battery first	Charge the battery first	Сначала зарядите батарею
+Can't start the download	Can't start the download	Не удалось начать загрузку
+Downloading…	Downloading…	Загрузка…
+Q2 Neo %s is out: System Update → Network update	Q2 Neo %s is out: System Update → Network update	Вышла Q2 Neo %s: Обновление системы → По сети
+%d of %d	%d of %d	%d из %d
+Playback Speed: Podcasts & Audiobooks only	Playback Speed: Podcasts & Audiobooks only	Скорость: только подкасты и аудиокниги
+PEQ	PEQ	PEQ
+3-Band	3-Band	3-пол.
+All	All	Все
+One	One	Один
+Repeat	Repeat	Повтор
+Playback Speed	Playback Speed	Скорость воспроизв.
+Brightness	Brightness	Яркость
+Cover Colors	Cover Colors	Цвета обложки
+Dark Theme	Dark Theme	Тёмная тема
+Night Mode	Night Mode	Ночной режим
+Folder not found	Folder not found	Папка не найдена
+Options	Options	Опции
+Up Next	Up Next	Далее
+Go to Artist	Go to Artist	К исполнителю
+Go to Album	Go to Album	К альбому
+Go to Folder	Go to Folder	К папке
+PLAYBACK	PLAYBACK	ВОСПРОИЗВЕДЕНИЕ
+Add to Playlist	Add to Playlist	Добавить в плейлист
+Download	Download	Скачать
+SETTINGS	SETTINGS	НАСТРОЙКИ
+Album lyrics	Album lyrics	Тексты альбома
+LRCLIB stopped answering	LRCLIB stopped answering	LRCLIB перестал отвечать
+Cancelled	Cancelled	Отменено
+%d saved	%d saved	Сохранено: %d
+%d not found	%d not found	Не найдено: %d
+%d already had lyrics	%d already had lyrics	Уже с текстом: %d
+%d failed	%d failed	Ошибок: %d
+Album lyrics: no songs on the card	Album lyrics: no songs on the card	Тексты альбома: нет песен на карте
+Can't reach LRCLIB	Can't reach LRCLIB	Нет доступа к LRCLIB
+Download Album Lyrics	Download Album Lyrics	Скачать тексты альбома
+Downloading %d of %d	Downloading %d of %d	Загрузка %d из %d
+No album songs on the card	No album songs on the card	На карте нет песен альбома
+file exceeds 16384 bytes	file exceeds 16384 bytes	файл больше 16384 байт
+line exceeds 512 bytes	line exceeds 512 bytes	строка длиннее 512 байт
+embedded NUL	embedded NUL	недопустимый символ NUL
+unsupported filter form	unsupported filter form	неподдерживаемый формат фильтра
+expected Preamp: <gain> dB	expected Preamp: <gain> dB	ожидается Preamp: <дБ> dB
+preamp outside -60..24 dB or invalid number	preamp outside -60..24 dB or invalid number	предусиление вне -60..24 дБ или неверное число
+expected Channel: L, R or all	expected Channel: L, R or all	ожидается Channel: L, R или all
+only channels L, R and all are supported	only channels L, R and all are supported	поддерживаются только каналы L, R и all
+unsupported command	unsupported command	неподдерживаемая команда
+invalid filter label	invalid filter label	неверная метка фильтра
+expected Filter [number]:	expected Filter [number]:	ожидается Filter [номер]:
+expected ON or OFF	expected ON or OFF	ожидается ON или OFF
+unsupported filter type	unsupported filter type	неподдерживаемый тип фильтра
+expected Fc <Hz> Hz Gain <dB> dB	expected Fc <Hz> Hz Gain <dB> dB	ожидается Fc <Гц> Hz Gain <дБ> dB
+invalid frequency or gain number	invalid frequency or gain number	неверная частота или усиление
+expected Q <number>	expected Q <number>	ожидается Q <число>
+peaking filter requires Q	peaking filter requires Q	для пикового фильтра нужен Q
+range: 20..20000 Hz, -24..24 dB, Q 0.1..10	range: 20..20000 Hz, -24..24 dB, Q 0.1..10	диапазон: 20..20000 Гц, -24..24 дБ, Q 0.1..10
+more than 30 bands	more than 30 bands	более 30 полос
+summed preamp outside -60..24 dB	summed preamp outside -60..24 dB	суммарный Preamp вне -60..24 дБ
+L/R preamp differ by more than 12 dB	L/R preamp differ by more than 12 dB	разница Preamp Л/П более 12 дБ
+out of memory	out of memory	недостаточно памяти
+cannot open file	cannot open file	не удалось открыть файл
+file read failed	file read failed	ошибка чтения файла
+EQ for 3.5 mm	EQ for 3.5 mm	EQ для 3,5 мм
+EQ for 4.4 mm	EQ for 4.4 mm	EQ для 4,4 мм
+EQ for USB	EQ for USB	EQ для USB
+EQ for this Bluetooth device	EQ for this Bluetooth device	EQ для этого BT-устройства
+Auto (44.1: %.1f / 48: %.1f)	Auto (44.1: %.1f / 48: %.1f)	Авто (44.1: %.1f / 48: %.1f)
+Folder missing or unavailable	Folder missing or unavailable	Папка отсутствует или недоступна
+Out of memory; cannot list presets	Out of memory; cannot list presets	Недостаточно памяти для списка пресетов
+No presets found	No presets found	Пресеты не найдены
+Imported %u; %u already saved; %u failed%s	Imported %u; %u already saved; %u failed%s	Импорт: %u; уже есть: %u; ошибок: %u%s
+; storage full	; storage full	; память заполнена
+Name not allowed; preset kept	Name not allowed; preset kept	Недопустимое имя; пресет сохранён
+Name taken; preset kept	Name taken; preset kept	Имя занято; пресет сохранён
+Rename failed; preset kept	Rename failed; preset kept	Ошибка переименования; пресет сохранён
+Renamed to %.100s	Renamed to %.100s	Переименовано в %.100s
+Pop	Pop	Поп
+Rock	Rock	Рок
+Dance	Dance	Танцевальная
+Blues	Blues	Блюз
+Metal	Metal	Метал
+Vocal	Vocal	Вокал
+Classical	Classical	Классика
+Jazz	Jazz	Джаз
+Preset loaded; choose Apply to activate	Preset loaded; choose Apply to activate	Пресет загружен; нажмите Применить
+Preset saved; active EQ unchanged	Preset saved; active EQ unchanged	Пресет сохранён; активный EQ не изменён
+Save failed; settings unchanged	Save failed; settings unchanged	Ошибка сохранения; настройки не изменены
+Switch failed; EQ unchanged	Switch failed; EQ unchanged	Ошибка переключения; EQ не изменён
+Applied	Applied	Применено
+Apply failed; active EQ unchanged	Apply failed; active EQ unchanged	Ошибка применения; активный EQ не изменён
+Reset; choose Apply to activate	Reset; choose Apply to activate	Сброшено; нажмите Применить
+Delete failed; preset kept	Delete failed; preset kept	Ошибка удаления; пресет сохранён
+Deleted %.100s; active EQ unchanged	Deleted %.100s; active EQ unchanged	Удалено %.100s; активный EQ не изменён
+Line %u: %s	Line %u: %s	Строка %u: %s
+Cannot read preset; settings unchanged	Cannot read preset; settings unchanged	Ошибка чтения пресета; настройки не изменены
+Peaking	Peaking	Пиковый
+Low shelf	Low shelf	НЧ-полка
+High shelf	High shelf	ВЧ-полка
+Apply changes	Apply changes	Применить изменения
+Nothing to apply	Nothing to apply	Нет изменений
+Reset to defaults	Reset to defaults	Сбросить настройки
+Enabled	Enabled	Включён
+EQ per Output	EQ per Output	EQ по выходу
+Centre	Centre	Центр
+Preamp	Preamp	Предусиление
+Presets	Presets	Пресеты
+Band	Band	Полоса
+Both	Both	Оба
+Left	Left	Левый
+Right	Right	Правый
+Type	Type	Тип
+Frequency	Frequency	Частота
+Gain	Gain	Усиление
+Band %d Q	Band %d Q	Полоса %d Q
+Band %d Frequency (Hz)	Band %d Frequency (Hz)	Полоса %d Частота (Гц)
+Raise	Raise	Повысить
+Lower	Lower	Понизить
+Step	Step	Шаг
+Rename	Rename	Переименовать
+Delete %.100s? Confirm	Delete %.100s? Confirm	Удалить %.100s? Подтвердить
+Reset all bands? Confirm	Reset all bands? Confirm	Сбросить все полосы? Подтвердить
+Replace existing preset? Confirm	Replace existing preset? Confirm	Заменить пресет? Подтвердить
+Cancel replacement	Cancel replacement	Отменить замену
+Save as Manual %02d	Save as Manual %02d	Сохранить как Ручной %02d
+Stock presets	Stock presets	Встроенные пресеты
+Import from SD /EQ	Import from SD /EQ	Импорт с SD /EQ
+Save editor preset	Save editor preset	Сохранить пресет редактора
+Rename a preset	Rename a preset	Переименовать пресет
+Delete a preset	Delete a preset	Удалить пресет
+Import this page	Import this page	Импорт этой страницы
+Import all	Import all	Импортировать всё
+Previous page	Previous page	Пред. страница
+Next page	Next page	След. страница
+Band %d	Band %d	Полоса %d
+Band %d Gain	Band %d Gain	Полоса %d Усиление
+Presets %d/%d	Presets %d/%d	Пресеты %d/%d
+Save failed; EQ unchanged	Save failed; EQ unchanged	Ошибка сохранения; EQ не изменён
+Advanced	Advanced	Расширенный
+Enabled: On	Enabled: On	Включён: Вкл.
+Enabled: Off	Enabled: Off	Включён: Выкл.
+Low	Low	НЧ
+Mid	Mid	СЧ
+High	High	ВЧ
+Simple	Simple	Простой
+Could not save folder speed	Could not save folder speed	Не удалось сохранить скорость для папки
+Too long to play on the Q2: split it into parts	Too long to play on the Q2: split it into parts	Слишком длинный файл для Q2: разделите на части
+Press again to restart	Press again to restart	Нажмите ещё раз для перезагрузки
+Could not save playlist	Could not save playlist	Не удалось сохранить плейлист
+Already in playlist	Already in playlist	Уже в плейлисте
+Added to Playlist	Added to Playlist	Добавлено в плейлист
+Search songs	Search songs	Поиск песен
+Editing: %s	Editing: %s	Правка: %s
+Add Songs: %s	Add Songs: %s	Добавить песни: %s
+Song Actions: %s	Song Actions: %s	Действия: %s
+Remove song?: %s	Remove song?: %s	Удалить песню?: %s
+Add Songs	Add Songs	Добавить песни
+Move Up	Move Up	Выше
+Move Down	Move Down	Ниже
+Remove from Playlist	Remove from Playlist	Удалить из плейлиста
+Search: %s	Search: %s	Поиск: %s
+No songs match	No songs match	Совпадений не найдено
+Search for more songs	Search for more songs	Найти ещё песни
+Delete Playlist?	Delete Playlist?	Удалить плейлист?
+Playlist deleted	Playlist deleted	Плейлист удалён
+Could not delete playlist	Could not delete playlist	Не удалось удалить плейлист
+Delete Playlist	Delete Playlist	Удалить плейлист
+Edit Playlist	Edit Playlist	Изменить плейлист
+Working…	Working…	Выполняется…
+Queue unchanged	Queue unchanged	Очередь не изменена
+Deselect All	Deselect All	Снять выбор
+Select All	Select All	Выбрать всё
+Export %d Playlist	Export %d Playlist	Экспорт %d плейлиста
+Export %d Playlists	Export %d Playlists	Экспорт %d плейлистов
+Delete %d Playlist…	Delete %d Playlist…	Удалить %d плейлист…
+Delete %d Playlists…	Delete %d Playlists…	Удалить %d плейлистов…
+%d Selected	%d Selected	Выбрано: %d
+Select Playlists	Select Playlists	Выбрать плейлисты
+Playlists	Playlists	Плейлисты
+No Playlists	No Playlists	Нет плейлистов
+New Playlist…	New Playlist…	Новый плейлист…
+Select Playlists…	Select Playlists…	Выбрать плейлисты…
+Import Playlists	Import Playlists	Импорт плейлистов
+Export	Export	Экспорт
+No other group	No other group	Нет другой группы
+Too many songs to add	Too many songs to add	Слишком много песен для добавления
+No songs yet	No songs yet	Пока нет песен
+Songs in Album	Songs in Album	Песни в альбоме
+Albums and Songs	Albums and Songs	Альбомы и песни
+Songs in Folder	Songs in Folder	Песни в папке
+Folders and Songs	Folders and Songs	Папки и песни
+Play One Song	Play One Song	Одна песня
+Play One Album	Play One Album	Один альбом
+Repeat Song	Repeat Song	Повтор песни
+Repeat Album	Repeat Album	Повтор альбома
+Repeat All	Repeat All	Повтор всех
+Play One Folder	Play One Folder	Одна папка
+Repeat Folder	Repeat Folder	Повтор папки
+Folder	Folder	Папка
+Group by	Group by	Группировка
+Play Next	Play Next	Воспроизвести далее
+Add to Queue	Add to Queue	Добавить в очередь
+Add to Favourites	Add to Favourites	В избранное
+Remove from Favourites	Remove from Favourites	Убрать из избранного
+Next Album	Next Album	След. альбом
+Previous Album	Previous Album	Пред. альбом
+Resume	Resume	Продолжить
+View Queue	View Queue	Открыть очередь
+More…	More…	Ещё…
+New Playlist	New Playlist	Новый плейлист
+Sort By…	Sort By…	Сортировать…
+Group by: Folder	Group by: Folder	Группировка: Папка
+Group by: Album	Group by: Album	Группировка: Альбом
+Next Folder	Next Folder	След. папка
+Previous Folder	Previous Folder	Пред. папка
+Wheel: Volume	Wheel: Volume	Колесо: Громкость
+Wheel: Brightness	Wheel: Brightness	Колесо: Яркость
+Could not save Favourites	Could not save Favourites	Не удалось сохранить избранное
+Added to Favourites	Added to Favourites	Добавлено в избранное
+Removed from Favourites	Removed from Favourites	Удалено из избранного
+Stopped	Stopped	Остановлено
+Can't play: %s	Can't play: %s	Ошибка воспроизв.: %s
+Can't play this station	Can't play this station	Не удалось включить станцию
+Connecting…	Connecting…	Подключение…
+Search is too long	Search is too long	Слишком длинный запрос
+Search stations	Search stations	Поиск станций
+Favourites	Favourites	Избранное
+Featured	Featured	Рекомендуемые
+Top Stations	Top Stations	Популярные
+By Country	By Country	По странам
+By Genre	By Genre	По жанрам
+Genres	Genres	Жанры
+Countries	Countries	Страны
+Connecting to Wi-Fi…	Connecting to Wi-Fi…	Подключение к Wi-Fi…
+Loading…	Loading…	Загрузка…
+Directory unavailable	Directory unavailable	Каталог недоступен
+No Wi-Fi	No Wi-Fi	Нет Wi-Fi
+No stations	No stations	Нет станций
+No favourites	No favourites	Нет избранных
+Recent	Recent	Недавние
+Artists	Artists	Исполнители
+Songs	Songs	Песни
+No results	No results	Ничего не найдено
+Search library...	Search library...	Поиск в медиатеке...
+Turn wheel to spell	Turn wheel to spell	Крутите колесо для ввода
+>> to result	>> to result	>> к результатам
+<< as Backspace	<< as Backspace	<< стереть символ
+Song	Song	Песня
+Upload failed, %d sent	Upload failed, %d sent	Ошибка отправки, отпр.: %d
+Scrobbles sent: %d	Scrobbles sent: %d	Скробблов отправлено: %d
+Nothing to upload	Nothing to upload	Нечего отправлять
+Uploading scrobbles	Uploading scrobbles	Отправка скробблов
+Already uploading	Already uploading	Уже отправляется
+Upload failed	Upload failed	Ошибка отправки
+Standby Shutdown	Standby Shutdown	Выкл. из ожидания
+%u h	%u h	%u ч
+Idle Mode	Idle Mode	Режим простоя
+Auto-Shutdown	Auto-Shutdown	Автовыключение
+Auto-Standby	Auto-Standby	Автоожидание
+Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	Режим воспроизведения, эквалайзер, «Без пауз», кроссфейд, память и продолжение треков.
+Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	Усиление, ReplayGain, лимиты громкости, баланс каналов, фильтры ЦАП и USB Audio.
+Update Library, configure Artists tag mode, Scan Song Durations and Folders.	Update Library, configure Artists tag mode, Scan Song Durations and Folders.	Обновление медиатеки, теги исполнителей, длительность песен и папки.
+Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	Цвета, тёмная тема, «Сейчас играет», макет главной и подсказки настроек.
+Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	Яркость, таймер экрана, умный экран, ночной свет и экран блокировки.
+Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	Чувствительность колеса, удержание кнопок, звук кнопок и пробуждение.
+Connect Wi-Fi networks and manage saved wireless connections.	Connect Wi-Fi networks and manage saved wireless connections.	Подключение к сетям Wi-Fi и управление сохранёнными сетями.
+Pair Bluetooth headphones, speakers and manage audio options.	Pair Bluetooth headphones, speakers and manage audio options.	Сопряжение Bluetooth-наушников, колонок и настройки аудио.
+Configure AirPlay, DLNA and Wi-Fi File Transfer.	Configure AirPlay, DLNA and Wi-Fi File Transfer.	Настройка AirPlay, DLNA и передачи файлов по Wi-Fi.
+Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	Управление плеером из приложения Eddict Player по Bluetooth или Wi-Fi.
+Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	Автоожидание, таймер сна, лимит заряда и умный Wi-Fi.
+Set Date & Time, Language, Firmware Update, Reset and About device info.	Set Date & Time, Language, Firmware Update, Reset and About device info.	Дата и время, язык, обновление прошивки, сброс и сведения об устройстве.
+Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	Подключение к Wi-Fi и сопряжение Bluetooth-наушников или колонок.
+Adjust brightness, backlight timeout, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Night Shift and Lock Screen.	Яркость, таймер экрана, ночной свет и экран блокировки.
+Set the clock, date, time zone and 12/24-hour time format.	Set the clock, date, time zone and 12/24-hour time format.	Настройка часов, даты, часового пояса и 12/24-часового формата.
+Choose the interface language.	Choose the interface language.	Выбор языка интерфейса.
+Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	Проверка и установка обновлений Q2 Neo по Wi-Fi или с SD-карты.
+Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	Проверка раз в день по Wi-Fi с уведомлением о новой версии Q2 Neo.
+Restore firmware settings or clear cached library data.	Restore firmware settings or clear cached library data.	Сброс настроек прошивки или очистка кэша медиатеки.
+View stock firmware version, Q2 Neo version, storage and device info.	View stock firmware version, Q2 Neo version, storage and device info.	Версии прошивки и Q2 Neo, объём памяти и данные об устройстве.
+Adjust how far you spin the touch wheel to move one step.	Adjust how far you spin the touch wheel to move one step.	Угол поворота сенсорного колеса для одного шага прокрутки.
+Action when holding Return: go to Home or jump to Now Playing.	Action when holding Return: go to Home or jump to Now Playing.	Действие при удержании Назад: Главная или «Сейчас играет».
+Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	Удержание Пуск/Пауза: «Сейчас играет» или Меню очереди в списках; Блокировка или Опции на экране плеера.
+Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	Удержание Центр: Меню очереди или Выключение в списках; Опции или Выключение на экране плеера.
+Play a soft click through the internal speaker as you scroll or press buttons.	Play a soft click through the internal speaker as you scroll or press buttons.	Тихий щелчок встроенного динамика при прокрутке и нажатиях.
+Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	Сохранять щелчок динамика при подключённых наушниках, Bluetooth или USB DAC.
+Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	Колесом (мгновенный поиск) или QWERTY (клавиатура с колесом и касанием).
+Choose which hardware buttons stay active while the screen is turned off.	Choose which hardware buttons stay active while the screen is turned off.	Какие кнопки остаются активными при выключенном экране.
+Require a single or double press of Centre to wake the screen while locked.	Require a single or double press of Centre to wake the screen while locked.	Одинарное или двойное нажатие Центр для включения заблокированного экрана.
+Require extra wheel travel before changing volume while the screen is off.	Require extra wheel travel before changing volume while the screen is off.	Требовать больший поворот колеса для смены громкости при выкл. экране.
+Adjust screen backlight brightness level.	Adjust screen backlight brightness level.	Настройка уровня яркости подсветки экрана.
+How long the screen stays lit before turning off automatically.	How long the screen stays lit before turning off automatically.	Через сколько экран автоматически выключается.
+Keep the screen awake longer while music is actively playing.	Keep the screen awake longer while music is actively playing.	Дольше не гасить экран во время воспроизведения музыки.
+Warm the display colour temperature in the evening to reduce glare.	Warm the display colour temperature in the evening to reduce glare.	Тёплые тона экрана вечером для снижения нагрузки на глаза.
+Choose lock screen wallpaper, background style, slider and unlock gestures.	Choose lock screen wallpaper, background style, slider and unlock gestures.	Обои, стиль фона, ползунок и способы разблокировки экрана.
+Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	Цвета обложки, наклон, крупная обложка и значок формата.
+Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	Макет главной, ярлык, индикаторы строки состояния и скрытие пунктов.
+Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	Мультицвет даёт свой акцент разделам, либо выберите один из 13 цветов.
+Tint surfaces, bands, hairlines and muted text with the active Neo colour.	Tint surfaces, bands, hairlines and muted text with the active Neo colour.	Окрашивать фоны, полосы, линии и вторичный текст в акцентный цвет Neo.
+Derive Now Playing accent, surfaces or full background fill from the playing album cover.	Derive Now Playing accent, surfaces or full background fill from the playing album cover.	Подбирать акцент, элементы или фон экрана воспроизведения под обложку.
+Show the Now Playing album cover angled in perspective above its reflection.	Show the Now Playing album cover angled in perspective above its reflection.	Показывать обложку под углом в перспективе с отражением.
+Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	Показывать кодек, частоту, разрядность и битрейт на экране плеера.
+Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	Сортировка Cover Flow, быстрая прокрутка, полоса позиции и скрытие дублей.
+Switch between Dark, Light or automatic sunrise/sunset schedule.	Switch between Dark, Light or automatic sunrise/sunset schedule.	Тёмная, светлая тема или автопереключение по рассвету и закату.
+Round selection highlights and cards to match the Q2 screen corners.	Round selection highlights and cards to match the Q2 screen corners.	Скруглять выделения и карточки в тон углам экрана Q2.
+Choose Split (menu + cover art), Full list or Carousel Home layout.	Choose Split (menu + cover art), Full list or Carousel Home layout.	Разделённый (меню + обложка), полный список или карусель на главной.
+Pick the quick-access item shown on the Home menu.	Pick the quick-access item shown on the Home menu.	Выберите пункт быстрого доступа для главного меню.
+Slide Library directly into Home's left pane in Split layout.	Slide Library directly into Home's left pane in Split layout.	Открывать медиатеку прямо в левой панели в разделённом макете.
+Update Home's right pane to preview the highlighted menu row.	Update Home's right pane to preview the highlighted menu row.	Показывать в правой панели превью выбранного пункта меню.
+Display Q2 Neo in the status bar title area on the Home screen.	Display Q2 Neo in the status bar title area on the Home screen.	Показывать надпись Q2 Neo в заголовке главного экрана.
+Show this description overlay after lingering 1.5 seconds on a settings option.	Show this description overlay after lingering 1.5 seconds on a settings option.	Показывать эту подсказку через 1,5 сек задержки на пункте настроек.
+Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	Способ отображения заряда батареи в строке состояния.
+Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	Показывать текущее время в заголовке строки состояния.
+Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	Скрыть неиспользуемые разделы, например Стриминг или Папки.
+Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Сетка, Cover Flow или список для альбомов исполнителя.
+Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	Просмотр плейлистов в виде списка или Cover Flow.
+Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	Порядок сортировки альбомов в Cover Flow.
+Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	Пересобрать кэш обложек Cover Flow при следующем открытии.
+Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	Показывать буквы быстрого перехода и ускорить прокрутку списков.
+Measure track lengths in the background for track lists and cues.	Measure track lengths in the background for track lists and cues.	Определять длительность треков в фоне для списков и CUE.
+Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	Автообновление, быстрое сканирование, сканирование папок и полное.
+Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	Автозапуск быстрого сканирования после USB или вставки SD-карты.
+Fast diff scan: only checks added, removed or edited files and keeps existing tags.	Fast diff scan: only checks added, removed or edited files and keeps existing tags.	Быстрая сверка: проверяет только новые, удалённые и изменённые файлы.
+Scan and refresh tags inside selected folders only.	Scan and refresh tags inside selected folders only.	Сканировать и обновлять теги только в выбранных папках.
+Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	Полная пересборка базы с нуля. Медленнее; используйте при рассинхронизации.
+Display a position indicator bar along the bottom of Cover Flow.	Display a position indicator bar along the bottom of Cover Flow.	Показывать индикатор позиции внизу экрана Cover Flow.
+Hide duplicate album entries with matching title and artist.	Hide duplicate album entries with matching title and artist.	Скрывать дубликаты альбомов с одинаковым названием и исполнителем.
+Hide duplicate song entries inside Cover Flow album track lists.	Hide duplicate song entries inside Cover Flow album track lists.	Скрывать повторяющиеся песни в списках альбомов Cover Flow.
+Write artwork decode failures to the SD card for troubleshooting.	Write artwork decode failures to the SD card for troubleshooting.	Записывать ошибки декодирования обложек на SD-карту для отладки.
+Switch between sequential, repeat one, repeat all and shuffle modes.	Switch between sequential, repeat one, repeat all and shuffle modes.	По порядку, повтор трека, повтор всех или вперемешку.
+Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	Простой 3-полосный или 30-полосный параметрический EQ с пресетами AutoEQ.
+Play consecutive tracks seamlessly with zero silence between them.	Play consecutive tracks seamlessly with zero silence between them.	Непрерывное воспроизведение треков без пауз между ними.
+Smoothly fade between tracks for up to 15 seconds.	Smoothly fade between tracks for up to 15 seconds.	Плавный переход между треками длительностью до 15 секунд.
+Restore your last queue and playback position after restarting.	Restore your last queue and playback position after restarting.	Восстанавливать очередь и позицию воспроизведения после перезапуска.
+Remember playback position inside long tracks, podcasts and audiobooks.	Remember playback position inside long tracks, podcasts and audiobooks.	Запоминать позицию в длинных треках, подкастах и аудиокнигах.
+Pause or block playback when no headphones or audio output are connected.	Pause or block playback when no headphones or audio output are connected.	Ставить на паузу или блокировать воспроизведение без подключённого выхода.
+Switch headphone amplifier output gain between Low and High.	Switch headphone amplifier output gain between Low and High.	Переключение усиления выхода на наушники: Низкое или Высокое.
+Normalize loudness automatically across tracks or albums using tags.	Normalize loudness automatically across tracks or albums using tags.	Автовыравнивание громкости по тегам треков или альбомов.
+Set an upper volume cap to protect your ears and sensitive IEMs.	Set an upper volume cap to protect your ears and sensitive IEMs.	Ограничить максимальную громкость для защиты слуха и наушников.
+Set the volume level applied automatically at power-on.	Set the volume level applied automatically at power-on.	Уровень громкости, устанавливаемый при включении плеера.
+Shift left/right stereo channel balance.	Shift left/right stereo channel balance.	Смещение стереобаланса между левым и правым каналами.
+Mix left and right audio channels together into mono output.	Mix left and right audio channels together into mono output.	Объединять левый и правый каналы в моновыход.
+Swap left and right stereo channels.	Swap left and right stereo channels.	Поменять местами левый и правый стереоканалы.
+Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-screen album artwork after 10 seconds idle on Now Playing.	Показывать обложку на весь экран через 10 сек бездействия.
+Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	Выбор характеристики цифрового фильтра ЦАП.
+Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	Способ декодирования и вывода аудиопотоков DSD.
+Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	Настройка аудиовыхода USB DAC и регулировки громкости.
+Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	Теги исполнителей, вид альбомов, сортировка и корневая папка.
+Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	Группировать исполнителей по тегу трека или исполнителя альбома.
+Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Список (Год · Исполнитель) или сетка обложек в разделе Альбомы.
+Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	Сортировать альбомы исполнителя по году или по алфавиту.
+Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	Порядок альбомов по году: сначала новые или сначала старые.
+Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Сортировка альбомов: Название, Исполнитель, Год или Недавние.
+Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	Сортировка песен: Название, Исполнитель, Альбом или Год.
+Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	Сортировка альбомов исполнителя: Год или Название.
+Default sort order for Playlists: Name or Modified.	Default sort order for Playlists: Name or Modified.	Сортировка плейлистов: Название или Изменён.
+Start Folder browsing directly inside a chosen top-level SD card folder.	Start Folder browsing directly inside a chosen top-level SD card folder.	Открывать раздел Папки сразу в выбранной папке на SD-карте.
+Automatically continue playback into the next folder when one finishes.	Automatically continue playback into the next folder when one finishes.	Автоматически переходить к следующей папке по окончании текущей.
+Display embedded or folder artwork while browsing folders.	Display embedded or folder artwork while browsing folders.	Показывать встроенные или файловые обложки при просмотре папок.
+Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	Действие при простое: Выкл., Автовыключение или Автоожидание (5 мин).
+Power the Q2 completely off after this idle duration (10 min to 2 hours).	Power the Q2 completely off after this idle duration (10 min to 2 hours).	Полное выключение Q2 после заданного времени простоя (10 мин – 2 ч).
+Put the Q2 into low-power standby after idle playback stops.	Put the Q2 into low-power standby after idle playback stops.	Переводить Q2 в энергосберегающий режим ожидания при простое.
+Power the Q2 completely off after an idle period.	Power the Q2 completely off after an idle period.	Полностью выключать Q2 после периода бездействия.
+Automatically pause playback and power down after a countdown.	Automatically pause playback and power down after a countdown.	Автоматически остановить воспроизведение и выключить по таймеру.
+Power off completely if the Q2 stays asleep in Standby past this hour limit.	Power off completely if the Q2 stays asleep in Standby past this hour limit.	Полное выключение, если Q2 остаётся в режиме ожидания дольше лимита.
+Power off completely if the Q2 stays asleep past this hour limit.	Power off completely if the Q2 stays asleep past this hour limit.	Полное выключение, если Q2 остаётся в сне дольше указанного времени.
+Stop battery charging at 80%, preserving long-term battery health.	Stop battery charging at 80%, preserving long-term battery health.	Останавливать зарядку на 80% для продления срока службы батареи.
+Enable or limit battery charging while connected over USB.	Enable or limit battery charging while connected over USB.	Включить или ограничить зарядку батареи при подключении по USB.
+Power down the Wi-Fi radio when idle and wake it automatically on demand.	Power down the Wi-Fi radio when idle and wake it automatically on demand.	Отключать модуль Wi-Fi при простое и включать по требованию.
+Start and stop playback automatically with USB power in a car.	Start and stop playback automatically with USB power in a car.	Автозапуск и пауза воспроизведения по питанию USB в автомобиле.
+Inspect battery discharge history and runtime statistics.	Inspect battery discharge history and runtime statistics.	История разряда батареи и статистика времени работы.
+Automatically resume playback when a Bluetooth audio device connects.	Automatically resume playback when a Bluetooth audio device connects.	Автоматически продолжать воспроизведение при подключении Bluetooth.
+Sync the Q2's volume directly with connected Bluetooth headphones.	Sync the Q2's volume directly with connected Bluetooth headphones.	Синхронизировать громкость Q2 с подключёнными Bluetooth-наушниками.
+Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	Использовать Q2 как Bluetooth-приёмник ЦАП для телефона или ПК.
+Choose Cover Colour, Plain or Blurred Cover for the lock screen.	Choose Cover Colour, Plain or Blurred Cover for the lock screen.	Фон экрана блокировки: Цвет обложки, Однотонный или Размытая обложка.
+Use the classic glossy unlock slider on the lock screen.	Use the classic glossy unlock slider on the lock screen.	Классический глянцевый ползунок на экране блокировки.
+Allow pressing Return to dismiss the lock screen.	Allow pressing Return to dismiss the lock screen.	Разрешить разблокировку экрана нажатием кнопки Назад.
+Spin the wheel to slide the lock knob instead of adjusting volume.	Spin the wheel to slide the lock knob instead of adjusting volume.	Крутить колесо для сдвига ползунка разблокировки вместо громкости.
+Hide the Streaming entry from the Home menu.	Hide the Streaming entry from the Home menu.	Скрыть пункт Стриминг из главного меню.
+Hide the Folder entry from the Home menu.	Hide the Folder entry from the Home menu.	Скрыть пункт Папки из главного меню.
+View and reorder tracks coming up in the playback queue.	View and reorder tracks coming up in the playback queue.	Просмотр и изменение порядка треков в очереди воспроизведения.
+Open the current track's artist page.	Open the current track's artist page.	Открыть страницу исполнителя текущего трека.
+Open the current track's album page.	Open the current track's album page.	Открыть страницу альбома текущего трека.
+Open the folder containing the current track.	Open the folder containing the current track.	Открыть папку с текущим треком.
+Toggle shuffled playback order for the current queue.	Toggle shuffled playback order for the current queue.	Включить или выключить перемешивание текущей очереди.
+Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode between Off, Repeat All and Repeat One.	Переключение повтора: Выкл., Повтор всех, Повтор одного.
+Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Скорость воспроизведения (1x–2x). Только для файлов ниже 48 кГц.
+Add the current track to a playlist.	Add the current track to a playlist.	Добавить текущий трек в плейлист.
+Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	Поиск и загрузка обложки и текста для этого трека.
+Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	Открыть эквалайзер: PEQ, 3-полосный или готовые пресеты.
+Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	Тёплые цвета экрана ночью (Выкл., Вкл. или Авто 19:00–7:00).
+Select a setting to adjust.	Select a setting to adjust.	Выберите настройку для изменения.
+Sleep Timer: %d min	Sleep Timer: %d min	Таймер сна: %d мин
+Sleep Timer: %d:%02d	Sleep Timer: %d:%02d	Таймер сна: %d:%02d
+Connect to Wi-Fi first	Connect to Wi-Fi first	Сначала подключитесь к Wi-Fi
+Charge Limit is not enforced while the Q2 is off.	Charge Limit is not enforced while the Q2 is off.	Лимит заряда не действует, пока Q2 выключен.
+Enable Auto-shutdown?	Enable Auto-shutdown?	Включить автовыключение?
+Standby may leave the Q2 unresponsive.	Standby may leave the Q2 unresponsive.	Режим ожидания может привести к зависанию Q2.
+Use Auto-shutdown instead. Enable Standby?	Use Auto-shutdown instead. Enable Standby?	Рекомендуется автовыключение. Включить ожидание?
+Accept	Accept	Принять
+Idle Mode: Off	Idle Mode: Off	При простое: Выкл.
+Idle Mode: Auto-Shutdown	Idle Mode: Auto-Shutdown	При простое: Автовыкл.
+Idle Mode: Auto-Standby	Idle Mode: Auto-Standby	При простое: Ожидание
+Shutdown Timer: 10 min	Shutdown Timer: 10 min	Таймер выкл.: 10 мин
+Shutdown Timer: 30 min	Shutdown Timer: 30 min	Таймер выкл.: 30 мин
+Shutdown Timer: 1 hour	Shutdown Timer: 1 hour	Таймер выкл.: 1 ч
+Shutdown Timer: 2 hours	Shutdown Timer: 2 hours	Таймер выкл.: 2 ч
+Enable Auto-Shutdown?	Enable Auto-Shutdown?	Включить автовыключение?
+Use Auto-Shutdown instead. Enable Standby?	Use Auto-Shutdown instead. Enable Standby?	Рекомендуется автовыключение. Включить ожидание?
+Boot logo must be a 320x375 JPEG	Boot logo must be a 320x375 JPEG	Логотип загрузки должен быть JPEG 320x375
+Could not save boot logo	Could not save boot logo	Не удалось сохранить логотип загрузки
+Multicolor	Multicolor	Мультицвет
+Red	Red	Красный
+Yellow	Yellow	Жёлтый
+Green	Green	Зелёный
+Teal	Teal	Бирюзовый
+Blue	Blue	Синий
+Purple	Purple	Фиолетовый
+Pink	Pink	Розовый
+Orange	Orange	Оранжевый
+Desert	Desert	Пустыня
+Olive	Olive	Оливковый
+Glacier	Glacier	Ледник
+Deep Blue	Deep Blue	Тёмно-синий
+Burgundy	Burgundy	Бордовый
+Accent Only	Accent Only	Только акцент
+Whole Screen	Whole Screen	Весь экран
+Fill	Fill	Заливка
+Show Wordmark	Show Wordmark	Логотип в заголовке
+Tinted Background	Tinted Background	Тонированный фон
+Angled Cover	Angled Cover	Наклон обложки
+Format & Bitrate	Format & Bitrate	Формат и битрейт
+Library on Home	Library on Home	Медиатека на главной
+Row Preview	Row Preview	Превью пункта
+Rated Albums	Rated Albums	Оценённые альбомы
+Podcasts	Podcasts	Подкасты
+Audiobooks	Audiobooks	Аудиокниги
+None	None	Нет
+Rated Artists	Rated Artists	Оценённые исполнители
+Play a Tidal album or playlist first	Play a Tidal album or playlist first	Сначала включите альбом или плейлист Tidal
+Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	Загрузка %u из %u. Нажмите для отмены
+Download Playing Songs	Download Playing Songs	Скачать играющие песни
+Tidal Cache full: %u of %u song saved	Tidal Cache full: %u of %u song saved	Кэш Tidal полон: сохр. %u из %u песни
+Tidal Cache full: %u of %u songs saved	Tidal Cache full: %u of %u songs saved	Кэш Tidal полон: сохр. %u из %u песен
+Downloaded %u of %u song	Downloaded %u of %u song	Загружено %u из %u песни
+Downloaded %u of %u songs	Downloaded %u of %u songs	Загружено %u из %u песен
+Nothing to play next	Nothing to play next	Нет следующих треков
+Next in Queue	Next in Queue	Далее в очереди
+Next From List	Next From List	Далее из списка
+Queue changed	Queue changed	Очередь изменена
+Never	Never	Никогда
+USB DAC Charging: %s	USB DAC Charging: %s	Зарядка USB DAC: %s
+Spectrum	Spectrum	Спектр
+Oscilloscope	Oscilloscope	Осциллограф
+VU Meters	VU Meters	Стрелочные VU
+Halo	Halo	Ореол
+Pulsar	Pulsar	Пульсар
+Contour	Contour	Контур
+More	More	Ещё
+A-B Repeat	A-B Repeat	Повтор A-B
+Speed	Speed	Скорость
+*Only for 48 kHz and below	*Only for 48 kHz and below	*Только для 48 кГц и ниже
+No lyrics	No lyrics	Нет текста
+Genre	Genre	Жанр
+Size	Size	Размер
+Year	Year	Год
+Format	Format	Формат
+Bit Depth	Bit Depth	Разрядность
+Bit Rate	Bit Rate	Битрейт
+Sample Rate	Sample Rate	Дискретизация
+Auto Scan	Auto Scan	Автосканирование
+Update Library Now	Update Library Now	Обновить медиатеку сейчас
+Scan Folders	Scan Folders	Сканировать папки
+OK	OK	ОК
+Key Lock	Key Lock	Блокировка кнопок
+Low Gain	Low Gain	Низк. усиление
+USB Storage	USB Storage	USB-накопитель
+Custom	Custom	Свой
+Reset	Reset	Сброс
+Open this address in a browser:	Open this address in a browser:	Откройте этот адрес в браузере:
+Downloading	Downloading	Загрузка
+Downloaded	Downloaded	Загружено
+Baidu Netdisk	Baidu Netdisk	Baidu Netdisk
+Sign Out	Sign Out	Выйти
+Sign In	Sign In	Войти
+Scan with the Baidu app to sign in	Scan with the Baidu app to sign in	Отсканируйте в приложении Baidu для входа
+Baidu encryption protects your privacy	Baidu encryption protects your privacy	Шифрование Baidu защищает ваши данные
+Bluetooth RF test: connect from a computer	Bluetooth RF test: connect from a computer	RF-тест Bluetooth: подключитесь с ПК
+Press Next to exit	Press Next to exit	Нажмите Далее для выхода
+Brightness Test	Brightness Test	Тест яркости
+Next	Next	Далее
+Bluetooth Test	Bluetooth Test	Тест Bluetooth
+Down	Down	Вниз
+Up	Up	Вверх
+Swipe Left	Swipe Left	Свайп влево
+Swipe Right	Swipe Right	Свайп вправо
+Key Test	Key Test	Тест кнопок
+Headphone Test	Headphone Test	Тест наушников
+Plug in single-ended headphones	Plug in single-ended headphones	Подключите наушники 3,5 мм
+Play (left male, right female)	Play (left male, right female)	Тест (левый муж., правый жен.)
+Bluetooth Receiver Test	Bluetooth Receiver Test	Тест Bluetooth-приёмника
+Battery Test	Battery Test	Тест батареи
+Battery:	Battery:	Батарея:
+Charging:	Charging:	Зарядка:
+microSD Test	microSD Test	Тест microSD
+Touch Test	Touch Test	Тест сенсора
+Wi-Fi Test	Wi-Fi Test	Тест Wi-Fi
+Export Playlists	Export Playlists	Экспорт плейлистов
+Playlist	Playlist	Плейлист
+0 songs	0 songs	0 песен
+Baker Island	Baker Island	Остров Бейкер
+Midway	Midway	Мидуэй
+Honolulu	Honolulu	Гонолулу
+Anchorage	Anchorage	Анкоридж
+Los Angeles	Los Angeles	Лос-Анджелес
+Denver	Denver	Денвер
+Mexico City	Mexico City	Мехико
+New York	New York	Нью-Йорк
+Halifax	Halifax	Галифакс
+St. John's	St. John's	Сент-Джонс
+Buenos Aires	Buenos Aires	Буэнос-Айрес
+Azores	Azores	Азорские о-ва
+London	London	Лондон
+Amsterdam	Amsterdam	Амстердам
+Bucharest	Bucharest	Бухарест
+Kuwait	Kuwait	Кувейт
+Tehran	Tehran	Тегеран
+Muscat	Muscat	Маскат
+Kabul	Kabul	Кабул
+Karachi	Karachi	Карачи
+Dhaka	Dhaka	Дакка
+Bangkok	Bangkok	Бангкок
+Shanghai	Shanghai	Шанхай
+Tokyo	Tokyo	Токио
+Adelaide	Adelaide	Аделаида
+Sydney	Sydney	Сидней
+Fiji	Fiji	Фиджи
+Marquesas	Marquesas	Маркизские о-ва
+South Georgia	South Georgia	Юж. Георгия
+Colombo	Colombo	Коломбо
+Kathmandu	Kathmandu	Катманду
+Yangon	Yangon	Янгон
+Eucla	Eucla	Юкла
+L. Howe	L. Howe	Лорд-Хау
+Noumea	Noumea	Нумеа
+Chatham	Chatham	Чатем
+Tongatapu	Tongatapu	Тонгатапу
+Kiritimati	Kiritimati	Киритимати
+Chicago	Chicago	Чикаго
+Phoenix	Phoenix	Финикс
+Kolkata	Kolkata	Калькутта
+Brisbane	Brisbane	Брисбен
+Auckland	Auckland	Окленд

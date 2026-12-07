@@ -1,0 +1,1263 @@
+# 繁體中文
+History_record	History record	歷史紀錄
+about_cardcap	Card Capacity	記憶卡容量
+about_cardremain	Remaining	剩餘容量
+about_ipaddr	IP Address	IP 位址
+about_model	Model	型號
+about_more	*Our sincere thanks go to the DiamondBond team and all its enthusiasts for their ingenuity, outstanding solutions, and generous contributions.	*誠摯感謝 DiamondBond 團隊與所有愛好者的巧思、卓越方案與慷慨貢獻。
+about_sn	Serial Number	序號
+about_version	Version	版本
+about_wifimac	Wi-Fi MAC	Wi-Fi MAC
+album	Album	專輯
+albumsinger	Album artist	專輯演出者
+allmusic	All Songs	所有歌曲
+audio_settings	Audio settings	音訊設定
+baidu_login	Log In	登入
+baidu_login_tips1	Please use Baidu Netdisk or Baidu App to scan the code to login	請使用百度網盤或百度 App 掃描 QR 碼登入
+baidu_login_tips2	Baidu encryption technology protects your privacy and security	百度加密技術保護您的隱私與安全
+baidu_loginout	Log Out	登出
+baidunet_floderinfo_failed	Failed to get file list	無法取得檔案清單
+batch_addplaylist	Add to Playlist	加入播放清單
+bt_adjvol	Bluetooth Headset Volume Control	藍牙耳機音量控制
+bt_compatiabledev	Compatible Device	可用裝置
+bt_name	Bluetooth Name	藍牙名稱
+bt_paireddev	Paired Device	已配對裝置
+bt_quality	Quality	音質
+bt_search	Scan now	立即掃描
+btcode_aac	AAC	AAC
+btcode_aptx	aptX	aptX
+btcode_aptxhd	aptX HD	aptX HD
+btcode_ldacauto	LDAC Connection (auto)	LDAC 連線優先（自動）
+btcode_ldachq	LDAC HQ	LDAC 高音質
+btcode_ldacst	LDAC Standard	LDAC 標準
+btcode_sbc	SBC	SBC
+btcode_sbchq	SBC HQ	SBC 高音質
+custom_eq	Custom	自訂
+display_backlight	Brightness	亮度
+display_lighttime	Screen Off Time	螢幕關閉時間
+display_screenlock	Lock Screen	鎖定畫面
+dsdmode_d2p	D2P	D2P
+dsdmode_dop	DOP	DOP
+dsdmode_native	Native	原生輸出
+eq_blues	Blues	藍調
+eq_classical	Classical	古典
+eq_club	Club	俱樂部
+eq_custom1	Custom1	自訂 1
+eq_custom2	Custom2	自訂 2
+eq_custom3	Custom3	自訂 3
+eq_dance	Dance	舞曲
+eq_doublebass	Sub-bass	重低音
+eq_jazz	Jazz	爵士
+eq_metal	Metal	金屬
+eq_only48kmsg	EQ only for files below 48kHz.	等化器僅適用於 48 kHz 以下檔案。
+eq_pop	Pop	流行
+eq_reset	Reset	重設
+eq_rock	Rock	搖滾
+eq_vocal	Vocal	人聲
+fav	Favourites	我的最愛
+filter_delayfast	Low Delay Fast Roll-off	低延遲快速滾降
+filter_delayslow	Low Delay Slow Roll-off	低延遲緩慢滾降
+filter_fast	Fast Roll-off	快速滾降
+filter_slow	Slow Roll-off	緩慢滾降
+frequentplay	Frequent	常聽
+gain_high	High	高
+gain_low	Low	低
+genre	Genre	類型
+genre_statistics	Total %d songs	共 %d 首歌曲
+hr	Hi-Res	Hi-Res
+keyboard_keyword	Please enter keyword	請輸入關鍵字
+keyboard_netname	Please enter network name	請輸入網路名稱
+keyboard_password	Please enter password	請輸入密碼
+keylock_all	Lock Volume & Buttons	鎖定音量與按鍵
+keylock_info	Only effective when the screen is off	僅在螢幕關閉時生效
+keylock_info2	Effective on Lockscreen and when Screen Off	於鎖定畫面及螢幕關閉時生效
+keylock_key	Lock Buttons Only	僅鎖定按鍵
+keylock_volume	Lock Volume Only	僅鎖定音量
+lan_english	English	English
+lan_french	Français	Français
+lan_german	Deutsch	Deutsch
+lan_italian	Italiano	Italiano
+lan_japanese	日本語	日本語
+lan_korean	한국어	한국어
+lan_polish	Polski	Polski
+lan_russian	Русский	Русский
+lan_simplified	简体中文	简体中文
+lan_spanish	español	español
+lan_thai	ภาษาไทย	ภาษาไทย
+lan_traditional	繁體中文	繁體中文
+lan_ukrainian	Українська	Українська
+lighttime_15s	15s	15 秒
+lighttime_1min	1min	1 分鐘
+lighttime_2min	2min	2 分鐘
+lighttime_30min	30min	30 分鐘
+lighttime_30s	30s	30 秒
+lighttime_5min	5min	5 分鐘
+lighttime_lyricmode	Lyrics mode	歌詞模式
+lighttime_off	Off	關閉
+list_baidu	Baidu Netdisk	百度網盤
+list_tidal	TIDAL	TIDAL
+local_album	Albums	專輯
+local_allmusic	Local Songs	本機歌曲
+local_allsongs	Songs	歌曲
+local_fav	Favourites	我的最愛
+local_frequentplay	Frequent	常聽
+local_genre	Genres	類型
+local_hr	Hi-Res	Hi-Res
+local_playlist	Playlists	播放清單
+local_recentadd	Recently Added	最近加入
+local_recentplay	Recent	最近播放
+local_songer	Artists	演出者
+local_upmusic	Update Library	更新音樂庫
+login_out	Logout	登出
+memplay_location	Location	播放位置
+memplay_off	Off	關閉
+memplay_track	Track	曲目
+msg_actionnotsupport	Non-local songs, not currently supported	非本機歌曲，暫不支援
+msg_actionscan	Scan music?	是否掃描音樂？
+msg_add_task	Please enter the URL of the file you want to download	請輸入要下載的檔案網址
+msg_addfailed	Adding Failed	加入失敗
+msg_addfavsuccess	Added To Fav	已加入我的最愛
+msg_addplaylistsuccess	Added To Playlist	已加入播放清單
+msg_autoshutdown	Shutdown	關機
+msg_btabnormal	Bluetooth abnormal	藍牙異常
+msg_btinit_run	Bluetooth Starting	藍牙啟動中
+msg_btreconnect	Reconnect Bluetooth?	重新連線藍牙？
+msg_cardeject	Audio Disconnected	音訊已中斷
+msg_cardinsert	Audio Connected	音訊已連線
+msg_checkfw	Checking FW	正在檢查韌體
+msg_checkfwerr	FW. Check Error	韌體檢查失敗
+msg_closesynclink	Please close SyncLink	請先關閉 SyncLink
+msg_confirmupdate	Confirm Update?	確定更新？
+msg_connected	Connected	已連線
+msg_connecting	Connecting	連線中
+msg_delalbum	Delete Album?	刪除專輯？
+msg_delalbumfailed	Failed To Delete Album	刪除專輯失敗
+msg_delalbumsuccess	Album Deleted	已刪除專輯
+msg_delartist	Delete Artist?	刪除演出者？
+msg_delartistsuccess	Artist Deleted	已刪除演出者
+msg_delete_task	Are you sure you want to delete the download task?	確定要刪除此下載任務？
+msg_deletesource	Also delete source file	同時刪除原始檔案
+msg_delfile	Are you sure you want to delete this file?	確定要刪除此檔案？
+msg_delfile	Delete File?	刪除檔案？
+msg_delfilefailed	Failed To Delete File	刪除檔案失敗
+msg_delfilesuccess	File Deleted	已刪除檔案
+msg_delgenre	Delete Genre?	刪除類型？
+msg_delgenresuccess	Genre Deleted	已刪除類型
+msg_delplaylist	Delete Playlist?	刪除播放清單？
+msg_delplaylistfailed	Failed To Delete Playlist	刪除播放清單失敗
+msg_delplaylistsuccess	Playlist Deleted	已刪除播放清單
+msg_delsong	Delete Song?	刪除歌曲？
+msg_delsongfailed	Failed To Delete Song	刪除歌曲失敗
+msg_delsongsuccess	Song Deleted	已刪除歌曲
+msg_disconnected	Disconnected	已中斷連線
+msg_disonnectbt	Please disconnect the bluetooth device	請先中斷藍牙裝置連線
+msg_downloadpath	Download path is	下載路徑為
+msg_exist_task	The download task already exists	下載任務已存在
+msg_exitairplay	Quit AirPlay?	結束 AirPlay？
+msg_exportplaylist	Export Playlist?	匯出播放清單？
+msg_exportsuccess	Export successful	匯出成功
+msg_factorysuccess	Restore to factory settings succeeded	已還原出廠設定
+msg_favsuccess	Added To Fav	已加入我的最愛
+msg_file_exist	The file already exists	檔案已存在
+msg_importplaylist	Import Playlists?	匯入播放清單？
+msg_importsuccess	Successfully imported	匯入成功
+msg_initsetsuccess	All settings initialized successfully	所有設定已重設
+msg_latestfw	Latest Fw. Installed	已是最新韌體
+msg_linkerror	WiFi Connection Error	Wi-Fi 連線錯誤
+msg_lowarn	Line Out sets max volume, continue?	Line Out 將設為最大音量，確定繼續？
+msg_lowpower	Low Battery	電量不足
+msg_namenull	The name can't be empty	名稱不能為空
+msg_netnameerr	Network Must Be Named	必須輸入網路名稱
+msg_no	Cancel	取消
+msg_no_storage	Storage is full. Some songs couldn't be added.	儲存空間已滿，部分歌曲無法加入。
+msg_noheadset	Playback is disabled without headphones. Please insert headphones.	未插入耳機時停用播放，請先插入耳機。
+msg_nosongs	No songs in this folder	此資料夾無歌曲
+msg_notalbuminfo	This file has no Album data	此檔案無專輯資訊
+msg_notfile	File Not Found	找不到檔案
+msg_notfolder	Folder not found	找不到資料夾
+msg_notfoundfw	Fw. Not Found	找不到韌體檔案
+msg_notmemory	Memory is not enough	記憶體不足
+msg_notmemory	Out of memory	記憶體不足
+msg_notnetwork	Network Disconnected	網路已中斷
+msg_nototg	No OTG Found	找不到 OTG 裝置
+msg_notplaylist	Playlist Not Found	找不到播放清單
+msg_notsongerinfo	This file has no Artist data	此檔案無演出者資訊
+msg_notsonglist	No Song List	無歌曲清單
+msg_notspecdir	Folder not specified	未指定資料夾
+msg_notsupport	Not Supported	不支援
+msg_notsupportdel	Can't be removed	無法移除
+msg_nottf	No TF Card Found	找不到 TF 記憶卡
+msg_otgeject	OTG Disconnected	OTG 已中斷
+msg_otginfoerr	Failed To Get Version Info	無法取得版本資訊
+msg_otginsert	OTG Connected	OTG 已連線
+msg_paircode	Bluetooth Code	藍牙配對碼
+msg_paired	Paired	已配對
+msg_playlistexist	Playlist Already Exists	播放清單已存在
+msg_playlistfull	Could not create playlist	無法建立播放清單
+msg_poweroff	Shut Down?	確定關機？
+msg_resetdbsuccess	Reset completed	重設完成
+msg_restarting	Restarting	重新啟動中
+msg_shortpasswd	8 Digits PIN At Least	密碼至少需 8 個字元
+msg_start_download_task	start the download task	開始下載任務
+msg_stop_download_task	stop the download task	停止下載任務
+msg_testmode	Enter test mode?	進入測試模式？
+msg_tfeject	TF Card Removed	TF 記憶卡已移除
+msg_tfinsert	TF Card Inserted	已插入 TF 記憶卡
+msg_unpaired	Unpaired	已取消配對
+msg_unpairing	unpair?	取消配對？
+msg_unsupportformat	Unsupported format	不支援的格式
+msg_update	Confirmed	已確認
+msg_wificancelsave	Delete Record?	刪除網路紀錄？
+msg_wifidisconnect	Disconnect Now?	立即中斷連線？
+msg_yes	OK	確定
+navigation_all	All	全部
+netservice_airplay	AirPlay	AirPlay
+netservice_dlna	DLNA	DLNA
+netservice_wifitrans	Wi-Fi File Transfer	Wi-Fi 檔案傳輸
+no_search	No search results	無搜尋結果
+not_allmusic	Currently no songs	目前無歌曲
+otgdownload_percent	FW Downloaded	韌體已下載
+outputway	Output Options	輸出選項
+play_all	Play All	播放全部
+player_abrepeat	AB Repeat	AB 複讀
+player_albuminfo	Look up Album	檢視專輯
+player_bitdepth	Bit Depth	位元深度
+player_bitrate	Bitrate	位元率
+player_delete	Delete Song	刪除歌曲
+player_encoding	Encoding	編碼格式
+player_era	Year	年份
+player_filesize	File Size	檔案大小
+player_location	Location	檔案位置
+player_msgmul	*Affecting only files below 48khz	*僅適用於 48 kHz 以下檔案
+player_multiple	Multiple Speed	倍速播放
+player_nolyric	No Lyrics	無歌詞
+player_onlinesearch	Download Cover & Lyrics	下載封面與歌詞
+player_playlist	Queue	播放佇列
+player_samplerate	Sample Rate	取樣率
+player_songerinfo	Look up Artist	檢視演出者
+player_unknown	Unknown	未知
+player_unknown	Unknown Artist	未知演出者
+playlist	Playlist	播放清單
+playlist_create	New playlist	新增播放清單
+playlist_export	Export playlist	匯出播放清單
+playlist_import	Import playlist	匯入播放清單
+playmode_listplay	List Play	順序播放
+playmode_repeatall	Repeat All	全部重複
+playmode_repeattrack	Repeat Track	單曲重複
+playmode_shuffle	Shuffle	隨機播放
+playset_balance	Channel Balance	聲道平衡
+playset_bootvol	Default Volume	開機預設音量
+playset_covermode	Enlarged Album Art	放大專輯封面
+playset_dsdoutput	DSD Output Mode	DSD 輸出模式
+playset_eq	EQ	EQ
+playset_filter	Digital Filters	數位濾波器
+playset_foldercover	Folder Album Cover	資料夾專輯封面
+playset_folderjump	Folder Skip	跨資料夾播放
+playset_gain	Gain	增益
+playset_gapless	Gapless	無縫播放
+playset_maxvol	Max Volume	最大音量
+playset_memplay	Memory Playback	記憶播放
+playset_noplay	Require Output (Beta)	需接音訊輸出（Beta）
+playset_playmode	Play Mode	播放模式
+playset_replaygain	ReplayGain	播放增益
+playset_usbaudiovol	USB Audio Output	USB 音訊輸出
+playset_volcover	Volume and Album Display	音量與專輯顯示
+powerm_deep_off	Standby	待機
+powerm_sleep	Sleep Timer	睡眠定時器
+recentadd	Recently Added	最近加入
+recentplay	Recent	最近播放
+rename	Rename	重新命名
+renamesuccess	Successfully renamed	重新命名成功
+replaygain_track	Song	單曲
+reset_factory	Full Factory Reset	完整還原出廠設定
+reset_initdatabase	Reset Database	重設資料庫
+reset_initset	Reset Settings Only	僅重設設定
+scan_automatic	Automatic Update	自動更新
+scan_now	Scan music now	立即掃描音樂
+scan_spec	Scan specified folders	掃描指定資料夾
+scan_startscan	Scan	掃描
+scan_updatefinish	Library Updated,%d Updated	音樂庫已更新，共 %d 首
+scan_updating	Updating No.%d	正在更新第 %d 首
+scover_cover	Cover	封面
+scover_lyric	Lyrics	歌詞
+screenlock_about	Custom Lock Screen	自訂鎖定畫面
+screenlock_info1	1. Put the pictures in a folder named "lockscreenimage" at the top of the card.	1. 請將圖片放入記憶卡根目錄的 "lockscreenimage" 資料夾。
+screenlock_info2	2. PNG or JPG, exactly 375 x 320 pixels, under 1 MB each.	2. 支援 PNG 或 JPG，解析度須為 375 x 320 像素，單張小於 1 MB。
+screenlock_info3	3. Up to 5 pictures.	3. 最多 5 張圖片。
+screenlock_timeshow	Show Time	顯示時間
+search_tips1	Search for music,artists,albums,genres	搜尋歌曲、演出者、專輯、類型
+search_track	Track	曲目
+singerbyalbum	Sort by album artist	依專輯演出者排序
+singerbysong	Sort by song artist	依歌曲演出者排序
+small_album	Albums	專輯
+small_coverflow	Album Wall	專輯牆
+small_folder	Folder	資料夾
+small_local	Local Songs	本機歌曲
+small_playing	Now Playing	播放中
+small_playset	Playback	播放
+small_stream	Streaming	串流
+small_sysset	System	系統
+songer	Artist	演出者
+sort_addtime	Time added	加入時間
+sort_alphabet	Alphabetical	字母順序
+sort_filename	File name	檔案名稱
+sort_format	File format	檔案格式
+sort_time_asc	Time added (ascending)	加入時間（由舊到新）
+sort_time_desc	Time added (descending)	加入時間（由新到舊）
+standbyoff_10min	2 hours	2 小時
+standbyoff_1min	10 min	10 分鐘
+standbyoff_3min	30 min	30 分鐘
+standbyoff_5min	1 hour	1 小時
+standbyoff_deep	Auto-Standby	自動待機
+standbyoff_deepinfo	After 5 minute of idle,device will go into standby mode.	閒置 5 分鐘後，裝置將進入待機模式。
+standbyoff_saver	Auto-Shutdown	自動關機
+synclink_off	Off	關閉
+system_about	About	關於本機
+system_carmode	In-Vehicle Mode	車載模式
+system_display	Display	顯示
+system_general	General	一般
+system_keylock	Buttons Lock	按鍵鎖定
+system_keytone	Key Tone	按鍵音
+system_language	Language	語言
+system_navshow	Show Navigation Bar	顯示導覽列
+system_netservice	Network	網路服務
+system_powermanager	Power	電源
+system_prove	Certification	認證資訊
+system_reset	Reset Settings	重設設定
+system_sys	System	系統
+system_time	Date & Time	日期與時間
+system_update	System Update	系統更新
+system_wheelmode	Wheel Function	轉盤功能
+system_wifiset	Wireless	無線連線
+timedate_24h	24-Hour	24 小時制
+timedate_auto	Automatic Time Set	自動設定時間
+timedate_manual	Set Time Manually	手動設定時間
+timezone_gmt+1	(GMT+01:00)Europe/Amsterdam	(GMT+01:00)歐洲/阿姆斯特丹
+timezone_gmt+10	(GMT+10:00)Australia/Sydney	(GMT+10:00)澳洲/雪梨
+timezone_gmt+12	(GMT+12:00)Pacific/Fiji	(GMT+12:00)太平洋/斐濟
+timezone_gmt+2	(GMT+02:00)Europe/Bucharest	(GMT+02:00)歐洲/布加勒斯特
+timezone_gmt+3	(GMT+03:00)Asia/Kuwait	(GMT+03:00)亞洲/科威特
+timezone_gmt+3_30	(GMT+03:30)Asia/Tehran	(GMT+03:30)亞洲/德黑蘭
+timezone_gmt+4	(GMT+04:00)Asia/Muscat	(GMT+04:00)亞洲/馬斯開特
+timezone_gmt+4_30	(GMT+04:30)Asia/Kabul	(GMT+04:30)亞洲/喀布爾
+timezone_gmt+5	(GMT+05:00)Asia/Karachi	(GMT+05:00)亞洲/喀拉蚩
+timezone_gmt+6	(GMT+06:00)Asia/Almaty	(GMT+06:00)亞洲/阿拉木圖
+timezone_gmt+7	(GMT+07:00)Asia/Bangkok	(GMT+07:00)亞洲/曼谷
+timezone_gmt+8	(GMT+08:00)Asia/Shanghai	(GMT+08:00)亞洲/上海
+timezone_gmt+9	(GMT+09:00)Asia/Tokyo	(GMT+09:00)亞洲/東京
+timezone_gmt+9_30	(GMT+09:30)Australia/Adelaide	(GMT+09:30)澳洲/阿德雷德
+timezone_gmt-0	(GMT 00:00)Europe/London	(GMT 00:00)歐洲/倫敦
+timezone_gmt-1	(GMT-01:00)Atlantic/Azores	(GMT-01:00)大西洋/亞速群島
+timezone_gmt-10	(GMT-10:00)Pacific/Honolulu	(GMT-10:00)太平洋/檀香山
+timezone_gmt-11	(GMT-11:00)Pacific/Midway	(GMT-11:00)太平洋/中途島
+timezone_gmt-12	(GMT-12:00)Pacific/Kwajalein	(GMT-12:00)太平洋/瓜加林環礁
+timezone_gmt-3	(GMT-03:00)America/Argentina/Buenos_Aires	(GMT-03:00)美洲/阿根廷/布宜諾斯艾利斯
+timezone_gmt-3_30	(GMT-03:30)America/St_Johns	(GMT-03:30)美洲/聖約翰斯
+timezone_gmt-4	(GMT-04:00)Canada/Atlantic	(GMT-04:00)加拿大/大西洋
+timezone_gmt-5	(GMT-05:00)America/New_York	(GMT-05:00)美洲/紐約
+timezone_gmt-6	(GMT-06:00)America/Mexico_City	(GMT-06:00)美洲/墨西哥城
+timezone_gmt-7	(GMT-07:00)America/Denver	(GMT-07:00)美洲/丹佛
+timezone_gmt-8	(GMT-08:00)America/Tijuana	(GMT-08:00)美洲/提華納
+timezone_gmt-9	(GMT-09:00)America/Anchorage	(GMT-09:00)美洲/安克拉治
+timezone_select	Time Zone Selection	時區選擇
+title_downloaded	Downloaded	已下載
+title_downloading	Downloading	下載中
+title_more	More	更多
+title_sort	List sort order	清單排序方式
+update_online	Network update	網路更新
+update_tf	TF card update	TF 卡更新
+usb_chargeswitch	USB DAC Charging	USB DAC 充電
+usbmode_audio	USB AUDIO	USB 音訊
+usbmode_connect	USB Connected	USB 已連線
+usbmode_dac	USB DAC	USB DAC
+usbmode_disconnect	USB Disconnected	USB 已中斷
+usbmode_storge	USB Storage	USB 儲存裝置
+usbvol_adjust	Volume Variable	可調音量
+usbvol_fixed	Volume Fixed	固定音量
+wheelmode_menu	Menu Mode	選單模式
+wheelmode_volume	Volume Mode	音量模式
+wifi_addnetwork	Add Network	新增網路
+wifi_choice	Select Network	選擇網路
+wifi_scan	Scanning	掃描中
+wifiset_bt	Bluetooth	藍牙
+wifiset_synclink	SyncLink	SyncLink
+wifiset_wifi	Wi-Fi	Wi-Fi
+wifits_info1	Enter the following URL into your internet browser:	請在瀏覽器輸入以下網址:
+%d song	%d song	%d 首歌曲
+%d songs	%d songs	%d 首歌曲
+%d min	%d min	%d 分鐘
+Album	Album	專輯
+Unknown Album	Unknown Album	未知專輯
+All Songs	All Songs	所有歌曲
+%d album	%d album	%d 張專輯
+%d albums	%d albums	%d 張專輯
+AM	AM	上午
+PM	PM	下午
+The card is in use over USB	The card is in use over USB	記憶卡正透過 USB 使用中
+Storage unavailable	Storage unavailable	儲存空間無法使用
+The card is full	The card is full	記憶卡已滿
+Couldn't save	Couldn't save	無法儲存
+Saved to battery-log.txt	Saved to battery-log.txt	已儲存至 battery-log.txt
+Battery History	Battery History	電池紀錄
+Unplug to start	Unplug to start	拔除電源以開始記錄
+Export Log	Export Log	匯出紀錄
+%d:%02d AM	%d:%02d AM	上午 %d:%02d
+%d:%02d PM	%d:%02d PM	下午 %d:%02d
+Jan	Jan	1月
+Feb	Feb	2月
+Mar	Mar	3月
+Apr	Apr	4月
+May	May	5月
+Jun	Jun	6月
+Jul	Jul	7月
+Aug	Aug	8月
+Sep	Sep	9月
+Oct	Oct	10月
+Nov	Nov	11月
+Dec	Dec	12月
+Save	Save	儲存
+Sort: Album	Sort: Album	排序: 專輯
+Sort: Artist	Sort: Artist	排序: 演出者
+Sort: Recently Added	Sort: Recently Added	排序: 最近加入
+Sort: Most Played	Sort: Most Played	排序: 最常播放
+Sort: Random	Sort: Random	排序: 隨機
+Sort: Year	Sort: Year	排序: 年份
+%u song	%u song	%u 首歌曲
+%u songs	%u songs	%u 首歌曲
+All albums	All albums	所有專輯
+Albums	Albums	專輯
+Preparing artwork… %d/%d	Preparing artwork… %d/%d	正在準備封面… %d/%d
+Update Library first	Update Library first	請先更新音樂庫
+Cancel	Cancel	取消
+File not found	File not found	找不到檔案
+Missing	Missing	遺失
+%u Song	%u Song	%u 首歌曲
+%u Songs	%u Songs	%u 首歌曲
+%u Album	%u Album	%u 張專輯
+%u Albums	%u Albums	%u 張專輯
+%u Service	%u Service	%u 項服務
+%u Services	%u Services	%u 項服務
+%u.%u GB Free	%u.%u GB Free	剩餘 %u.%u GB
+Library	Library	音樂庫
+Streaming	Streaming	串流
+Settings	Settings	設定
+Crossfade: %d s	Crossfade: %d s	淡入淡出: %d 秒
+Crossfade: Off	Crossfade: Off	淡入淡出: 關閉
+Wheel Sensitivity: %d%%	Wheel Sensitivity: %d%%	轉盤靈敏度: %d%%
+Resume Songs: %d min	Resume Songs: %d min	斷點續播: %d 分鐘
+Resume Songs: Off	Resume Songs: Off	斷點續播: 關閉
+Night Shift: %dK	Night Shift: %dK	夜覽: %dK
+Night Shift: Auto	Night Shift: Auto	夜覽: 自動
+Night Shift: Off	Night Shift: Off	夜覽: 關閉
+Swap L/R	Swap L/R	左右聲道互換
+Mono Audio	Mono Audio	單聲道音訊
+Crossfade needs Gapless	Crossfade needs Gapless	淡入淡出需開啟無縫播放
+Off	Off	關閉
+Auto	Auto	自動
+Night Shift	Night Shift	夜覽
+Resume Songs	Resume Songs	斷點續播
+Wheel Sensitivity	Wheel Sensitivity	轉盤靈敏度
+Crossfade	Crossfade	淡入淡出
+Measuring song lengths…	Measuring song lengths…	正在掃描歌曲長度…
+Quick Library Scan	Quick Library Scan	快速掃描音樂庫
+Full Library Scan	Full Library Scan	完整掃描音樂庫
+On	On	開啟
+%d of %d songs	%d of %d songs	第 %d / %d 首歌曲
+Updating Library	Updating Library	正在更新音樂庫
+Connected	Connected	已連線
+Eject before disconnecting	Eject before disconnecting	中斷前請先退出裝置
+Nothing playing	Nothing playing	目前未播放
+Search	Search	搜尋
+Shuffle	Shuffle	隨機播放
+Most Played	Most Played	最常播放
+Link Last.fm	Link Last.fm	連結 Last.fm
+Upload Scrobbles	Upload Scrobbles	上傳播放紀錄
+Tidal Downloads	Tidal Downloads	Tidal 下載
+Internet Radio	Internet Radio	網路電台
+Configuration	Configuration	組態設定
+Could not save to this card	Could not save to this card	無法儲存至此記憶卡
+Retry	Retry	重試
+This code is no longer valid	This code is no longer valid	此代碼已失效
+New code	New code	取得新代碼
+Approve access on your phone first	Approve access on your phone first	請先在手機上核准存取
+Last.fm link failed	Last.fm link failed	Last.fm 連結失敗
+Done	Done	完成
+Scan and approve on your phone	Scan and approve on your phone	請以手機掃描並核准
+Could not display the code	Could not display the code	無法顯示代碼
+Checking approval	Checking approval	正在確認授權
+Getting Last.fm code	Getting Last.fm code	正在取得 Last.fm 代碼
+Finishing Last.fm request	Finishing Last.fm request	正在完成 Last.fm 請求
+Check the Last.fm API key and secret	Check the Last.fm API key and secret	請檢查 Last.fm API 金鑰與密鑰
+Too many songs to shuffle	Too many songs to shuffle	歌曲過多，無法隨機播放
+Shuffle Songs	Shuffle Songs	隨機播放歌曲
+Shuffle Albums	Shuffle Albums	隨機播放專輯
+Shuffle Folders	Shuffle Folders	隨機播放資料夾
+Albums and folders take a moment to shuffle	Albums and folders take a moment to shuffle	專輯與資料夾隨機排序需稍候片刻
+No plays yet	No plays yet	尚無播放紀錄
+%u play	%u play	播放 %u 次
+%u plays	%u plays	播放 %u 次
+No downloads yet	No downloads yet	尚無下載項目
+Clear All Downloads…	Clear All Downloads…	清除所有下載…
+%u track	%u track	%u 首曲目
+%u tracks	%u tracks	%u 首曲目
+Remove Downloads?	Remove Downloads?	移除下載項目？
+Keeps settings	Keeps settings	保留設定
+Remove	Remove	移除
+%02ds	%02ds	%02d 秒
+%ds	%ds	%d 秒
+Era unavailable	Era unavailable	無法取得年代資料
+Album not found	Album not found	找不到專輯
+%u album	%u album	%u 張專輯
+%u albums	%u albums	%u 張專輯
+Play All	Play All	播放全部
+Every song, shuffled	Every song, shuffled	隨機播放所有歌曲
+Decades	Decades	年代
+Years	Years	年份
+Era	Era	時期
+No dated albums yet	No dated albums yet	尚無標註年份的專輯
+Long Songs	Long Songs	長篇曲目
+No songs over 10 minutes	No songs over 10 minutes	無超過 10 分鐘的歌曲
+Measuring songs… %d/%d	Measuring songs… %d/%d	正在掃描歌曲… %d/%d
+Measuring songs…	Measuring songs…	正在掃描歌曲…
+Name	Name	名稱
+Artist	Artist	演出者
+Year Ascending	Year Ascending	年份（由舊到新）
+Year Descending	Year Descending	年份（由新到舊）
+Recently Added	Recently Added	最近加入
+Title	Title	標題
+Modified	Modified	修改時間
+Sort	Sort	排序
+Sort By	Sort By	排序方式
+Sunday	Sunday	星期日
+Monday	Monday	星期一
+Tuesday	Tuesday	星期二
+Wednesday	Wednesday	星期三
+Thursday	Thursday	星期四
+Friday	Friday	星期五
+Saturday	Saturday	星期六
+Sun	Sun	週日
+Mon	Mon	週一
+Tue	Tue	週二
+Wed	Wed	週三
+Thu	Thu	週四
+Fri	Fri	週五
+Sat	Sat	週六
+MD	MD	MD
+%u of %u	%u of %u	%u / %u
+slide to unlock	slide to unlock	滑動解鎖
+Release to search	Release to search	放開以搜尋
+Pull to search	Pull to search	下拉搜尋
+Delete	Delete	刪除
+Sleep Timer	Sleep Timer	睡眠定時器
+Lock Screen	Lock Screen	鎖定畫面
+Colour	Colour	色彩
+Everything	Everything	全部鎖定
+Buttons only	Buttons only	僅按鍵
+Volume only	Volume only	僅音量
+Charge Limit (%u%%)	Charge Limit (%u%%)	充電上限 (%u%%)
+Wake: Single Press	Wake: Single Press	喚醒: 單按
+Wake: Double Press	Wake: Double Press	喚醒: 雙按
+Artist View: Grid	Artist View: Grid	演出者檢視: 格狀
+Artist View: Cover Flow	Artist View: Cover Flow	演出者檢視: Cover Flow
+Artist View: List	Artist View: List	演出者檢視: 清單
+Year Order: Newest First	Year Order: Newest First	年份順序: 由新到舊
+Year Order: Oldest First	Year Order: Oldest First	年份順序: 由舊到新
+Artists: Artist	Artists: Artist	演出者分組: 演出者
+Artists: Album Artist	Artists: Album Artist	演出者分組: 專輯演出者
+Resume on Connect	Resume on Connect	連線時自動續播
+Artist Album Order: Year	Artist Album Order: Year	演出者專輯順序: 年份
+Artist Album Order: A–Z	Artist Album Order: A–Z	演出者專輯順序: A–Z
+Volume Guard	Volume Guard	音量防護
+Hold Return: Now Playing	Hold Return: Now Playing	長按返回鍵: 播放中
+Hold Return: Home	Hold Return: Home	長按返回鍵: 主畫面
+Standby Shutdown: Off	Standby Shutdown: Off	待機後關機: 關閉
+Standby Shutdown: %u h	Standby Shutdown: %u h	待機後關機: %u 小時
+Control Device Volume	Control Device Volume	同步裝置音量
+Refresh Cover Flow	Refresh Cover Flow	重新整理 Cover Flow
+Key Tone	Key Tone	按鍵音
+In-Vehicle Mode	In-Vehicle Mode	車載模式
+Smart Wi-Fi	Smart Wi-Fi	智慧 Wi-Fi
+Enlarged Album Art	Enlarged Album Art	放大專輯封面
+Folder Album Cover	Folder Album Cover	資料夾專輯封面
+Fast Navigation	Fast Navigation	快速導覽
+Playlist View: List	Playlist View: List	播放清單檢視: 清單
+Playlist View: Cover Flow	Playlist View: Cover Flow	播放清單檢視: Cover Flow
+Scan Song Durations	Scan Song Durations	掃描歌曲長度
+Position Bar	Position Bar	位置指示列
+Hide Streaming	Hide Streaming	隱藏串流
+Hide Folder	Hide Folder	隱藏資料夾
+Update Notifications	Update Notifications	更新通知
+Album View: List	Album View: List	專輯檢視: 清單
+Album View: Grid	Album View: Grid	專輯檢視: 格狀
+Hide Hi-Res	Hide Hi-Res	隱藏 Hi-Res
+Receive Audio	Receive Audio	接收藍牙音訊
+Log Failed Artwork	Log Failed Artwork	記錄封面讀取失敗
+Hide Duplicate Albums	Hide Duplicate Albums	隱藏重複專輯
+Hide Duplicate Songs	Hide Duplicate Songs	隱藏重複歌曲
+Background: Cover Colour	Background: Cover Colour	背景: 封面色彩
+Background: Plain	Background: Plain	背景: 純色
+Background: Blurred Cover	Background: Blurred Cover	背景: 模糊封面
+Classic Slider	Classic Slider	經典滑桿
+Return Unlocks	Return Unlocks	按返回鍵解鎖
+Wheel Unlocks	Wheel Unlocks	旋轉轉盤解鎖
+Hold Play: Queue Menu	Hold Play: Queue Menu	長按播放鍵: 佇列選單
+Hold Play: Now Playing	Hold Play: Now Playing	長按播放鍵: 播放中
+Hold Centre: Shut Down	Hold Centre: Shut Down	長按中央鍵: 關機
+Hold Centre: Queue Menu	Hold Centre: Queue Menu	長按中央鍵: 佇列選單
+Hold Centre: Options	Hold Centre: Options	長按中央鍵: 選項
+Hold Play: Options	Hold Play: Options	長按播放鍵: 選項
+Hold Play: Lock Screen	Hold Play: Lock Screen	長按播放鍵: 鎖定畫面
+Settings Guide	Settings Guide	設定說明
+Search: QWERTY	Search: QWERTY	搜尋: 全鍵盤
+Search: Rotary	Search: Rotary	搜尋: 轉盤
+Cover Flow rebuilds artwork next time	Cover Flow rebuilds artwork next time	下次開啟 Cover Flow 時將重建封面
+Turn Bluetooth off and on to apply	Turn Bluetooth off and on to apply	請重新開關藍牙以套用
+Sleep & Standby	Sleep & Standby	睡眠與待機
+Battery & System	Battery & System	電池與系統
+Folder Root: %s	Folder Root: %s	資料夾根目錄: %s
+Folder Root: Card	Folder Root: Card	資料夾根目錄: 記憶卡
+Update Library	Update Library	更新音樂庫
+Folders	Folders	資料夾
+Audio & Output	Audio & Output	音訊與輸出
+Level & Gain	Level & Gain	音量與增益
+Channels	Channels	聲道
+DAC & Output	DAC & Output	DAC 與輸出
+Playback	Playback	播放
+Session	Session	播放工作階段
+Press Centre to Change Mode	Press Centre to Change Mode	按中央鍵切換模式
+Press Centre to Turn On or Off	Press Centre to Turn On or Off	按中央鍵開啟或關閉
+Press Centre When Finished	Press Centre When Finished	完成後請按中央鍵
+OK to Disconnect	OK to Disconnect	現在可以安全移除
+Shut Down	Shut Down	關機
+Now Playing	Now Playing	播放中
+Cover Flow	Cover Flow	Cover Flow
+EQ	EQ	EQ
+Balance	Balance	聲道平衡
+Home: Split	Home: Split	主畫面: 分割
+Home: Full	Home: Full	主畫面: 完整清單
+Home: Carousel	Home: Carousel	主畫面: 輪播
+Battery: Icon	Battery: Icon	電量: 圖示
+Battery: Percent	Battery: Percent	電量: 百分比
+Battery: Icon + Percent	Battery: Icon + Percent	電量: 圖示 + 百分比
+Battery: Percent Inside	Battery: Percent Inside	電量: 圖示內百分比
+Dark Theme: On	Dark Theme: On	深色主題: 開啟
+Dark Theme: Off	Dark Theme: Off	深色主題: 關閉
+Dark Theme: Auto	Dark Theme: Auto	深色主題: 自動
+Shortcut: None	Shortcut: None	捷徑: 無
+Shortcut: %s	Shortcut: %s	捷徑: %s
+Rounded Corners	Rounded Corners	圓角風格
+Smart Awake	Smart Awake	智慧喚醒
+Click With Headphones	Click With Headphones	接耳機時保留按鍵音
+Single Press Scrub	Single Press Scrub	單按拖曳進度
+Time in Title	Time in Title	標題顯示時間
+Restart to apply?	Restart to apply?	立即重新啟動以套用？
+Restart	Restart	重新啟動
+Location	Location	位置
+Unknown	Unknown	未知
+Appearance	Appearance	外觀
+Controls	Controls	控制
+Home & Status Bar	Home & Status Bar	主畫面與狀態列
+System	System	系統
+Shortcut	Shortcut	捷徑
+Display & Lock	Display & Lock	顯示與鎖定
+Screen	Screen	螢幕
+Sorting & Display	Sorting & Display	排序與顯示
+Duplicates & Cache	Duplicates & Cache	重複項目與快取
+Look & Feel	Look & Feel	外觀風格
+Screens & Layout	Screens & Layout	畫面與版面
+Home	Home	主畫面
+Status Bar	Status Bar	狀態列
+Hide from Menus	Hide from Menus	隱藏選單項目
+Wheel & Feedback	Wheel & Feedback	轉盤與回饋
+Button Holds	Button Holds	長按按鍵
+Lock & Wake	Lock & Wake	鎖定與喚醒
+Wi-Fi	Wi-Fi	Wi-Fi
+Bluetooth	Bluetooth	藍牙
+SyncLink	SyncLink	SyncLink
+Music	Music	音樂
+Interface	Interface	介面
+Connections	Connections	連線
+Device	Device	裝置
+No albums	No albums	無專輯
+No artists	No artists	無演出者
+No composers	No composers	無作曲家
+No genres	No genres	無類型
+Chapter %d	Chapter %d	第 %d 章
+Chapters	Chapters	章節
+Could not read chapters	Could not read chapters	無法讀取章節
+No embedded chapters	No embedded chapters	無內嵌章節
+Too long to read chapters on the Q2	Too long to read chapters on the Q2	檔案過長，無法在 Q2 讀取章節
+Loading chapters…	Loading chapters…	正在載入章節…
+Tidal Cache: %s	Tidal Cache: %s	Tidal 快取: %s
+Could not save setting	Could not save setting	無法儲存設定
+Streaming stopped	Streaming stopped	已停止串流服務
+Stop Streaming Services	Stop Streaming Services	停止串流服務
+No %s folder on the card	No %s folder on the card	記憶卡上無 %s 資料夾
+CFW. Version	CFW. Version	自訂韌體版本
+space	space	空白
+Update to %s	Update to %s	更新至 %s
+Latest firmware installed	Latest firmware installed	已安裝最新韌體
+Can't reach GitHub	Can't reach GitHub	無法連線至 GitHub
+No update for this build	No update for this build	此版本無可用更新
+Can't write to the card	Can't write to the card	無法寫入記憶卡
+Download cancelled	Download cancelled	已取消下載
+GitHub is busy, try later	GitHub is busy, try later	GitHub 忙碌中，請稍後再試
+The download was damaged, try again	The download was damaged, try again	下載檔案已損毀，請重試
+Downloading %d%%	Downloading %d%%	下載中 %d%%
+Cancelling…	Cancelling…	正在取消…
+Reconnecting…	Reconnecting…	正在重新連線…
+Verifying…	Verifying…	正在驗證…
+Checking…	Checking…	正在檢查…
+Needs %u MB more space	Needs %u MB more space	還需要 %u MB 可用空間
+Update downloaded: use TF card update	Update downloaded: use TF card update	更新已下載: 請使用 TF 卡更新
+Charge the battery first	Charge the battery first	請先為電池充電
+Can't start the download	Can't start the download	無法開始下載
+Downloading…	Downloading…	下載中…
+Q2 Neo %s is out: System Update → Network update	Q2 Neo %s is out: System Update → Network update	Q2 Neo %s 已發布: 系統更新 → 網路更新
+%d of %d	%d of %d	%d / %d
+Playback Speed: Podcasts & Audiobooks only	Playback Speed: Podcasts & Audiobooks only	播放速度: 僅限 Podcast 與有聲書
+PEQ	PEQ	PEQ
+3-Band	3-Band	三段式
+All	All	全部
+One	One	單曲
+Repeat	Repeat	重複
+Playback Speed	Playback Speed	播放速度
+Brightness	Brightness	亮度
+Cover Colors	Cover Colors	封面配色
+Dark Theme	Dark Theme	深色主題
+Night Mode	Night Mode	夜間模式
+Folder not found	Folder not found	找不到資料夾
+Options	Options	選項
+Up Next	Up Next	接下來播放
+Go to Artist	Go to Artist	前往演出者
+Go to Album	Go to Album	前往專輯
+Go to Folder	Go to Folder	前往資料夾
+PLAYBACK	PLAYBACK	播放
+Add to Playlist	Add to Playlist	加入播放清單
+Download	Download	下載
+SETTINGS	SETTINGS	設定
+Album lyrics	Album lyrics	專輯歌詞
+LRCLIB stopped answering	LRCLIB stopped answering	LRCLIB 沒有回應
+Cancelled	Cancelled	已取消
+%d saved	%d saved	已儲存 %d 首
+%d not found	%d not found	找不到 %d 首
+%d already had lyrics	%d already had lyrics	%d 首已有歌詞
+%d failed	%d failed	%d 首失敗
+Album lyrics: no songs on the card	Album lyrics: no songs on the card	專輯歌詞: 記憶卡上無歌曲
+Can't reach LRCLIB	Can't reach LRCLIB	無法連線至 LRCLIB
+Download Album Lyrics	Download Album Lyrics	下載專輯歌詞
+Downloading %d of %d	Downloading %d of %d	下載中 %d / %d
+No album songs on the card	No album songs on the card	記憶卡上無此專輯歌曲
+file exceeds 16384 bytes	file exceeds 16384 bytes	檔案超過 16384 位元組
+line exceeds 512 bytes	line exceeds 512 bytes	單行超過 512 位元組
+embedded NUL	embedded NUL	包含無效 NUL 字元
+unsupported filter form	unsupported filter form	不支援的濾波器格式
+expected Preamp: <gain> dB	expected Preamp: <gain> dB	格式應為 Preamp: <gain> dB
+preamp outside -60..24 dB or invalid number	preamp outside -60..24 dB or invalid number	前級增益超出 -60..24 dB 或數值無效
+expected Channel: L, R or all	expected Channel: L, R or all	格式應為 Channel: L、R 或 all
+only channels L, R and all are supported	only channels L, R and all are supported	僅支援 L、R 與 all 聲道
+unsupported command	unsupported command	不支援的指令
+invalid filter label	invalid filter label	無效的濾波器標籤
+expected Filter [number]:	expected Filter [number]:	格式應為 Filter [編號]:
+expected ON or OFF	expected ON or OFF	應為 ON 或 OFF
+unsupported filter type	unsupported filter type	不支援的濾波器類型
+expected Fc <Hz> Hz Gain <dB> dB	expected Fc <Hz> Hz Gain <dB> dB	格式應為 Fc <Hz> Hz Gain <dB> dB
+invalid frequency or gain number	invalid frequency or gain number	無效的頻率或增益數值
+expected Q <number>	expected Q <number>	格式應為 Q <數值>
+peaking filter requires Q	peaking filter requires Q	峰值濾波器需要 Q 值
+range: 20..20000 Hz, -24..24 dB, Q 0.1..10	range: 20..20000 Hz, -24..24 dB, Q 0.1..10	範圍: 20..20000 Hz、-24..24 dB、Q 0.1..10
+more than 30 bands	more than 30 bands	超過 30 個頻段
+summed preamp outside -60..24 dB	summed preamp outside -60..24 dB	總前級增益超出 -60..24 dB
+L/R preamp differ by more than 12 dB	L/R preamp differ by more than 12 dB	左右聲道前級增益差超過 12 dB
+out of memory	out of memory	記憶體不足
+cannot open file	cannot open file	無法開啟檔案
+file read failed	file read failed	檔案讀取失敗
+EQ for 3.5 mm	EQ for 3.5 mm	3.5 mm 專用 EQ
+EQ for 4.4 mm	EQ for 4.4 mm	4.4 mm 專用 EQ
+EQ for USB	EQ for USB	USB 專用 EQ
+EQ for this Bluetooth device	EQ for this Bluetooth device	此藍牙裝置專用 EQ
+Auto (44.1: %.1f / 48: %.1f)	Auto (44.1: %.1f / 48: %.1f)	自動 (44.1: %.1f / 48: %.1f)
+Folder missing or unavailable	Folder missing or unavailable	資料夾不存在或無法存取
+Out of memory; cannot list presets	Out of memory; cannot list presets	記憶體不足，無法列出預設
+No presets found	No presets found	找不到預設
+Imported %u; %u already saved; %u failed%s	Imported %u; %u already saved; %u failed%s	已匯入 %u；%u 已存在；%u 失敗%s
+; storage full	; storage full	；儲存空間已滿
+Name not allowed; preset kept	Name not allowed; preset kept	名稱不符規定，已保留原預設
+Name taken; preset kept	Name taken; preset kept	名稱已被使用，已保留原預設
+Rename failed; preset kept	Rename failed; preset kept	重新命名失敗，已保留原預設
+Renamed to %.100s	Renamed to %.100s	已重新命名為 %.100s
+Pop	Pop	流行
+Rock	Rock	搖滾
+Dance	Dance	舞曲
+Blues	Blues	藍調
+Metal	Metal	金屬
+Vocal	Vocal	人聲
+Classical	Classical	古典
+Jazz	Jazz	爵士
+Preset loaded; choose Apply to activate	Preset loaded; choose Apply to activate	已載入預設；請選擇套用以啟用
+Preset saved; active EQ unchanged	Preset saved; active EQ unchanged	已儲存預設；目前 EQ 未變更
+Save failed; settings unchanged	Save failed; settings unchanged	儲存失敗；設定未變更
+Switch failed; EQ unchanged	Switch failed; EQ unchanged	切換失敗；EQ 未變更
+Applied	Applied	已套用
+Apply failed; active EQ unchanged	Apply failed; active EQ unchanged	套用失敗；目前 EQ 未變更
+Reset; choose Apply to activate	Reset; choose Apply to activate	已重設；請選擇套用以啟用
+Delete failed; preset kept	Delete failed; preset kept	刪除失敗；已保留原預設
+Deleted %.100s; active EQ unchanged	Deleted %.100s; active EQ unchanged	已刪除 %.100s；目前 EQ 未變更
+Line %u: %s	Line %u: %s	第 %u 行: %s
+Cannot read preset; settings unchanged	Cannot read preset; settings unchanged	無法讀取預設；設定未變更
+Peaking	Peaking	峰值
+Low shelf	Low shelf	低頻擱架
+High shelf	High shelf	高頻擱架
+Apply changes	Apply changes	套用變更
+Nothing to apply	Nothing to apply	無變更可套用
+Reset to defaults	Reset to defaults	重設為預設值
+Enabled	Enabled	啟用
+EQ per Output	EQ per Output	依輸出獨立 EQ
+Centre	Centre	置中
+Preamp	Preamp	前級增益
+Presets	Presets	預設
+Band	Band	頻段
+Both	Both	雙聲道
+Left	Left	左聲道
+Right	Right	右聲道
+Type	Type	類型
+Frequency	Frequency	頻率
+Gain	Gain	增益
+Band %d Q	Band %d Q	頻段 %d Q 值
+Band %d Frequency (Hz)	Band %d Frequency (Hz)	頻段 %d 頻率 (Hz)
+Raise	Raise	調高
+Lower	Lower	調低
+Step	Step	步進
+Rename	Rename	重新命名
+Delete %.100s? Confirm	Delete %.100s? Confirm	確定刪除 %.100s？
+Reset all bands? Confirm	Reset all bands? Confirm	確定重設所有頻段？
+Replace existing preset? Confirm	Replace existing preset? Confirm	確定取代現有預設？
+Cancel replacement	Cancel replacement	取消取代
+Save as Manual %02d	Save as Manual %02d	儲存為手動 %02d
+Stock presets	Stock presets	內建預設
+Import from SD /EQ	Import from SD /EQ	從記憶卡 /EQ 匯入
+Save editor preset	Save editor preset	儲存目前編輯預設
+Rename a preset	Rename a preset	重新命名預設
+Delete a preset	Delete a preset	刪除預設
+Import this page	Import this page	匯入本頁
+Import all	Import all	全部匯入
+Previous page	Previous page	上一頁
+Next page	Next page	下一頁
+Band %d	Band %d	頻段 %d
+Band %d Gain	Band %d Gain	頻段 %d 增益
+Presets %d/%d	Presets %d/%d	預設 %d/%d
+Save failed; EQ unchanged	Save failed; EQ unchanged	儲存失敗；EQ 未變更
+Advanced	Advanced	進階
+Enabled: On	Enabled: On	啟用: 開啟
+Enabled: Off	Enabled: Off	啟用: 關閉
+Low	Low	低頻
+Mid	Mid	中頻
+High	High	高頻
+Simple	Simple	簡易
+Could not save folder speed	Could not save folder speed	無法儲存資料夾播放速度
+Too long to play on the Q2: split it into parts	Too long to play on the Q2: split it into parts	檔案過長無法在 Q2 播放: 請分段切割
+Press again to restart	Press again to restart	再按一次重新啟動
+Could not save playlist	Could not save playlist	無法儲存播放清單
+Already in playlist	Already in playlist	已在播放清單中
+Added to Playlist	Added to Playlist	已加入播放清單
+Search songs	Search songs	搜尋歌曲
+Editing: %s	Editing: %s	編輯中: %s
+Add Songs: %s	Add Songs: %s	加入歌曲: %s
+Song Actions: %s	Song Actions: %s	歌曲操作: %s
+Remove song?: %s	Remove song?: %s	移除歌曲？: %s
+Add Songs	Add Songs	加入歌曲
+Move Up	Move Up	上移
+Move Down	Move Down	下移
+Remove from Playlist	Remove from Playlist	從播放清單移除
+Search: %s	Search: %s	搜尋: %s
+No songs match	No songs match	無符合的歌曲
+Search for more songs	Search for more songs	搜尋更多歌曲
+Delete Playlist?	Delete Playlist?	刪除播放清單？
+Playlist deleted	Playlist deleted	已刪除播放清單
+Could not delete playlist	Could not delete playlist	無法刪除播放清單
+Delete Playlist	Delete Playlist	刪除播放清單
+Edit Playlist	Edit Playlist	編輯播放清單
+Working…	Working…	處理中…
+Queue unchanged	Queue unchanged	播放佇列未變更
+Deselect All	Deselect All	取消全選
+Select All	Select All	全選
+Export %d Playlist	Export %d Playlist	匯出 %d 個播放清單
+Export %d Playlists	Export %d Playlists	匯出 %d 個播放清單
+Delete %d Playlist…	Delete %d Playlist…	刪除 %d 個播放清單…
+Delete %d Playlists…	Delete %d Playlists…	刪除 %d 個播放清單…
+%d Selected	%d Selected	已選取 %d 項
+Select Playlists	Select Playlists	選取播放清單
+Playlists	Playlists	播放清單
+No Playlists	No Playlists	無播放清單
+New Playlist…	New Playlist…	新增播放清單…
+Select Playlists…	Select Playlists…	選取播放清單…
+Import Playlists	Import Playlists	匯入播放清單
+Export	Export	匯出
+No other group	No other group	沒有其他群組
+Too many songs to add	Too many songs to add	歌曲過多，無法加入
+No songs yet	No songs yet	尚無歌曲
+Songs in Album	Songs in Album	專輯內歌曲
+Albums and Songs	Albums and Songs	專輯與歌曲
+Songs in Folder	Songs in Folder	資料夾內歌曲
+Folders and Songs	Folders and Songs	資料夾與歌曲
+Play One Song	Play One Song	僅播單曲
+Play One Album	Play One Album	僅播單張專輯
+Repeat Song	Repeat Song	單曲重複
+Repeat Album	Repeat Album	專輯重複
+Repeat All	Repeat All	全部重複
+Play One Folder	Play One Folder	僅播單個資料夾
+Repeat Folder	Repeat Folder	資料夾重複
+Folder	Folder	資料夾
+Group by	Group by	分組方式
+Play Next	Play Next	下一首播放
+Add to Queue	Add to Queue	加入播放佇列
+Add to Favourites	Add to Favourites	加入我的最愛
+Remove from Favourites	Remove from Favourites	從我的最愛移除
+Next Album	Next Album	下一張專輯
+Previous Album	Previous Album	上一張專輯
+Resume	Resume	繼續播放
+View Queue	View Queue	檢視播放佇列
+More…	More…	更多…
+New Playlist	New Playlist	新增播放清單
+Sort By…	Sort By…	排序方式…
+Group by: Folder	Group by: Folder	分組方式: 資料夾
+Group by: Album	Group by: Album	分組方式: 專輯
+Next Folder	Next Folder	下一個資料夾
+Previous Folder	Previous Folder	上一個資料夾
+Wheel: Volume	Wheel: Volume	轉盤: 音量
+Wheel: Brightness	Wheel: Brightness	轉盤: 亮度
+Could not save Favourites	Could not save Favourites	無法儲存我的最愛
+Added to Favourites	Added to Favourites	已加入我的最愛
+Removed from Favourites	Removed from Favourites	已從我的最愛移除
+Stopped	Stopped	已停止
+Can't play: %s	Can't play: %s	無法播放: %s
+Can't play this station	Can't play this station	無法播放此電台
+Connecting…	Connecting…	連線中…
+Search is too long	Search is too long	搜尋字詞過長
+Search stations	Search stations	搜尋電台
+Favourites	Favourites	我的最愛
+Featured	Featured	精選
+Top Stations	Top Stations	熱門電台
+By Country	By Country	依國家/地區
+By Genre	By Genre	依類型
+Genres	Genres	類型
+Countries	Countries	國家/地區
+Connecting to Wi-Fi…	Connecting to Wi-Fi…	正在連線至 Wi-Fi…
+Loading…	Loading…	載入中…
+Directory unavailable	Directory unavailable	電台目錄無法使用
+No Wi-Fi	No Wi-Fi	未連線 Wi-Fi
+No stations	No stations	無電台
+No favourites	No favourites	無最愛項目
+Recent	Recent	最近
+Artists	Artists	演出者
+Songs	Songs	歌曲
+No results	No results	無結果
+Search library...	Search library...	搜尋音樂庫...
+Turn wheel to spell	Turn wheel to spell	旋轉轉盤輸入
+>> to result	>> to result	>> 移至結果
+<< as Backspace	<< as Backspace	<< 刪除字元
+Song	Song	歌曲
+Upload failed, %d sent	Upload failed, %d sent	上傳失敗，已傳送 %d 筆
+Scrobbles sent: %d	Scrobbles sent: %d	已傳送紀錄: %d
+Nothing to upload	Nothing to upload	沒有可上傳的紀錄
+Uploading scrobbles	Uploading scrobbles	正在上傳播放紀錄
+Already uploading	Already uploading	正在上傳中
+Upload failed	Upload failed	上傳失敗
+Standby Shutdown	Standby Shutdown	待機後關機
+%u h	%u h	%u 小時
+Idle Mode	Idle Mode	閒置模式
+Auto-Shutdown	Auto-Shutdown	自動關機
+Auto-Standby	Auto-Standby	自動待機
+Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	設定播放模式、EQ、無縫播放、淡入淡出、記憶播放與斷點續播。
+Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	調整增益、播放增益、音量限制、聲道平衡、DAC 濾波器與 USB 音訊。
+Update Library, configure Artists tag mode, Scan Song Durations and Folders.	Update Library, configure Artists tag mode, Scan Song Durations and Folders.	更新音樂庫、設定演出者標籤模式、掃描歌曲長度與資料夾。
+Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	自訂色彩、深色主題、播放中畫面、主畫面版面與設定說明。
+Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	調整亮度、背光逾時、智慧喚醒、夜覽與鎖定畫面。
+Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	自訂轉盤靈敏度、長按捷徑、按鍵音與鎖定喚醒。
+Connect Wi-Fi networks and manage saved wireless connections.	Connect Wi-Fi networks and manage saved wireless connections.	連線 Wi-Fi 網路並管理已儲存的無線連線。
+Pair Bluetooth headphones, speakers and manage audio options.	Pair Bluetooth headphones, speakers and manage audio options.	配對藍牙耳機、喇叭並管理藍牙音訊選項。
+Configure AirPlay, DLNA and Wi-Fi File Transfer.	Configure AirPlay, DLNA and Wi-Fi File Transfer.	設定 AirPlay、DLNA 與 Wi-Fi 檔案傳輸。
+Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	透過藍牙或 Wi-Fi 使用 Eddict Player App 遠端控制播放。
+Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	管理自動待機、睡眠定時器、充電上限與智慧 Wi-Fi。
+Set Date & Time, Language, Firmware Update, Reset and About device info.	Set Date & Time, Language, Firmware Update, Reset and About device info.	設定日期與時間、語言、系統更新、重設與裝置資訊。
+Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	連線 Wi-Fi 網路並配對藍牙耳機或喇叭。
+Adjust brightness, backlight timeout, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Night Shift and Lock Screen.	調整亮度、背光逾時、夜覽與鎖定畫面。
+Set the clock, date, time zone and 12/24-hour time format.	Set the clock, date, time zone and 12/24-hour time format.	設定時鐘、日期、時區與 12/24 小時制格式。
+Choose the interface language.	Choose the interface language.	選擇系統介面語言。
+Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	透過 Wi-Fi 或 SD 卡檢查並安裝 Q2 Neo 更新。
+Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	每日透過 Wi-Fi 檢查一次，有新版 Q2 Neo 時立即通知。
+Restore firmware settings or clear cached library data.	Restore firmware settings or clear cached library data.	還原韌體設定或清除音樂庫快取資料。
+View stock firmware version, Q2 Neo version, storage and device info.	View stock firmware version, Q2 Neo version, storage and device info.	檢視原廠韌體版本、Q2 Neo 版本、儲存空間與裝置資訊。
+Adjust how far you spin the touch wheel to move one step.	Adjust how far you spin the touch wheel to move one step.	調整旋轉觸控轉盤移動一格所需的距離。
+Action when holding Return: go to Home or jump to Now Playing.	Action when holding Return: go to Home or jump to Now Playing.	長按返回鍵動作：回到主畫面或跳至播放中。
+Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	長按播放/暫停鍵：清單開啟播放中或佇列選單；播放中開啟鎖定畫面或選項。
+Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	長按中央鍵：清單開啟佇列選單或關機；播放中開啟選項或關機。
+Play a soft click through the internal speaker as you scroll or press buttons.	Play a soft click through the internal speaker as you scroll or press buttons.	捲動或按下按鍵時透過內建喇叭播放輕柔按鍵音。
+Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	即使連接耳機、藍牙或 USB DAC，仍保留內建喇叭按鍵音。
+Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	選擇轉盤即時搜尋，或支援轉盤與觸控的四列全鍵盤。
+Choose which hardware buttons stay active while the screen is turned off.	Choose which hardware buttons stay active while the screen is turned off.	選擇螢幕關閉時哪些實體按鍵仍保持作用。
+Require a single or double press of Centre to wake the screen while locked.	Require a single or double press of Centre to wake the screen while locked.	鎖定時需單按或雙按中央鍵以喚醒螢幕。
+Require extra wheel travel before changing volume while the screen is off.	Require extra wheel travel before changing volume while the screen is off.	螢幕關閉時需多轉動一些距離才會調整音量，避免誤觸。
+Adjust screen backlight brightness level.	Adjust screen backlight brightness level.	調整螢幕背光亮度。
+How long the screen stays lit before turning off automatically.	How long the screen stays lit before turning off automatically.	設定螢幕自動關閉前的保持亮起時間。
+Keep the screen awake longer while music is actively playing.	Keep the screen awake longer while music is actively playing.	音樂播放期間延長螢幕保持亮起的時間。
+Warm the display colour temperature in the evening to reduce glare.	Warm the display colour temperature in the evening to reduce glare.	傍晚時調暖螢幕色溫以減輕眩光。
+Choose lock screen wallpaper, background style, slider and unlock gestures.	Choose lock screen wallpaper, background style, slider and unlock gestures.	選擇鎖定畫面桌布、背景樣式、滑桿與解鎖手勢。
+Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	自訂封面配色、斜角封面、放大封面與格式標籤。
+Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	設定主畫面版面、捷徑、狀態列指示與隱藏選單項目。
+Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	多彩模式為音樂、Podcast、有聲書與系統配不同主題色，或選擇 13 種單色之一。
+Tint surfaces, bands, hairlines and muted text with the active Neo colour.	Tint surfaces, bands, hairlines and muted text with the active Neo colour.	以目前的 Neo 主題色微調介面底色、分隔線與次要文字。
+Derive Now Playing accent, surfaces or full background fill from the playing album cover.	Derive Now Playing accent, surfaces or full background fill from the playing album cover.	依播放中的專輯封面自動擷取播放畫面的強調色、面板或滿版背景。
+Show the Now Playing album cover angled in perspective above its reflection.	Show the Now Playing album cover angled in perspective above its reflection.	在播放中畫面以透視斜角搭配倒影顯示專輯封面。
+Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	於播放中畫面顯示音訊編碼、取樣率、位元深度與位元率。
+Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	設定 Cover Flow 排序、快速導覽、位置指示列與隱藏重複項目。
+Switch between Dark, Light or automatic sunrise/sunset schedule.	Switch between Dark, Light or automatic sunrise/sunset schedule.	在深色、淺色或依日出/日落自動切換之間選擇。
+Round selection highlights and cards to match the Q2 screen corners.	Round selection highlights and cards to match the Q2 screen corners.	使選取框與卡片呈現圓角，呼應 Q2 螢幕圓角設計。
+Choose Split (menu + cover art), Full list or Carousel Home layout.	Choose Split (menu + cover art), Full list or Carousel Home layout.	選擇分割（選單加封面）、完整清單或輪播主畫面版面。
+Pick the quick-access item shown on the Home menu.	Pick the quick-access item shown on the Home menu.	選擇顯示於主畫面選單的快速存取項目。
+Slide Library directly into Home's left pane in Split layout.	Slide Library directly into Home's left pane in Split layout.	於分割版面中將音樂庫直接滑入主畫面左側欄。
+Update Home's right pane to preview the highlighted menu row.	Update Home's right pane to preview the highlighted menu row.	於主畫面右側欄即時預覽目前選中的選單項目。
+Display Q2 Neo in the status bar title area on the Home screen.	Display Q2 Neo in the status bar title area on the Home screen.	在主畫面狀態列標題區顯示 Q2 Neo 字樣。
+Show this description overlay after lingering 1.5 seconds on a settings option.	Show this description overlay after lingering 1.5 seconds on a settings option.	在設定選項停留 1.5 秒後顯示此說明浮層。
+Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	選擇狀態列的電池電量顯示方式。
+Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	在狀態列標題區顯示目前時間。
+Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	隱藏不常用的項目，例如串流或資料夾。
+Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	瀏覽演出者專輯時選擇格狀、Cover Flow 或清單檢視。
+Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	以經典清單或 Cover Flow 瀏覽播放清單。
+Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	選擇 Cover Flow 中的專輯排序方式。
+Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	下次開啟 Cover Flow 時重新建立專輯封面快取。
+Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	顯示字母索引並加速大型音樂庫的捲動瀏覽。
+Measure track lengths in the background for track lists and cues.	Measure track lengths in the background for track lists and cues.	於背景掃描曲目長度以供曲目清單與分軌顯示。
+Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	設定自動更新、快速掃描、掃描資料夾與完整掃描音樂庫。
+Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	中斷 USB 儲存或插入記憶卡時自動執行快速掃描。
+Fast diff scan: only checks added, removed or edited files and keeps existing tags.	Fast diff scan: only checks added, removed or edited files and keeps existing tags.	快速差異掃描：僅檢查新增、移除或修改的檔案並保留現有標籤。
+Scan and refresh tags inside selected folders only.	Scan and refresh tags inside selected folders only.	僅掃描並更新所選資料夾內的音樂標籤。
+Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	清除並從頭重建整個音樂庫資料庫。耗時較長，資料異常時使用。
+Display a position indicator bar along the bottom of Cover Flow.	Display a position indicator bar along the bottom of Cover Flow.	在 Cover Flow 底部顯示位置指示列。
+Hide duplicate album entries with matching title and artist.	Hide duplicate album entries with matching title and artist.	隱藏名稱與演出者相同的重複專輯項目。
+Hide duplicate song entries inside Cover Flow album track lists.	Hide duplicate song entries inside Cover Flow album track lists.	隱藏 Cover Flow 專輯曲目清單中的重複歌曲。
+Write artwork decode failures to the SD card for troubleshooting.	Write artwork decode failures to the SD card for troubleshooting.	將封面解碼失敗紀錄寫入 SD 卡以便疑難排解。
+Switch between sequential, repeat one, repeat all and shuffle modes.	Switch between sequential, repeat one, repeat all and shuffle modes.	在順序播放、單曲重複、全部重複與隨機播放間切換。
+Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	開啟簡易三段 EQ 或支援 AutoEQ 預設的 30 段參數等化器。
+Play consecutive tracks seamlessly with zero silence between them.	Play consecutive tracks seamlessly with zero silence between them.	連續播放相鄰曲目時不留任何靜音間隙。
+Smoothly fade between tracks for up to 15 seconds.	Smoothly fade between tracks for up to 15 seconds.	曲目切換時平滑淡入淡出，最長可達 15 秒。
+Restore your last queue and playback position after restarting.	Restore your last queue and playback position after restarting.	重新啟動後還原上次的播放佇列與播放位置。
+Remember playback position inside long tracks, podcasts and audiobooks.	Remember playback position inside long tracks, podcasts and audiobooks.	記住長篇曲目、Podcast 與有聲書的播放進度。
+Pause or block playback when no headphones or audio output are connected.	Pause or block playback when no headphones or audio output are connected.	未連接耳機或音訊輸出裝置時暫停或禁止播放。
+Switch headphone amplifier output gain between Low and High.	Switch headphone amplifier output gain between Low and High.	在低增益與高增益間切換耳機擴大輸出。
+Normalize loudness automatically across tracks or albums using tags.	Normalize loudness automatically across tracks or albums using tags.	依標籤自動平衡各曲目或專輯的響度。
+Set an upper volume cap to protect your ears and sensitive IEMs.	Set an upper volume cap to protect your ears and sensitive IEMs.	設定音量上限以保護聽力與高靈敏度入耳式耳機。
+Set the volume level applied automatically at power-on.	Set the volume level applied automatically at power-on.	設定開機時自動套用的預設音量。
+Shift left/right stereo channel balance.	Shift left/right stereo channel balance.	微調左右立體聲道的音量平衡。
+Mix left and right audio channels together into mono output.	Mix left and right audio channels together into mono output.	將左右聲道混合為單聲道輸出。
+Swap left and right stereo channels.	Swap left and right stereo channels.	對調左右立體聲道輸出。
+Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-screen album artwork after 10 seconds idle on Now Playing.	於播放中畫面閒置 10 秒後顯示全螢幕專輯封面。
+Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	選擇 DAC 數位重建濾波器特性。
+Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	選擇 DSD 音訊串流的解碼與輸出方式。
+Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	設定 USB DAC 音訊輸出與硬體音量行為。
+Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	設定演出者標籤、專輯清單/格狀檢視、排序與資料夾根目錄。
+Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	依曲目演出者或專輯演出者標籤分組演出者。
+Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	在清單（含年份 · 演出者）與封面格狀間切換專輯檢視。
+Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	依發行年份或 A–Z 字母順序排列演出者的專輯。
+Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	依年份由新到舊或由舊到新排列專輯。
+Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	音樂庫專輯預設排序：名稱、演出者、年份或最近加入。
+Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	音樂庫歌曲預設排序：標題、演出者、專輯或年份。
+Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	演出者專輯預設排序：年份或名稱。
+Default sort order for Playlists: Name or Modified.	Default sort order for Playlists: Name or Modified.	播放清單預設排序：名稱或修改時間。
+Start Folder browsing directly inside a chosen top-level SD card folder.	Start Folder browsing directly inside a chosen top-level SD card folder.	開啟資料夾瀏覽時直接進入指定的 SD 卡頂層資料夾。
+Automatically continue playback into the next folder when one finishes.	Automatically continue playback into the next folder when one finishes.	一個資料夾播畢後自動接續播放下一個資料夾。
+Display embedded or folder artwork while browsing folders.	Display embedded or folder artwork while browsing folders.	瀏覽資料夾時顯示內嵌或資料夾內的專輯封面。
+Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	播放閒置時選擇關閉、自動關機或自動待機（5 分鐘）。
+Power the Q2 completely off after this idle duration (10 min to 2 hours).	Power the Q2 completely off after this idle duration (10 min to 2 hours).	閒置達此時間（10 分鐘至 2 小時）後將 Q2 完全關機。
+Put the Q2 into low-power standby after idle playback stops.	Put the Q2 into low-power standby after idle playback stops.	停止播放並閒置後使 Q2 進入低耗電待機模式。
+Power the Q2 completely off after an idle period.	Power the Q2 completely off after an idle period.	閒置一段時間後將 Q2 完全關機。
+Automatically pause playback and power down after a countdown.	Automatically pause playback and power down after a countdown.	倒數計時結束後自動暫停播放並關機。
+Power off completely if the Q2 stays asleep in Standby past this hour limit.	Power off completely if the Q2 stays asleep in Standby past this hour limit.	若 Q2 處於待機超過此時數上限，將自動完全關機。
+Power off completely if the Q2 stays asleep past this hour limit.	Power off completely if the Q2 stays asleep past this hour limit.	若 Q2 休眠超過此時數上限，將自動完全關機。
+Stop battery charging at 80%, preserving long-term battery health.	Stop battery charging at 80%, preserving long-term battery health.	電量達 80% 時停止充電，延長電池長期壽命。
+Enable or limit battery charging while connected over USB.	Enable or limit battery charging while connected over USB.	透過 USB 連線時啟用或限制電池充電。
+Power down the Wi-Fi radio when idle and wake it automatically on demand.	Power down the Wi-Fi radio when idle and wake it automatically on demand.	閒置時關閉 Wi-Fi 晶片以省電，需要時自動喚醒。
+Start and stop playback automatically with USB power in a car.	Start and stop playback automatically with USB power in a car.	於車上隨 USB 供電狀態自動開始或停止播放。
+Inspect battery discharge history and runtime statistics.	Inspect battery discharge history and runtime statistics.	檢視電池放電紀錄與續航統計資訊。
+Automatically resume playback when a Bluetooth audio device connects.	Automatically resume playback when a Bluetooth audio device connects.	藍牙音訊裝置連線時自動繼續播放。
+Sync the Q2's volume directly with connected Bluetooth headphones.	Sync the Q2's volume directly with connected Bluetooth headphones.	將 Q2 音量直接與已連線的藍牙耳機同步。
+Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	將 Q2 作為手機或電腦的藍牙 DAC 接收器使用。
+Choose Cover Colour, Plain or Blurred Cover for the lock screen.	Choose Cover Colour, Plain or Blurred Cover for the lock screen.	為鎖定畫面選擇封面色彩、純色或模糊封面背景。
+Use the classic glossy unlock slider on the lock screen.	Use the classic glossy unlock slider on the lock screen.	於鎖定畫面使用經典光澤解鎖滑桿。
+Allow pressing Return to dismiss the lock screen.	Allow pressing Return to dismiss the lock screen.	允許按返回鍵解除鎖定畫面。
+Spin the wheel to slide the lock knob instead of adjusting volume.	Spin the wheel to slide the lock knob instead of adjusting volume.	旋轉轉盤改為推動解鎖滑桿，而非調整音量。
+Hide the Streaming entry from the Home menu.	Hide the Streaming entry from the Home menu.	從主畫面選單隱藏「串流」項目。
+Hide the Folder entry from the Home menu.	Hide the Folder entry from the Home menu.	從主畫面選單隱藏「資料夾」項目。
+View and reorder tracks coming up in the playback queue.	View and reorder tracks coming up in the playback queue.	檢視並重新排列播放佇列中即將播放的曲目。
+Open the current track's artist page.	Open the current track's artist page.	開啟目前曲目的演出者頁面。
+Open the current track's album page.	Open the current track's album page.	開啟目前曲目的專輯頁面。
+Open the folder containing the current track.	Open the folder containing the current track.	開啟目前曲目所在的資料夾。
+Toggle shuffled playback order for the current queue.	Toggle shuffled playback order for the current queue.	切換目前播放佇列的隨機播放順序。
+Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode between Off, Repeat All and Repeat One.	在關閉、全部重複與單曲重複模式間循環切換。
+Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	調整播放速度（1x、1.25x、1.5x、2x），僅適用於 48 kHz 以下檔案。
+Add the current track to a playlist.	Add the current track to a playlist.	將目前曲目加入播放清單。
+Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	搜尋並下載此曲目的專輯封面與歌詞。
+Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	開啟等化器以設定 PEQ、三段式或預設曲線。
+Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	夜間調暖螢幕色溫（關閉、開啟或自動 19:00–7:00）。
+Select a setting to adjust.	Select a setting to adjust.	選擇要調整的設定項目。
+Sleep Timer: %d min	Sleep Timer: %d min	睡眠定時器: %d 分鐘
+Sleep Timer: %d:%02d	Sleep Timer: %d:%02d	睡眠定時器: %d:%02d
+Connect to Wi-Fi first	Connect to Wi-Fi first	請先連線至 Wi-Fi
+Charge Limit is not enforced while the Q2 is off.	Charge Limit is not enforced while the Q2 is off.	Q2 關機時不會套用充電上限。
+Enable Auto-shutdown?	Enable Auto-shutdown?	啟用自動關機？
+Standby may leave the Q2 unresponsive.	Standby may leave the Q2 unresponsive.	待機模式可能導致 Q2 無回應。
+Use Auto-shutdown instead. Enable Standby?	Use Auto-shutdown instead. Enable Standby?	建議改用自動關機。仍要啟用待機？
+Accept	Accept	接受
+Idle Mode: Off	Idle Mode: Off	閒置模式: 關閉
+Idle Mode: Auto-Shutdown	Idle Mode: Auto-Shutdown	閒置模式: 自動關機
+Idle Mode: Auto-Standby	Idle Mode: Auto-Standby	閒置模式: 自動待機
+Shutdown Timer: 10 min	Shutdown Timer: 10 min	關機定時: 10 分鐘
+Shutdown Timer: 30 min	Shutdown Timer: 30 min	關機定時: 30 分鐘
+Shutdown Timer: 1 hour	Shutdown Timer: 1 hour	關機定時: 1 小時
+Shutdown Timer: 2 hours	Shutdown Timer: 2 hours	關機定時: 2 小時
+Enable Auto-Shutdown?	Enable Auto-Shutdown?	啟用自動關機？
+Use Auto-Shutdown instead. Enable Standby?	Use Auto-Shutdown instead. Enable Standby?	建議改用自動關機。仍要啟用待機？
+Boot logo must be a 320x375 JPEG	Boot logo must be a 320x375 JPEG	開機畫面須為 320x375 的 JPEG 圖片
+Could not save boot logo	Could not save boot logo	無法儲存開機畫面
+Multicolor	Multicolor	多彩
+Red	Red	紅
+Yellow	Yellow	黃
+Green	Green	綠
+Teal	Teal	青綠
+Blue	Blue	藍
+Purple	Purple	紫
+Pink	Pink	粉紅
+Orange	Orange	橘
+Desert	Desert	沙漠
+Olive	Olive	橄欖綠
+Glacier	Glacier	冰川藍
+Deep Blue	Deep Blue	深藍
+Burgundy	Burgundy	酒紅
+Accent Only	Accent Only	僅強調色
+Whole Screen	Whole Screen	全畫面
+Fill	Fill	填滿
+Show Wordmark	Show Wordmark	顯示品牌字標
+Tinted Background	Tinted Background	主題著色背景
+Angled Cover	Angled Cover	斜角封面
+Format & Bitrate	Format & Bitrate	格式與位元率
+Library on Home	Library on Home	主畫面顯示音樂庫
+Row Preview	Row Preview	項目即時預覽
+Rated Albums	Rated Albums	已評分專輯
+Podcasts	Podcasts	Podcast
+Audiobooks	Audiobooks	有聲書
+None	None	無
+Rated Artists	Rated Artists	已評分演出者
+Play a Tidal album or playlist first	Play a Tidal album or playlist first	請先播放 Tidal 專輯或播放清單
+Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	下載中 %u / %u，按任意鍵停止
+Download Playing Songs	Download Playing Songs	下載播放中歌曲
+Tidal Cache full: %u of %u song saved	Tidal Cache full: %u of %u song saved	Tidal 快取已滿: 已儲存 %u / %u 首歌曲
+Tidal Cache full: %u of %u songs saved	Tidal Cache full: %u of %u songs saved	Tidal 快取已滿: 已儲存 %u / %u 首歌曲
+Downloaded %u of %u song	Downloaded %u of %u song	已下載 %u / %u 首歌曲
+Downloaded %u of %u songs	Downloaded %u of %u songs	已下載 %u / %u 首歌曲
+Nothing to play next	Nothing to play next	接下來沒有待播曲目
+Next in Queue	Next in Queue	佇列中下一首
+Next From List	Next From List	清單中下一首
+Queue changed	Queue changed	播放佇列已更新
+Never	Never	永不
+USB DAC Charging: %s	USB DAC Charging: %s	USB DAC 充電: %s
+Spectrum	Spectrum	頻譜
+Oscilloscope	Oscilloscope	示波器
+VU Meters	VU Meters	VU 錶
+Halo	Halo	光暈
+Pulsar	Pulsar	脈衝
+Contour	Contour	等高線
+More	More	更多
+A-B Repeat	A-B Repeat	A-B 複讀
+Speed	Speed	播放速度
+*Only for 48 kHz and below	*Only for 48 kHz and below	*僅適用於 48 kHz 及以下
+No lyrics	No lyrics	無歌詞
+Genre	Genre	類型
+Size	Size	大小
+Year	Year	年份
+Format	Format	格式
+Bit Depth	Bit Depth	位元深度
+Bit Rate	Bit Rate	位元率
+Sample Rate	Sample Rate	取樣率
+Auto Scan	Auto Scan	自動掃描
+Update Library Now	Update Library Now	立即更新音樂庫
+Scan Folders	Scan Folders	掃描資料夾
+OK	OK	確定
+Key Lock	Key Lock	按鍵鎖
+Low Gain	Low Gain	低增益
+USB Storage	USB Storage	USB 儲存裝置
+Custom	Custom	自訂
+Reset	Reset	重設
+Open this address in a browser:	Open this address in a browser:	請在瀏覽器開啟此網址:
+Downloading	Downloading	下載中
+Downloaded	Downloaded	已下載
+Baidu Netdisk	Baidu Netdisk	百度網盤
+Sign Out	Sign Out	登出
+Sign In	Sign In	登入
+Scan with the Baidu app to sign in	Scan with the Baidu app to sign in	使用百度 App 掃描登入
+Baidu encryption protects your privacy	Baidu encryption protects your privacy	百度加密技術保護您的隱私
+Bluetooth RF test: connect from a computer	Bluetooth RF test: connect from a computer	藍牙射頻測試: 請由電腦連線
+Press Next to exit	Press Next to exit	按下一首鍵離開
+Brightness Test	Brightness Test	亮度測試
+Next	Next	下一項
+Bluetooth Test	Bluetooth Test	藍牙測試
+Down	Down	下
+Up	Up	上
+Swipe Left	Swipe Left	向左滑動
+Swipe Right	Swipe Right	向右滑動
+Key Test	Key Test	按鍵測試
+Headphone Test	Headphone Test	耳機測試
+Plug in single-ended headphones	Plug in single-ended headphones	請插入單端耳機
+Play (left male, right female)	Play (left male, right female)	播放（左男聲、右女聲）
+Bluetooth Receiver Test	Bluetooth Receiver Test	藍牙接收測試
+Battery Test	Battery Test	電池測試
+Battery:	Battery:	電池:
+Charging:	Charging:	充電:
+microSD Test	microSD Test	microSD 卡測試
+Touch Test	Touch Test	觸控測試
+Wi-Fi Test	Wi-Fi Test	Wi-Fi 測試
+Export Playlists	Export Playlists	匯出播放清單
+Playlist	Playlist	播放清單
+0 songs	0 songs	0 首歌曲
+Baker Island	Baker Island	貝克島
+Midway	Midway	中途島
+Honolulu	Honolulu	檀香山
+Anchorage	Anchorage	安克拉治
+Los Angeles	Los Angeles	洛杉磯
+Denver	Denver	丹佛
+Mexico City	Mexico City	墨西哥城
+New York	New York	紐約
+Halifax	Halifax	哈利法克斯
+St. John's	St. John's	聖約翰斯
+Buenos Aires	Buenos Aires	布宜諾斯艾利斯
+Azores	Azores	亞速群島
+London	London	倫敦
+Amsterdam	Amsterdam	阿姆斯特丹
+Bucharest	Bucharest	布加勒斯特
+Kuwait	Kuwait	科威特
+Tehran	Tehran	德黑蘭
+Muscat	Muscat	馬斯開特
+Kabul	Kabul	喀布爾
+Karachi	Karachi	喀拉蚩
+Dhaka	Dhaka	達卡
+Bangkok	Bangkok	曼谷
+Shanghai	Shanghai	上海
+Tokyo	Tokyo	東京
+Adelaide	Adelaide	阿德雷德
+Sydney	Sydney	雪梨
+Fiji	Fiji	斐濟
+Marquesas	Marquesas	馬克薩斯群島
+South Georgia	South Georgia	南喬治亞
+Colombo	Colombo	可倫坡
+Kathmandu	Kathmandu	加德滿都
+Yangon	Yangon	仰光
+Eucla	Eucla	尤克拉
+L. Howe	L. Howe	豪勳爵島
+Noumea	Noumea	努美阿
+Chatham	Chatham	查塔姆群島
+Tongatapu	Tongatapu	東加塔布
+Kiritimati	Kiritimati	聖誕島
+Chicago	Chicago	芝加哥
+Phoenix	Phoenix	鳳凰城
+Kolkata	Kolkata	加爾各答
+Brisbane	Brisbane	布里斯本
+Auckland	Auckland	奧克蘭

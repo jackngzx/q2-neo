@@ -1,0 +1,1263 @@
+# 日本語
+History_record	History record	再生履歴
+about_cardcap	Card Capacity	カード容量
+about_cardremain	Remaining	空き容量
+about_ipaddr	IP Address	IPアドレス
+about_model	Model	モデル
+about_more	*Our sincere thanks go to the DiamondBond team and all its enthusiasts for their ingenuity, outstanding solutions, and generous contributions.	*DiamondBondチームと支援者の皆様の創意工夫、優れた解決策、寛大な貢献に心より感謝いたします。
+about_sn	Serial Number	シリアル番号
+about_version	Version	バージョン
+about_wifimac	Wi-Fi MAC	Wi-Fi MAC
+album	Album	アルバム
+albumsinger	Album artist	アルバムアーティスト
+allmusic	All Songs	すべての曲
+audio_settings	Audio settings	オーディオ設定
+baidu_login	Log In	ログイン
+baidu_login_tips1	Please use Baidu Netdisk or Baidu App to scan the code to login	Baidu NetdiskまたはBaiduアプリでコードをスキャンしてログイン
+baidu_login_tips2	Baidu encryption technology protects your privacy and security	Baiduの暗号化技術がプライバシーとセキュリティを保護します
+baidu_loginout	Log Out	ログアウト
+baidunet_floderinfo_failed	Failed to get file list	ファイル一覧の取得に失敗
+batch_addplaylist	Add to Playlist	プレイリストに追加
+bt_adjvol	Bluetooth Headset Volume Control	Bluetooth機器の音量同期
+bt_compatiabledev	Compatible Device	利用可能な機器
+bt_name	Bluetooth Name	Bluetooth名
+bt_paireddev	Paired Device	ペアリング済み機器
+bt_quality	Quality	音質
+bt_search	Scan now	今すぐ検索
+btcode_aac	AAC	AAC
+btcode_aptx	aptX	aptX
+btcode_aptxhd	aptX HD	aptX HD
+btcode_ldacauto	LDAC Connection (auto)	LDAC接続 (自動)
+btcode_ldachq	LDAC HQ	LDAC 高音質
+btcode_ldacst	LDAC Standard	LDAC 標準
+btcode_sbc	SBC	SBC
+btcode_sbchq	SBC HQ	SBC 高音質
+custom_eq	Custom	カスタム
+display_backlight	Brightness	明るさ
+display_lighttime	Screen Off Time	画面消灯時間
+display_screenlock	Lock Screen	ロック画面
+dsdmode_d2p	D2P	D2P
+dsdmode_dop	DOP	DOP
+dsdmode_native	Native	ネイティブ
+eq_blues	Blues	ブルース
+eq_classical	Classical	クラシック
+eq_club	Club	クラブ
+eq_custom1	Custom1	カスタム1
+eq_custom2	Custom2	カスタム2
+eq_custom3	Custom3	カスタム3
+eq_dance	Dance	ダンス
+eq_doublebass	Sub-bass	重低音
+eq_jazz	Jazz	ジャズ
+eq_metal	Metal	メタル
+eq_only48kmsg	EQ only for files below 48kHz.	EQは48kHz未満のファイルのみ対応。
+eq_pop	Pop	ポップ
+eq_reset	Reset	リセット
+eq_rock	Rock	ロック
+eq_vocal	Vocal	ボーカル
+fav	Favourites	お気に入り
+filter_delayfast	Low Delay Fast Roll-off	低遅延ファストロールオフ
+filter_delayslow	Low Delay Slow Roll-off	低遅延スローロールオフ
+filter_fast	Fast Roll-off	ファストロールオフ
+filter_slow	Slow Roll-off	スローロールオフ
+frequentplay	Frequent	よく聴く曲
+gain_high	High	高
+gain_low	Low	低
+genre	Genre	ジャンル
+genre_statistics	Total %d songs	全%d曲
+hr	Hi-Res	ハイレゾ
+keyboard_keyword	Please enter keyword	キーワードを入力
+keyboard_netname	Please enter network name	ネットワーク名を入力
+keyboard_password	Please enter password	パスワードを入力
+keylock_all	Lock Volume & Buttons	音量とボタンをロック
+keylock_info	Only effective when the screen is off	画面消灯中のみ有効
+keylock_info2	Effective on Lockscreen and when Screen Off	ロック画面と消灯中に有効
+keylock_key	Lock Buttons Only	ボタンのみロック
+keylock_volume	Lock Volume Only	音量のみロック
+lan_english	English	English
+lan_french	Français	Français
+lan_german	Deutsch	Deutsch
+lan_italian	Italiano	Italiano
+lan_japanese	日本語	日本語
+lan_korean	한국어	한국어
+lan_polish	Polski	Polski
+lan_russian	Русский	Русский
+lan_simplified	简体中文	简体中文
+lan_spanish	español	español
+lan_thai	ภาษาไทย	ภาษาไทย
+lan_traditional	繁體中文	繁體中文
+lan_ukrainian	Українська	Українська
+lighttime_15s	15s	15秒
+lighttime_1min	1min	1分
+lighttime_2min	2min	2分
+lighttime_30min	30min	30分
+lighttime_30s	30s	30秒
+lighttime_5min	5min	5分
+lighttime_lyricmode	Lyrics mode	歌詞モード
+lighttime_off	Off	オフ
+list_baidu	Baidu Netdisk	Baidu Netdisk
+list_tidal	TIDAL	TIDAL
+local_album	Albums	アルバム
+local_allmusic	Local Songs	ローカル曲
+local_allsongs	Songs	曲
+local_fav	Favourites	お気に入り
+local_frequentplay	Frequent	よく聴く曲
+local_genre	Genres	ジャンル
+local_hr	Hi-Res	ハイレゾ
+local_playlist	Playlists	プレイリスト
+local_recentadd	Recently Added	最近追加
+local_recentplay	Recent	最近の再生
+local_songer	Artists	アーティスト
+local_upmusic	Update Library	ライブラリ更新
+login_out	Logout	ログアウト
+memplay_location	Location	再生位置
+memplay_off	Off	オフ
+memplay_track	Track	トラック
+msg_actionnotsupport	Non-local songs, not currently supported	ローカル以外の曲は現在未対応
+msg_actionscan	Scan music?	曲をスキャンしますか?
+msg_add_task	Please enter the URL of the file you want to download	ダウンロードするファイルのURLを入力
+msg_addfailed	Adding Failed	追加に失敗しました
+msg_addfavsuccess	Added To Fav	お気に入りに追加しました
+msg_addplaylistsuccess	Added To Playlist	プレイリストに追加しました
+msg_autoshutdown	Shutdown	シャットダウン
+msg_btabnormal	Bluetooth abnormal	Bluetooth異常
+msg_btinit_run	Bluetooth Starting	Bluetooth起動中
+msg_btreconnect	Reconnect Bluetooth?	Bluetoothを再接続しますか?
+msg_cardeject	Audio Disconnected	オーディオ切断
+msg_cardinsert	Audio Connected	オーディオ接続
+msg_checkfw	Checking FW	FW確認中
+msg_checkfwerr	FW. Check Error	FW確認エラー
+msg_closesynclink	Please close SyncLink	SyncLinkを終了してください
+msg_confirmupdate	Confirm Update?	更新を実行しますか?
+msg_connected	Connected	接続済み
+msg_connecting	Connecting	接続中
+msg_delalbum	Delete Album?	アルバムを削除しますか?
+msg_delalbumfailed	Failed To Delete Album	アルバムの削除に失敗
+msg_delalbumsuccess	Album Deleted	アルバムを削除しました
+msg_delartist	Delete Artist?	アーティストを削除しますか?
+msg_delartistsuccess	Artist Deleted	アーティストを削除しました
+msg_delete_task	Are you sure you want to delete the download task?	このダウンロードタスクを削除しますか?
+msg_deletesource	Also delete source file	元ファイルも削除
+msg_delfile	Are you sure you want to delete this file?	このファイルを削除しますか?
+msg_delfile	Delete File?	ファイルを削除しますか?
+msg_delfilefailed	Failed To Delete File	ファイルの削除に失敗
+msg_delfilesuccess	File Deleted	ファイルを削除しました
+msg_delgenre	Delete Genre?	ジャンルを削除しますか?
+msg_delgenresuccess	Genre Deleted	ジャンルを削除しました
+msg_delplaylist	Delete Playlist?	プレイリストを削除しますか?
+msg_delplaylistfailed	Failed To Delete Playlist	プレイリストの削除に失敗
+msg_delplaylistsuccess	Playlist Deleted	プレイリストを削除しました
+msg_delsong	Delete Song?	曲を削除しますか?
+msg_delsongfailed	Failed To Delete Song	曲の削除に失敗
+msg_delsongsuccess	Song Deleted	曲を削除しました
+msg_disconnected	Disconnected	切断済み
+msg_disonnectbt	Please disconnect the bluetooth device	Bluetooth機器を切断してください
+msg_downloadpath	Download path is	保存先パス
+msg_exist_task	The download task already exists	ダウンロードタスクは既に存在します
+msg_exitairplay	Quit AirPlay?	AirPlayを終了しますか?
+msg_exportplaylist	Export Playlist?	プレイリストをエクスポートしますか?
+msg_exportsuccess	Export successful	エクスポート完了
+msg_factorysuccess	Restore to factory settings succeeded	工場出荷状態にリセットしました
+msg_favsuccess	Added To Fav	お気に入りに追加しました
+msg_file_exist	The file already exists	ファイルは既に存在します
+msg_importplaylist	Import Playlists?	プレイリストをインポートしますか?
+msg_importsuccess	Successfully imported	インポート完了
+msg_initsetsuccess	All settings initialized successfully	すべての設定を初期化しました
+msg_latestfw	Latest Fw. Installed	最新FW適用済み
+msg_linkerror	WiFi Connection Error	Wi-Fi接続エラー
+msg_lowarn	Line Out sets max volume, continue?	ライン出力は最大音量になります。続行しますか?
+msg_lowpower	Low Battery	バッテリー残量低下
+msg_namenull	The name can't be empty	名前を入力してください
+msg_netnameerr	Network Must Be Named	ネットワーク名が必要です
+msg_no	Cancel	キャンセル
+msg_no_storage	Storage is full. Some songs couldn't be added.	空き容量不足のため一部の曲を追加できませんでした。
+msg_noheadset	Playback is disabled without headphones. Please insert headphones.	ヘッドホン未接続のため再生できません。接続してください。
+msg_nosongs	No songs in this folder	このフォルダに曲がありません
+msg_notalbuminfo	This file has no Album data	アルバム情報がありません
+msg_notfile	File Not Found	ファイルが見つかりません
+msg_notfolder	Folder not found	フォルダが見つかりません
+msg_notfoundfw	Fw. Not Found	FWが見つかりません
+msg_notmemory	Memory is not enough	メモリが不足しています
+msg_notmemory	Out of memory	メモリ不足
+msg_notnetwork	Network Disconnected	ネットワーク未接続
+msg_nototg	No OTG Found	OTGが見つかりません
+msg_notplaylist	Playlist Not Found	プレイリストが見つかりません
+msg_notsongerinfo	This file has no Artist data	アーティスト情報がありません
+msg_notsonglist	No Song List	曲リストがありません
+msg_notspecdir	Folder not specified	フォルダが未指定です
+msg_notsupport	Not Supported	非対応
+msg_notsupportdel	Can't be removed	削除できません
+msg_nottf	No TF Card Found	TFカードが見つかりません
+msg_otgeject	OTG Disconnected	OTG切断
+msg_otginfoerr	Failed To Get Version Info	バージョン情報の取得に失敗
+msg_otginsert	OTG Connected	OTG接続
+msg_paircode	Bluetooth Code	Bluetoothコード
+msg_paired	Paired	ペアリング済み
+msg_playlistexist	Playlist Already Exists	同名のプレイリストが存在します
+msg_playlistfull	Could not create playlist	プレイリストを作成できません
+msg_poweroff	Shut Down?	電源を切りますか?
+msg_resetdbsuccess	Reset completed	リセット完了
+msg_restarting	Restarting	再起動中
+msg_shortpasswd	8 Digits PIN At Least	8桁以上のPINが必要です
+msg_start_download_task	start the download task	ダウンロードを開始
+msg_stop_download_task	stop the download task	ダウンロードを停止
+msg_testmode	Enter test mode?	テストモードに入りますか?
+msg_tfeject	TF Card Removed	TFカードが抜かれました
+msg_tfinsert	TF Card Inserted	TFカードが挿入されました
+msg_unpaired	Unpaired	ペアリング解除済み
+msg_unpairing	unpair?	ペアリングを解除しますか?
+msg_unsupportformat	Unsupported format	非対応の形式
+msg_update	Confirmed	確認
+msg_wificancelsave	Delete Record?	履歴を削除しますか?
+msg_wifidisconnect	Disconnect Now?	今すぐ切断しますか?
+msg_yes	OK	OK
+navigation_all	All	すべて
+netservice_airplay	AirPlay	AirPlay
+netservice_dlna	DLNA	DLNA
+netservice_wifitrans	Wi-Fi File Transfer	Wi-Fiファイル転送
+no_search	No search results	検索結果がありません
+not_allmusic	Currently no songs	曲がありません
+otgdownload_percent	FW Downloaded	FWダウンロード済み
+outputway	Output Options	出力オプション
+play_all	Play All	すべて再生
+player_abrepeat	AB Repeat	ABリピート
+player_albuminfo	Look up Album	アルバムを見る
+player_bitdepth	Bit Depth	ビット深度
+player_bitrate	Bitrate	ビットレート
+player_delete	Delete Song	曲を削除
+player_encoding	Encoding	エンコード
+player_era	Year	年
+player_filesize	File Size	ファイルサイズ
+player_location	Location	場所
+player_msgmul	*Affecting only files below 48khz	*48kHz未満のファイルのみ有効
+player_multiple	Multiple Speed	倍速再生
+player_nolyric	No Lyrics	歌詞なし
+player_onlinesearch	Download Cover & Lyrics	カバーと歌詞を取得
+player_playlist	Queue	キュー
+player_samplerate	Sample Rate	サンプルレート
+player_songerinfo	Look up Artist	アーティストを見る
+player_unknown	Unknown	不明
+player_unknown	Unknown Artist	不明なアーティスト
+playlist	Playlist	プレイリスト
+playlist_create	New playlist	新規プレイリスト
+playlist_export	Export playlist	プレイリストを出力
+playlist_import	Import playlist	プレイリストを取込
+playmode_listplay	List Play	順次再生
+playmode_repeatall	Repeat All	全曲リピート
+playmode_repeattrack	Repeat Track	1曲リピート
+playmode_shuffle	Shuffle	シャッフル
+playset_balance	Channel Balance	左右バランス
+playset_bootvol	Default Volume	起動時音量
+playset_covermode	Enlarged Album Art	アルバムアート拡大
+playset_dsdoutput	DSD Output Mode	DSD出力モード
+playset_eq	EQ	EQ
+playset_filter	Digital Filters	デジタルフィルタ
+playset_foldercover	Folder Album Cover	フォルダカバー表示
+playset_folderjump	Folder Skip	フォルダ連続再生
+playset_gain	Gain	ゲイン
+playset_gapless	Gapless	ギャップレス
+playset_maxvol	Max Volume	最大音量
+playset_memplay	Memory Playback	レジューム再生
+playset_noplay	Require Output (Beta)	出力接続を必須化 (Beta)
+playset_playmode	Play Mode	再生モード
+playset_replaygain	ReplayGain	リプレイゲイン
+playset_usbaudiovol	USB Audio Output	USBオーディオ出力
+playset_volcover	Volume and Album Display	音量とアルバム表示
+powerm_deep_off	Standby	スタンバイ
+powerm_sleep	Sleep Timer	スリープタイマー
+recentadd	Recently Added	最近追加
+recentplay	Recent	最近の再生
+rename	Rename	名前を変更
+renamesuccess	Successfully renamed	名前を変更しました
+replaygain_track	Song	曲
+reset_factory	Full Factory Reset	工場出荷状態にリセット
+reset_initdatabase	Reset Database	データベースをリセット
+reset_initset	Reset Settings Only	設定のみリセット
+scan_automatic	Automatic Update	自動更新
+scan_now	Scan music now	今すぐスキャン
+scan_spec	Scan specified folders	指定フォルダをスキャン
+scan_startscan	Scan	スキャン
+scan_updatefinish	Library Updated,%d Updated	ライブラリ更新完了、%d件更新
+scan_updating	Updating No.%d	更新中 No.%d
+scover_cover	Cover	カバー
+scover_lyric	Lyrics	歌詞
+screenlock_about	Custom Lock Screen	カスタムロック画面
+screenlock_info1	1. Put the pictures in a folder named "lockscreenimage" at the top of the card.	1. カード直下の「lockscreenimage」フォルダに画像を配置。
+screenlock_info2	2. PNG or JPG, exactly 375 x 320 pixels, under 1 MB each.	2. PNG/JPG形式、375x320ピクセル、各1MB未満。
+screenlock_info3	3. Up to 5 pictures.	3. 最大5枚まで。
+screenlock_timeshow	Show Time	時刻を表示
+search_tips1	Search for music,artists,albums,genres	曲・アーティスト・アルバム・ジャンルを検索
+search_track	Track	トラック
+singerbyalbum	Sort by album artist	アルバムアーティスト順
+singerbysong	Sort by song artist	曲アーティスト順
+small_album	Albums	アルバム
+small_coverflow	Album Wall	アルバムウォール
+small_folder	Folder	フォルダ
+small_local	Local Songs	ローカル曲
+small_playing	Now Playing	再生中
+small_playset	Playback	再生
+small_stream	Streaming	ストリーミング
+small_sysset	System	システム
+songer	Artist	アーティスト
+sort_addtime	Time added	追加日時
+sort_alphabet	Alphabetical	名前順
+sort_filename	File name	ファイル名
+sort_format	File format	ファイル形式
+sort_time_asc	Time added (ascending)	追加日時 (昇順)
+sort_time_desc	Time added (descending)	追加日時 (降順)
+standbyoff_10min	2 hours	2時間
+standbyoff_1min	10 min	10分
+standbyoff_3min	30 min	30分
+standbyoff_5min	1 hour	1時間
+standbyoff_deep	Auto-Standby	自動スタンバイ
+standbyoff_deepinfo	After 5 minute of idle,device will go into standby mode.	5分間無操作でスタンバイモードに移行します。
+standbyoff_saver	Auto-Shutdown	自動電源オフ
+synclink_off	Off	オフ
+system_about	About	端末情報
+system_carmode	In-Vehicle Mode	車載モード
+system_display	Display	ディスプレイ
+system_general	General	一般
+system_keylock	Buttons Lock	ボタンロック
+system_keytone	Key Tone	操作音
+system_language	Language	言語
+system_navshow	Show Navigation Bar	ナビバー表示
+system_netservice	Network	ネットワーク
+system_powermanager	Power	電源
+system_prove	Certification	認証情報
+system_reset	Reset Settings	設定をリセット
+system_sys	System	システム
+system_time	Date & Time	日付と時刻
+system_update	System Update	システム更新
+system_wheelmode	Wheel Function	ホイール機能
+system_wifiset	Wireless	ワイヤレス
+timedate_24h	24-Hour	24時間表示
+timedate_auto	Automatic Time Set	時刻を自動設定
+timedate_manual	Set Time Manually	手動で時刻設定
+timezone_gmt+1	(GMT+01:00)Europe/Amsterdam	(GMT+01:00)欧州/アムステルダム
+timezone_gmt+10	(GMT+10:00)Australia/Sydney	(GMT+10:00)豪州/シドニー
+timezone_gmt+12	(GMT+12:00)Pacific/Fiji	(GMT+12:00)太平洋/フィジー
+timezone_gmt+2	(GMT+02:00)Europe/Bucharest	(GMT+02:00)欧州/ブカレスト
+timezone_gmt+3	(GMT+03:00)Asia/Kuwait	(GMT+03:00)アジア/クウェート
+timezone_gmt+3_30	(GMT+03:30)Asia/Tehran	(GMT+03:30)アジア/テヘラン
+timezone_gmt+4	(GMT+04:00)Asia/Muscat	(GMT+04:00)アジア/マスカット
+timezone_gmt+4_30	(GMT+04:30)Asia/Kabul	(GMT+04:30)アジア/カブール
+timezone_gmt+5	(GMT+05:00)Asia/Karachi	(GMT+05:00)アジア/カラチ
+timezone_gmt+6	(GMT+06:00)Asia/Almaty	(GMT+06:00)アジア/アルマトイ
+timezone_gmt+7	(GMT+07:00)Asia/Bangkok	(GMT+07:00)アジア/バンコク
+timezone_gmt+8	(GMT+08:00)Asia/Shanghai	(GMT+08:00)アジア/上海
+timezone_gmt+9	(GMT+09:00)Asia/Tokyo	(GMT+09:00)アジア/東京
+timezone_gmt+9_30	(GMT+09:30)Australia/Adelaide	(GMT+09:30)豪州/アデレード
+timezone_gmt-0	(GMT 00:00)Europe/London	(GMT 00:00)欧州/ロンドン
+timezone_gmt-1	(GMT-01:00)Atlantic/Azores	(GMT-01:00)大西洋/アゾレス
+timezone_gmt-10	(GMT-10:00)Pacific/Honolulu	(GMT-10:00)太平洋/ホノルル
+timezone_gmt-11	(GMT-11:00)Pacific/Midway	(GMT-11:00)太平洋/ミッドウェー
+timezone_gmt-12	(GMT-12:00)Pacific/Kwajalein	(GMT-12:00)太平洋/クェゼリン
+timezone_gmt-3	(GMT-03:00)America/Argentina/Buenos_Aires	(GMT-03:00)南米/ブエノスアイレス
+timezone_gmt-3_30	(GMT-03:30)America/St_Johns	(GMT-03:30)北米/セントジョンズ
+timezone_gmt-4	(GMT-04:00)Canada/Atlantic	(GMT-04:00)カナダ/大西洋
+timezone_gmt-5	(GMT-05:00)America/New_York	(GMT-05:00)北米/ニューヨーク
+timezone_gmt-6	(GMT-06:00)America/Mexico_City	(GMT-06:00)北米/メキシコシティ
+timezone_gmt-7	(GMT-07:00)America/Denver	(GMT-07:00)北米/デンバー
+timezone_gmt-8	(GMT-08:00)America/Tijuana	(GMT-08:00)北米/ティフアナ
+timezone_gmt-9	(GMT-09:00)America/Anchorage	(GMT-09:00)北米/アンカレッジ
+timezone_select	Time Zone Selection	タイムゾーン選択
+title_downloaded	Downloaded	ダウンロード済み
+title_downloading	Downloading	ダウンロード中
+title_more	More	その他
+title_sort	List sort order	リスト並び順
+update_online	Network update	ネットワーク更新
+update_tf	TF card update	TFカード更新
+usb_chargeswitch	USB DAC Charging	USB DAC充電
+usbmode_audio	USB AUDIO	USBオーディオ
+usbmode_connect	USB Connected	USB接続
+usbmode_dac	USB DAC	USB DAC
+usbmode_disconnect	USB Disconnected	USB切断
+usbmode_storge	USB Storage	USBストレージ
+usbvol_adjust	Volume Variable	音量可変
+usbvol_fixed	Volume Fixed	音量固定
+wheelmode_menu	Menu Mode	メニューモード
+wheelmode_volume	Volume Mode	音量モード
+wifi_addnetwork	Add Network	ネットワーク追加
+wifi_choice	Select Network	ネットワーク選択
+wifi_scan	Scanning	スキャン中
+wifiset_bt	Bluetooth	Bluetooth
+wifiset_synclink	SyncLink	SyncLink
+wifiset_wifi	Wi-Fi	Wi-Fi
+wifits_info1	Enter the following URL into your internet browser:	ブラウザに以下のURLを入力してください:
+%d song	%d song	%d曲
+%d songs	%d songs	%d曲
+%d min	%d min	%d分
+Album	Album	アルバム
+Unknown Album	Unknown Album	不明なアルバム
+All Songs	All Songs	すべての曲
+%d album	%d album	%dアルバム
+%d albums	%d albums	%dアルバム
+AM	AM	午前
+PM	PM	午後
+The card is in use over USB	The card is in use over USB	カードはUSB接続で使用中
+Storage unavailable	Storage unavailable	ストレージを利用できません
+The card is full	The card is full	カードの空き容量がありません
+Couldn't save	Couldn't save	保存できませんでした
+Saved to battery-log.txt	Saved to battery-log.txt	battery-log.txtに保存しました
+Battery History	Battery History	バッテリー履歴
+Unplug to start	Unplug to start	ケーブルを外して開始
+Export Log	Export Log	ログをエクスポート
+%d:%02d AM	%d:%02d AM	午前 %d:%02d
+%d:%02d PM	%d:%02d PM	午後 %d:%02d
+Jan	Jan	1月
+Feb	Feb	2月
+Mar	Mar	3月
+Apr	Apr	4月
+May	May	5月
+Jun	Jun	6月
+Jul	Jul	7月
+Aug	Aug	8月
+Sep	Sep	9月
+Oct	Oct	10月
+Nov	Nov	11月
+Dec	Dec	12月
+Save	Save	保存
+Sort: Album	Sort: Album	並び順: アルバム
+Sort: Artist	Sort: Artist	並び順: アーティスト
+Sort: Recently Added	Sort: Recently Added	並び順: 最近追加
+Sort: Most Played	Sort: Most Played	並び順: よく聴く曲
+Sort: Random	Sort: Random	並び順: ランダム
+Sort: Year	Sort: Year	並び順: 年
+%u song	%u song	%u曲
+%u songs	%u songs	%u曲
+All albums	All albums	すべてのアルバム
+Albums	Albums	アルバム
+Preparing artwork… %d/%d	Preparing artwork… %d/%d	アートワーク準備中… %d/%d
+Update Library first	Update Library first	先にライブラリを更新してください
+Cancel	Cancel	キャンセル
+File not found	File not found	ファイルが見つかりません
+Missing	Missing	見つかりません
+%u Song	%u Song	%u曲
+%u Songs	%u Songs	%u曲
+%u Album	%u Album	%uアルバム
+%u Albums	%u Albums	%uアルバム
+%u Service	%u Service	%uサービス
+%u Services	%u Services	%uサービス
+%u.%u GB Free	%u.%u GB Free	空き %u.%u GB
+Library	Library	ライブラリ
+Streaming	Streaming	ストリーミング
+Settings	Settings	設定
+Crossfade: %d s	Crossfade: %d s	クロスフェード: %d秒
+Crossfade: Off	Crossfade: Off	クロスフェード: オフ
+Wheel Sensitivity: %d%%	Wheel Sensitivity: %d%%	ホイール感度: %d%%
+Resume Songs: %d min	Resume Songs: %d min	曲レジューム: %d分
+Resume Songs: Off	Resume Songs: Off	曲レジューム: オフ
+Night Shift: %dK	Night Shift: %dK	ナイトシフト: %dK
+Night Shift: Auto	Night Shift: Auto	ナイトシフト: 自動
+Night Shift: Off	Night Shift: Off	ナイトシフト: オフ
+Swap L/R	Swap L/R	左右入替
+Mono Audio	Mono Audio	モノラル出力
+Crossfade needs Gapless	Crossfade needs Gapless	クロスフェードにはギャップレスが必要
+Off	Off	オフ
+Auto	Auto	自動
+Night Shift	Night Shift	ナイトシフト
+Resume Songs	Resume Songs	曲レジューム
+Wheel Sensitivity	Wheel Sensitivity	ホイール感度
+Crossfade	Crossfade	クロスフェード
+Measuring song lengths…	Measuring song lengths…	曲の長さを計測中…
+Quick Library Scan	Quick Library Scan	クイックスキャン
+Full Library Scan	Full Library Scan	フルスキャン
+On	On	オン
+%d of %d songs	%d of %d songs	%d / %d曲
+Updating Library	Updating Library	ライブラリ更新中
+Connected	Connected	接続済み
+Eject before disconnecting	Eject before disconnecting	取り外す前に安全に取り出してください
+Nothing playing	Nothing playing	再生中の曲はありません
+Search	Search	検索
+Shuffle	Shuffle	シャッフル
+Most Played	Most Played	よく聴く曲
+Link Last.fm	Link Last.fm	Last.fm連携
+Upload Scrobbles	Upload Scrobbles	Scrobble送信
+Tidal Downloads	Tidal Downloads	TIDALダウンロード
+Internet Radio	Internet Radio	インターネットラジオ
+Configuration	Configuration	設定
+Could not save to this card	Could not save to this card	このカードに保存できませんでした
+Retry	Retry	再試行
+This code is no longer valid	This code is no longer valid	このコードは無効になりました
+New code	New code	新しいコード
+Approve access on your phone first	Approve access on your phone first	先にスマホでアクセスを承認してください
+Last.fm link failed	Last.fm link failed	Last.fm連携に失敗しました
+Done	Done	完了
+Scan and approve on your phone	Scan and approve on your phone	スマホでスキャンして承認
+Could not display the code	Could not display the code	コードを表示できませんでした
+Checking approval	Checking approval	承認を確認中
+Getting Last.fm code	Getting Last.fm code	Last.fmコード取得中
+Finishing Last.fm request	Finishing Last.fm request	Last.fm連携を完了中
+Check the Last.fm API key and secret	Check the Last.fm API key and secret	Last.fm APIキーとシークレットを確認
+Too many songs to shuffle	Too many songs to shuffle	曲数が多すぎてシャッフルできません
+Shuffle Songs	Shuffle Songs	曲をシャッフル
+Shuffle Albums	Shuffle Albums	アルバムをシャッフル
+Shuffle Folders	Shuffle Folders	フォルダをシャッフル
+Albums and folders take a moment to shuffle	Albums and folders take a moment to shuffle	アルバムとフォルダのシャッフルには少し時間がかかります
+No plays yet	No plays yet	再生履歴がありません
+%u play	%u play	%u回再生
+%u plays	%u plays	%u回再生
+No downloads yet	No downloads yet	ダウンロードはありません
+Clear All Downloads…	Clear All Downloads…	ダウンロードをすべて削除…
+%u track	%u track	%uトラック
+%u tracks	%u tracks	%uトラック
+Remove Downloads?	Remove Downloads?	ダウンロードを削除しますか?
+Keeps settings	Keeps settings	設定は保持されます
+Remove	Remove	削除
+%02ds	%02ds	%02d秒
+%ds	%ds	%d秒
+Era unavailable	Era unavailable	年代データがありません
+Album not found	Album not found	アルバムが見つかりません
+%u album	%u album	%uアルバム
+%u albums	%u albums	%uアルバム
+Play All	Play All	すべて再生
+Every song, shuffled	Every song, shuffled	全曲をシャッフル再生
+Decades	Decades	年代別
+Years	Years	年別
+Era	Era	年代
+No dated albums yet	No dated albums yet	年情報のあるアルバムがありません
+Long Songs	Long Songs	長時間曲
+No songs over 10 minutes	No songs over 10 minutes	10分以上の曲がありません
+Measuring songs… %d/%d	Measuring songs… %d/%d	曲を計測中… %d/%d
+Measuring songs…	Measuring songs…	曲を計測中…
+Name	Name	名前
+Artist	Artist	アーティスト
+Year Ascending	Year Ascending	年 (昇順)
+Year Descending	Year Descending	年 (降順)
+Recently Added	Recently Added	最近追加
+Title	Title	タイトル
+Modified	Modified	更新日時
+Sort	Sort	並び替え
+Sort By	Sort By	並び順
+Sunday	Sunday	日曜日
+Monday	Monday	月曜日
+Tuesday	Tuesday	火曜日
+Wednesday	Wednesday	水曜日
+Thursday	Thursday	木曜日
+Friday	Friday	金曜日
+Saturday	Saturday	土曜日
+Sun	Sun	日
+Mon	Mon	月
+Tue	Tue	火
+Wed	Wed	水
+Thu	Thu	木
+Fri	Fri	金
+Sat	Sat	土
+MD	MD	MD
+%u of %u	%u of %u	%u / %u
+slide to unlock	slide to unlock	スライドでロック解除
+Release to search	Release to search	離して検索
+Pull to search	Pull to search	引いて検索
+Delete	Delete	削除
+Sleep Timer	Sleep Timer	スリープタイマー
+Lock Screen	Lock Screen	ロック画面
+Colour	Colour	カラー
+Everything	Everything	すべて
+Buttons only	Buttons only	ボタンのみ
+Volume only	Volume only	音量のみ
+Charge Limit (%u%%)	Charge Limit (%u%%)	充電上限 (%u%%)
+Wake: Single Press	Wake: Single Press	復帰: 1回押し
+Wake: Double Press	Wake: Double Press	復帰: 2回押し
+Artist View: Grid	Artist View: Grid	アーティスト表示: グリッド
+Artist View: Cover Flow	Artist View: Cover Flow	アーティスト表示: カバーフロー
+Artist View: List	Artist View: List	アーティスト表示: リスト
+Year Order: Newest First	Year Order: Newest First	年順: 新しい順
+Year Order: Oldest First	Year Order: Oldest First	年順: 古い順
+Artists: Artist	Artists: Artist	アーティスト: アーティスト
+Artists: Album Artist	Artists: Album Artist	アーティスト: アルバムアーティスト
+Resume on Connect	Resume on Connect	接続時に再生再開
+Artist Album Order: Year	Artist Album Order: Year	アーティスト内アルバム順: 年
+Artist Album Order: A–Z	Artist Album Order: A–Z	アーティスト内アルバム順: A–Z
+Volume Guard	Volume Guard	音量ガード
+Hold Return: Now Playing	Hold Return: Now Playing	戻る長押し: 再生中
+Hold Return: Home	Hold Return: Home	戻る長押し: ホーム
+Standby Shutdown: Off	Standby Shutdown: Off	スタンバイ終了: オフ
+Standby Shutdown: %u h	Standby Shutdown: %u h	スタンバイ終了: %u時間
+Control Device Volume	Control Device Volume	接続機器の音量を操作
+Refresh Cover Flow	Refresh Cover Flow	カバーフロー再構築
+Key Tone	Key Tone	操作音
+In-Vehicle Mode	In-Vehicle Mode	車載モード
+Smart Wi-Fi	Smart Wi-Fi	スマートWi-Fi
+Enlarged Album Art	Enlarged Album Art	アルバムアート拡大
+Folder Album Cover	Folder Album Cover	フォルダカバー表示
+Fast Navigation	Fast Navigation	高速ナビ
+Playlist View: List	Playlist View: List	プレイリスト表示: リスト
+Playlist View: Cover Flow	Playlist View: Cover Flow	プレイリスト表示: カバーフロー
+Scan Song Durations	Scan Song Durations	曲の長さをスキャン
+Position Bar	Position Bar	位置バー
+Hide Streaming	Hide Streaming	ストリーミングを非表示
+Hide Folder	Hide Folder	フォルダを非表示
+Update Notifications	Update Notifications	更新通知
+Album View: List	Album View: List	アルバム表示: リスト
+Album View: Grid	Album View: Grid	アルバム表示: グリッド
+Hide Hi-Res	Hide Hi-Res	ハイレゾを非表示
+Receive Audio	Receive Audio	音声を受信
+Log Failed Artwork	Log Failed Artwork	アートワーク失敗ログ
+Hide Duplicate Albums	Hide Duplicate Albums	重複アルバムを非表示
+Hide Duplicate Songs	Hide Duplicate Songs	重複曲を非表示
+Background: Cover Colour	Background: Cover Colour	背景: カバー色
+Background: Plain	Background: Plain	背景: プレーン
+Background: Blurred Cover	Background: Blurred Cover	背景: ぼかしカバー
+Classic Slider	Classic Slider	クラシック解除バー
+Return Unlocks	Return Unlocks	戻るで解除
+Wheel Unlocks	Wheel Unlocks	ホイールで解除
+Hold Play: Queue Menu	Hold Play: Queue Menu	再生長押し: キューメニュー
+Hold Play: Now Playing	Hold Play: Now Playing	再生長押し: 再生中
+Hold Centre: Shut Down	Hold Centre: Shut Down	中央長押し: 電源オフ
+Hold Centre: Queue Menu	Hold Centre: Queue Menu	中央長押し: キューメニュー
+Hold Centre: Options	Hold Centre: Options	中央長押し: オプション
+Hold Play: Options	Hold Play: Options	再生長押し: オプション
+Hold Play: Lock Screen	Hold Play: Lock Screen	再生長押し: ロック画面
+Settings Guide	Settings Guide	設定ガイド
+Search: QWERTY	Search: QWERTY	検索: QWERTY
+Search: Rotary	Search: Rotary	検索: ロータリー
+Cover Flow rebuilds artwork next time	Cover Flow rebuilds artwork next time	次回起動時にカバーフローを再構築します
+Turn Bluetooth off and on to apply	Turn Bluetooth off and on to apply	適用するにはBluetoothをオフ/オンにしてください
+Sleep & Standby	Sleep & Standby	スリープとスタンバイ
+Battery & System	Battery & System	バッテリーとシステム
+Folder Root: %s	Folder Root: %s	フォルダ起点: %s
+Folder Root: Card	Folder Root: Card	フォルダ起点: カード
+Update Library	Update Library	ライブラリ更新
+Folders	Folders	フォルダ
+Audio & Output	Audio & Output	オーディオと出力
+Level & Gain	Level & Gain	音量とゲイン
+Channels	Channels	チャンネル
+DAC & Output	DAC & Output	DACと出力
+Playback	Playback	再生
+Session	Session	セッション
+Press Centre to Change Mode	Press Centre to Change Mode	中央ボタンでモード切替
+Press Centre to Turn On or Off	Press Centre to Turn On or Off	中央ボタンでオン/オフ
+Press Centre When Finished	Press Centre When Finished	完了したら中央ボタンを押す
+OK to Disconnect	OK to Disconnect	取り外し可能
+Shut Down	Shut Down	電源オフ
+Now Playing	Now Playing	再生中
+Cover Flow	Cover Flow	カバーフロー
+EQ	EQ	EQ
+Balance	Balance	バランス
+Home: Split	Home: Split	ホーム: 分割
+Home: Full	Home: Full	ホーム: フル
+Home: Carousel	Home: Carousel	ホーム: カルーセル
+Battery: Icon	Battery: Icon	バッテリー: アイコン
+Battery: Percent	Battery: Percent	バッテリー: パーセント
+Battery: Icon + Percent	Battery: Icon + Percent	バッテリー: アイコン+数値
+Battery: Percent Inside	Battery: Percent Inside	バッテリー: アイコン内数値
+Dark Theme: On	Dark Theme: On	ダークテーマ: オン
+Dark Theme: Off	Dark Theme: Off	ダークテーマ: オフ
+Dark Theme: Auto	Dark Theme: Auto	ダークテーマ: 自動
+Shortcut: None	Shortcut: None	ショートカット: なし
+Shortcut: %s	Shortcut: %s	ショートカット: %s
+Rounded Corners	Rounded Corners	角丸表示
+Smart Awake	Smart Awake	スマート点灯
+Click With Headphones	Click With Headphones	ヘッドホン時操作音
+Single Press Scrub	Single Press Scrub	1回押しシーク
+Time in Title	Time in Title	タイトルに時刻
+Restart to apply?	Restart to apply?	再起動して適用しますか?
+Restart	Restart	再起動
+Location	Location	場所
+Unknown	Unknown	不明
+Appearance	Appearance	外観
+Controls	Controls	操作
+Home & Status Bar	Home & Status Bar	ホームとステータスバー
+System	System	システム
+Shortcut	Shortcut	ショートカット
+Display & Lock	Display & Lock	画面とロック
+Screen	Screen	画面
+Sorting & Display	Sorting & Display	並び替えと表示
+Duplicates & Cache	Duplicates & Cache	重複とキャッシュ
+Look & Feel	Look & Feel	ルック&フィール
+Screens & Layout	Screens & Layout	画面とレイアウト
+Home	Home	ホーム
+Status Bar	Status Bar	ステータスバー
+Hide from Menus	Hide from Menus	メニューから非表示
+Wheel & Feedback	Wheel & Feedback	ホイールと操作音
+Button Holds	Button Holds	ボタン長押し
+Lock & Wake	Lock & Wake	ロックと復帰
+Wi-Fi	Wi-Fi	Wi-Fi
+Bluetooth	Bluetooth	Bluetooth
+SyncLink	SyncLink	SyncLink
+Music	Music	音楽
+Interface	Interface	インターフェース
+Connections	Connections	接続
+Device	Device	デバイス
+No albums	No albums	アルバムがありません
+No artists	No artists	アーティストがありません
+No composers	No composers	作曲者がありません
+No genres	No genres	ジャンルがありません
+Chapter %d	Chapter %d	チャプター %d
+Chapters	Chapters	チャプター
+Could not read chapters	Could not read chapters	チャプターを読み込めません
+No embedded chapters	No embedded chapters	埋め込みチャプターなし
+Too long to read chapters on the Q2	Too long to read chapters on the Q2	長すぎてQ2でチャプターを読めません
+Loading chapters…	Loading chapters…	チャプター読込中…
+Tidal Cache: %s	Tidal Cache: %s	TIDALキャッシュ: %s
+Could not save setting	Could not save setting	設定を保存できませんでした
+Streaming stopped	Streaming stopped	ストリーミングを停止しました
+Stop Streaming Services	Stop Streaming Services	ストリーミングを停止
+No %s folder on the card	No %s folder on the card	カードに%sフォルダがありません
+CFW. Version	CFW. Version	CFWバージョン
+space	space	スペース
+Update to %s	Update to %s	%s に更新
+Latest firmware installed	Latest firmware installed	最新ファームウェア適用済み
+Can't reach GitHub	Can't reach GitHub	GitHubに接続できません
+No update for this build	No update for this build	このビルド用の更新はありません
+Can't write to the card	Can't write to the card	カードに書き込めません
+Download cancelled	Download cancelled	ダウンロードを中止しました
+GitHub is busy, try later	GitHub is busy, try later	GitHubが混雑中です。後で再試行してください
+The download was damaged, try again	The download was damaged, try again	ダウンロードが破損しました。再試行してください
+Downloading %d%%	Downloading %d%%	ダウンロード中 %d%%
+Cancelling…	Cancelling…	中止中…
+Reconnecting…	Reconnecting…	再接続中…
+Verifying…	Verifying…	検証中…
+Checking…	Checking…	確認中…
+Needs %u MB more space	Needs %u MB more space	あと%u MBの空き容量が必要です
+Update downloaded: use TF card update	Update downloaded: use TF card update	更新をダウンロード済み: TFカード更新を使用
+Charge the battery first	Charge the battery first	先にバッテリーを充電してください
+Can't start the download	Can't start the download	ダウンロードを開始できません
+Downloading…	Downloading…	ダウンロード中…
+Q2 Neo %s is out: System Update → Network update	Q2 Neo %s is out: System Update → Network update	Q2 Neo %s公開: システム更新 → ネットワーク更新
+%d of %d	%d of %d	%d / %d
+Playback Speed: Podcasts & Audiobooks only	Playback Speed: Podcasts & Audiobooks only	再生速度: ポッドキャスト・オーディオブックのみ
+PEQ	PEQ	PEQ
+3-Band	3-Band	3バンド
+All	All	すべて
+One	One	1曲
+Repeat	Repeat	リピート
+Playback Speed	Playback Speed	再生速度
+Brightness	Brightness	明るさ
+Cover Colors	Cover Colors	カバーカラー
+Dark Theme	Dark Theme	ダークテーマ
+Night Mode	Night Mode	ナイトモード
+Folder not found	Folder not found	フォルダが見つかりません
+Options	Options	オプション
+Up Next	Up Next	次に再生
+Go to Artist	Go to Artist	アーティストへ移動
+Go to Album	Go to Album	アルバムへ移動
+Go to Folder	Go to Folder	フォルダへ移動
+PLAYBACK	PLAYBACK	再生
+Add to Playlist	Add to Playlist	プレイリストに追加
+Download	Download	ダウンロード
+SETTINGS	SETTINGS	設定
+Album lyrics	Album lyrics	アルバム歌詞
+LRCLIB stopped answering	LRCLIB stopped answering	LRCLIBの応答が停止しました
+Cancelled	Cancelled	キャンセルしました
+%d saved	%d saved	%d件保存
+%d not found	%d not found	%d件見つからず
+%d already had lyrics	%d already had lyrics	%d件は歌詞あり
+%d failed	%d failed	%d件失敗
+Album lyrics: no songs on the card	Album lyrics: no songs on the card	アルバム歌詞: カードに曲がありません
+Can't reach LRCLIB	Can't reach LRCLIB	LRCLIBに接続できません
+Download Album Lyrics	Download Album Lyrics	アルバムの歌詞を取得
+Downloading %d of %d	Downloading %d of %d	ダウンロード中 %d / %d
+No album songs on the card	No album songs on the card	カードにアルバムの曲がありません
+file exceeds 16384 bytes	file exceeds 16384 bytes	ファイルが16384バイトを超えています
+line exceeds 512 bytes	line exceeds 512 bytes	行が512バイトを超えています
+embedded NUL	embedded NUL	不正なNUL文字が含まれています
+unsupported filter form	unsupported filter form	非対応のフィルタ形式
+expected Preamp: <gain> dB	expected Preamp: <gain> dB	Preamp: <gain> dB の形式が必要です
+preamp outside -60..24 dB or invalid number	preamp outside -60..24 dB or invalid number	プリアンプ値が-60..24 dBの範囲外か不正です
+expected Channel: L, R or all	expected Channel: L, R or all	Channel: L, R または all が必要です
+only channels L, R and all are supported	only channels L, R and all are supported	対応チャンネルは L, R, all のみです
+unsupported command	unsupported command	非対応のコマンド
+invalid filter label	invalid filter label	フィルタラベルが不正です
+expected Filter [number]:	expected Filter [number]:	Filter [番号]: の形式が必要です
+expected ON or OFF	expected ON or OFF	ON または OFF が必要です
+unsupported filter type	unsupported filter type	非対応のフィルタ種別
+expected Fc <Hz> Hz Gain <dB> dB	expected Fc <Hz> Hz Gain <dB> dB	Fc <Hz> Hz Gain <dB> dB の形式が必要です
+invalid frequency or gain number	invalid frequency or gain number	周波数またはゲイン値が不正です
+expected Q <number>	expected Q <number>	Q <数値> の形式が必要です
+peaking filter requires Q	peaking filter requires Q	ピーキングフィルタにはQ値が必要です
+range: 20..20000 Hz, -24..24 dB, Q 0.1..10	range: 20..20000 Hz, -24..24 dB, Q 0.1..10	範囲: 20..20000 Hz, -24..24 dB, Q 0.1..10
+more than 30 bands	more than 30 bands	30バンドを超えています
+summed preamp outside -60..24 dB	summed preamp outside -60..24 dB	合計プリアンプ値が-60..24 dBの範囲外です
+L/R preamp differ by more than 12 dB	L/R preamp differ by more than 12 dB	左右プリアンプの差が12 dBを超えています
+out of memory	out of memory	メモリ不足
+cannot open file	cannot open file	ファイルを開けません
+file read failed	file read failed	ファイル読み込み失敗
+EQ for 3.5 mm	EQ for 3.5 mm	3.5mm用EQ
+EQ for 4.4 mm	EQ for 4.4 mm	4.4mm用EQ
+EQ for USB	EQ for USB	USB用EQ
+EQ for this Bluetooth device	EQ for this Bluetooth device	このBluetooth機器用EQ
+Auto (44.1: %.1f / 48: %.1f)	Auto (44.1: %.1f / 48: %.1f)	自動 (44.1: %.1f / 48: %.1f)
+Folder missing or unavailable	Folder missing or unavailable	フォルダがないか利用できません
+Out of memory; cannot list presets	Out of memory; cannot list presets	メモリ不足でプリセット一覧を取得できません
+No presets found	No presets found	プリセットが見つかりません
+Imported %u; %u already saved; %u failed%s	Imported %u; %u already saved; %u failed%s	取込 %u件・重複 %u件・失敗 %u件%s
+; storage full	; storage full	 (容量不足)
+Name not allowed; preset kept	Name not allowed; preset kept	使用不可の名前です (プリセット維持)
+Name taken; preset kept	Name taken; preset kept	同名のプリセットがあります (維持)
+Rename failed; preset kept	Rename failed; preset kept	名前変更に失敗しました (維持)
+Renamed to %.100s	Renamed to %.100s	%.100s に名前を変更しました
+Pop	Pop	ポップ
+Rock	Rock	ロック
+Dance	Dance	ダンス
+Blues	Blues	ブルース
+Metal	Metal	メタル
+Vocal	Vocal	ボーカル
+Classical	Classical	クラシック
+Jazz	Jazz	ジャズ
+Preset loaded; choose Apply to activate	Preset loaded; choose Apply to activate	読込完了・適用を選んで有効化
+Preset saved; active EQ unchanged	Preset saved; active EQ unchanged	保存完了 (適用中のEQは維持)
+Save failed; settings unchanged	Save failed; settings unchanged	保存失敗 (設定は維持)
+Switch failed; EQ unchanged	Switch failed; EQ unchanged	切替失敗 (EQは維持)
+Applied	Applied	適用しました
+Apply failed; active EQ unchanged	Apply failed; active EQ unchanged	適用失敗 (現在のEQを維持)
+Reset; choose Apply to activate	Reset; choose Apply to activate	リセット完了・適用を選んで有効化
+Delete failed; preset kept	Delete failed; preset kept	削除失敗 (プリセット維持)
+Deleted %.100s; active EQ unchanged	Deleted %.100s; active EQ unchanged	%.100s を削除 (適用中のEQは維持)
+Line %u: %s	Line %u: %s	行 %u: %s
+Cannot read preset; settings unchanged	Cannot read preset; settings unchanged	プリセット読込失敗 (設定は維持)
+Peaking	Peaking	ピーキング
+Low shelf	Low shelf	ローシェルフ
+High shelf	High shelf	ハイシェルフ
+Apply changes	Apply changes	変更を適用
+Nothing to apply	Nothing to apply	変更はありません
+Reset to defaults	Reset to defaults	初期値にリセット
+Enabled	Enabled	有効
+EQ per Output	EQ per Output	出力別EQ
+Centre	Centre	中央
+Preamp	Preamp	プリアンプ
+Presets	Presets	プリセット
+Band	Band	バンド
+Both	Both	両方
+Left	Left	左
+Right	Right	右
+Type	Type	タイプ
+Frequency	Frequency	周波数
+Gain	Gain	ゲイン
+Band %d Q	Band %d Q	バンド %d Q値
+Band %d Frequency (Hz)	Band %d Frequency (Hz)	バンド %d 周波数 (Hz)
+Raise	Raise	上げる
+Lower	Lower	下げる
+Step	Step	ステップ
+Rename	Rename	名前を変更
+Delete %.100s? Confirm	Delete %.100s? Confirm	%.100s を削除しますか? 確認
+Reset all bands? Confirm	Reset all bands? Confirm	全バンドをリセットしますか? 確認
+Replace existing preset? Confirm	Replace existing preset? Confirm	既存のプリセットを上書きしますか? 確認
+Cancel replacement	Cancel replacement	上書きをキャンセル
+Save as Manual %02d	Save as Manual %02d	Manual %02d として保存
+Stock presets	Stock presets	標準プリセット
+Import from SD /EQ	Import from SD /EQ	SD /EQから取込
+Save editor preset	Save editor preset	編集プリセットを保存
+Rename a preset	Rename a preset	プリセット名を変更
+Delete a preset	Delete a preset	プリセットを削除
+Import this page	Import this page	このページを取込
+Import all	Import all	すべて取込
+Previous page	Previous page	前のページ
+Next page	Next page	次のページ
+Band %d	Band %d	バンド %d
+Band %d Gain	Band %d Gain	バンド %d ゲイン
+Presets %d/%d	Presets %d/%d	プリセット %d/%d
+Save failed; EQ unchanged	Save failed; EQ unchanged	保存失敗 (EQは維持)
+Advanced	Advanced	詳細
+Enabled: On	Enabled: On	有効: オン
+Enabled: Off	Enabled: Off	有効: オフ
+Low	Low	低域
+Mid	Mid	中域
+High	High	高域
+Simple	Simple	シンプル
+Could not save folder speed	Could not save folder speed	フォルダの再生速度を保存できませんでした
+Too long to play on the Q2: split it into parts	Too long to play on the Q2: split it into parts	長すぎてQ2で再生できません: 分割してください
+Press again to restart	Press again to restart	もう一度押すと再起動します
+Could not save playlist	Could not save playlist	プレイリストを保存できませんでした
+Already in playlist	Already in playlist	すでにプレイリストにあります
+Added to Playlist	Added to Playlist	プレイリストに追加しました
+Search songs	Search songs	曲を検索
+Editing: %s	Editing: %s	編集中: %s
+Add Songs: %s	Add Songs: %s	曲を追加: %s
+Song Actions: %s	Song Actions: %s	曲の操作: %s
+Remove song?: %s	Remove song?: %s	曲を削除?: %s
+Add Songs	Add Songs	曲を追加
+Move Up	Move Up	上へ移動
+Move Down	Move Down	下へ移動
+Remove from Playlist	Remove from Playlist	プレイリストから削除
+Search: %s	Search: %s	検索: %s
+No songs match	No songs match	一致する曲がありません
+Search for more songs	Search for more songs	さらに曲を検索
+Delete Playlist?	Delete Playlist?	プレイリストを削除しますか?
+Playlist deleted	Playlist deleted	プレイリストを削除しました
+Could not delete playlist	Could not delete playlist	プレイリストを削除できませんでした
+Delete Playlist	Delete Playlist	プレイリストを削除
+Edit Playlist	Edit Playlist	プレイリストを編集
+Working…	Working…	処理中…
+Queue unchanged	Queue unchanged	キューは変更されませんでした
+Deselect All	Deselect All	選択をすべて解除
+Select All	Select All	すべて選択
+Export %d Playlist	Export %d Playlist	%d件のプレイリストを出力
+Export %d Playlists	Export %d Playlists	%d件のプレイリストを出力
+Delete %d Playlist…	Delete %d Playlist…	%d件のプレイリストを削除…
+Delete %d Playlists…	Delete %d Playlists…	%d件のプレイリストを削除…
+%d Selected	%d Selected	%d件選択中
+Select Playlists	Select Playlists	プレイリストを選択
+Playlists	Playlists	プレイリスト
+No Playlists	No Playlists	プレイリストがありません
+New Playlist…	New Playlist…	新規プレイリスト…
+Select Playlists…	Select Playlists…	プレイリストを選択…
+Import Playlists	Import Playlists	プレイリストを取込
+Export	Export	エクスポート
+No other group	No other group	他のグループがありません
+Too many songs to add	Too many songs to add	曲数が多すぎて追加できません
+No songs yet	No songs yet	曲がありません
+Songs in Album	Songs in Album	アルバム内の曲
+Albums and Songs	Albums and Songs	アルバムと曲
+Songs in Folder	Songs in Folder	フォルダ内の曲
+Folders and Songs	Folders and Songs	フォルダと曲
+Play One Song	Play One Song	1曲のみ再生
+Play One Album	Play One Album	1アルバムのみ再生
+Repeat Song	Repeat Song	1曲リピート
+Repeat Album	Repeat Album	アルバムリピート
+Repeat All	Repeat All	全曲リピート
+Play One Folder	Play One Folder	1フォルダのみ再生
+Repeat Folder	Repeat Folder	フォルダリピート
+Folder	Folder	フォルダ
+Group by	Group by	グループ化
+Play Next	Play Next	次に再生
+Add to Queue	Add to Queue	キューに追加
+Add to Favourites	Add to Favourites	お気に入りに追加
+Remove from Favourites	Remove from Favourites	お気に入りから削除
+Next Album	Next Album	次のアルバム
+Previous Album	Previous Album	前のアルバム
+Resume	Resume	再生を再開
+View Queue	View Queue	キューを表示
+More…	More…	その他…
+New Playlist	New Playlist	新規プレイリスト
+Sort By…	Sort By…	並び順…
+Group by: Folder	Group by: Folder	グループ: フォルダ
+Group by: Album	Group by: Album	グループ: アルバム
+Next Folder	Next Folder	次のフォルダ
+Previous Folder	Previous Folder	前のフォルダ
+Wheel: Volume	Wheel: Volume	ホイール: 音量
+Wheel: Brightness	Wheel: Brightness	ホイール: 明るさ
+Could not save Favourites	Could not save Favourites	お気に入りを保存できませんでした
+Added to Favourites	Added to Favourites	お気に入りに追加しました
+Removed from Favourites	Removed from Favourites	お気に入りから削除しました
+Stopped	Stopped	停止
+Can't play: %s	Can't play: %s	再生不可: %s
+Can't play this station	Can't play this station	この放送局は再生できません
+Connecting…	Connecting…	接続中…
+Search is too long	Search is too long	検索語が長すぎます
+Search stations	Search stations	放送局を検索
+Favourites	Favourites	お気に入り
+Featured	Featured	おすすめ
+Top Stations	Top Stations	人気局
+By Country	By Country	国別
+By Genre	By Genre	ジャンル別
+Genres	Genres	ジャンル
+Countries	Countries	国
+Connecting to Wi-Fi…	Connecting to Wi-Fi…	Wi-Fi接続中…
+Loading…	Loading…	読込中…
+Directory unavailable	Directory unavailable	放送局リストを取得できません
+No Wi-Fi	No Wi-Fi	Wi-Fi未接続
+No stations	No stations	放送局がありません
+No favourites	No favourites	お気に入りがありません
+Recent	Recent	最近の再生
+Artists	Artists	アーティスト
+Songs	Songs	曲
+No results	No results	結果がありません
+Search library...	Search library...	ライブラリを検索...
+Turn wheel to spell	Turn wheel to spell	ホイールを回して文字入力
+>> to result	>> to result	>> で結果へ
+<< as Backspace	<< as Backspace	<< で1文字削除
+Song	Song	曲
+Upload failed, %d sent	Upload failed, %d sent	送信失敗 (%d件送信済み)
+Scrobbles sent: %d	Scrobbles sent: %d	送信済みScrobble: %d
+Nothing to upload	Nothing to upload	送信する履歴がありません
+Uploading scrobbles	Uploading scrobbles	Scrobble送信中
+Already uploading	Already uploading	すでに送信中です
+Upload failed	Upload failed	送信に失敗しました
+Standby Shutdown	Standby Shutdown	スタンバイ終了
+%u h	%u h	%u時間
+Idle Mode	Idle Mode	待機モード
+Auto-Shutdown	Auto-Shutdown	自動電源オフ
+Auto-Standby	Auto-Standby	自動スタンバイ
+Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	Configure Play Mode, EQ, Gapless, Crossfade, Memory and Resume Songs.	再生モード、EQ、ギャップレス、クロスフェード、レジューム再生などを設定します。
+Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	Adjust Gain, ReplayGain, Volume limits, channel balance, DAC filters and USB Audio.	ゲイン、リプレイゲイン、音量制限、左右バランス、DACフィルタ、USBオーディオを設定します。
+Update Library, configure Artists tag mode, Scan Song Durations and Folders.	Update Library, configure Artists tag mode, Scan Song Durations and Folders.	ライブラリ更新、アーティストタグ基準、曲長スキャン、フォルダ設定を行います。
+Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	Customize colours, Dark Theme, Now Playing, Home layout and Settings Guide.	カラー、ダークテーマ、再生中画面、ホーム構成、設定ガイドをカスタマイズします。
+Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Smart Awake, Night Shift and Lock Screen.	明るさ、消灯時間、スマート点灯、ナイトシフト、ロック画面を調整します。
+Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	Customize wheel sensitivity, button hold shortcuts, Key Tone and lock wake.	ホイール感度、ボタン長押し操作、操作音、ロック復帰をカスタマイズします。
+Connect Wi-Fi networks and manage saved wireless connections.	Connect Wi-Fi networks and manage saved wireless connections.	Wi-Fi接続と保存済みネットワークを管理します。
+Pair Bluetooth headphones, speakers and manage audio options.	Pair Bluetooth headphones, speakers and manage audio options.	Bluetoothヘッドホンやスピーカーのペアリングと音声設定を行います。
+Configure AirPlay, DLNA and Wi-Fi File Transfer.	Configure AirPlay, DLNA and Wi-Fi File Transfer.	AirPlay、DLNA、Wi-Fiファイル転送を設定します。
+Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	Control playback remotely from the Eddict Player app over Bluetooth or Wi-Fi.	BluetoothまたはWi-Fi経由でEddict Playerアプリから再生を遠隔操作します。
+Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	Manage auto-standby, sleep timer, charge limit and Smart Wi-Fi.	自動スタンバイ、スリープタイマー、充電上限、スマートWi-Fiを管理します。
+Set Date & Time, Language, Firmware Update, Reset and About device info.	Set Date & Time, Language, Firmware Update, Reset and About device info.	日時、言語、ファームウェア更新、リセット、端末情報を管理します。
+Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	Connect Wi-Fi networks and pair Bluetooth headphones or speakers.	Wi-Fi接続とBluetooth機器のペアリングを行います。
+Adjust brightness, backlight timeout, Night Shift and Lock Screen.	Adjust brightness, backlight timeout, Night Shift and Lock Screen.	明るさ、消灯時間、ナイトシフト、ロック画面を調整します。
+Set the clock, date, time zone and 12/24-hour time format.	Set the clock, date, time zone and 12/24-hour time format.	時刻、日付、タイムゾーン、12/24時間表示を設定します。
+Choose the interface language.	Choose the interface language.	表示言語を選択します。
+Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	Check for and install Q2 Neo updates over Wi-Fi or from the SD card.	Wi-FiまたはSDカードからQ2 Neoの更新を確認・適用します。
+Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	Check once a day over Wi-Fi and notify when a newer Q2 Neo release is available.	1日1回Wi-Fiで確認し、新しいQ2 Neoリリースがあれば通知します。
+Restore firmware settings or clear cached library data.	Restore firmware settings or clear cached library data.	ファームウェア設定の初期化やキャッシュの消去を行います。
+View stock firmware version, Q2 Neo version, storage and device info.	View stock firmware version, Q2 Neo version, storage and device info.	純正FW・Q2 Neoのバージョン、容量、端末情報を表示します。
+Adjust how far you spin the touch wheel to move one step.	Adjust how far you spin the touch wheel to move one step.	タッチホイールで1項目移動するのに必要な回転量を調整します。
+Action when holding Return: go to Home or jump to Now Playing.	Action when holding Return: go to Home or jump to Now Playing.	戻るボタン長押し時の動作: ホームへ戻るか再生中画面を開きます。
+Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	Action when holding Play/Pause: Now Playing or Queue Menu on lists; Lock Screen or Options on Now Playing.	再生/一時停止長押し: リストでは再生中/キュー、再生中はロック画面/オプション。
+Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	Action when holding Centre: Queue Menu or Shut Down on lists; Options or Shut Down on Now Playing.	中央ボタン長押し: リストではキュー/電源オフ、再生中はオプション/電源オフ。
+Play a soft click through the internal speaker as you scroll or press buttons.	Play a soft click through the internal speaker as you scroll or press buttons.	スクロールやボタン操作時に内蔵スピーカーからクリック音を鳴らします。
+Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	Keep the speaker click active even while headphones, Bluetooth or USB DAC are connected.	ヘッドホン・Bluetooth・USB DAC接続中も内蔵スピーカーのクリック音を有効にします。
+Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	Choose Rotary (wheel-driven live search) or QWERTY (4-row keyboard with wheel and touch).	ロータリー (ホイール検索) またはQWERTY (4段キーボード) を選択します。
+Choose which hardware buttons stay active while the screen is turned off.	Choose which hardware buttons stay active while the screen is turned off.	画面消灯中に有効にする物理ボタンを選択します。
+Require a single or double press of Centre to wake the screen while locked.	Require a single or double press of Centre to wake the screen while locked.	ロック中に画面を点灯させる中央ボタンの押下回数 (1回/2回) を設定します。
+Require extra wheel travel before changing volume while the screen is off.	Require extra wheel travel before changing volume while the screen is off.	画面消灯中、誤操作防止のため音量変更に必要なホイール回転量を増やします。
+Adjust screen backlight brightness level.	Adjust screen backlight brightness level.	画面のバックライト輝度を調整します。
+How long the screen stays lit before turning off automatically.	How long the screen stays lit before turning off automatically.	無操作で画面が自動消灯するまでの時間を設定します。
+Keep the screen awake longer while music is actively playing.	Keep the screen awake longer while music is actively playing.	音楽の再生中は画面の点灯時間を延長します。
+Warm the display colour temperature in the evening to reduce glare.	Warm the display colour temperature in the evening to reduce glare.	夜間に画面の色温度を暖色にしてまぶしさを抑えます。
+Choose lock screen wallpaper, background style, slider and unlock gestures.	Choose lock screen wallpaper, background style, slider and unlock gestures.	ロック画面の壁紙、背景スタイル、解除バー、解除ジェスチャーを設定します。
+Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	Customize Cover Colors, Angled Cover, Enlarged Art and Format badge.	カバーカラー、斜めカバー、アート拡大、形式バッジをカスタマイズします。
+Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	Configure Home layout, Shortcut, Status Bar indicators and hidden menu items.	ホーム構成、ショートカット、ステータスバー表示、非表示項目を設定します。
+Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	Multicolor gives Music, Podcasts, Audiobooks and System their own accent, or pick one of 13 single colours.	マルチカラーは音楽・ポッドキャスト・本・システム別配色、または13色から選択。
+Tint surfaces, bands, hairlines and muted text with the active Neo colour.	Tint surfaces, bands, hairlines and muted text with the active Neo colour.	背景・区切り線・補助文字に選択中のNeoカラーを薄く反映します。
+Derive Now Playing accent, surfaces or full background fill from the playing album cover.	Derive Now Playing accent, surfaces or full background fill from the playing album cover.	再生中画面のアクセントや背景にアルバムカバーの色を反映します。
+Show the Now Playing album cover angled in perspective above its reflection.	Show the Now Playing album cover angled in perspective above its reflection.	再生中画面のアルバムカバーを反射付きで斜めに立体表示します。
+Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	Show the audio codec badge, sample rate, bit depth and bitrate on Now Playing.	再生中画面にコーデック、サンプルレート、ビット深度、ビットレートを表示します。
+Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	Configure Cover Flow sorting, Fast Navigation, Position Bar and duplicate hiding.	カバーフローの並び順、高速ナビ、位置バー、重複非表示を設定します。
+Switch between Dark, Light or automatic sunrise/sunset schedule.	Switch between Dark, Light or automatic sunrise/sunset schedule.	ダーク、ライト、または日の出/日の入り連動の自動切替を選択します。
+Round selection highlights and cards to match the Q2 screen corners.	Round selection highlights and cards to match the Q2 screen corners.	選択枠やカードをQ2の画面に合わせて角丸にします。
+Choose Split (menu + cover art), Full list or Carousel Home layout.	Choose Split (menu + cover art), Full list or Carousel Home layout.	ホームを分割 (メニュー+カバー)、フルリスト、カルーセルから選択します。
+Pick the quick-access item shown on the Home menu.	Pick the quick-access item shown on the Home menu.	ホームメニューに表示するショートカット項目を選択します。
+Slide Library directly into Home's left pane in Split layout.	Slide Library directly into Home's left pane in Split layout.	分割レイアウト時、ホーム左ペインにライブラリを直接表示します。
+Update Home's right pane to preview the highlighted menu row.	Update Home's right pane to preview the highlighted menu row.	選択中のメニュー項目に合わせてホーム右ペインをプレビュー更新します。
+Display Q2 Neo in the status bar title area on the Home screen.	Display Q2 Neo in the status bar title area on the Home screen.	ホーム画面のステータスバー中央にQ2 Neoロゴを表示します。
+Show this description overlay after lingering 1.5 seconds on a settings option.	Show this description overlay after lingering 1.5 seconds on a settings option.	設定項目に1.5秒止まると、この説明ガイドを表示します。
+Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	ステータスバーでのバッテリー残量の表示形式を選択します。
+Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	ステータスバーのタイトル領域に現在時刻を表示します。
+Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	ストリーミングやフォルダなど使わない項目を非表示にします。
+Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	アーティストのアルバム一覧をグリッド、カバーフロー、リストから選択します。
+Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	プレイリストをリスト表示またはカバーフローで閲覧します。
+Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	カバーフローでのアルバムの並び順を選択します。
+Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	次回カバーフローを開いた時にアートワークキャッシュを再構築します。
+Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	頭文字ジャンプを表示し、大規模ライブラリのスクロールを高速化します。
+Measure track lengths in the background for track lists and cues.	Measure track lengths in the background for track lists and cues.	曲一覧やCUE用に曲の長さをバックグラウンドで計測します。
+Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	Configure Automatic Update, Quick Library Scan, Scan Folders and Full Library Scan.	自動更新、クイックスキャン、フォルダスキャン、フルスキャンを設定します。
+Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	Run Quick Library Scan automatically on USB Storage disconnect or SD card insert.	USBストレージ切断時やSDカード挿入時に自動でクイックスキャンを実行します。
+Fast diff scan: only checks added, removed or edited files and keeps existing tags.	Fast diff scan: only checks added, removed or edited files and keeps existing tags.	高速差分スキャン: 追加・削除・変更ファイルのみ確認し既存タグを維持します。
+Scan and refresh tags inside selected folders only.	Scan and refresh tags inside selected folders only.	選択したフォルダ内のタグのみスキャンして更新します。
+Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	Wipes and rebuilds the entire library database from scratch. Slower; use if out of sync.	データベースを全消去して一から再構築します。不整合時に使用してください。
+Display a position indicator bar along the bottom of Cover Flow.	Display a position indicator bar along the bottom of Cover Flow.	カバーフローの下部に現在位置バーを表示します。
+Hide duplicate album entries with matching title and artist.	Hide duplicate album entries with matching title and artist.	タイトルとアーティストが同じ重複アルバムを非表示にします。
+Hide duplicate song entries inside Cover Flow album track lists.	Hide duplicate song entries inside Cover Flow album track lists.	カバーフローの曲一覧内で重複する曲を非表示にします。
+Write artwork decode failures to the SD card for troubleshooting.	Write artwork decode failures to the SD card for troubleshooting.	原因調査のためアートワークのデコード失敗をSDカードに記録します。
+Switch between sequential, repeat one, repeat all and shuffle modes.	Switch between sequential, repeat one, repeat all and shuffle modes.	順次再生、1曲リピート、全曲リピート、シャッフルを切り替えます。
+Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	Open Simple 3-band EQ or 30-band Parametric EQ with AutoEQ presets.	シンプル3バンドEQまたはAutoEQ対応の30バンドパラメトリックEQを開きます。
+Play consecutive tracks seamlessly with zero silence between them.	Play consecutive tracks seamlessly with zero silence between them.	曲間の無音をなくし、連続するトラックを途切れなく再生します。
+Smoothly fade between tracks for up to 15 seconds.	Smoothly fade between tracks for up to 15 seconds.	曲の切り替わりを最大15秒間で滑らかにフェードさせます。
+Restore your last queue and playback position after restarting.	Restore your last queue and playback position after restarting.	再起動後に前回のキューと再生位置を復元します。
+Remember playback position inside long tracks, podcasts and audiobooks.	Remember playback position inside long tracks, podcasts and audiobooks.	長時間曲、ポッドキャスト、オーディオブックの再生位置を記憶します。
+Pause or block playback when no headphones or audio output are connected.	Pause or block playback when no headphones or audio output are connected.	ヘッドホンや音声出力が未接続の場合に再生を一時停止・制限します。
+Switch headphone amplifier output gain between Low and High.	Switch headphone amplifier output gain between Low and High.	ヘッドホンアンプの出力ゲインを低/高で切り替えます。
+Normalize loudness automatically across tracks or albums using tags.	Normalize loudness automatically across tracks or albums using tags.	タグ情報を使い、曲間やアルバム間の音量を自動で揃えます。
+Set an upper volume cap to protect your ears and sensitive IEMs.	Set an upper volume cap to protect your ears and sensitive IEMs.	耳や高感度イヤホンを保護するため最大音量の上限を設定します。
+Set the volume level applied automatically at power-on.	Set the volume level applied automatically at power-on.	電源オン時に自動適用される初期音量を設定します。
+Shift left/right stereo channel balance.	Shift left/right stereo channel balance.	ステレオの左右音量バランスを調整します。
+Mix left and right audio channels together into mono output.	Mix left and right audio channels together into mono output.	左右チャンネルを合成してモノラルで出力します。
+Swap left and right stereo channels.	Swap left and right stereo channels.	ステレオの左チャンネルと右チャンネルを入れ替えます。
+Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-screen album artwork after 10 seconds idle on Now Playing.	再生中画面で10秒無操作にするとアルバムアートを全画面表示します。
+Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	DACのデジタルフィルタ特性を選択します。
+Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	DSD音源のデコード・出力方式を選択します。
+Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	USB DAC音声出力とハードウェア音量の動作を設定します。
+Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	アーティストタグ、アルバム表示形式、並び順、フォルダ起点を設定します。
+Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	アーティスト一覧を曲アーティストまたはアルバムアーティストで分類します。
+Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	ライブラリのアルバム一覧をリスト表示とカバーグリッドで切り替えます。
+Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	アーティスト内のアルバムを年順またはA-Z順で並べ替えます。
+Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	年順の並びを新しい順または古い順に設定します。
+Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	アルバムの初期並び順: 名前、アーティスト、年、最近追加。
+Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	曲の初期並び順: タイトル、アーティスト、アルバム、年。
+Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	アーティスト内アルバムの初期並び順: 年または名前。
+Default sort order for Playlists: Name or Modified.	Default sort order for Playlists: Name or Modified.	プレイリストの初期並び順: 名前または更新日時。
+Start Folder browsing directly inside a chosen top-level SD card folder.	Start Folder browsing directly inside a chosen top-level SD card folder.	フォルダ閲覧時に指定したSDカード直下のフォルダから開きます。
+Automatically continue playback into the next folder when one finishes.	Automatically continue playback into the next folder when one finishes.	フォルダの再生終了後、自動的に次のフォルダを再生します。
+Display embedded or folder artwork while browsing folders.	Display embedded or folder artwork while browsing folders.	フォルダ閲覧時に埋め込み画像やフォルダ内カバーを表示します。
+Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	Choose Off, Auto-Shutdown or Auto-Standby (5 min) when playback is idle.	無操作時の動作をオフ、自動電源オフ、自動スタンバイ (5分) から選択します。
+Power the Q2 completely off after this idle duration (10 min to 2 hours).	Power the Q2 completely off after this idle duration (10 min to 2 hours).	指定した無操作時間 (10分〜2時間) 後にQ2の電源を完全に切ります。
+Put the Q2 into low-power standby after idle playback stops.	Put the Q2 into low-power standby after idle playback stops.	再生停止後の無操作時にQ2を省電力スタンバイに移行します。
+Power the Q2 completely off after an idle period.	Power the Q2 completely off after an idle period.	一定時間の無操作後にQ2の電源を完全に切ります。
+Automatically pause playback and power down after a countdown.	Automatically pause playback and power down after a countdown.	指定時間の経過後に再生を停止し、自動で電源を切ります。
+Power off completely if the Q2 stays asleep in Standby past this hour limit.	Power off completely if the Q2 stays asleep in Standby past this hour limit.	スタンバイ状態がこの時間を超えると完全に電源を切ります。
+Power off completely if the Q2 stays asleep past this hour limit.	Power off completely if the Q2 stays asleep past this hour limit.	スリープ状態がこの時間を超えると完全に電源を切ります。
+Stop battery charging at 80%, preserving long-term battery health.	Stop battery charging at 80%, preserving long-term battery health.	バッテリー寿命を延ばすため80%で充電を停止します。
+Enable or limit battery charging while connected over USB.	Enable or limit battery charging while connected over USB.	USB接続中のバッテリー充電の有効/制限を設定します。
+Power down the Wi-Fi radio when idle and wake it automatically on demand.	Power down the Wi-Fi radio when idle and wake it automatically on demand.	未使用時にWi-Fiを省電力停止し、必要時に自動で復帰します。
+Start and stop playback automatically with USB power in a car.	Start and stop playback automatically with USB power in a car.	車内のUSB給電に連動して再生の開始・停止を自動制御します。
+Inspect battery discharge history and runtime statistics.	Inspect battery discharge history and runtime statistics.	バッテリーの消費履歴と駆動時間の統計を確認します。
+Automatically resume playback when a Bluetooth audio device connects.	Automatically resume playback when a Bluetooth audio device connects.	Bluetoothオーディオ機器の接続時に自動で再生を再開します。
+Sync the Q2's volume directly with connected Bluetooth headphones.	Sync the Q2's volume directly with connected Bluetooth headphones.	接続したBluetoothヘッドホンとQ2の音量を直接同期します。
+Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	Use the Q2 as a Bluetooth DAC receiver for your phone or computer.	スマホやPC用のBluetooth DACレシーバーとしてQ2を使用します。
+Choose Cover Colour, Plain or Blurred Cover for the lock screen.	Choose Cover Colour, Plain or Blurred Cover for the lock screen.	ロック画面の背景をカバー色、プレーン、ぼかしカバーから選択します。
+Use the classic glossy unlock slider on the lock screen.	Use the classic glossy unlock slider on the lock screen.	ロック画面にクラシックな光沢解除スライダーを表示します。
+Allow pressing Return to dismiss the lock screen.	Allow pressing Return to dismiss the lock screen.	戻るボタンでロック画面を解除できるようにします。
+Spin the wheel to slide the lock knob instead of adjusting volume.	Spin the wheel to slide the lock knob instead of adjusting volume.	音量調整の代わりにホイール回転でロックスライダーを操作します。
+Hide the Streaming entry from the Home menu.	Hide the Streaming entry from the Home menu.	ホームメニューからストリーミング項目を非表示にします。
+Hide the Folder entry from the Home menu.	Hide the Folder entry from the Home menu.	ホームメニューからフォルダ項目を非表示にします。
+View and reorder tracks coming up in the playback queue.	View and reorder tracks coming up in the playback queue.	再生キュー内の曲を確認・並べ替えします。
+Open the current track's artist page.	Open the current track's artist page.	再生中の曲のアーティストページを開きます。
+Open the current track's album page.	Open the current track's album page.	再生中の曲のアルバムページを開きます。
+Open the folder containing the current track.	Open the folder containing the current track.	再生中の曲が入っているフォルダを開きます。
+Toggle shuffled playback order for the current queue.	Toggle shuffled playback order for the current queue.	現在のキューのシャッフル再生を切り替えます。
+Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode between Off, Repeat All and Repeat One.	リピートをオフ、全曲リピート、1曲リピートで切り替えます。
+Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	再生速度 (1x〜2x) を変更します。48 kHz未満の音源のみ有効です。
+Add the current track to a playlist.	Add the current track to a playlist.	再生中の曲をプレイリストに追加します。
+Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	この曲のカバーアートと歌詞を検索してダウンロードします。
+Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	イコライザを開き、PEQ、3バンド、プリセットを設定します。
+Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	夜間に画面を暖色にします (オフ、オン、自動 19:00-7:00)。
+Select a setting to adjust.	Select a setting to adjust.	調整する設定を選択してください。
+Sleep Timer: %d min	Sleep Timer: %d min	スリープタイマー: %d分
+Sleep Timer: %d:%02d	Sleep Timer: %d:%02d	スリープタイマー: %d:%02d
+Connect to Wi-Fi first	Connect to Wi-Fi first	先にWi-Fiに接続してください
+Charge Limit is not enforced while the Q2 is off.	Charge Limit is not enforced while the Q2 is off.	電源オフ中は充電上限が適用されません。
+Enable Auto-shutdown?	Enable Auto-shutdown?	自動電源オフを有効にしますか?
+Standby may leave the Q2 unresponsive.	Standby may leave the Q2 unresponsive.	スタンバイでQ2が応答しなくなる場合があります。
+Use Auto-shutdown instead. Enable Standby?	Use Auto-shutdown instead. Enable Standby?	自動電源オフを推奨します。スタンバイを有効にしますか?
+Accept	Accept	承諾
+Idle Mode: Off	Idle Mode: Off	待機モード: オフ
+Idle Mode: Auto-Shutdown	Idle Mode: Auto-Shutdown	待機モード: 自動電源オフ
+Idle Mode: Auto-Standby	Idle Mode: Auto-Standby	待機モード: 自動スタンバイ
+Shutdown Timer: 10 min	Shutdown Timer: 10 min	自動電源オフ: 10分
+Shutdown Timer: 30 min	Shutdown Timer: 30 min	自動電源オフ: 30分
+Shutdown Timer: 1 hour	Shutdown Timer: 1 hour	自動電源オフ: 1時間
+Shutdown Timer: 2 hours	Shutdown Timer: 2 hours	自動電源オフ: 2時間
+Enable Auto-Shutdown?	Enable Auto-Shutdown?	自動電源オフを有効にしますか?
+Use Auto-Shutdown instead. Enable Standby?	Use Auto-Shutdown instead. Enable Standby?	自動電源オフを推奨します。スタンバイを有効にしますか?
+Boot logo must be a 320x375 JPEG	Boot logo must be a 320x375 JPEG	起動画面は320x375のJPEGが必要です
+Could not save boot logo	Could not save boot logo	起動画面を保存できませんでした
+Multicolor	Multicolor	マルチカラー
+Red	Red	レッド
+Yellow	Yellow	イエロー
+Green	Green	グリーン
+Teal	Teal	ティール
+Blue	Blue	ブルー
+Purple	Purple	パープル
+Pink	Pink	ピンク
+Orange	Orange	オレンジ
+Desert	Desert	デザート
+Olive	Olive	オリーブ
+Glacier	Glacier	グレーシャー
+Deep Blue	Deep Blue	ディープブルー
+Burgundy	Burgundy	バーガンディ
+Accent Only	Accent Only	アクセントのみ
+Whole Screen	Whole Screen	画面全体
+Fill	Fill	塗りつぶし
+Show Wordmark	Show Wordmark	ロゴ表示
+Tinted Background	Tinted Background	テーマ色背景
+Angled Cover	Angled Cover	斜めカバー
+Format & Bitrate	Format & Bitrate	形式とビットレート
+Library on Home	Library on Home	ホームにライブラリ
+Row Preview	Row Preview	行プレビュー
+Rated Albums	Rated Albums	評価済みアルバム
+Podcasts	Podcasts	ポッドキャスト
+Audiobooks	Audiobooks	オーディオブック
+None	None	なし
+Rated Artists	Rated Artists	評価済みアーティスト
+Play a Tidal album or playlist first	Play a Tidal album or playlist first	先にTIDALのアルバムかプレイリストを再生してください
+Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	ダウンロード中 %u/%u (押して停止)
+Download Playing Songs	Download Playing Songs	再生中の曲をダウンロード
+Tidal Cache full: %u of %u song saved	Tidal Cache full: %u of %u song saved	TIDALキャッシュ満杯: %u/%u曲を保存
+Tidal Cache full: %u of %u songs saved	Tidal Cache full: %u of %u songs saved	TIDALキャッシュ満杯: %u/%u曲を保存
+Downloaded %u of %u song	Downloaded %u of %u song	%u/%u曲をダウンロード済み
+Downloaded %u of %u songs	Downloaded %u of %u songs	%u/%u曲をダウンロード済み
+Nothing to play next	Nothing to play next	次に再生する曲がありません
+Next in Queue	Next in Queue	キューの次の曲
+Next From List	Next From List	リストの次の曲
+Queue changed	Queue changed	キューを変更しました
+Never	Never	しない
+USB DAC Charging: %s	USB DAC Charging: %s	USB DAC充電: %s
+Spectrum	Spectrum	スペクトラム
+Oscilloscope	Oscilloscope	オシロスコープ
+VU Meters	VU Meters	VUメーター
+Halo	Halo	ヘイロー
+Pulsar	Pulsar	パルサー
+Contour	Contour	コンター
+More	More	その他
+A-B Repeat	A-B Repeat	A-Bリピート
+Speed	Speed	速度
+*Only for 48 kHz and below	*Only for 48 kHz and below	*48 kHz以下の音源のみ対応
+No lyrics	No lyrics	歌詞なし
+Genre	Genre	ジャンル
+Size	Size	サイズ
+Year	Year	年
+Format	Format	形式
+Bit Depth	Bit Depth	ビット深度
+Bit Rate	Bit Rate	ビットレート
+Sample Rate	Sample Rate	サンプルレート
+Auto Scan	Auto Scan	自動スキャン
+Update Library Now	Update Library Now	今すぐライブラリ更新
+Scan Folders	Scan Folders	フォルダをスキャン
+OK	OK	OK
+Key Lock	Key Lock	キーロック
+Low Gain	Low Gain	低ゲイン
+USB Storage	USB Storage	USBストレージ
+Custom	Custom	カスタム
+Reset	Reset	リセット
+Open this address in a browser:	Open this address in a browser:	ブラウザでこのアドレスを開いてください:
+Downloading	Downloading	ダウンロード中
+Downloaded	Downloaded	ダウンロード済み
+Baidu Netdisk	Baidu Netdisk	Baidu Netdisk
+Sign Out	Sign Out	ログアウト
+Sign In	Sign In	ログイン
+Scan with the Baidu app to sign in	Scan with the Baidu app to sign in	Baiduアプリでスキャンしてログイン
+Baidu encryption protects your privacy	Baidu encryption protects your privacy	Baiduの暗号化がプライバシーを保護します
+Bluetooth RF test: connect from a computer	Bluetooth RF test: connect from a computer	Bluetooth RFテスト: PCから接続してください
+Press Next to exit	Press Next to exit	「次へ」を押して終了
+Brightness Test	Brightness Test	輝度テスト
+Next	Next	次へ
+Bluetooth Test	Bluetooth Test	Bluetoothテスト
+Down	Down	下
+Up	Up	上
+Swipe Left	Swipe Left	左にスワイプ
+Swipe Right	Swipe Right	右にスワイプ
+Key Test	Key Test	キーテスト
+Headphone Test	Headphone Test	ヘッドホンテスト
+Plug in single-ended headphones	Plug in single-ended headphones	アンバランスヘッドホンを接続
+Play (left male, right female)	Play (left male, right female)	再生 (左:男性・右:女性)
+Bluetooth Receiver Test	Bluetooth Receiver Test	Bluetooth受信テスト
+Battery Test	Battery Test	バッテリーテスト
+Battery:	Battery:	バッテリー:
+Charging:	Charging:	充電中:
+microSD Test	microSD Test	microSDテスト
+Touch Test	Touch Test	タッチテスト
+Wi-Fi Test	Wi-Fi Test	Wi-Fiテスト
+Export Playlists	Export Playlists	プレイリストを出力
+Playlist	Playlist	プレイリスト
+0 songs	0 songs	0曲
+Baker Island	Baker Island	ベーカー島
+Midway	Midway	ミッドウェー
+Honolulu	Honolulu	ホノルル
+Anchorage	Anchorage	アンカレッジ
+Los Angeles	Los Angeles	ロサンゼルス
+Denver	Denver	デンバー
+Mexico City	Mexico City	メキシコシティ
+New York	New York	ニューヨーク
+Halifax	Halifax	ハリファックス
+St. John's	St. John's	セントジョンズ
+Buenos Aires	Buenos Aires	ブエノスアイレス
+Azores	Azores	アゾレス
+London	London	ロンドン
+Amsterdam	Amsterdam	アムステルダム
+Bucharest	Bucharest	ブカレスト
+Kuwait	Kuwait	クウェート
+Tehran	Tehran	テヘラン
+Muscat	Muscat	マスカット
+Kabul	Kabul	カブール
+Karachi	Karachi	カラチ
+Dhaka	Dhaka	ダッカ
+Bangkok	Bangkok	バンコク
+Shanghai	Shanghai	上海
+Tokyo	Tokyo	東京
+Adelaide	Adelaide	アデレード
+Sydney	Sydney	シドニー
+Fiji	Fiji	フィジー
+Marquesas	Marquesas	マルケサス
+South Georgia	South Georgia	サウスジョージア
+Colombo	Colombo	コロンボ
+Kathmandu	Kathmandu	カトマンズ
+Yangon	Yangon	ヤンゴン
+Eucla	Eucla	ユークラ
+L. Howe	L. Howe	ロードハウ
+Noumea	Noumea	ヌメア
+Chatham	Chatham	チャタム
+Tongatapu	Tongatapu	トンガタプ
+Kiritimati	Kiritimati	キリティマティ
+Chicago	Chicago	シカゴ
+Phoenix	Phoenix	フェニックス
+Kolkata	Kolkata	コルカタ
+Brisbane	Brisbane	ブリスベン
+Auckland	Auckland	オークランド
