@@ -72,7 +72,7 @@ def test_rs_pop_char_handles_ascii_and_utf8(fw):
 
 def test_pod_rotary_search_defaults_on_and_library_search_open_routes(fw):
     Settings(fw)
-    assert pod_value(fw, POD['POD_ROTARY_SEARCH']) == 1
+    assert pod_value(fw, 'POD_ROTARY_SEARCH') == 1
 
     # When window_create fails (stub returns 0), library_search_open safely falls back to stock_search.
     fw.fn('library_search_open', C.c_int, C.c_void_p, C.c_void_p)(None, None)
@@ -80,7 +80,7 @@ def test_pod_rotary_search_defaults_on_and_library_search_open_routes(fw):
 
     # With ROTARYSEARCH=0, library_search_open goes straight to stock_search without opening rotary page.
     fw.fn('pod_set', None, C.c_int, C.c_int)(POD['POD_ROTARY_SEARCH'], 0)
-    assert pod_value(fw, POD['POD_ROTARY_SEARCH']) == 0
+    assert pod_value(fw, 'POD_ROTARY_SEARCH') == 0
     fw.fn('library_search_open', C.c_int, C.c_void_p, C.c_void_p)(None, None)
     assert len(fw.calls('stock_search')) == 2
 
@@ -90,8 +90,8 @@ def test_rotary_search_typing_backspace_and_return_flow(fw):
     ui = Ui(fw)
     Settings(fw)
     fw.mock('window_create', lambda *_: ui.window('rotarysearch_page').addr)
-    fw.mock('widget_factory_create_widget', lambda f, kind, parent, x, y, w, h, *_:
-            ui.add(C.string_at(kind).decode(), ui.nodes[parent], (x, y, w, h)).addr)
+    fw.mock('widget_factory_create_widget', lambda f, kind, parent, x, y, w, *_:
+            ui.add(C.string_at(kind).decode(), ui.nodes[parent], (x, y, w, 0)).addr)
     fw.mock('list_view_create', lambda parent, x, y, w, h, *_:
             ui.add('list_view', ui.nodes[parent], (x, y, w, h)).addr)
     fw.mock('timer_add', lambda *_: 77)
@@ -123,9 +123,10 @@ def test_rotary_search_typing_backspace_and_return_flow(fw):
     assert take() == b'H'
     assert take() is None
 
-    # Opening with a non-empty initial query runs all 3 SQL queries immediately without format bugs.
+    # Opening with a non-empty initial query runs all 3 SQL queries + romanized fallbacks cleanly.
     sqls: list[str] = []
-    fw.mock('sqlite3_open_v2', lambda *_: 0)
+    fw.mock('fw__create_deque', lambda *_: 0x4200)
+    fw.mock('sqlite3_open', lambda path, db, *_: C.c_void_p.from_address(db).__setattr__('value', 0xdb) or 0)
     fw.mock('sqlite3_exec', lambda db, sql, cb, ctx, err, *_: sqls.append(C.string_at(sql).decode()) or 0)
     assert open_fn(b'HA') == 1
     assert any("name like '%HA%'" in s and "not like '/mnt/mmc/audiobooks/%'" in s for s in sqls)
@@ -143,8 +144,8 @@ def test_qwerty_attach_sets_placeholder_and_neo_status_bar_layout(fw):
     ui.add('image', item, (0, 0, 36, 40), 'img_search')
     fw.fn('rotary_search_attach_qwerty', None, C.c_void_p)(win.addr)
     assert edit.props.get('tips') == 'Search library...'
-    assert item.y == 28 and item.h == 32
-    assert nav.y == 26 and nav.h == 34
+    assert item.box[1] == 28 and item.box[3] == 32
+    assert nav.box[1] == 26 and nav.box[3] == 34
 
 
 @pytest.mark.parametrize('text, query, want_min', [

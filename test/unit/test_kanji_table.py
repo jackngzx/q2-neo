@@ -29,10 +29,27 @@ def test_pack_and_unpack_roundtrip():
     assert kanji_table.unpack(blob) == src
 
 
-@pytest.mark.parametrize('bad', [b'', b'BAD!', b'Q2KJ\x01\x00\x00\x00', b'Q2KJ\x01\x00\x01\x00\x00\x4e\x00\x00a\x00'])
+@pytest.mark.parametrize('bad', [
+    b'',
+    b'BAD!',
+    b'Q2KJ\x01\x00\x00\x00',
+    b'Q2KJ\x01\x00\x01\x00\x00\x4e\x00\x00a\x00',
+    b'Q2KJ\x02\x00\x00\x00\x01\x4e\x00\x00\x01\x4e\x00\x00a\x00',  # non-ascending cp
+    b'Q2KJ\x01\x00\x00\x00\x00\x4e\x05\x00a\x00',                  # offset past pool
+    b'Q2KJ\x01\x00\x00\x00\x00\x4e\x00\x00A1\x00',                 # non-lowercase/alpha reading
+    b'Q2KJ\x01\x00\x00\x00\x00\x4e\x00\x00\x00',                   # empty reading
+])
 def test_unpack_rejects_corrupt_data(bad):
     with pytest.raises(ValueError):
         kanji_table.unpack(bad)
+
+
+def test_main_verify_and_usage(capsys):
+    path = ROOT/'assets/lang/kanji.bin'
+    assert kanji_table.main(['verify', str(path)]) == 0
+    assert 'Verified' in capsys.readouterr().out
+    assert kanji_table.main(['bad']) == 2
+    assert 'usage:' in capsys.readouterr().err
 
 
 def test_shipped_kanji_table_integrity_and_music_readings():

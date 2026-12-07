@@ -204,7 +204,7 @@ def romaji_fold(s: str) -> str:
     return a
 
 
-def _cf_extract() -> dict[int, list[str]]:
+def _cf_extract() -> dict[int, list[str]]:  # pragma: no cover
     """Extract Japanese kanji readings via macOS CoreFoundation ja_JP tokenizer."""
     cf = ctypes.CDLL('/System/Library/Frameworks/CoreFoundation.framework/CoreFoundation')
     cf.CFStringCreateWithCString.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_uint32]
@@ -322,7 +322,7 @@ def unpack(data: bytes) -> dict[int, list[str]]:
 
 
 def main(argv: list[str]) -> int:
-    if len(argv) == 2 and argv[0] == 'generate':
+    if len(argv) == 2 and argv[0] == 'generate':  # pragma: no cover
         table = _cf_extract()
         blob = pack(table)
         out = pathlib.Path(argv[1])
@@ -340,5 +340,5 @@ def main(argv: list[str]) -> int:
     return 2
 
 
-if __name__ == '__main__':
+if __name__ == '__main__':  # pragma: no cover
     sys.exit(main(sys.argv[1:]))

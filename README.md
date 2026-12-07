@@ -63,13 +63,19 @@ Single-press **Centre** cycling (*Volume → Scrubber → Speed → Large Cover 
 
 </details>
 
-### Rotary Search & Wheel-Enabled QWERTY Keyboard
+### Rotary Search, Romaji/Hangul Matching & Wheel-Enabled QWERTY
 
-Live **Rotary Search** (default for Library Search, configurable under **Settings → Interface → Controls**) pairs a circular wheel ribbon (`A–Z`, `0–9`, `↓`, `␣`, `⌫`) with instant grouped **Artists**, **Albums**, and **Songs** results (`<<` for quick backspace, `>>` to browse results, and one-tap switching to QWERTY). The **4-Row QWERTY Keyboard** (`lower`, `upper`, `123`, `sym`, plus Pinyin) supports both touch and continuous scroll-wheel typing across all text inputs (Search, Wi-Fi passwords, TIDAL login, Scrobbling, and playlists), with a live 1-line top-match preview strip above the keys.
+Live **Rotary Search** (default for Library Search, configurable under **Settings → Interface → Controls**) pairs a circular wheel ribbon (`A–Z`, `0–9`, `↓`, `␣`, `⌫`) with instant grouped **Artists**, **Albums**, and **Songs** results (`<<` for quick backspace, `>>` to browse results, and one-tap switching to QWERTY). Built-in **Japanese & Korean romanization search** lets ASCII queries match Hiragana, Katakana, a bundled 4,003-character Kanji reading table, and Korean Hangul across both Rotary Search and QWERTY (live top-match strip and full **Songs / Artists / Albums** tabs). The **4-Row QWERTY Keyboard** (`lower`, `upper`, `123`, `sym`, plus Pinyin) supports both touch and continuous scroll-wheel typing across all text inputs (Search, Wi-Fi passwords, TIDAL login, Scrobbling, and playlists).
 
-| Rotary Search | QWERTY (Wheel & Live Match) |
+| Rotary Search (Romaji & CJK) | QWERTY (Wheel & Live Match) |
 | :---: | :---: |
 | ![](assets/screenshots/neo-rotary-search.png) | ![](assets/screenshots/neo-keyboard-dark.png) |
+
+### 15 Built-In Languages
+
+Select your interface language directly under **Settings → System → Language** — all 15 languages are baked straight into the firmware with zero SD-card language packs required, including localized **Settings Guide** descriptions, locale-aware lock screen dates, and Simplified Pinyin T9 input + pinyin sorting for Chinese:
+
+**English** · **Deutsch** · **Español** · **Français** · **Italiano** · **日本語** · **한국어** · **Polski** · **Português** · **Русский** · **ไทย** · **Türkçe** · **Tiếng Việt** · **简体中文** · **繁體中文**
 
 ### Fast Incremental Scan & Audiophile Core
 

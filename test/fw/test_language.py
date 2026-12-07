@@ -270,7 +270,7 @@ def test_the_page_reads_and_sorts_names(fw, lang):
         'it': lines(name='Italiano'),
     })
     assert fw.fn('language_offered', C.c_int)() == 1 and picks(fw) == 4
-    raw = bytes(fw.var('language__lg', C.c_char * 3000))
+    raw = bytes(fw.var('language__lg', C.c_char * 2912))
     codes = [raw[28 + i * 12:28 + (i + 1) * 12].split(b'\0', 1)[0].decode() for i in range(4)]
     assert codes == ['de', 'fr', 'it', 'zh_CN']  # sorted deterministically by code
     for name in ('Deutsch', '简体中文', 'Français', 'Italiano'):
@@ -297,21 +297,21 @@ def test_a_pick_writes_lang_and_restarts(fw, picking):
     Config(fw)
     pick(fw, 0)
     assert picking.written == [('LANG', 'de')]
-    assert len(fw.calls('ringnav_reboot')) == 1
+    assert len(fw.calls('stock_reboot_trampoline')) == 1
 
 
 def test_a_pick_switches_from_another_language(fw, picking):
     Config(fw, LANG='de')
     pick(fw, 1)
     assert picking.written == [('LANG', 'fr')]
-    assert len(fw.calls('ringnav_reboot')) == 1
+    assert len(fw.calls('stock_reboot_trampoline')) == 1
 
 
 def test_english_clears_lang_and_restarts(fw, picking):
     Config(fw, LANG='de')
     pick(fw, -1)
     assert picking.written == [('LANG', '')]
-    assert len(fw.calls('ringnav_reboot')) == 1
+    assert len(fw.calls('stock_reboot_trampoline')) == 1
 
 
 def test_the_language_in_use_or_a_no_is_no_change(fw, picking):
@@ -320,7 +320,7 @@ def test_the_language_in_use_or_a_no_is_no_change(fw, picking):
     picking.answer[0] = 0
     pick(fw, 1)
     pick(fw, 5)  # past the tables
-    assert picking.written == [] and not fw.calls('ringnav_reboot')
+    assert picking.written == [] and not fw.calls('stock_reboot_trampoline')
 
 
 GLYPH = C.CFUNCTYPE(C.c_int, C.c_void_p, C.c_uint, C.c_uint, C.c_void_p)
