@@ -100,6 +100,14 @@ analyzeHeadless PROJ demo -process demo -noanalysis -scriptPath docs/rebasing -p
 - Stock can rework a subsystem Q2 Pod reshapes. V1.36 gave most rows' labels AWTK's seamless loop through one helper; one dropped call there keeps every label's pass as Q2 Pod's hooks expect it. Decide such a change as a new stock option is decided: taken, or held at what behaved as before.
 - An arithmetic in a test (a GOT page less a low half, `GP` less an import's offset) is not carried. Write the address whole and `apply` carries it.
 
+## What V1.36 to V1.39 taught
+
+- All three binaries (`demo`, `hciplayer`, `bluealsa`) plus `libSL.so`, `libtag.so.2.0.1`, the kernel (adding `ftdi_sio`/`usb-serial`), and two modules changed, while `libtag_c.so.2.0.1` and all UI `.bin` assets stayed identical (except the new `systemset/prove_page.bin`).
+- Hardcoded `.bss` offsets in `patch/peq_player.c` (`0x1e70`/`0x1e74` -> `0x22b0`/`0x22b4`, `0x1de8` -> `0x2228`) are not carried by `rebase.py apply` and must be checked against `hciplayer`'s relocated globals after every `hciplayer` rebuild.
+- Stock upstreamed `bluealsa`'s `AAC_44K1` fix (clearing `0x317b8`), removed `volume_dialog_on_keyup`'s screen-off check (`VOL_DARK`), and removed `saverscreen_battery_timer`'s 12-hour format string (`LOCK_CLOCK_12H`), allowing all three patches to be dropped cleanly.
+- Stock reworked `demux_dsdiff_open` and `demux_dsf_check` to inline their global stop-2 stores across two sites each, moving them from `PROBE_STOP` into `STOP_SITES` / `STOP_NOPS` (`STOP_SITE_A2` preserving `$a2` from the caller's stack slot).
+- `apply`'s colour false-positive check still matters: RGB hex literals in `patch/neo.c` (Olive `0x8ea854`, Glacier `0x5b8fa8`/`0x76a8c0`, Deep Blue `0x5c72c4`) and `test/fw/test_nav_lists.py` (`0x606060`) fell inside stock's address ranges and had to be restored.
+
 ## Writing hooks that survive
 
 GOT offsets move in every build, so an expected word of the form `lw reg, off($gp)` changes where the code did not; `apply` rewrites such a word itself and leaves to the build's checks only the words that really changed. A mid-function word patch still has to be found again whenever its function is rewritten. When a site has to be re-derived anyway, and an entry hook on an exported function or a call site named by its callee would do the same job at equal cost, prefer that, and say so in the site's note. Sites that still map are left as they are.

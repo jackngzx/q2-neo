@@ -53,19 +53,16 @@ enum {
     QA_FOLDER,
     QA_CHAPTERS,
     QA_MORE,
-    QA_NEW_PLAYLIST,
-    QA_EDIT_PLAYLISTS,
     QA_SORT_BY
 };
 
 /* Everything a row's tracks are resolved from; a change while the menu is open cancels it. */
 static unsigned browse_hash(void) { return local_hash(hash_bytes(FNV_SEED, g_folder_path, 1024)); }
 
-/* Coverflow's, Album Detail's, Long Songs', or Most Played's tracks, when page is theirs. */
+/* Coverflow's, Album Detail's, or Most Played's tracks, when page is theirs. */
 static void *page_tracks(widget_t *page) {
     if (!page) return (void *)0;
     if (page == st.mp_page) return st.mp_list;
-    if (page == st.ls_page) return st.ls_list;
     void *ad = album_detail_tracks(page);
     return ad ? ad : coverflow_tracks(page);
 }
@@ -79,11 +76,11 @@ static widget_t *qm_under(void) {
 
 /* A row of more than a song, which the picker adds as Play Next queues it (qm_collect) on the UI
  * thread (playlists.c pl_add_songs), not as stock's add of the selected row would: that runs on a
- * thread of stock's (0x4b4750), where batch_add_file (0x4ff344) fills and reads the staging deque
+ * thread of stock's (0x4b48c0), where batch_add_file (0x502d44) fills and reads the staging deque
  * staged_into points elsewhere from the UI thread, adds without a limit, and for an Albums row
  * takes every album of the name; a Coverflow cover has no showlist row at all. The class stock's
  * add takes the songs as: a folder's files 1, their tags read from each file as stock's folder
- * add reads them (0x4ff918), any other row's 0xf001. 0 for a song's own row, in a list or
+ * add reads them (0x503318), any other row's 0xf001. 0 for a song's own row, in a list or
  * playing, whose add stays stock's. */
 int qm_own_songs(void) {
     return qm.qm_kind == QM_SONG || qm.qm_kind == QM_PLAYING ? 0
@@ -351,18 +348,6 @@ void qm_add_playing_playlist(void *r) {
 /* Deferred so the dialog is never closed under its own click dispatch. */
 static int qm_open(const void *unused);
 
-/* New Playlist (edit 0) and Select Playlists… run once the dialog is destroyed, so the Playlists
- * page is on top however its close animates (playlists.c's click acts on the top page only), and
- * from the pass after, so the covers never close inside the dialog's destroy. */
-static int qm_edit_run(const void *info) {
-    playlists_edit((int)(long)P(info, TIMER_CTX));
-    return 0;
-}
-static int qm_edit_due(void *edit, event_t *event) {
-    timer_add(qm_edit_run, edit, 0);
-    return 0;
-}
-
 /* Play Next and Add to Queue that worked: the chosen row blinks, dark from the press for half of
  * QM_BLINK_MS, then lit for the other half, and the menu closes, as an iPod's does. The queue has
  * changed at the press. Dark is touch mode's hidden selection, lit ringnav_light's, so every
@@ -387,9 +372,6 @@ static int qm_lit(const void *unused) {
 static int qm_run(const void *unused) {
     qm.qm_timer = 0;
     if (!st.qm_dialog) return 0;
-    if (qm.qm_action == QA_NEW_PLAYLIST || qm.qm_action == QA_EDIT_PLAYLISTS)
-        widget_on(st.qm_dialog, EVT_DESTROY, qm_edit_due,
-                  (void *)(long)(qm.qm_action == QA_EDIT_PLAYLISTS));
     if (qm.qm_action != QA_NEXT && qm.qm_action != QA_ADD) qm_close(); /* they may blink first */
     void *r = qm_record();
     int a = qm.qm_action, cls = qm.qm_kind == QM_COVERFLOW ? 0xf001 : (int)qm.qm_cls;
@@ -421,8 +403,6 @@ static int qm_run(const void *unused) {
         up_next();
     } else if (a == QA_MORE && qm.qm_kind == QM_PLAYLIST) {
         if (r) navigator_to_with_context("localmusic/playlistsmore_page", (void *)(long)st.qm_idx);
-    } else if (a == QA_NEW_PLAYLIST || a == QA_EDIT_PLAYLISTS) {
-        /* the page's own, not the playlist's: qm_edit_due */
     } else if (a == QA_MORE) {
         widget_t *more = np_more(); /* clicked as a tap would, so stock's own handler opens it */
         char click[0x30];
@@ -440,7 +420,7 @@ static int qm_run(const void *unused) {
         deleteMusicFromFav(r);
         st.np_seen = 0;
         if (cls == 0xf00a)
-            g_delete_flag = 1;          /* My Fav reloads, as Now Playing's heart (0x53cafc) */
+            g_delete_flag = 1;          /* My Fav reloads, as Now Playing's heart (0x54061c) */
     } else if (r && a == QA_PLAYLIST) { /* the playlist page's add mode adds the selected row */
         unsigned n = 1;
         qm_songs_free();
@@ -709,12 +689,6 @@ static int qm_open(const void *unused) {
         if (np_more()) acts[n++] = QA_MORE; /* last: Now Playing's own menu */
     }
     if (qm.qm_kind == QM_PLAYLIST) acts[n++] = QA_MORE; /* its dots' page */
-    /* the list's own rows, which its covers hide: Select Playlists… is Classic's select mode; a
-     * toolbar's page edits from its toolbar */
-    if (qm.qm_kind == QM_PLAYLIST && coverflow_playlist(page)) {
-        acts[n++] = QA_NEW_PLAYLIST;
-        if (!geom_val(V_TOOLBAR)) acts[n++] = QA_EDIT_PLAYLISTS;
-    }
     if (library_sort_ctx_for(qm.qm_kind, cls) >= 0) acts[n++] = QA_SORT_BY;
     static const char *const rows[] = { N_("Play Next"),
                                         N_("Add to Queue"),
@@ -734,8 +708,6 @@ static int qm_open(const void *unused) {
                                         N_("Go to Folder"),
                                         N_("Chapters"),
                                         N_("More…"),
-                                        N_("New Playlist"),
-                                        N_("Select Playlists…"),
                                         N_("Sort By…") };
     int pitch = NEO_PAGE_ROW;
     for (int i = 0; i < n; ++i) {
@@ -808,7 +780,7 @@ int qm_can_open(widget_t *top) {
     const char *name = widget_get_prop_str(top, "name", "");
     if (!tk_strcmp(name, "playing_page")) return 0;
     if (!tk_strcmp(name, "playlist_page") && widget_get_prop_int(top, PL_MODE, 0)) return 0;
-    if (coverflow_album(top) || coverflow_playlist(top) || page_tracks(top)) return 1;
+    if (coverflow_album(top) || page_tracks(top)) return 1;
     return contexts[context_id(name)].kind >= CTX_FOLDER;
 }
 
@@ -826,21 +798,7 @@ int qm_open_top(widget_t *top) {
         return 0;
     if (playing) return np_options_open();
     int kind = contexts[context_id(name)].kind;
-    void *album = coverflow_album(top), *cover = coverflow_playlist(top);
-    if (cover) {
-        unsigned at = playlist_index(I(cover, REC_DISC));
-        void *lists = P(p_deque_playlist, 0);
-        void *r = lists && at < deque_size(lists) ? deque_at(lists, at) : (void *)0;
-        if (!r || !(qm.qm_timer = timer_add(qm_open, (void *)0, 0))) return 0;
-        qm.qm_kind = QM_PLAYLIST;
-        const char *cname = P(cover, REC_TITLE);
-        tk_snprintf(qm.qm_name, sizeof qm.qm_name, "%s", cname ? cname : "");
-        qm.qm_cls = 0xf001;
-        st.qm_idx = at;
-        st.qm_rows = deque_size(lists);
-        qm.qm_hash = rec_hash(r);
-        return 1;
-    }
+    void *album = coverflow_album(top);
     if (album) {
         if (!(qm.qm_timer = timer_add(qm_open, (void *)0, 0))) return 0;
         qm.qm_kind = QM_COVERALBUM;

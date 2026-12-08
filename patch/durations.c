@@ -6,7 +6,7 @@
 
 #define DUR_FILE "/mnt/data/ringnav-durations-v1"
 #define DUR_MAGIC "Q2DUR2\0" /* and its NUL: 8 bytes, then the records */
-/* ponytail: a library over DUR_SONGS songs gets no pass (the scan has no song limit since V1.36);
+/* ponytail: a library over DUR_SONGS songs gets no pass (the scan has no song limit since V1.39);
  * raise it with DUR_MAX's read if a library that big appears */
 #define DUR_SONGS 100000u
 #define DUR_MAX (8u + DUR_SONGS * sizeof(rec_t))
@@ -226,41 +226,6 @@ void durations_shutdown(int bounded) {
          ++i)
         usleep(10000);
     duration_finish();
-}
-int durations_busy(int *done, int *total) {
-    duration_finish();
-    if (done) *done = __atomic_load_n(&ds.done, __ATOMIC_ACQUIRE);
-    if (total) *total = (int)ds.total;
-    return ds.running;
-}
-
-/* Long Songs' pass over songs, its own copy of the library, whatever the switch: none when a whole
- * pass already ran over this library or every song has a length, so a restart walks nothing but
- * songs gone unmeasured. The caller's deque never crosses the thread boundary; a running pass is
- * the one asked for. */
-int durations_start(void *songs) {
-    duration_finish();
-    if (ds.running) return 1;
-    if (ds.whole == library_gen + 1 || library_scanning() ||
-        navigator_window_is_exist("usbmode_page"))
-        return 0;
-    duration_jobs_free(); /* an update's waiting jobs: these records are the library too */
-    duration_read();
-    ds.pass = library_gen + 1; /* the generation goes with the read, not the worker's start */
-    unsigned size = deque_size(songs);
-    for (unsigned i = 0; i < size; ++i)
-        if (!duration_job(P(deque_at(songs, i), REC_PATH))) {
-            duration_jobs_free();
-            return 0;
-        }
-    /* ponytail: edits in place wait for an update's pass; a song whose file went before any pass
-     * measured it stays without a length until an update drops its row, so the first open after
-     * each power-on checks every song */
-    if (!duration_unknown()) {
-        duration_jobs_free();
-        return 0;
-    }
-    return duration_run();
 }
 
 /* Update Library's or a folder scan's end, on stock's scan thread: with the switch on, the UI's

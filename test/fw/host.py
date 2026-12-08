@@ -69,7 +69,6 @@ def stock_header():
         tools_build.bold_font()[1],
         tools_build.classic_light_font()[1],
         tools_build.inter_med_font()[1],
-        tools_build.GLYPH_FALLBACK_MACRO,
     ]
     context = {name: f'fw_ctx_{name}' for name in tools_build.CONTEXT_DATA}
     return '\n'.join(lines) + '\n' + tools_build.stock_header(context, ranges, repo='owner/repo')

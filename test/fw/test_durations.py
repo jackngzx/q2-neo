@@ -26,11 +26,18 @@ def seconds(fw, record):
 
 
 def start(fw, ui, records):
-    return fw.fn('durations_start', C.c_int, C.c_void_p)(ui.deques.new(records))
+    fw.fn('durations__duration_read', None)()
+    job = fw.fn('durations__duration_job', C.c_int, C.c_char_p)
+    for r in records:
+        path = C.c_void_p.from_address(r + O['REC_PATH']).value
+        if path:
+            job(path)
+    return fw.fn('durations__duration_run', C.c_int)()
 
 
 def busy(fw):
-    return fw.fn('durations_busy', C.c_int, C.c_void_p, C.c_void_p)(None, None)
+    fw.fn('durations__duration_finish', None)()
+    return fw.var('durations__ds', Ds).running
 
 
 def finish(fw, probe):
@@ -107,17 +114,6 @@ def test_arbitrary_cache_bytes_are_safe(fw, song):
         seconds(fw, a)
 
 
-def test_long_songs_measures_with_the_switch_off_on_a_lowered_worker(fw, ui, song):
-    Files(fw)
-    Config(fw)
-    probe = Probe(fw, {b'/m/a': 225})
-    assert start(fw, ui, [song(b'/m/a')])
-    probe.run()
-    first = [name for name, _ in fw.calls() if name in ('cf_syscall', 'ringnav_statx')]
-    assert first[:3] == ['cf_syscall'] * 3  # gettid, setpriority, ioprio_set: before the first stat
-    assert busy(fw) == 0 and seconds(fw, song(b'/m/a')) == 225
-
-
 def test_unchanged_file_is_statted_once_not_reparsed_or_rewritten(fw, tmp_path, song):
     up = Update(fw, tmp_path, [b'/m/a'], cache=lengths((b'/m/a', 225)))
     up.probe.seconds[b'/m/a'] = 999
@@ -144,49 +140,6 @@ def test_a_file_that_changes_while_measured_keeps_its_old_length(fw, tmp_path, s
     fw.mock('taglib_file_new', lambda *a: probe.stamps.update({b'/m/a': (1002, 2000, 0)}) or opened(*a))
     up.measure()
     assert seconds(fw, song(b'/m/a')) == 225  # measured again at the next pass
-
-
-def test_duplicate_cue_paths_are_probed_once_and_jobs_own_paths(fw, ui, song):
-    Files(fw)
-    probe = Probe(fw, {b'/m/a': 900})
-    a, b = song(b'/m/a', cue=0), song(b'/m/a', cue=500)
-    records = ui.deques.new([a, b])
-    assert fw.fn('durations_start', C.c_int, C.c_void_p)(records)
-    del ui.deques.lists[records]  # caller's snapshot can go before the worker runs
-    finish(fw, probe)
-    assert probe.opened == [b'/m/a'] and [seconds(fw, r) for r in (a, b)] == [900, 400]
-
-
-def test_one_shared_worker_and_results_published_only_after_join(fw, ui, song):
-    Files(fw)
-    probe = Probe(fw, {b'/m/a': 225})
-    a = song(b'/m/a')
-    assert start(fw, ui, [a]) and start(fw, ui, [a])
-    assert len(probe.threads) == 1 and seconds(fw, a) == -1
-    probe.run()
-    assert seconds(fw, a) == -1
-    busy(fw)
-    assert seconds(fw, a) == 225 and len(fw.calls('fw_pthread_join')) == 1
-
-
-def test_a_complete_pass_is_not_walked_again_until_the_library_changes(fw, ui, song):
-    Files(fw)
-    probe = Probe(fw, {})
-    probe.stamps[b'/m/a'] = None  # never statted: it stays without a length
-    assert start(fw, ui, [song(b'/m/a')])
-    finish(fw, probe)
-    assert not start(fw, ui, [song(b'/m/a')]) and len(probe.threads) == 1
-    fw.var('library_gen', C.c_uint).value += 2  # an update rewrote it
-    assert start(fw, ui, [song(b'/m/a')]) and len(probe.threads) == 2
-
-
-def test_long_songs_walks_nothing_when_every_song_has_a_length(fw, ui, song):
-    """After a restart: the durations state is RAM, so no pass is on record, but the cache covers the library."""
-    Files(fw, {LENGTHS: lengths((b'/m/a', 225))})
-    probe = Probe(fw, {})
-    assert not start(fw, ui, [song(b'/m/a')]) and not probe.threads and not fw.calls('ringnav_statx')
-    state = fw.var('durations__ds', Ds)
-    assert not state.jobs and not state.total
 
 
 def test_cancel_preserves_cached_records_and_does_not_join_a_running_worker(fw, ui, song):
@@ -496,37 +449,12 @@ def test_the_switch_turned_off_cancels_a_pass_or_its_waiting_jobs(fw, tmp_path, 
     assert len(up.probe.threads) == running
 
 
-def test_the_switch_off_leaves_long_songs_pass_running(fw, tmp_path, ui, song):
-    up = Update(fw, tmp_path, [b'/m/a'], switch=b'0')
-    assert start(fw, ui, [song(b'/m/a')])
-    up.poll(2)
-    assert up.state.running and not up.state.cancel and not up.reads()
-    up.probe.run(), up.poll()
-    assert seconds(fw, song(b'/m/a')) == 225
-
-
-def test_long_songs_takes_an_update_s_waiting_jobs(fw, tmp_path, ui, song):
-    up = Update(fw, tmp_path, [b'/m/a', b'/m/b'])
-    up.windows.add('updatemusic_dialog')
-    up.scanned(), up.poll()
-    assert start(fw, ui, [song(b'/m/x')]) and up.state.total == 1 and len(up.probe.threads) == 1
-
-
 def test_never_by_itself_after_a_library_change_or_usb_storage(fw, tmp_path):
     up = Update(fw, tmp_path, [b'/m/a'])
     fw.var('library_gen', C.c_uint).value += 1  # a song deleted, Refresh
     fw.fn('ringnav_usbmode', C.c_int, C.c_void_p, C.c_void_p, C.c_void_p, C.c_void_p)(None, None, None, None)
     up.poll(3)
     assert not up.probe.threads and not up.reads()
-
-
-def test_the_poll_skips_a_pass_long_songs_completed_meanwhile(fw, tmp_path, ui, song):
-    up = Update(fw, tmp_path, [b'/m/a'])
-    up.scanned()
-    assert start(fw, ui, [song(b'/m/a')])
-    up.probe.run(), busy(fw)
-    up.poll(3)
-    assert len(up.probe.threads) == 1 and not up.reads()
 
 
 @pytest.fixture
@@ -564,20 +492,6 @@ def test_usb_storage_or_a_scan_cancels_a_running_pass(fw, tmp_path, scanning, aw
     up.probe.run()
     up.poll()
     assert not up.state.running
-
-
-@pytest.mark.parametrize('away', ['usb', 'scan'])
-def test_long_songs_starts_no_pass_under_usb_storage_or_a_scan_and_measures_once_it_is_over(fw, ui, song, scanning, away):
-    Files(fw)
-    probe = Probe(fw, {b'/m/a': 225})
-    windows = {'usbmode_page'} if away == 'usb' else set()
-    fw.mock('navigator_window_is_exist', lambda name, *_: C.string_at(name).decode() in windows)
-    scanning(away == 'scan')
-    assert not start(fw, ui, [song(b'/m/a')]) and not probe.threads
-    windows.clear(), scanning(0)
-    assert start(fw, ui, [song(b'/m/a')])
-    finish(fw, probe)
-    assert seconds(fw, song(b'/m/a')) == 225
 
 
 def test_a_scan_ending_while_an_older_pass_is_cancelled_keeps_its_due(fw, tmp_path, scanning):

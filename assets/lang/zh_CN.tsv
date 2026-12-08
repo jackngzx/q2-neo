@@ -422,15 +422,12 @@ Sort: Recently Added	Sort: Recently Added	排序: 最近添加
 Sort: Most Played	Sort: Most Played	排序: 最多播放
 Sort: Random	Sort: Random	排序: 随机
 Sort: Year	Sort: Year	排序: 年份
-%u song	%u song	%u 首歌曲
-%u songs	%u songs	%u 首歌曲
 All albums	All albums	全部专辑
 Albums	Albums	专辑
 Preparing artwork… %d/%d	Preparing artwork… %d/%d	正在准备封面… %d/%d
 Update Library first	Update Library first	请先更新曲库
 Cancel	Cancel	取消
 File not found	File not found	未找到文件
-Missing	Missing	缺失
 %u Song	%u Song	%u 首歌曲
 %u Songs	%u Songs	%u 首歌曲
 %u Album	%u Album	%u 张专辑
@@ -503,22 +500,7 @@ Clear All Downloads…	Clear All Downloads…	清空所有下载…
 Remove Downloads?	Remove Downloads?	删除所有下载？
 Keeps settings	Keeps settings	保留设置
 Remove	Remove	删除
-%02ds	%02ds	%02d秒
-%ds	%ds	%d秒
-Era unavailable	Era unavailable	年代信息不可用
-Album not found	Album not found	未找到专辑
-%u album	%u album	%u 张专辑
-%u albums	%u albums	%u 张专辑
 Play All	Play All	播放全部
-Every song, shuffled	Every song, shuffled	随机播放全部歌曲
-Decades	Decades	年代
-Years	Years	年份
-Era	Era	年代
-No dated albums yet	No dated albums yet	暂无带年份的专辑
-Long Songs	Long Songs	长曲目
-No songs over 10 minutes	No songs over 10 minutes	没有超过 10 分钟的歌曲
-Measuring songs… %d/%d	Measuring songs… %d/%d	正在扫描时长… %d/%d
-Measuring songs…	Measuring songs…	正在扫描歌曲…
 Name	Name	名称
 Artist	Artist	艺人
 Year Ascending	Year Ascending	年份升序
@@ -557,16 +539,9 @@ Volume only	Volume only	仅锁定音量
 Charge Limit (%u%%)	Charge Limit (%u%%)	充电上限 (%u%%)
 Wake: Single Press	Wake: Single Press	唤醒: 单击
 Wake: Double Press	Wake: Double Press	唤醒: 双击
-Artist View: Grid	Artist View: Grid	艺人视图: 网格
-Artist View: Cover Flow	Artist View: Cover Flow	艺人视图: 封面流
-Artist View: List	Artist View: List	艺人视图: 列表
-Year Order: Newest First	Year Order: Newest First	年份排序: 从新到旧
-Year Order: Oldest First	Year Order: Oldest First	年份排序: 从旧到新
 Artists: Artist	Artists: Artist	艺人分类: 艺人
 Artists: Album Artist	Artists: Album Artist	艺人分类: 专辑艺人
 Resume on Connect	Resume on Connect	连接自动续播
-Artist Album Order: Year	Artist Album Order: Year	艺人专辑排序: 年份
-Artist Album Order: A–Z	Artist Album Order: A–Z	艺人专辑排序: A–Z
 Volume Guard	Volume Guard	音量防误触
 Hold Return: Now Playing	Hold Return: Now Playing	长按返回: 正在播放
 Hold Return: Home	Hold Return: Home	长按返回: 主页
@@ -580,16 +555,11 @@ Smart Wi-Fi	Smart Wi-Fi	智能 Wi-Fi
 Enlarged Album Art	Enlarged Album Art	全屏封面模式
 Folder Album Cover	Folder Album Cover	文件夹封面
 Fast Navigation	Fast Navigation	快速定位
-Playlist View: List	Playlist View: List	播放列表视图: 列表
-Playlist View: Cover Flow	Playlist View: Cover Flow	播放列表视图: 封面流
 Scan Song Durations	Scan Song Durations	扫描歌曲时长
 Position Bar	Position Bar	位置条
 Hide Streaming	Hide Streaming	隐藏流媒体
 Hide Folder	Hide Folder	隐藏文件夹
 Update Notifications	Update Notifications	更新通知
-Album View: List	Album View: List	专辑视图: 列表
-Album View: Grid	Album View: Grid	专辑视图: 网格
-Hide Hi-Res	Hide Hi-Res	隐藏 Hi-Res
 Receive Audio	Receive Audio	蓝牙音频接收
 Log Failed Artwork	Log Failed Artwork	记录封面解码失败
 Hide Duplicate Albums	Hide Duplicate Albums	隐藏重复专辑
@@ -648,7 +618,6 @@ Shortcut: %s	Shortcut: %s	快捷方式: %s
 Rounded Corners	Rounded Corners	圆角界面
 Smart Awake	Smart Awake	智能常亮
 Click With Headphones	Click With Headphones	插耳机保留按键音
-Single Press Scrub	Single Press Scrub	单击调进度
 Time in Title	Time in Title	标题栏显示时间
 Restart to apply?	Restart to apply?	立即重启以生效？
 Restart	Restart	重启
@@ -918,7 +887,6 @@ Previous Album	Previous Album	上一张专辑
 Resume	Resume	继续播放
 View Queue	View Queue	查看队列
 More…	More…	更多…
-New Playlist	New Playlist	新建播放列表
 Sort By…	Sort By…	排序方式…
 Group by: Folder	Group by: Folder	分组方式: 文件夹
 Group by: Album	Group by: Album	分组方式: 专辑
@@ -1022,8 +990,6 @@ Show this description overlay after lingering 1.5 seconds on a settings option.	
 Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	选择状态栏中电池电量的显示样式。
 Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	在状态栏标题区显示当前时间。
 Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	隐藏不常用的菜单项，如流媒体或文件夹。
-Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	选择查看艺人专辑时的网格、封面流或列表布局。
-Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	以经典列表或封面流方式浏览播放列表。
 Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	选择封面流中专辑的排序方式。
 Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	下次打开封面流时重新生成专辑封面缓存。
 Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	显示首字母跳转提示并加快大型曲库的滚动速度。
@@ -1055,11 +1021,7 @@ Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-s
 Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	选择 DAC 数字重构滤波特性。
 Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	选择 DSD 音频流的解码与输出方式。
 Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	配置 USB DAC 音频输出与硬件音量控制方式。
-Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	配置艺人标签、专辑列表/网格视图、排序方式与文件夹根目录。
 Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	按单曲艺人或专辑艺人标签对艺人进行分组。
-Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	在曲库 -> 专辑的列表视图 (含年份·艺人) 与封面网格之间切换。
-Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	按年份先后或字母 A-Z 顺序排列艺人名下的专辑。
-Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	按年份从新到旧或从旧到新排列专辑。
 Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	曲库 -> 专辑默认排序: 名称、艺人、年份或最近添加。
 Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	曲库 -> 歌曲默认排序: 标题、艺人、专辑或年份。
 Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	艺人专辑默认排序: 年份或名称。
@@ -1097,7 +1059,6 @@ Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode betw
 Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	调整播放速度 (1x、1.25x、1.5x、2x)，仅对 48 kHz 以下文件生效。
 Add the current track to a playlist.	Add the current track to a playlist.	将当前歌曲添加到播放列表。
 Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	在线搜索并下载此歌曲的封面与歌词。
-Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	打开均衡器以配置 PEQ、3 段均衡或预设曲线。
 Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	夜间调暖屏幕色调 (关、开或自动 19:00-7:00)。
 Select a setting to adjust.	Select a setting to adjust.	请选择一项设置进行调整。
 Sleep Timer: %d min	Sleep Timer: %d min	定时关机: %d 分钟
@@ -1142,11 +1103,9 @@ Angled Cover	Angled Cover	斜视角封面
 Format & Bitrate	Format & Bitrate	格式与码率
 Library on Home	Library on Home	主页嵌入曲库
 Row Preview	Row Preview	列表行预览
-Rated Albums	Rated Albums	评分专辑
 Podcasts	Podcasts	播客
 Audiobooks	Audiobooks	有声书
 None	None	无
-Rated Artists	Rated Artists	评分艺人
 Play a Tidal album or playlist first	Play a Tidal album or playlist first	请先播放一张 Tidal 专辑或播放列表
 Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	正在下载 %u / %u，按键停止
 Download Playing Songs	Download Playing Songs	下载当前播放歌曲
@@ -1261,3 +1220,22 @@ Phoenix	Phoenix	菲尼克斯
 Kolkata	Kolkata	加尔各答
 Brisbane	Brisbane	布里斯班
 Auckland	Auckland	奥克兰
+Adjust Bluetooth headset output volume and initial level.	Adjust Bluetooth headset output volume and initial level.	调节蓝牙耳机输出音量和初始音量。
+Audio & Controls	Audio & Controls	音频与控制
+Audio Codec	Audio Codec	音频编解码器
+Available Devices	Available Devices	可用设备
+Bluetooth device name shown when pairing or receiving audio.	Bluetooth device name shown when pairing or receiving audio.	配对或接收音频时显示的蓝牙设备名称。
+Choose the Bluetooth audio codec and LDAC bitrate priority.	Choose the Bluetooth audio codec and LDAC bitrate priority.	选择蓝牙音频编解码器和 LDAC 码率优先级。
+Connect a Bluetooth headset to adjust	Connect a Bluetooth headset to adjust	请先连接蓝牙耳机
+Connection	Connection	连接
+Device Name	Device Name	设备名称
+Devices	Devices	设备
+Headset Volume	Headset Volume	耳机音量
+MAX	MAX	最大
+Max	Max	最大
+No Headset Connected	No Headset Connected	未连接耳机
+Paired Devices	Paired Devices	已配对设备
+Scan for Devices	Scan for Devices	扫描设备
+Search nearby Bluetooth headphones and speakers in pairing mode.	Search nearby Bluetooth headphones and speakers in pairing mode.	搜索附近处于配对模式的蓝牙耳机和音箱。
+USED	USED	已用
+its hardware volume.	its hardware volume.	以调节其硬件音量。

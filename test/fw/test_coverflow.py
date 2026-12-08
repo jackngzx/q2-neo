@@ -32,7 +32,7 @@ class Cf(C.Structure):
                 *((k, C.c_int) for k in 'sort sort_read year_old artists on_sort resort'.split()),
                 ('jobs', C.c_void_p), ('thread', C.c_ulong), ('timer', C.c_uint), ('title_timer', C.c_uint), ('titled', C.c_int),
                 ('saved_album', C.c_uint), ('albums_gen', C.c_uint),
-                *((k, C.c_int) for k in 'screen album running text_albums done total cancel scoped all_sort'.split()),
+                *((k, C.c_int) for k in 'screen album running done total cancel scoped all_sort'.split()),
                 *((k, C.c_void_p) for k in 'all_albums all_stock'.split())]
 
 
@@ -44,7 +44,7 @@ class Home(C.Structure):
     _fields_ = [*((k, C.c_void_p) for k in 'win art list sets lib stream'.split()), ('carousel', C.c_void_p * 3),
                 *((k, C.c_uint) for k in 'key repaint drift drift_ms drift_last'.split()),
                 ('tex', C.c_void_p), ('frame', C.c_void_p), *((k, C.c_int) for k in 'tw rx ry u0 v0 du dv pane'.split()),
-                *((k, C.c_void_p) for k in 'row row_image row_label svc'.split()), ('svc_name', C.c_char * 72),
+                *((k, C.c_void_p) for k in 'row row_image row_label'.split()),
                 *((k, C.c_int) for k in 'kind songs albums services free_tenths counted counting got_songs got_albums'.split()),
                 ('count_thread', C.c_ulong), *((k, C.c_uint) for k in 'asked pane_read count_timer pane_timer'.split()),
                 ('ring', (C.c_uint * HOME_PW) * 4), ('clip', C.c_int * 4), ('clipped', C.c_int), ('playing', C.c_int)]
@@ -72,12 +72,12 @@ def api(fw):
            'project': (i, ptr, i), 'unproject': (i, ptr, i, ptr, ptr), 'coverflow__slot': (i, i, i, i),
            'coverflow__lower': (u, ptr, u, ptr, ptr), 'coverflow__album_in': (i, ptr, u, ptr), 'coverflow__album_index': (i, ptr),
            'coverflow__name_cmp': (i, ptr, ptr), 'coverflow__tie': (i, i, ptr, ptr), 'coverflow__by_key': (i, ptr, ptr),
-           'album_cmp': (i, ptr, ptr), 'album_id': (u, ptr), 'album_dir': (u, C.c_char_p, i),
+           'album_cmp': (i, ptr, ptr), 'album_dir': (u, C.c_char_p, i),
            'folder_cmp': (i, ptr, ptr), 'coverflow__cover_artist': (C.c_char_p, ptr), 'coverflow__initial': (u, i),
            'coverflow_jump': (i, ptr, i, i, ptr), 'coverflow__bound': (i, i, i, i),
            'coverflow__release': (None, i), 'coverflow__touch': (i, ptr, ptr), 'stride_of': (i, ptr),
            'coverflow__stamp': (u, ptr), 'coverflow__lift': (None, i, u), 'coverflow__sort_saved': (i,),
-           'coverflow_sort_name': (C.c_char_p,), 'coverflow_sort_step': (None,), 'coverflow__sort_next': (i, i),
+           'coverflow_sort_name': (C.c_char_p,), 'coverflow__sort_next': (i, i),
            'blob_io': (i, C.c_char_p, C.c_char_p, ptr, u, i), 'file_size': (C.c_long, C.c_char_p),
            'coverflow__ff_run': (i, C.c_char_p, C.c_char_p, i, i, ptr, ptr), 'coverflow__build_art': (None, ptr),
            'coverflow__worker': (ptr, ptr), 'art_strike': (None, C.c_char_p), 'coverflow_clean_end': (None,),
@@ -1100,19 +1100,6 @@ def test_album_cmp_is_an_order_qsort_can_trust(fw):
             for k in range(n):
                 if table[i][j] <= 0 and table[j][k] <= 0:
                     assert table[i][k] <= 0, (i, j, k)
-
-
-def test_album_id_is_the_same_exactly_when_album_cmp_says_so(fw):
-    g, rng = api(fw), random.Random(6)
-    v = records(rng)
-    for a in v:
-        for b in v:
-            assert (g.album_id(a.p) == g.album_id(b.p)) == (g.album_cmp(a.p, b.p) == 0)
-
-
-def test_album_id_the_unknown_card_is_one_album_and_never_0(fw):
-    g = api(fw)
-    assert g.album_id(Rec('x', '/a/1', id=-1).p) == g.album_id(Rec('y', '/b/2', id=-1).p) != 0
 
 
 def test_fnv_separates_its_fields(fw):
@@ -2202,17 +2189,6 @@ def test_sort_file_hostile_sweep(fw):
         assert g.sort_saved() == (want if want in (0, 1, 2, 3, 4, 6) else 0)
 
 
-def test_sort_step_walks_the_library_s_six_orders_and_wraps(fw):
-    g = api(fw)
-    card = Card(fw, {SORT_FILE: int_bytes(0)})
-    seen = []
-    for _ in range(6):
-        g.coverflow_sort_step()
-        seen.append(int.from_bytes(card.files[SORT_FILE], 'little'))
-    assert seen == [SORT_ARTIST, SORT_YEAR, SORT_ADDED, SORT_PLAYED, SORT_RANDOM, SORT_ALBUM]
-    assert cf(fw).resort == 1
-
-
 def test_sort_next_in_the_page_s_own_orders(fw):
     g = api(fw)
     c = cf(fw)
@@ -2429,12 +2405,12 @@ def test_the_track_list_and_its_scope_are_the_open_album_s(fw):
     assert tracks(0x7000) is None and scope(0x7000) == 0
 
 
-def test_which_slide_menu_is_the_covers_and_which_stops_at_its_ends(fw):
+def test_which_slide_menu_stops_at_its_ends(fw):
     c = cf(fw)
-    slide, bounded = fw.fn('coverflow_slide', C.c_int, C.c_void_p), fw.fn('coverflow_bounded', C.c_int, C.c_void_p)
-    assert not slide(None) and not bounded(None)
+    bounded = fw.fn('coverflow_bounded', C.c_int, C.c_void_p)
+    assert not bounded(None)
     c.slide = 0x6000
-    assert slide(0x6000) and not slide(0x6001) and not bounded(0x6000)  # the library's wrap round
+    assert not bounded(0x6000)  # the library's wrap round
     c.scoped = ARTIST_ALBUMS
     assert bounded(0x6000) and not bounded(0x6001)
     c.scoped = 2  # the rated albums wrap like the library's
@@ -2970,18 +2946,6 @@ def test_a_hold_going_home_shows_the_main_list_at_once(fw, stock_bg, bar):
     assert ui[h.main].visible and ui[h.main].sensitive and not ui[h.lib].visible and len(ui.animators) == animated
     top()  # nothing open: nothing to do
     assert ui[h.main].visible
-
-
-def test_home_owns_its_four_lists_rows(fw):
-    themed(fw, CLASSIC)
-    ui = Ui(fw)
-    h = Homes(ui)
-    owns = fw.fn('coverflow_home_owns', C.c_int, C.c_void_p)
-    assert not owns(h.rows['img_library'])  # before Home's bind
-    h.open(fw)
-    for k, lst in h.lists.items():
-        assert owns(ui[ui[lst].kids[0]].kids[0]), k
-    assert owns(h.rows['img_library']) and owns(h.main) and not owns(h.art) and not owns(h.win) and not owns(None)
 
 
 @pytest.fixture
@@ -3661,7 +3625,7 @@ def test_a_page_list_s_rows_run_from_its_title_to_the_page_s_bottom_or_its_last_
 
 
 def page_row_detail(fw, view, index, caption, detail, click=0x1234, into=False):
-    name = 'page_row_detail_into' if into else 'page_row_detail'
+    name = 'coverflow__page_row_detail_into' if into else 'page_row_detail'
     return fw.fn(name, C.c_void_p, C.c_void_p, C.c_int, C.c_char_p, C.c_char_p, C.c_void_p)(view, index, caption, detail, click)
 
 

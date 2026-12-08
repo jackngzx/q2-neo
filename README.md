@@ -11,7 +11,7 @@
 </p>
 
 > [!NOTE]
-> **Q2 Neo** is an independent, music-focused fork of [DiamondBond/q2-pod](https://github.com/DiamondBond/q2-pod) (GPLv3), built on Shanling Q2 stock firmware V1.36. All core firmware plumbing and audio/codec patches originate from Q2 Pod. Q2 Neo's interface and UI are heavily inspired by [ssarkisy/RockWheel](https://github.com/ssarkisy/RockWheel). Please report Q2 Neo issues here rather than upstream.
+> **Q2 Neo** is an independent, music-focused fork of [DiamondBond/q2-pod](https://github.com/DiamondBond/q2-pod) (GPLv3), built on Shanling Q2 stock firmware V1.39. All core firmware plumbing and audio/codec patches originate from Q2 Pod. Q2 Neo's interface and UI are heavily inspired by [ssarkisy/RockWheel](https://github.com/ssarkisy/RockWheel). Please report Q2 Neo issues here rather than upstream.
 
 > [!IMPORTANT]
 > **Purely for music — not a feature-parity fork:** Feature additions and requests must be deliberate and adhere to Q2 Neo's music-only focus. Do not expect feature parity with upstream [Q2 Pod](https://github.com/DiamondBond/q2-pod).
@@ -90,7 +90,7 @@ Select your interface language directly under **Settings → System → Language
 > [!IMPORTANT]
 > Ensure at least 40% battery before flashing, and do not remove the microSD card during the update.
 
-1. Download `update.tar` from [Releases](https://github.com/jackngzx/q2-neo/releases) (or build from stock Shanling Q2 V1.36).
+1. Download `update.tar` from [Releases](https://github.com/jackngzx/q2-neo/releases) (or build from stock Shanling Q2 V1.39).
 2. Connect your Q2 over USB-C, copy `update.tar` to the root of the microSD card, then safely eject and unplug.
 3. Flash on device:
    - **From stock or Q2 Pod:** **System settings → System Update → TF card update**
@@ -101,8 +101,8 @@ Select your interface language directly under **Settings → System → Language
 See [docs/building.md](docs/building.md) for prerequisites (`clang`/`lld` with MIPS target, `squashfs-tools`, ImageMagick, Python 3.11+).
 
 ```bash
-# Build firmware (requires stock Shanling Q2 V1.36 ZIP)
-python3 tools/build.py "stock/Q2 Firmware V1.36.zip" --dev --out build/
+# Build firmware (requires stock Shanling Q2 V1.39 ZIP)
+python3 tools/build.py "stock/Q2 Firmware V1.39.zip" --dev --out build/
 python3 test/build.py --build build/
 
 # Host lint & unit checks

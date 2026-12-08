@@ -338,7 +338,7 @@ def test_config_value_any_text(fw):
         assert value(b'S', b'K', n, default) == want
 
 
-@pytest.mark.parametrize('i, choices', [(0, 2), (1, 2), (2, 3), (3, 2), (4, 2), (10, 4), (11, 2), (12, 2), (15, 2), (POD['POD_BIG_LIB'], 2), (POD['POD_PL_CF'], 2)])
+@pytest.mark.parametrize('i, choices', [(0, 2), (1, 2), (2, 3), (3, 2), (4, 2), (10, 4), (11, 2), (12, 2), (15, 2), (POD['POD_BIG_LIB'], 2)])
 def test_pod_rows_choices(fw, i, choices):
     assert fw.fn('navigation__pod_choices', C.c_int, C.c_uint)(i) == choices
 
@@ -348,13 +348,12 @@ def test_pod_settings_defaults(fw):
     assert pod_value(fw, 'POD_ARTIST_CF') == 1  # Artists always open in 3D Cover Flow
     assert pod_value(fw, 'POD_YEAR_OLD') == 1  # Cover Flow & Artist Cover Flow Year sort: oldest first
     assert [pod_value(fw, name) for name in ('POD_ARTIST_AZ', 'POD_LOCKCLOCK', 'POD_RESUME',
-                                             'POD_BIG_LIB', 'POD_PL_CF')] == [0] * 5  # Fast Navigation off
+                                             'POD_BIG_LIB')] == [0] * 4  # Fast Navigation off
 
 
 def test_pod_settings_read_their_keys_once(fw):
-    Config(fw, YEAROLD=b'0', ARTISTCF=b'2', PLAYLISTCF=b'1', ARTISTAZ=b'1', VOLGUARD=b'1', BIGLIBRARY=b'1')
+    Config(fw, YEAROLD=b'0', ARTISTCF=b'2', ARTISTAZ=b'1', VOLGUARD=b'1', BIGLIBRARY=b'1')
     assert pod_value(fw, 'POD_ARTIST_CF') == 1 and pod_value(fw, 'POD_BIG_LIB') == 1
-    assert pod_value(fw, 'POD_PL_CF') == 0
     assert pod_value(fw, 'POD_YEAR_OLD') == 1 and pod_value(fw, 'POD_ARTIST_AZ') == 0
     assert fw.var('wheel_guard', C.c_int).value == 1
     count = len(fw.calls('toolsReadConfig'))
@@ -923,7 +922,7 @@ def test_cue_text_any_field_in_its_512(fw, heap):
 @pytest.mark.parametrize('data', [b'\xb0\xa1', b'\xb0\xa1' * 170])
 def test_cue_text_gbk_goes_through_stocks_conversion(fw, heap, data):
     log = (C.c_long * 3)()
-    stock_stub(0x5cf83c, 9, log)
+    stock_stub(0x5d37ec, 9, log)
     block = heap.string(data, 512)
     assert fw.fn('ringnav_cue_text', C.c_int, C.c_void_p, C.c_void_p, C.c_void_p)(block, 0x11, 0x22) == 9
     assert list(log) == [block, 0x11, 0x22]
@@ -1740,7 +1739,7 @@ def test_a_modal_dialogs_close_skips_a_dialog_already_freed(fw):
     fw.mock('widget_get_child', lambda w, i, *_: windows[i])
     fw.mock('idle_add', lambda f, ctx, *_: queued.append((f, ctx)) or 1)
     close = fw.fn('system__dialog_close', C.c_int, C.c_void_p)
-    fw.fn('ringnav_dialog_close', C.c_int, C.c_void_p, C.c_void_p)(0x6521dc, dialog)
+    fw.fn('ringnav_dialog_close', C.c_int, C.c_void_p, C.c_void_p)(0x65618c, dialog)
     assert queued == [(C.cast(close, C.c_void_p).value, dialog)]
     idle = (C.c_char * 0x28)()
     C.c_void_p.from_buffer(idle, O['IDLE_CTX']).value = dialog
@@ -2353,7 +2352,7 @@ def test_each_playlist_writer_waits_for_a_reader_before_its_write(fw):
 
 @pytest.mark.parametrize('opened', [0, 14])
 def test_stock_s_connection_waits_for_a_reader_once_open(fw, opened):
-    """tools/build.py's hook in stock's lazy open (0x5c8d64): the pragma on the connection it opened, none
+    """tools/build.py's hook in stock's lazy open (0x5ccb34): the pragma on the connection it opened, none
     when the open failed, and the open's result back to stock."""
     sql = Sql(fw)
     fw.mock('sqlite3_open', lambda path, db, *_: C.c_void_p.from_address(db).__setattr__('value', 0xdb) or opened)
@@ -2733,7 +2732,7 @@ def test_hold_info_gives_play_and_return_700_ms(fw):
 @in_fork
 def test_hold_info_of_any_other_key_is_stocks(fw):
     log = (C.c_long * 3)()
-    stock_stub(0x6b384c, 0x1234, log)
+    stock_stub(0x6b77fc, 0x1234, log)
     assert fw.fn('ringnav_hold_info', C.c_void_p, C.c_void_p, C.c_int)(0x55, KEY_CENTER) == 0x1234
     assert list(log[:2]) == [0x55, KEY_CENTER]
 

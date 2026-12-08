@@ -344,9 +344,6 @@ static const struct {
     { "Time in Title", N_("Show the current clock time in the status bar title area.") },
     { "Hide", N_("Hide unused sections such as Streaming or Folder.") },
     /* Cover Flow */
-    { "Artist View",
-      N_("Choose Grid, Cover Flow or List layout when viewing an artist's albums.") },
-    { "Playlist View", N_("Browse playlists as a classic list or Cover Flow.") },
     { "Sort", N_("Choose the album sort order used in Cover Flow.") },
     { "Refresh Cover Flow", N_("Rebuild cached Cover Flow album artwork on the next open.") },
     { "Fast Navigation", N_("Show jump letters and speed up scrolling across large libraries.") },
@@ -396,15 +393,8 @@ static const struct {
     { "Filters", N_("Select the DAC digital reconstruction filter characteristic.") },
     { "DSD Output", N_("Choose how DSD audio streams are decoded and output.") },
     { "USB Audio", N_("Configure USB DAC audio output and hardware volume behavior.") },
-    { "Library & Folders",
-      N_("Configure artist tags, album list/grid view, sorting and Folder Root.") },
     /* Library & Folders */
     { "Artists", N_("Group Artists by Track Artist or Album Artist tag.") },
-    { "Album View",
-      N_("Switch Library -> Albums between List (with Year · Artist) and Cover Grid.") },
-    { "Artist Album Order",
-      N_("Sort an artist's albums chronologically by Year or alphabetically A-Z.") },
-    { "Year Order", N_("Order albums by Year newest first or oldest first.") },
     { "Albums Sort",
       N_("Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.") },
     { "Songs Sort", N_("Default sort order for Library -> Songs: Title, Artist, Album or Year.") },
@@ -433,6 +423,13 @@ static const struct {
     { "system_carmode", N_("Start and stop playback automatically with USB power in a car.") },
     { "Battery History", N_("Inspect battery discharge history and runtime statistics.") },
     /* Bluetooth & Lock Screen */
+    { "Device Name", N_("Bluetooth device name shown when pairing or receiving audio.") },
+    { "Bluetooth Name", N_("Bluetooth device name shown when pairing or receiving audio.") },
+    { "Audio Codec", N_("Choose the Bluetooth audio codec and LDAC bitrate priority.") },
+    { "Quality", N_("Choose the Bluetooth audio codec and LDAC bitrate priority.") },
+    { "Headset Volume", N_("Adjust Bluetooth headset output volume and initial level.") },
+    { "Scan for Devices", N_("Search nearby Bluetooth headphones and speakers in pairing mode.") },
+    { "Scan now", N_("Search nearby Bluetooth headphones and speakers in pairing mode.") },
     { "Resume on Connect",
       N_("Automatically resume playback when a Bluetooth audio device connects.") },
     { "Control Device Volume",
@@ -455,7 +452,6 @@ static const struct {
       N_("Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.") },
     { "Add to Playlist", N_("Add the current track to a playlist.") },
     { "Download", N_("Search and download cover art and lyrics for this track.") },
-    { "EQ", N_("Open the Equalizer to configure PEQ, 3-Band or preset curves.") },
     { "Night Mode", N_("Warm screen colours at night (Off, On or Auto 19:00-7:00).") },
 };
 

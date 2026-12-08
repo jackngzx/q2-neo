@@ -422,15 +422,12 @@ Sort: Recently Added	Sort: Recently Added	Sırala: Son Eklenenler
 Sort: Most Played	Sort: Most Played	Sırala: En Çok Çalınan
 Sort: Random	Sort: Random	Sırala: Rastgele
 Sort: Year	Sort: Year	Sırala: Yıl
-%u song	%u song	%u şarkı
-%u songs	%u songs	%u şarkı
 All albums	All albums	Tüm albümler
 Albums	Albums	Albümler
 Preparing artwork… %d/%d	Preparing artwork… %d/%d	Kapaklar hazırlanıyor… %d/%d
 Update Library first	Update Library first	Önce kütüphaneyi güncelleyin
 Cancel	Cancel	İptal
 File not found	File not found	Dosya bulunamadı
-Missing	Missing	Eksik
 %u Song	%u Song	%u Şarkı
 %u Songs	%u Songs	%u Şarkı
 %u Album	%u Album	%u Albüm
@@ -503,22 +500,7 @@ Clear All Downloads…	Clear All Downloads…	Tüm İndirmeleri Temizle…
 Remove Downloads?	Remove Downloads?	İndirmeler silinsin mi?
 Keeps settings	Keeps settings	Ayarlar korunur
 Remove	Remove	Kaldır
-%02ds	%02ds	%02d sn
-%ds	%ds	%d sn
-Era unavailable	Era unavailable	Dönem bilgisi yok
-Album not found	Album not found	Albüm bulunamadı
-%u album	%u album	%u albüm
-%u albums	%u albums	%u albüm
 Play All	Play All	Tümünü Çal
-Every song, shuffled	Every song, shuffled	Tüm şarkılar, karışık
-Decades	Decades	On Yıllar
-Years	Years	Yıllar
-Era	Era	Dönem
-No dated albums yet	No dated albums yet	Henüz tarihli albüm yok
-Long Songs	Long Songs	Uzun Şarkılar
-No songs over 10 minutes	No songs over 10 minutes	10 dakikadan uzun şarkı yok
-Measuring songs… %d/%d	Measuring songs… %d/%d	Şarkılar ölçülüyor… %d/%d
-Measuring songs…	Measuring songs…	Şarkılar ölçülüyor…
 Name	Name	Ad
 Artist	Artist	Sanatçı
 Year Ascending	Year Ascending	Yıl (Artan)
@@ -557,16 +539,9 @@ Volume only	Volume only	Yalnızca ses
 Charge Limit (%u%%)	Charge Limit (%u%%)	Şarj Limiti (%u%%)
 Wake: Single Press	Wake: Single Press	Uyandırma: Tek Basış
 Wake: Double Press	Wake: Double Press	Uyandırma: Çift Basış
-Artist View: Grid	Artist View: Grid	Sanatçı Görünümü: Izgara
-Artist View: Cover Flow	Artist View: Cover Flow	Sanatçı Görünümü: Cover Flow
-Artist View: List	Artist View: List	Sanatçı Görünümü: Liste
-Year Order: Newest First	Year Order: Newest First	Yıl Sırası: Yeniden Eskiye
-Year Order: Oldest First	Year Order: Oldest First	Yıl Sırası: Eskiden Yeniye
 Artists: Artist	Artists: Artist	Sanatçılar: Sanatçı
 Artists: Album Artist	Artists: Album Artist	Sanatçılar: Albüm Sanatçısı
 Resume on Connect	Resume on Connect	Bağlanınca Devam Et
-Artist Album Order: Year	Artist Album Order: Year	Sanatçı Albüm Sırası: Yıl
-Artist Album Order: A–Z	Artist Album Order: A–Z	Sanatçı Albüm Sırası: A–Z
 Volume Guard	Volume Guard	Ses Koruması
 Hold Return: Now Playing	Hold Return: Now Playing	Geri Basılı: Şimdi Çalıyor
 Hold Return: Home	Hold Return: Home	Geri Basılı: Ana Ekran
@@ -580,16 +555,11 @@ Smart Wi-Fi	Smart Wi-Fi	Akıllı Wi-Fi
 Enlarged Album Art	Enlarged Album Art	Büyük Albüm Kapağı
 Folder Album Cover	Folder Album Cover	Klasör Albüm Kapağı
 Fast Navigation	Fast Navigation	Hızlı Gezinme
-Playlist View: List	Playlist View: List	Liste Görünümü: Liste
-Playlist View: Cover Flow	Playlist View: Cover Flow	Liste Görünümü: Cover Flow
 Scan Song Durations	Scan Song Durations	Şarkı Sürelerini Tara
 Position Bar	Position Bar	Konum Çubuğu
 Hide Streaming	Hide Streaming	Akışı Gizle
 Hide Folder	Hide Folder	Klasörü Gizle
 Update Notifications	Update Notifications	Güncelleme Bildirimleri
-Album View: List	Album View: List	Albüm Görünümü: Liste
-Album View: Grid	Album View: Grid	Albüm Görünümü: Izgara
-Hide Hi-Res	Hide Hi-Res	Hi-Res'i Gizle
 Receive Audio	Receive Audio	Ses Alıcısı
 Log Failed Artwork	Log Failed Artwork	Hatalı Kapakları Günlükle
 Hide Duplicate Albums	Hide Duplicate Albums	Yinelenen Albümleri Gizle
@@ -648,7 +618,6 @@ Shortcut: %s	Shortcut: %s	Kısayol: %s
 Rounded Corners	Rounded Corners	Yuvarlatılmış Köşeler
 Smart Awake	Smart Awake	Akıllı Ekran
 Click With Headphones	Click With Headphones	Kulaklıkta Tıklama Sesi
-Single Press Scrub	Single Press Scrub	Tek Basışla Sarma
 Time in Title	Time in Title	Başlıkta Saat
 Restart to apply?	Restart to apply?	Uygulamak için yeniden başlatılsın mı?
 Restart	Restart	Yeniden Başlat
@@ -918,7 +887,6 @@ Previous Album	Previous Album	Önceki Albüm
 Resume	Resume	Devam Et
 View Queue	View Queue	Sırayı Göster
 More…	More…	Daha Fazla…
-New Playlist	New Playlist	Yeni Çalma Listesi
 Sort By…	Sort By…	Sırala…
 Group by: Folder	Group by: Folder	Grupla: Klasör
 Group by: Album	Group by: Album	Grupla: Albüm
@@ -1022,8 +990,6 @@ Show this description overlay after lingering 1.5 seconds on a settings option.	
 Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	Durum çubuğunda pil düzeyinin nasıl gösterileceğini seçin.
 Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	Durum çubuğu başlık alanında geçerli saati gösterir.
 Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	Akış veya Klasör gibi kullanılmayan bölümleri gizleyin.
-Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Sanatçı albümleri için Izgara, Cover Flow veya Liste görünümünü seçin.
-Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	Çalma listelerini klasik liste veya Cover Flow olarak gezin.
 Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	Cover Flow'da kullanılan albüm sıralamasını seçin.
 Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	Bir sonraki açılışta önbellekteki Cover Flow albüm kapaklarını yeniden oluşturur.
 Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	Büyük kütüphanelerde atlama harflerini gösterir ve kaydırmayı hızlandırır.
@@ -1055,11 +1021,7 @@ Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-s
 Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	DAC dijital yeniden yapılandırma filtresi karakteristiğini seçin.
 Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	DSD ses akışlarının nasıl çözülüp aktarılacağını seçin.
 Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	USB DAC ses çıkışını ve donanım ses seviyesi davranışını yapılandırın.
-Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	Sanatçı etiketleri, albüm görünümü, sıralama ve Kök Klasör ayarları.
 Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	Sanatçıları Parça Sanatçısı veya Albüm Sanatçısı etiketine göre gruplar.
-Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Kütüphane -> Albümler görünümünü Liste (Yıl · Sanatçı) ve Kapak Izgarası arasında değiştirir.
-Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sanatçı albümlerini Yıla göre kronolojik veya A-Z alfabetik sıralar.
-Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	Albümleri Yıla göre yeniden eskiye veya eskiden yeniye sıralar.
 Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Kütüphane -> Albümler varsayılan sıralaması: Ad, Sanatçı, Yıl veya Son Eklenen.
 Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	Kütüphane -> Şarkılar varsayılan sıralaması: Başlık, Sanatçı, Albüm veya Yıl.
 Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	Sanatçı albümleri için varsayılan sıralama: Yıl veya Ad.
@@ -1097,7 +1059,6 @@ Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode betw
 Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Oynatma hızını ayarlar (1x, 1.25x, 1.5x, 2x). Yalnızca 48 kHz altı dosyaları etkiler.
 Add the current track to a playlist.	Add the current track to a playlist.	Çalan parçayı bir çalma listesine ekler.
 Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	Bu parça için albüm kapağı ve şarkı sözlerini arayıp indirir.
-Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	PEQ, 3 Bant veya hazır eğrileri ayarlamak için Ekolayzeri açar.
 Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	Gece ekran renklerini ısıtır (Kapalı, Açık veya Oto 19:00-7:00).
 Select a setting to adjust.	Select a setting to adjust.	Düzenlemek için bir ayar seçin.
 Sleep Timer: %d min	Sleep Timer: %d min	Uyku Zamanlayıcı: %d dk
@@ -1142,11 +1103,9 @@ Angled Cover	Angled Cover	Açılı Kapak
 Format & Bitrate	Format & Bitrate	Biçim ve Bit Hızı
 Library on Home	Library on Home	Ana Ekranda Kütüphane
 Row Preview	Row Preview	Satır Önizleme
-Rated Albums	Rated Albums	Puanlı Albümler
 Podcasts	Podcasts	Podcast'ler
 Audiobooks	Audiobooks	Sesli Kitaplar
 None	None	Yok
-Rated Artists	Rated Artists	Puanlı Sanatçılar
 Play a Tidal album or playlist first	Play a Tidal album or playlist first	Önce bir Tidal albümü veya çalma listesi çalın
 Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	İndiriliyor %u / %u. Durdurmak için basın
 Download Playing Songs	Download Playing Songs	Çalan Şarkıları İndir
@@ -1261,3 +1220,22 @@ Phoenix	Phoenix	Phoenix
 Kolkata	Kolkata	Kalküta
 Brisbane	Brisbane	Brisbane
 Auckland	Auckland	Auckland
+Adjust Bluetooth headset output volume and initial level.	Adjust Bluetooth headset output volume and initial level.	Bluetooth kulaklık çıkış sesini ve başlangıç düzeyini ayarlar.
+Audio & Controls	Audio & Controls	Ses ve Kontroller
+Audio Codec	Audio Codec	Ses Kodeği
+Available Devices	Available Devices	Kullanılabilir Cihazlar
+Bluetooth device name shown when pairing or receiving audio.	Bluetooth device name shown when pairing or receiving audio.	Eşleştirme veya ses alımı sırasında gösterilen Bluetooth cihaz adı.
+Choose the Bluetooth audio codec and LDAC bitrate priority.	Choose the Bluetooth audio codec and LDAC bitrate priority.	Bluetooth ses kodeğini ve LDAC bit hızı önceliğini seçin.
+Connect a Bluetooth headset to adjust	Connect a Bluetooth headset to adjust	Donanım sesini ayarlamak için
+Connection	Connection	Bağlantı
+Device Name	Device Name	Cihaz Adı
+Devices	Devices	Cihazlar
+Headset Volume	Headset Volume	Kulaklık Sesi
+MAX	MAX	MAKS
+Max	Max	Maks
+No Headset Connected	No Headset Connected	Kulaklık Bağlı Değil
+Paired Devices	Paired Devices	Eşleşmiş Cihazlar
+Scan for Devices	Scan for Devices	Cihazları Tara
+Search nearby Bluetooth headphones and speakers in pairing mode.	Search nearby Bluetooth headphones and speakers in pairing mode.	Eşleştirme modundaki yakındaki Bluetooth kulaklık ve hoparlörleri arar.
+USED	USED	DOLU
+its hardware volume.	its hardware volume.	bir Bluetooth kulaklık bağlayın.

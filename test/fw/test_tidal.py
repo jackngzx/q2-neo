@@ -680,7 +680,7 @@ class All:
         return result
 
     def stock_asks(self):
-        """get_tidal_trackurl (0x483f5c on): a fetch in flight is dropped, the id set, the flag raised."""
+        """get_tidal_trackurl (0x4840dc on): a fetch in flight is dropped, the id set, the flag raised."""
         self.on_ask()
         self.flag.value = 0
         self.songid.value = self.ask_id.encode()
@@ -696,7 +696,7 @@ class All:
 
 def test_download_all_saves_the_queue_s_tidal_songs_one_after_another_without_playing_them(fw, queue, mcl):
     card, cdn = Card(fw), Cdn(fw, {URL: b'fLaC-1', NEXT: b'fLaC-2'})
-    a = All(fw, queue, mcl, card, ['11', 'app:1:0', '', '22'])  # a card app's song and a row with no id aren't Tidal's
+    a = All(fw, queue, mcl, card, ['11', '', '22'])  # a row with no id isn't Tidal's
     assert a.row() == ALL_ROW and not a.busy()
     assert a.row(press=1) == 'Downloading 1 of 2. Press to stop' and a.busy()  # Smart Wi-Fi keeps the radio on
     a.heart.value = 1  # the playing song's
@@ -990,7 +990,7 @@ def test_the_count_is_told_once_the_screen_is_on(fw, queue, mcl):
     assert a.toasts == ['Downloaded 1 of 1 song']
 
 
-@pytest.mark.parametrize('kind, ids', [(0xf1, ['app:1:0', '']), (0xf1, []), (0xf001, ['11']), (1, ['11'])])
+@pytest.mark.parametrize('kind, ids', [(0xf1, ['']), (0xf1, []), (0xf001, ['11']), (1, ['11'])])
 def test_download_all_needs_a_tidal_song_in_the_queue_playing(fw, queue, mcl, kind, ids):
     card = Card(fw)
     a = All(fw, queue, mcl, card, ids)
@@ -1158,7 +1158,7 @@ def test_tidal_poll_passes_at_most_8_saved_songs_a_second(fw, queue, mcl):
 
 
 def test_an_offline_press_leaves_download_all_s_dropped_fetch_nothing_to_start(fw, queue, mcl):
-    """Offline, stock's get_tidal_trackurl gives up before it sets the id or the flag (0x483f54): the flag Download
+    """Offline, stock's get_tidal_trackurl gives up before it sets the id or the flag (0x4840d4): the flag Download
     All raised comes down at the press, so the dropped fetch's thread doesn't fetch that song again to play it."""
     card = Card(fw)
     Cdn(fw, {URL: b'fLaC'})

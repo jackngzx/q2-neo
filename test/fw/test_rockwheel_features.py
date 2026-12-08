@@ -604,7 +604,7 @@ def test_hold_sanitize_keys_clears_stale_emitted_after_shutdown_cancel(fw):
     set_lit(fw, 1)
     ui.window('playing_page')
     ids = C.create_string_buffer(0x400)
-    # Slot 0: emptied by Centre release during modal Shut Down?, then stamped emitted=1 at 0x6b3acc
+    # Slot 0: emptied by Centre release during modal Shut Down?, then stamped emitted=1 at 0x6b7a7c
     struct.pack_into('<iiQ', ids, INPUT_KEYS, 0, 1, 0)
     # Slot 1: empty with stale abort byte (+0x10)
     struct.pack_into('<iiQ', ids, INPUT_KEYS + INPUT_KEY_SIZE, 0, 0, 0)

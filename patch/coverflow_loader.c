@@ -19,7 +19,7 @@ static struct {
 } ldm __attribute__((section(".scratch")));
 
 #ifndef PEQ_HOST
-/* Stock demo dynamically links libjpeg 7.0 (audited from stock's JPEG reader at 0x5c85cc):
+/* Stock demo dynamically links libjpeg 7.0 (audited from stock's JPEG reader at 0x5cbff4):
  * JPEG_LIB_VERSION 70, sizeof(jpeg_decompress_struct) == 0x1d8, sizeof(jpeg_error_mgr) == 0x88. */
 #define CF_JPEG_VER 70
 #define CF_JPEG_CINFO_SIZE 0x1d8u
@@ -427,7 +427,7 @@ void coverflow_halves(void) {
     int n = cf.albums && fx.tex ? (int)deque_size(cf.albums) : 0;
     unsigned now = (unsigned)time_now_ms();
     char url[600] = "file://", path[512];
-    if (fx.halves >= n || !pod_value(POD_BIG_LIB) || cf.scoped == PLAYLISTS ||
+    if (fx.halves >= n || !pod_value(POD_BIG_LIB) ||
         (fx.half_at && (int)(now - fx.half_at) < HALF_GAP_MS) ||
         !card_room(ART_DIR, HALF_KEEP_MB, HALF_KEEP_PCT))
         return;

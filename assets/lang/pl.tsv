@@ -422,15 +422,12 @@ Sort: Recently Added	Sort: Recently Added	Sortowanie: Ostatnio dodane
 Sort: Most Played	Sort: Most Played	Sortowanie: Najczęstsze
 Sort: Random	Sort: Random	Sortowanie: Losowo
 Sort: Year	Sort: Year	Sortowanie: Rok
-%u song	%u song	%u utwór
-%u songs	%u songs	%u utworów
 All albums	All albums	Wszystkie albumy
 Albums	Albums	Albumy
 Preparing artwork… %d/%d	Preparing artwork… %d/%d	Przygotowywanie okładek… %d/%d
 Update Library first	Update Library first	Najpierw zaktualizuj bibliotekę
 Cancel	Cancel	Anuluj
 File not found	File not found	Nie znaleziono pliku
-Missing	Missing	Brak
 %u Song	%u Song	%u utwór
 %u Songs	%u Songs	%u utworów
 %u Album	%u Album	%u album
@@ -503,22 +500,7 @@ Clear All Downloads…	Clear All Downloads…	Usuń wszystkie pobrane…
 Remove Downloads?	Remove Downloads?	Usunąć pobrane?
 Keeps settings	Keeps settings	Zachowuje ustawienia
 Remove	Remove	Usuń
-%02ds	%02ds	%02d s
-%ds	%ds	%d s
-Era unavailable	Era unavailable	Era niedostępna
-Album not found	Album not found	Nie znaleziono albumu
-%u album	%u album	%u album
-%u albums	%u albums	%u albumów
 Play All	Play All	Odtwórz wszystko
-Every song, shuffled	Every song, shuffled	Wszystkie utwory losowo
-Decades	Decades	Dekady
-Years	Years	Lata
-Era	Era	Era
-No dated albums yet	No dated albums yet	Brak albumów z rokiem
-Long Songs	Long Songs	Długie utwory
-No songs over 10 minutes	No songs over 10 minutes	Brak utworów powyżej 10 minut
-Measuring songs… %d/%d	Measuring songs… %d/%d	Sprawdzanie utworów… %d/%d
-Measuring songs…	Measuring songs…	Sprawdzanie utworów…
 Name	Name	Nazwa
 Artist	Artist	Wykonawca
 Year Ascending	Year Ascending	Rok rosnąco
@@ -557,16 +539,9 @@ Volume only	Volume only	Tylko głośność
 Charge Limit (%u%%)	Charge Limit (%u%%)	Limit ładowania (%u%%)
 Wake: Single Press	Wake: Single Press	Wybudzanie: 1 klik
 Wake: Double Press	Wake: Double Press	Wybudzanie: 2 kliki
-Artist View: Grid	Artist View: Grid	Widok wykonawcy: Siatka
-Artist View: Cover Flow	Artist View: Cover Flow	Widok wykonawcy: Cover Flow
-Artist View: List	Artist View: List	Widok wykonawcy: Lista
-Year Order: Newest First	Year Order: Newest First	Kolejność lat: Najnowsze
-Year Order: Oldest First	Year Order: Oldest First	Kolejność lat: Najstarsze
 Artists: Artist	Artists: Artist	Wykonawcy: Wykonawca
 Artists: Album Artist	Artists: Album Artist	Wykonawcy: Wyk. albumu
 Resume on Connect	Resume on Connect	Wznów po połączeniu
-Artist Album Order: Year	Artist Album Order: Year	Albumy wykonawcy: Rok
-Artist Album Order: A–Z	Artist Album Order: A–Z	Albumy wykonawcy: A–Z
 Volume Guard	Volume Guard	Ochrona głośności
 Hold Return: Now Playing	Hold Return: Now Playing	Przytrzymaj Wstecz: Odtwarzane
 Hold Return: Home	Hold Return: Home	Przytrzymaj Wstecz: Główny
@@ -580,16 +555,11 @@ Smart Wi-Fi	Smart Wi-Fi	Inteligentne Wi-Fi
 Enlarged Album Art	Enlarged Album Art	Powiększona okładka
 Folder Album Cover	Folder Album Cover	Okładki w folderach
 Fast Navigation	Fast Navigation	Szybka nawigacja
-Playlist View: List	Playlist View: List	Widok playlist: Lista
-Playlist View: Cover Flow	Playlist View: Cover Flow	Widok playlist: Cover Flow
 Scan Song Durations	Scan Song Durations	Skanuj czasy utworów
 Position Bar	Position Bar	Pasek pozycji
 Hide Streaming	Hide Streaming	Ukryj Streaming
 Hide Folder	Hide Folder	Ukryj Folder
 Update Notifications	Update Notifications	Powiadomienia o aktualizacjach
-Album View: List	Album View: List	Widok albumów: Lista
-Album View: Grid	Album View: Grid	Widok albumów: Siatka
-Hide Hi-Res	Hide Hi-Res	Ukryj Hi-Res
 Receive Audio	Receive Audio	Odbieraj audio
 Log Failed Artwork	Log Failed Artwork	Zapisuj błędy okładek
 Hide Duplicate Albums	Hide Duplicate Albums	Ukryj duplikaty albumów
@@ -648,7 +618,6 @@ Shortcut: %s	Shortcut: %s	Skrót: %s
 Rounded Corners	Rounded Corners	Zaokrąglone rogi
 Smart Awake	Smart Awake	Inteligentny ekran
 Click With Headphones	Click With Headphones	Klik ze słuchawkami
-Single Press Scrub	Single Press Scrub	Przewijanie jednym klikiem
 Time in Title	Time in Title	Zegar w tytule
 Restart to apply?	Restart to apply?	Uruchomić ponownie, aby zastosować?
 Restart	Restart	Uruchom ponownie
@@ -918,7 +887,6 @@ Previous Album	Previous Album	Poprzedni album
 Resume	Resume	Wznów
 View Queue	View Queue	Pokaż kolejkę
 More…	More…	Więcej…
-New Playlist	New Playlist	Nowa playlista
 Sort By…	Sort By…	Sortuj wg…
 Group by: Folder	Group by: Folder	Grupuj: Folder
 Group by: Album	Group by: Album	Grupuj: Album
@@ -1022,8 +990,6 @@ Show this description overlay after lingering 1.5 seconds on a settings option.	
 Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	Wybierz sposób wyświetlania baterii na pasku stanu.
 Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	Pokazuj aktualną godzinę na pasku tytułu.
 Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	Ukryj nieużywane sekcje, takie jak Streaming lub Folder.
-Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Wybierz Siatkę, Cover Flow lub Listę dla albumów wykonawcy.
-Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	Przeglądaj playlisty jako klasyczną listę lub Cover Flow.
 Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	Wybierz kolejność sortowania albumów w Cover Flow.
 Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	Odbuduj zapisane okładki Cover Flow przy następnym otwarciu.
 Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	Pokazuj litery skoku i przyspiesz przewijanie dużych bibliotek.
@@ -1055,11 +1021,7 @@ Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-s
 Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	Wybierz charakterystykę cyfrowego filtra rekonstrukcji DAC.
 Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	Wybierz sposób dekodowania i wyjścia strumieni DSD.
 Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	Skonfiguruj wyjście audio USB DAC i zachowanie głośności sprzętowej.
-Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	Ustaw tagi wykonawców, widok listy/siatki albumów, sortowanie i folder główny.
 Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	Grupuj wykonawców wg tagu wykonawcy utworu lub wykonawcy albumu.
-Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Przełącz Biblioteka -> Albumy między Listą (Rok · Wykonawca) a Siatką okładek.
-Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sortuj albumy wykonawcy chronologicznie wg roku lub alfabetycznie A-Z.
-Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	Uporządkuj albumy wg roku: od najnowszych lub od najstarszych.
 Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Domyślne sortowanie Biblioteka -> Albumy: Nazwa, Wykonawca, Rok lub Dodane.
 Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	Domyślne sortowanie Biblioteka -> Utwory: Tytuł, Wykonawca, Album lub Rok.
 Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	Domyślne sortowanie albumów wykonawcy: Rok lub Nazwa.
@@ -1097,7 +1059,6 @@ Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode betw
 Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Zmień prędkość odtwarzania (1x, 1.25x, 1.5x, 2x). Tylko pliki poniżej 48 kHz.
 Add the current track to a playlist.	Add the current track to a playlist.	Dodaj bieżący utwór do playlisty.
 Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	Wyszukaj i pobierz okładkę oraz tekst tego utworu.
-Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	Otwórz korektor, aby ustawić PEQ, 3-pasmowy lub presety.
 Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	Ocieplaj barwy ekranu w nocy (Wył., Wł. lub Auto 19:00–7:00).
 Select a setting to adjust.	Select a setting to adjust.	Wybierz ustawienie do zmiany.
 Sleep Timer: %d min	Sleep Timer: %d min	Wyłącznik: %d min
@@ -1142,11 +1103,9 @@ Angled Cover	Angled Cover	Okładka pod kątem
 Format & Bitrate	Format & Bitrate	Format i bitrate
 Library on Home	Library on Home	Biblioteka na głównym
 Row Preview	Row Preview	Podgląd wiersza
-Rated Albums	Rated Albums	Ocenione albumy
 Podcasts	Podcasts	Podcasty
 Audiobooks	Audiobooks	Audiobooki
 None	None	Brak
-Rated Artists	Rated Artists	Ocenieni wykonawcy
 Play a Tidal album or playlist first	Play a Tidal album or playlist first	Najpierw odtwórz album lub playlistę Tidal
 Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	Pobieranie %u z %u. Naciśnij, aby przerwać
 Download Playing Songs	Download Playing Songs	Pobierz odtwarzane utwory
@@ -1261,3 +1220,22 @@ Phoenix	Phoenix	Phoenix
 Kolkata	Kolkata	Kalkuta
 Brisbane	Brisbane	Brisbane
 Auckland	Auckland	Auckland
+Adjust Bluetooth headset output volume and initial level.	Adjust Bluetooth headset output volume and initial level.	Reguluje głośność wyjściową i poziom początkowy słuchawek Bluetooth.
+Audio & Controls	Audio & Controls	Dźwięk i sterowanie
+Audio Codec	Audio Codec	Kodek audio
+Available Devices	Available Devices	Dostępne urządzenia
+Bluetooth device name shown when pairing or receiving audio.	Bluetooth device name shown when pairing or receiving audio.	Nazwa urządzenia Bluetooth widoczna przy parowaniu lub odbiorze dźwięku.
+Choose the Bluetooth audio codec and LDAC bitrate priority.	Choose the Bluetooth audio codec and LDAC bitrate priority.	Wybiera kodek audio Bluetooth i priorytet przepływności LDAC.
+Connect a Bluetooth headset to adjust	Connect a Bluetooth headset to adjust	Połącz słuchawki Bluetooth, aby
+Connection	Connection	Połączenie
+Device Name	Device Name	Nazwa urządzenia
+Devices	Devices	Urządzenia
+Headset Volume	Headset Volume	Głośność słuchawek
+MAX	MAX	MAKS
+Max	Max	Maks
+No Headset Connected	No Headset Connected	Brak podłączonych słuchawek
+Paired Devices	Paired Devices	Sparowane urządzenia
+Scan for Devices	Scan for Devices	Skanuj urządzenia
+Search nearby Bluetooth headphones and speakers in pairing mode.	Search nearby Bluetooth headphones and speakers in pairing mode.	Wyszukuje pobliskie słuchawki i głośniki Bluetooth w trybie parowania.
+USED	USED	ZAJĘTE
+its hardware volume.	its hardware volume.	regulować ich głośność sprzętową.

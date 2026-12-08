@@ -152,7 +152,7 @@ int lrc_fold(char *out, unsigned n, const char *s) {
  * before the .lrc beside the song, so a copy there hides ours (docs/internals.md#lyrics-search). */
 #define DOWNPIC "/mnt/mmc/.downpic/"
 
-/* stock's name there for a song's file name (modifystringtolrcsuffix @0x51caa8): its last '.' on
+/* stock's name there for a song's file name (modifystringtolrcsuffix @0x520558): its last '.' on
  * made ".lrc", as it is without one; 0 if it does not fit in n. */
 int lrc_name(char *out, unsigned n, const char *name) {
     const char *dot = strrchr(name, '.');
@@ -448,7 +448,7 @@ static int downpic(char *out, unsigned n, const char *name) {
            snprintf(out, n, DOWNPIC "%s", name) < (int)n;
 }
 
-/* Download Cover & Lyrics' accept (0x535f24) builds cp -rf /tmp/oslyric_N
+/* Download Cover & Lyrics' accept (0x539a44) builds cp -rf /tmp/oslyric_N
  * "/mnt/mmc/.downpic/<name>" for system() with snprintf, whose call (LYRIC_SAVE_CALL) jumps here:
  * the lyrics (tmp) go beside the song instead, as <path less extension>.lrc, as Download Album
  * Lyrics saves them, and a .downpic copy that would hide them goes; cmd becomes ":", which system()
@@ -628,9 +628,7 @@ static int al_gone(void *ctx, event_t *event) {
 /* playermore_page_init: stock's PLAYMORE_COUNT rows (PLAYMORE_ROWS' kinds by position), then ours
  * under Download Cover & Lyrics, in stock's row widgets and 24 px label, and unnamed, so stock's
  * row click (an atoi of the name) never sees it. Only for a playing song on the card; a page
- * without stock's rows is left as it built it. Delete is hidden for a playlist's song played from
- * its cover (coverflow_playlist_queue): there it would delete from the library. AirPlay's row
- * (airplay.c) goes over them all, for any song. */
+ * without stock's rows is left as it built it. */
 extern int stock_playermore_trampoline(widget_t *win, void *ctx);
 int ringnav_playermore(widget_t *win, void *ctx) {
     int result = stock_playermore_trampoline(win, ctx);
@@ -639,9 +637,6 @@ int ringnav_playermore(widget_t *win, void *ctx) {
     widget_t *view = win ? widget_lookup(win, "scroll_view_more", 1) : (void *)0;
     unsigned at = 0;
     if (!view || widget_count_children(view) != PLAYMORE_COUNT) return result;
-    for (unsigned i = 0; i < PLAYMORE_COUNT && coverflow_playlist_queue(); ++i)
-        if (((const int *)PLAYMORE_ROWS)[i] == PLAYMORE_DELETE)
-            widget_set_visible(widget_get_child(view, i), 0, 0);
     if (!al_playing()) return result;
     while (at < PLAYMORE_COUNT && ((const int *)PLAYMORE_ROWS)[at] != PLAYMORE_SEARCH) ++at;
     if (at == PLAYMORE_COUNT) return result;

@@ -13,7 +13,7 @@ static struct {
 } hc __attribute__((section(".scratch")));
 
 /* Clear stale long-press metadata (emitted/+0x04, abort/+0x10) left in empty (key == 0) AWTK
- * input_device_status slots. Stock's input_device_status_on_key_long_press (0x6b3acc) writes
+ * input_device_status slots. Stock's input_device_status_on_key_long_press (0x6b7a7c) writes
  * emitted=1 to the triggering slot after widget_dispatch returns; when a Centre hold opens the
  * modal Shut Down? prompt and Centre is released inside that modal loop, slot 0 is zeroed and then
  * stamped emitted=1 with key==0. Stock's key-down reuses that slot without clearing +0x04, causing

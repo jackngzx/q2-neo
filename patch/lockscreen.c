@@ -303,7 +303,7 @@ int lockscreen_init(widget_t *win, void *ctx) {
     return result;
 }
 
-/* The lock window's cover (stock 0x53f124, from the window's timer once a new track's cover is
+/* The lock window's cover (stock 0x542c2c, from the window's timer once a new track's cover is
  * parsed, and from its init): stock sets img_playcover to the same file name and never invalidates
  * it, so the old art stayed until something else repainted over it. */
 int lockscreen_cover(widget_t *win) {
@@ -314,7 +314,7 @@ int lockscreen_cover(widget_t *win) {
     return result;
 }
 
-/* The Lock screen page's list (stock 0x4cff00): Time show and About, then Background, Classic
+/* The Lock screen page's list (stock 0x4d05a0): Time show and About, then Background, Classic
  * Slider, Return Unlocks, Wheel Unlocks, and the picture grid. */
 static widget_t *pod_row(widget_t *win, widget_t *view, int pod, int at) {
     static const char *const icons[] = { 0 };

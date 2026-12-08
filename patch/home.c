@@ -10,8 +10,8 @@ static widget_t *library_row(widget_t *view, const char *icon, int (*click)(void
     return P(P(label, W_PARENT), W_PARENT);
 }
 
-/* localmusic_page_init: stock's 11 category rows (0x535508), by index (get_localmusic_showinfo
- * 0x50bf30): Update Library, All Songs, Album, Artist, Genre, Hi-Res, My Fav, Frequent,
+/* localmusic_page_init: stock's 11 category rows (0x539028), by index (get_localmusic_showinfo
+ * 0x50f9e0): Update Library, All Songs, Album, Artist, Genre, Hi-Res, My Fav, Frequent,
  * Recent, Recently Added, Playlist. */
 enum {
     L_UPDATE,
@@ -49,7 +49,7 @@ static void library_look(widget_t *view) {
 }
 
 /* 1 when the Library leads with Search, in a set without Library icons (Classic): the pull-down's
- * own stock search (0x5350d4, which ignores its arguments) shown, as Home's Split list hides the
+ * own stock search (0x538bf4, which ignores its arguments) shown, as Home's Split list hides the
  * pull. Home's pane counts Shuffle's row from it (coverflow.c coverflow_home_row). */
 int library_search(void) { return !geom_val(V_LIB_ART); }
 
@@ -58,7 +58,7 @@ int library_search(void) { return !geom_val(V_LIB_ART); }
  * row=library, addon.c addon_apps), Games and App Store (netupdate.c), each unless Appearance hides
  * it, then upkeep. Apps shows while it lists an app: addon_apps_sync finds it by name, as the page
  * comes back on top (one handler, should stock build the page twice) or an App Store job ends. The
- * added rows' buttons have no name, so stock's row click (atoi of the name, 0x53510c) never sees
+ * added rows' buttons have no name, so stock's row click (atoi of the name, 0x538c2c) never sees
  * them. */
 int ringnav_localmusic(widget_t *win, void *ctx) {
     int result = stock_localmusic_trampoline(win, ctx);
@@ -69,32 +69,28 @@ int ringnav_localmusic(widget_t *win, void *ctx) {
     unsigned n = 0; /* each row moves to n as it comes, so Update Library, left, ends last */
     if (library_search())
         widget_restack(library_row(view, (void *)0, library_search_open, 0, tr("Search"), 1), n++);
-    widget_restack(library_row(view, "local_shuffle", shuffle_menu, 0, tr("Shuffle"), 1), n++);
+    widget_restack(library_row(view, (void *)0, shuffle_menu, 0, tr("Shuffle"), 1), n++);
     static const unsigned char middle[] = { L_ARTISTS,   L_ALBUMS, L_SONGS, L_GENRES,
                                             L_PLAYLISTS, L_FAV,    L_ADDED, L_RECENT };
     for (unsigned i = 0; i < sizeof middle; i++) widget_restack(stock[middle[i]], n++);
-    widget_restack(library_row(view, "local_frequentplay", most_played, 0, tr("Most Played"), 1),
-                   n++);
+    widget_restack(library_row(view, (void *)0, most_played, 0, tr("Most Played"), 1), n++);
     widget_set_visible(stock[L_FREQUENT], 0, 0); /* Most Played is its list, from every listen */
     widget_restack(stock[L_FREQUENT], n++);
     widget_set_visible(stock[L_HIRES], 0, 0); /* removed from Library; kept for stock's index */
     widget_restack(stock[L_HIRES], n++);
     /* Podcasts and Audiobooks, each only with its folder. */
-    static const char *const icons[] = { "local_podcasts", "local_audiobooks" };
     char path[sizeof st.media_root];
     for (int k = 0; k < MEDIA_N; k++)
         if (media_find(k + 1, path))
             widget_restack(
-                library_row(view, icons[k], media_click, (void *)(long)(k + 1), tr(MEDIA[k]), 1),
+                library_row(view, (void *)0, media_click, (void *)(long)(k + 1), tr(MEDIA[k]), 1),
                 n++);
     int linkable, ready = scrobble_ready(&linkable);
     if (linkable)
-        widget_restack(library_row(view, "local_scrobble", lastfm_link, 0, tr("Link Last.fm"), 1),
-                       n++);
+        widget_restack(library_row(view, (void *)0, lastfm_link, 0, tr("Link Last.fm"), 1), n++);
     if (ready || linkable)
-        widget_restack(
-            library_row(view, "local_scrobble", upload_scrobbles, 0, tr("Upload Scrobbles"), 0),
-            n++);
+        widget_restack(library_row(view, (void *)0, upload_scrobbles, 0, tr("Upload Scrobbles"), 0),
+                       n++);
     /* Update Library lives under Settings -> Music -> Library; keep stock's row hidden for its
      * index. */
     widget_set_visible(stock[L_UPDATE], 0, 0);
@@ -138,9 +134,13 @@ static int shows_image(widget_t *w, const char *name) {
     return 0;
 }
 
-/* Home pane's Streaming caption and the card's free space in tenths of a GB (0: no card mounted,
- * whose dir shares /mnt's device), read with home_counts, never on a wheel move: the Streaming
- * page's rows less Configuration and those hidden. */
+static int card_total_tenths __attribute__((section(".scratch")));
+
+int home_pane_total_tenths(void) { return card_total_tenths; }
+
+/* Home pane's Streaming caption and the card's free/total space in tenths of a GB (0: no card
+ * mounted, whose dir shares /mnt's device), read with home_counts, never on a wheel move: the
+ * Streaming page's rows less Configuration and those hidden. */
 void home_pane_read(int *services, int *free_tenths) {
     char hide[SVC_HIDE];
     unsigned card[36], mnt[36], fs[32];
@@ -149,12 +149,18 @@ void home_pane_read(int *services, int *free_tenths) {
     for (int i = 0; i < SVC_FIXED; ++i)
         if (!svc_find(hide, i)) ++n;
     *services = n;
-    /* statfs on MIPS o32: f_bsize word 1, f_bavail word 7 (netupdate.c). In binary GB, as About's
-     * Remaining: 209715 blocks of 512 B to a tenth, so 32 bits hold a 2 TB card's. */
-    *free_tenths = !__xstat(3, "/mnt/mmc", card) && !__xstat(3, "/mnt", mnt) && card[0] != mnt[0] &&
-                           !statfs("/mnt/mmc", fs)
-                       ? (int)(fs[7] * (fs[1] >> 9) / 209715)
-                       : 0;
+    /* statfs on MIPS o32: f_bsize word 1, f_blocks word 3, f_bavail word 7 (coverflow.c
+     * card_room). Divide by 1024^3 / 10 (107374182 B per tenth of a GiB) in 64-bit so large cards
+     * cannot overflow. */
+    if (!__xstat(3, "/mnt/mmc", card) && !__xstat(3, "/mnt", mnt) && card[0] != mnt[0] &&
+        !statfs("/mnt/mmc", fs)) {
+        unsigned long long bsize = fs[1];
+        *free_tenths = (int)((unsigned long long)fs[7] * bsize / 107374182ull);
+        card_total_tenths = (int)((unsigned long long)fs[3] * bsize / 107374182ull);
+    } else {
+        *free_tenths = 0;
+        card_total_tenths = 0;
+    }
 }
 
 /* A Streaming row tagged as service i (svc), hidden when STREAMHIDE holds it. */

@@ -20,7 +20,7 @@ import video_host
 
 URL = 'http://radio.example/stream'
 JACK, BT, USB = 'plughw:0,0', 'plug:bluealsa', 'usb'  # the outputs demo names (radio.c output_device)
-RADIO_STATE, RADIO_SOCK, SINK_SOCK = '/tmp/q2radio.state', '/tmp/q2radio.sock', '/tmp/q2sink.sock'
+RADIO_STATE, RADIO_SOCK = '/tmp/q2radio.state', '/tmp/q2radio.sock'
 MONO, SWAP = '/tmp/q2mono', '/tmp/q2swap'
 DEMO_FDS = (3, 5, 9)  # descriptors q2video inherits from demo, the first one past stdio's among them
 # MIPS o32's numbers, as video.c declares them
@@ -743,11 +743,6 @@ def radio(q2, device=JACK, *volume):
     return q2.run('-r', device, URL, *volume)
 
 
-def sink(q2, device=BT, volume='h50'):
-    """q2video -s DEVICE VOLUME, librespot's sink as spotify.c starts it."""
-    return q2.run('-s', device, volume)
-
-
 # The build
 def test_everything_q2video_reaches_outside_itself_is_a_stub(q2video):
     types = json.loads((q2video.parent/'stubs.json').read_text())
@@ -834,7 +829,8 @@ def test_bluetooth_leaves_the_dac_alone(q2):
 ])
 def test_usb_is_the_card_the_kernel_lists_as_usb_audio(q2, cards, device):
     q2.files['/proc/asound/cards'] = cards
-    assert sink(q2, USB, 'h60') == 0
+    tune(q2)
+    assert radio(q2, USB, 'h60') == 0
     assert [e[2] for e in q2.pcm_log if e[0] == 'open'] == [device]
 
 
@@ -842,7 +838,8 @@ def test_usb_is_the_card_the_kernel_lists_as_usb_audio(q2, cards, device):
                                                  (BT, 5500, False), (USB, 2500, True), (USB, 5500, False)])
 def test_the_pcm_is_tried_again_while_its_last_user_lets_go(q2, device, busy, opens):
     q2.busy['plughw:1,0' if device == USB else device] = busy
-    assert sink(q2, device) == (0 if opens else 1)
+    tune(q2, quit_at=busy + 1000)
+    assert radio(q2, device) == 0
     tries = [t - q2.t0 for what, t, *_ in q2.pcm_log if what == 'open']
     (step,) = {b - a for a, b in zip(tries, tries[1:])}  # evenly spaced
     if opens:
@@ -856,7 +853,8 @@ def test_the_pcm_is_tried_again_while_its_last_user_lets_go(q2, device, busy, op
 @pytest.mark.parametrize('device, opens', [(BT, True), (JACK, False)])
 def test_bluealsa_busy_at_its_params_is_waited_out_the_jack_is_not(q2, device, opens):
     q2.params_busy[device] = 1500
-    assert sink(q2, device) == (0 if opens else 1)
+    tune(q2, quit_at=2500)
+    assert radio(q2, device) == 0
     tries = [t - q2.t0 for what, t, *_ in q2.pcm_log if what == 'params']
     if opens:
         assert len({b - a for a, b in zip(tries, tries[1:])}) == 1 and tries[-2] < 1500 <= tries[-1]  # once it is free
@@ -865,17 +863,13 @@ def test_bluealsa_busy_at_its_params_is_waited_out_the_jack_is_not(q2, device, o
         assert not q2.events('get_params')  # closed: none left to ask
 
 
-@pytest.mark.parametrize('mode', ['radio', 'sink'])
-def test_the_pcm_is_s16_interleaved_stereo_at_the_sound_s_rate(q2, mode):
+def test_the_pcm_is_s16_interleaved_stereo_at_the_sound_s_rate(q2):
     q2.buffer = 9600
-    if mode == 'radio':
-        tune(q2)
-        radio(q2)
-    else:
-        sink(q2)
+    tune(q2)
+    radio(q2)
     (params,) = [e[2] for e in q2.pcm_log if e[0] == 'params']
     sound = [o for r in q2.runs for n, o in outputs(r.argv) if o.get('-f') == 's16le']
-    rate = int(sound[0]['-ar']) if mode != 'sink' else 44100  # ffmpeg's -ar, or librespot's 44.1 kHz
+    rate = int(sound[0]['-ar'])
     assert params == (S16_LE, RW_INTERLEAVED, 2, rate, 1) and all(o['-ac'] == '2' for o in sound)
     assert q2.au.buffer == 9600  # the ring the writer floors its delay at
 
@@ -984,33 +978,26 @@ def test_a_pipe_already_on_ffmpeg_s_number_still_reaches_ffmpeg(q2):
     assert 'playing' in [s['state'] for s in q2.radio_states()]
 
 
-# Spotify's sink, its sound thread run whole
-@pytest.mark.parametrize('volume, gain', [('60', curve(60)), ('25', curve(25)), ('100', 65536), ('h60', 65536)])
-def test_spotify_s_sound_reaches_alsa_at_the_soft_volume_then_drains(q2, volume, gain):
-    sound = pcm(4 * 1024 + 391)  # a short last block too
-    q2.real_writer = True
-    q2.stdin(sound.tobytes())
-    assert sink(q2, BT, volume) == 0
-    assert q2.written == array('h', [s * gain >> 16 for s in sound])
-    assert q2.pcm_log[-1][0] == 'drain' and SINK_SOCK not in q2.files  # the buffer's last 200 ms still play
+# The sound thread on its own
+def writer(q2, data, gain=65536):
+    q2.stdin(data)
+    q2.au.fd, q2.au.pcm, q2.au.gain = 0, 0x6600, gain
+    return q2.writer_alone()
 
 
 @pytest.mark.parametrize('mono, swap', [(1, 0), (0, 1), (1, 1)])
-def test_spotify_on_the_jack_follows_mono_audio_and_the_channel_swap(q2, mono, swap):
+def test_writer_follows_mono_audio_and_the_channel_swap(q2, mono, swap):
     sound = pcm(2048)
     q2.files[MONO], q2.files[SWAP] = struct.pack('<i', mono), struct.pack('<i', swap)
-    q2.real_writer = True
-    q2.stdin(sound.tobytes())
-    assert sink(q2, JACK, 'h100') == 0
+    writer(q2, sound.tobytes())
     assert q2.written == mix(sound, mono, swap)
-    assert [(r, v) for _, r, v in q2.dac[:2]] == [(DAC_PCM, 0), (DAC_MUTE, 0)]
 
 
 def test_mono_audio_turned_on_mid_stream_applies_by_the_next_hundredth_chunk(q2):
     sound = pcm(512 * 300)
-    q2.real_writer = True
     q2.stdin(sound.tobytes(), hook=lambda i: i == 150 and q2.files.update({MONO: struct.pack('<i', 1)}))
-    assert sink(q2, JACK, 'h100') == 0
+    q2.au.fd, q2.au.pcm, q2.au.gain = 0, 0x6600, 65536
+    q2.writer_alone()
     cut = 200 * 512 * 2  # looked for every hundredth chunk till it appears
     assert q2.written[:cut] == sound[:cut] and q2.written[cut:] == mix(sound[cut:], 1, 0)
 
@@ -1018,42 +1005,11 @@ def test_mono_audio_turned_on_mid_stream_applies_by_the_next_hundredth_chunk(q2)
 def test_mono_audio_turned_off_applies_from_the_next_chunk(q2):
     sound = pcm(512 * 20)
     q2.files[MONO] = struct.pack('<i', 1)
-    q2.real_writer = True
     q2.stdin(sound.tobytes(), hook=lambda i: i == 10 and setattr(q2.maps[MONO], 'value', 0))
-    assert sink(q2, JACK, 'h100') == 0
+    q2.au.fd, q2.au.pcm, q2.au.gain = 0, 0x6600, 65536
+    q2.writer_alone()
     cut = 10 * 512 * 2
     assert q2.written[:cut] == mix(sound[:cut], 1, 0) and q2.written[cut:] == sound[cut:]
-
-
-def test_a_lost_device_ends_spotify_s_sink_without_a_drain(q2):
-    q2.real_writer = True
-    q2.stdin(pcm(4096).tobytes())
-    q2.write_answers = [512, -ENODEV]
-    assert sink(q2) == 0
-    assert q2.au.error == b'write: No such device' and 'drain' not in q2.events('drain')
-    assert len(q2.written) == 2 * 512 and len(q2.v.calls('fw_read')) == 2  # it stopped there
-    assert [e[2:] for e in q2.pcm_log if e[0] == 'recover'] == [(-ENODEV, 1)]
-
-
-@pytest.mark.parametrize('end', [None, 600])  # librespot's sound going on, or ending as the quit comes
-def test_a_quit_ends_spotify_s_sink_without_a_drain(q2, end):
-    q2.stdin(sound=plan(q2.t0, end=end and q2.t0 + end))
-    q2.press(b'v' + bytes([40]), 200)
-    q2.press(b'q', 600)
-    assert sink(q2, BT, '80') == 0
-    assert q2.au.gain == curve(40) and 'drain' not in q2.events('drain') and SINK_SOCK not in q2.files
-
-
-def test_spotify_s_sink_without_a_device_exits_1(q2):
-    q2.busy[BT] = 60000
-    assert sink(q2, BT, '50') == 1 and not q2.threads and SINK_SOCK not in q2.files
-
-
-# The sound thread on its own
-def writer(q2, data, gain=65536):
-    q2.stdin(data)
-    q2.au.fd, q2.au.pcm, q2.au.gain = 0, 0x6600, gain
-    return q2.writer_alone()
 
 
 def test_the_writer_resumes_partial_writes_recovers_an_underrun_and_waits_out_no_progress(q2):

@@ -1006,7 +1006,7 @@ int rotary_search_touch(event_t *event) {
     widget_to_local(rs.hdr, xy);
     if (xy[0] < 0 || xy[0] >= I(rs.hdr, W_W) || xy[1] < 0 || xy[1] >= I(rs.hdr, W_H)) return 0;
     if (xy[1] < 44) {
-        if (xy[0] >= 324) {
+        if (xy[0] >= 290) {
             rotary_search_switch_qwerty();
         } else if (rs.mode != RS_MODE_TYPING) {
             rs_enter_typing();
@@ -1095,11 +1095,11 @@ static void rs_paint_hdr(widget_t *w, canvas_t *canvas) {
     bar_rect(canvas, RGBA(ground), 0, 0, I(w, W_W), I(w, W_H));
 
     /* Query pill */
-    rect_t box = { 14, 6, 308, 34 };
+    rect_t box = { 16, 5, 270, 34 };
     fill_box(canvas, &box, RGBA(pane), rad);
     round_ring(canvas, &box, rad, RGBA(line));
 
-    int tx = 24, max_tw = 286;
+    int tx = 26, max_tw = 248;
     int cursor_x = tx;
     if (rs.query[0]) {
         unsigned ws[RS_QUERY_CAP];
@@ -1132,11 +1132,11 @@ static void rs_paint_hdr(widget_t *w, canvas_t *canvas) {
     /* Crisp vertical cursor bar */
     bar_rect(canvas, RGBA(rs.mode == RS_MODE_TYPING ? accent : muted), cursor_x, 12, 2, 22);
 
-    /* QWERTY quick-switch button */
-    rect_t kbtn = { 328, 6, 34, 34 };
+    /* QWERTY quick-switch button (generous 62x36 target, 19 px clear of right glass curve) */
+    rect_t kbtn = { 294, 4, 62, 36 };
     fill_box(canvas, &kbtn, RGBA(pane), rad);
     round_ring(canvas, &kbtn, rad, RGBA(line));
-    draw_kbd_glyph(canvas, 345, 23, RGBA(ink));
+    draw_kbd_glyph(canvas, 325, 22, RGBA(ink));
 
     /* Horizontal 11-slot circular character ribbon */
     static const unsigned char fade[6] = { 0, 26, 46, 60, 72, 82 };
@@ -1371,6 +1371,19 @@ int rotary_search_paint(widget_t *w, canvas_t *canvas) {
     return 0;
 }
 
+static int rsq_auto_open(void *ctx, event_t *event) {
+    (void)event;
+    widget_t *win = (widget_t *)ctx;
+    if (!win || win != rsq.win) return 7;
+    widget_t *edit = widget_lookup(win, "search_edit", 1);
+    if (edit) {
+        widget_set_prop_int(edit, "select_none_when_focused", 1);
+        widget_set_focused(edit, 1);
+        input_method_request(input_method(), edit);
+    }
+    return 7; /* RET_REMOVE: open keyboard once on initial Search entry */
+}
+
 static int rs_toggle_click(void *ctx, event_t *event) {
     (void)event;
     rotary_search_from_qwerty((widget_t *)ctx);
@@ -1388,19 +1401,20 @@ void rotary_search_attach_qwerty(widget_t *win) {
     widget_t *edit = widget_lookup(win, "search_edit", 1);
     if (edit) widget_set_prop_str(edit, "tips", tr("Search library..."));
 
-    int btn_y = 29;
+    int btn_y = 27;
     {
         widget_t *c;
+        /* Remove '<' back button: hardware Return on the wheel already exits Search, freeing
+         * width so the Rotary switch pill sits well clear of the right curved glass edge. */
         if ((c = widget_lookup(win, "view_navbar", 1))) {
-            widget_move_resize(c, 0, 26, 72, 34);
-            widget_t *ret = widget_lookup(c, "img_return", 1);
-            if (ret) widget_move_resize(ret, 0, 0, 72, 34);
+            widget_set_visible(c, 0, 0);
+            widget_set_enable(c, 0);
         }
         if ((c = widget_lookup(win, "list_item_search", 1))) {
-            widget_move_resize(c, 72, 28, 244, 32);
-            if (edit) widget_move_resize(edit, 0, 0, 244, 32);
+            widget_move_resize(c, 16, 28, 270, 34);
+            if (edit) widget_move_resize(edit, 0, 0, 270, 34);
             widget_t *gl = widget_lookup(c, "img_search", 1);
-            if (gl) widget_move_resize(gl, 0, 0, 34, 32);
+            if (gl) widget_move_resize(gl, 0, 0, 34, 34);
         }
         if ((c = widget_lookup(win, "view", 1))) {
             widget_move_resize(c, 0, 62, 375, 258);
@@ -1420,7 +1434,7 @@ void rotary_search_attach_qwerty(widget_t *win) {
 
     widget_t *btn = widget_lookup(win, "_q2_rs_btn", 0);
     if (!btn) {
-        btn = button_create(win, 324, btn_y, 36, 30);
+        btn = button_create(win, 294, btn_y, 62, 36);
         if (btn) {
             widget_set_name(btn, "_q2_rs_btn");
             widget_set_prop_int(btn, "style:normal:bg_color", 0);
@@ -1432,8 +1446,9 @@ void rotary_search_attach_qwerty(widget_t *win) {
             widget_on(btn, EVT_CLICK, rs_toggle_click, win);
         }
     } else {
-        widget_move_resize(btn, 324, btn_y, 36, 30);
+        widget_move_resize(btn, 294, btn_y, 62, 36);
     }
     const char *pending = rotary_search_take_pending();
     if (pending && *pending && edit) widget_set_text_utf8(edit, pending);
+    widget_on(win, EVT_WINDOW_OPEN, rsq_auto_open, win);
 }

@@ -82,7 +82,7 @@ class Node:
         return C.c_ubyte.from_address(self.addr + offset)
 
     def clickable(self, ctx=0):
-        """An EVT_CLICK on its emitter (V1.36: emitter @0x60, its first item, type @8, next @0x20)."""
+        """An EVT_CLICK on its emitter (V1.39: emitter @0x60, its first item, type @8, next @0x20)."""
         item = C.create_string_buffer(0x28)
         struct.pack_into('<Q', item, 0, ctx)
         struct.pack_into('<i', item, O['EMIT_TYPE'], EVT_CLICK)
@@ -1337,7 +1337,7 @@ def test_a_line_too_long_scrolls_in_its_label_never_a_wider_box(fw, st):
 
 
 def test_v134s_wrapping_label_gets_the_box_its_wrapped_lines_need(fw, st):
-    """V1.36's plain toast is one word-wrapping label: AWTK sizes it, the box follows its height."""
+    """V1.39's plain toast is one word-wrapping label: AWTK sizes it, the box follows its height."""
     ui = classic(fw, st)
     win = ui.window('msginfo_dialog', kind='dialog')
     label = ui.add('label', win, (10, 100, 355, 120))
@@ -1989,7 +1989,7 @@ def test_classic_shows_a_switch_as_its_value(fw, st):
 
 @pytest.mark.parametrize('bt', [1, 0])
 def test_bluetooth_adds_resume_device_volume_and_receive_after_its_fourth_row(fw, bt):
-    """Iconless and as high as stock's rows (78 px on this page), each saving its own key."""
+    """Option A (Devices First) with Neo buckets, iconless 78 px rows, each saving its own key."""
     ui, win, view, settings, build = settings_page(fw, MINIMAL, 'bluetooth_page', 'scroll_view_bluetooth', 7, row_h=78)
     fw.mock('stock_btrows_trampoline', build)
     g(fw, 'g_bluetoothflag', bt)
@@ -1998,13 +1998,17 @@ def test_bluetooth_adds_resume_device_volume_and_receive_after_its_fourth_row(fw
     if not bt:
         assert [r.name for r in rows] == [f's{i}' for i in range(7)]
         return
-    ours = rows[4:7]
-    assert [r.name for r in rows[:4] + rows[7:]] == [f's{i}' for i in range(7)]
+    buckets = [r.children[0].text for r in rows if r.name == '_q2_bucket']
+    assert buckets == ['Connection', 'Paired Devices', 'Audio & Controls']
+    items = [r for r in rows if r.name != '_q2_bucket']
+    # Connection: s0, s1, Receive Audio; Paired Devices: s5, s6, s4 (Scan); Audio & Controls: s2, s3, Control Device Volume, Resume on Connect
+    ours = [items[2], items[8], items[9]]
+    assert [r.name for r in items[:2] + items[3:8]] == ['s0', 's1', 's5', 's6', 's4', 's2', 's3']
     for r in ours:
         click(ui, r)
-    # Resume on Connect, Control Device Volume, Receive Audio
-    assert settings.written == [('RESUME', 1), ('BTVOLLINK', 1), ('BTRECEIVE', 0)]
-    assert [r.box[3] for r in ours] == [rows[0].box[3]] * 3
+    # Receive Audio, Control Device Volume, Resume on Connect
+    assert settings.written == [('BTRECEIVE', 0), ('BTVOLLINK', 1), ('RESUME', 1)]
+    assert [r.box[3] for r in ours] == [items[0].box[3]] * 3
     beside = ui.add('scroll_view', win, (0, 0, 375, 100), 'beside')  # a settings row with an icon
     with_icon = ui.nodes[fw.fn('list_row', C.c_void_p, C.c_void_p, C.c_char_p, C.c_void_p, C.c_void_p)(beside.addr, b'icon', None, None)]
     assert [c.name for r in ours for c in r.walk() if c.kind == 'image'] == ['_setting_switch'] * 3  # no icon
@@ -2158,45 +2162,6 @@ def test_artists_toggles_stocks_artist_type(fw):
     click(ui, artists)
     assert fw.var('fw_ctx_artist_type', C.c_int).value == 0 and ui.text(label_of(artists)) == 'Artists: Artist'
     assert settings.written == [('ARTISTTYPE', 0)]
-
-
-POD_ALBUM_GRID = 27  # navigation.h
-
-
-def album_view(fw, grid):
-    """Library & Folders' Album View row alone, stock's Albums mode at grid."""
-    ui, win, view, settings, _ = settings_page(fw, MINIMAL, 'playset_page', 'scroll_view_playset')
-    mode = fw.var('fw_ctx_album_modetype', C.c_int)
-    mode.value = grid
-    fw.fn('pod_rows', None, C.c_void_p, C.c_char_p, C.c_int, C.c_int, C.c_void_p)(win.addr, b'scroll_view_playset', POD_ALBUM_GRID, 1, (C.c_char_p * 1)(b'x'))
-    return ui, view.children[0], settings, mode
-
-
-@pytest.mark.parametrize('grid', [0, 1])
-def test_album_view_reads_and_flips_stocks_albums_mode(fw, grid):
-    """Albums' list or grid is stock's album_modetype and PLAYSET ALBUMTYPE, mirrored to Q2POD ALBUMGRID."""
-    ui, row_, settings, mode = album_view(fw, grid)
-    words = ['List', 'Grid']
-    assert ui.text(label_of(row_)) == f'Album View: {words[grid]}'
-    click(ui, row_)
-    assert mode.value == 1 - grid and ui.text(label_of(row_)) == f'Album View: {words[1 - grid]}'
-    assert settings.written == [('ALBUMTYPE', 1 - grid), ('ALBUMGRID', 1 - grid)] and not fw.calls('album_covermode')  # no Albums page open: none to rebuild
-
-
-@pytest.mark.parametrize('acts', [1, 0])
-def test_album_view_runs_stocks_switch_on_an_open_albums_page(fw, acts):
-    """Quick Settings opens the settings over Albums. Stock's own click then flips the mode, saves it and rebuilds that page's
-    table; where it does nothing (no switch in the toolbar: its batch-select state) the row still flips and saves."""
-    ui, row_, settings, mode = album_view(fw, 0)
-    albums = ui.window('album_page', top=False)
-
-    def switch(win, event, *_):
-        mode.value ^= acts
-        return 0
-    fw.mock('album_covermode', switch)
-    click(ui, row_)
-    assert [a[0] for _, a in fw.calls('album_covermode')] == [albums.addr] and mode.value == 1
-    assert ui.text(label_of(row_)) == 'Album View: Grid' and settings.written == ([('ALBUMGRID', 1)] if acts else [('ALBUMTYPE', 1), ('ALBUMGRID', 1)])
 
 
 def pod_rows(fw, win, view_name, first, n):
@@ -2977,7 +2942,7 @@ def test_the_follow_owed_from_the_dark_scrolls_at_once(fw, st):
     assert fw.calls('scroll_view_scroll_to') and st('lyric_glide').value == 0
 
 
-NP_UPDATE = 0x53cf08  # Now Playing's update, whose lyric follow is ringnav_lyric_follow (LYRIC_FOLLOW)
+NP_UPDATE = 0x540a28  # Now Playing's update, whose lyric follow is ringnav_lyric_follow (LYRIC_FOLLOW)
 
 
 @pytest.mark.parametrize('wake', ['tick', 'frame'])
@@ -3007,7 +2972,7 @@ def test_the_update_owed_from_the_dark_follows_at_once_whichever_runs_it_first(f
         assert not libc.mprotect(NP_UPDATE & ~0xfff, 0x2000, 3)
 
 
-LYRIC_ROWS = 0x53b67c  # stock's rebuild of scroll_lrc's rows, which ringnav_lyric_rows calls
+LYRIC_ROWS = 0x53f19c  # stock's rebuild of scroll_lrc's rows, which ringnav_lyric_rows calls
 
 
 def rows_rebuilt(fw, win, result=0):

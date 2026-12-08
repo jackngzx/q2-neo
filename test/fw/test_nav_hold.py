@@ -30,9 +30,9 @@ REC_TYPE, REC_TRACK, REC_DISC, REC_CUE_START, REC_CUE_END = (O[k] for k in ('REC
 TIMER_CTX, INPUT_KEYS, INPUT_KEY_SIZE, INPUT_KEY_TIME = O['TIMER_CTX'], O['INPUT_KEYS'], O['INPUT_KEY_SIZE'], O['INPUT_KEY_TIME']
 PLAYLIST_ADD_MODE, G_ALLSELECT_FLAG = O['PLAYLIST_ADD_MODE'], O['G_ALLSELECT_FLAG']
 STOP = 11
-PLAYLIST_PICK, PLAYLIST_KEYUP = 0x4b4840, 0x4f2394  # playlists.c's stock handlers
+PLAYLIST_PICK, PLAYLIST_KEYUP = 0x4b49b0, 0x4f2a24  # playlists.c's stock handlers
 PL_SELECT_ALL, PL_NEW, PL_EDIT, PL_IMPORT, PL_EXPORT, PL_DELETE, PL_DONE = range(7)
-PL_STOCK = [0x4b46a4, 0x4b45a4, 0x4b44d4, 0x4b5e18, 0x4b5c70, 0x4b5b08, 0x4b45ec]  # pl_stock[]: stock's own handlers
+PL_STOCK = [0x4b4814, 0x4b4714, 0x4b4644, 0x4b5f88, 0x4b5de0, 0x4b5c78, 0x4b475c]  # pl_stock[]: stock's own handlers
 PL_MARK_X = 333
 import ipod as tools_ipod
 SETS = [tools_ipod.SET0]
@@ -1180,22 +1180,6 @@ def test_each_page_keeps_the_add_mode_it_opened_with(classic, ui):
     assert C.c_int.from_address(PLAYLIST_ADD_MODE).value == 1 and p.shown()[0] == ('New Playlist…',)
 
 
-@pytest.mark.parametrize('left', [1, 2])
-def test_a_covers_centre_opens_its_playlist_whatever_mode_a_picker_left(classic, ui, fw, left):
-    """Cover Flow's Centre (playlist_open) runs stock's row click, which reads its one add mode global: an Add to
-    Playlist picker over the covers leaves it at 1 (a song's hold) or 2 (Now Playing's), which would add to the
-    playlist; the page's own mode, the list's 0, goes back first."""
-    p = classic()
-    p.ring(p.win)
-    for i in range(3):
-        ui.nodes[p.playlist(i)].name = str(i)  # stock names a row by its place in the live list
-    C.c_int.from_address(PLAYLIST_ADD_MODE).value = left
-    clicks = []
-    fw.mock('stock_dispatch_trampoline', lambda w, e, *_: clicks.append((w, C.c_int.from_address(PLAYLIST_ADD_MODE).value)) or 0)
-    fw.fn('playlist_open', None, C.c_void_p, C.c_int)(p.win, 2)  # Road Trip's cd_num
-    assert clicks == [(p.playlist(1), 0)]
-
-
 def test_a_row_click_runs_stocks_handler_next_pass(classic, ui):
     p = classic()
     p.ring(p.win)
@@ -2081,7 +2065,7 @@ def picker(hold, recs, ui, fw, playlists=2):
         nav = ui.child(win, 'view')
         ui.nodes[nav].name = 'view_navbar'
         title = ui.child(nav, 'hscroll_label')
-        ui.nodes[title].name, ui.nodes[title].text = 'scrlabel_title', 'local_playlist'  # stock's tr_text (0x4b4ecc)
+        ui.nodes[title].name, ui.nodes[title].text = 'scrlabel_title', 'local_playlist'  # stock's tr_text (0x4b503c)
         for i in range(playlists):
             rows.append(ui.child(win, 'button'))
             ui.nodes[rows[-1]].name = str(i)

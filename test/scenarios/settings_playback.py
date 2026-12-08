@@ -76,7 +76,7 @@ assert not t.handles; passed()
 from build import PNG_GUARDS
 for call,_,guard,_,_ in PNG_GUARDS: assert struct.unpack_from('<I',demo,fileoff(demo,call))[0]==jal(payload_syms[guard])
 names=lambda m: [c[0] for c in m.png]
-F,P,I,GRAY=PngMachine.FILE,PngMachine.PNG,PngMachine.INFO,0x5cb7b4
+F,P,I,GRAY=PngMachine.FILE,PngMachine.PNG,PngMachine.INFO,0x5cf74c
 # The reader for an embedded PNG: no picture, the libpng structs and the file released.
 assert PngMachine(False,'png_read_png').loops(); passed()
 png=PngMachine(True,'png_read_png')

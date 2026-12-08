@@ -4,7 +4,8 @@
  * - Turning the wheel activates focus (CW -> first key 'q', CCW -> last key 'Done') and steps
  *   continuously across all 4 rows with seamless wrap-around.
  * - Centre clicks the focused key immediately (zero double-click delay, clearing KEY_LOCKOUT).
- * - Any touch press dismisses the wheel focus highlight cleanly; << / >> remain free for music. */
+ * - << (KEY_BACK_BTN) clicks Backspace and >> (KEY_FWD_BTN) clicks Done/Search while open.
+ * - Any touch press dismisses the wheel focus highlight cleanly. */
 #include "navigation.h"
 
 #define KBW_MAX_KEYS 64
@@ -80,11 +81,6 @@ void kb_wheel_open(widget_t *win) {
     widget_on(win, EVT_DESTROY, kbw_gone, win);
 }
 
-int kb_wheel_active(void) {
-    widget_t *wm = window_manager();
-    return kbw.win && wm && window_manager_get_top_window(wm) == kbw.win;
-}
-
 int kb_wheel_is_focused(widget_t *w) { return kbw.active && kbw.win && w && w == kbw.focused; }
 
 void kb_wheel_touch(void) {
@@ -95,20 +91,40 @@ void kb_wheel_touch(void) {
     if (old) widget_invalidate_force(old, (void *)0);
 }
 
-/* Silence stock's keydown click on wheel turns over a populated keyboard so release clicks once. */
+static widget_t *kbw_find_key(widget_t **keys, int n, const char *name) {
+    for (int i = 0; i < n; ++i)
+        if (!tk_strcmp(widget_get_prop_str(keys[i], "name", ""), name)) return keys[i];
+    return (void *)0;
+}
+
+/* Silence stock's keydown click on wheel turns and claim << / >> over a populated keyboard. */
 int kb_wheel_keydown(widget_t *top, unsigned key) {
-    if ((key != KEY_PREV && key != KEY_NEXT) || !kbw.win || top != kbw.win) return 0;
+    if ((key != KEY_PREV && key != KEY_NEXT && key != KEY_BACK_BTN && key != KEY_FWD_BTN) ||
+        !kbw.win || top != kbw.win)
+        return 0;
     widget_t *keys[KBW_MAX_KEYS];
     return kbw_collect(keys, KBW_MAX_KEYS, (void *)0) > 0;
 }
 
 int kb_wheel_key(widget_t *top, unsigned key, int owned) {
     if (!kbw.win || top != kbw.win) return 0;
-    if (key != KEY_PREV && key != KEY_NEXT && key != KEY_CENTER) return 0;
+    if (key != KEY_PREV && key != KEY_NEXT && key != KEY_CENTER && key != KEY_BACK_BTN &&
+        key != KEY_FWD_BTN)
+        return 0;
     widget_t *keys[KBW_MAX_KEYS];
     widget_t *page = (void *)0;
     int n = kbw_collect(keys, KBW_MAX_KEYS, &page);
     if (n <= 0) return 0;
+
+    if (key == KEY_BACK_BTN || key == KEY_FWD_BTN) {
+        widget_t *btn = kbw_find_key(keys, n, key == KEY_BACK_BTN ? "key:backspace" : "action");
+        if (!btn) return 0;
+        *(volatile unsigned char *)KEY_LOCKOUT = 0;
+        unsigned ev[12];
+        stock_dispatch_trampoline(btn, pointer_event_init(ev, EVT_CLICK, btn, 0, 0));
+        if (owned) buzzeer_switch(1);
+        return 1;
+    }
 
     if (key == KEY_PREV || key == KEY_NEXT) {
         int dir = key == KEY_NEXT ? 1 : -1;

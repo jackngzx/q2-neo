@@ -1,5 +1,12 @@
 # Changelog
 
+- **1.3.0**:
+  - **Shanling Q2 V1.39 Base:** rebases Q2 Neo onto official stock firmware V1.39 and links V1.39's **Certification** page from **Settings → System → About**.
+  - **Bluetooth & Headset Volume Redesign:** reorganizes **Bluetooth** into **Connection**, **Paired Devices**, **Available Devices**, and **Audio & Controls** with clean two-line rows, and redesigns **Headset Volume** into a live `0–100%` slider with scroll-wheel, touch drag, `−` / `Max` / `+` controls, and a disconnected state.
+  - **QWERTY Search Ergonomics:** automatically opens the **QWERTY** keyboard when entering **Search**, maps `<<` to Backspace and `>>` to Done/Results while typing, removes the redundant `<` chevron, widens the search bar, and enlarges the Rotary/QWERTY toggle clear of the curved glass edge.
+  - **Home Split View Storage Ring:** replaces the Settings cog in **Home** Split View with a live SD card storage donut ring showing `% USED`, free capacity, and used/total gigabytes (with low-space warning tints and cog fallback when unmounted).
+  - **Maintenance & Localization:** removes leftover code, unused assets, and obsolete strings from retired features, and updates all 15 built-in languages and **Settings Guide** entries for the new UI.
+
 - **1.2.0**:
   - **15 Built-In Languages:** removes external SD-card / card-app language loading and bakes 14 complete translations directly into `/release/lang/` alongside English (`Deutsch`, `Español`, `Français`, `Italiano`, `日本語`, `한국어`, `Polski`, `Português`, `Русский`, `ไทย`, `Türkçe`, `Tiếng Việt`, `简体中文`, `繁體中文`), always available under **Settings → System → Language** with build-time validation and zero flash copies to `/mnt/data`.
   - **Localized Settings Guide:** exports all **Settings Guide** descriptions for translation and matches rows by canonical `tr_text` key as well as active translations so linger descriptions work in every language.

@@ -144,8 +144,11 @@ def test_qwerty_attach_sets_placeholder_and_neo_status_bar_layout(fw):
     ui.add('image', item, (0, 0, 36, 40), 'img_search')
     fw.fn('rotary_search_attach_qwerty', None, C.c_void_p)(win.addr)
     assert edit.props.get('tips') == 'Search library...'
-    assert item.box[1] == 28 and item.box[3] == 32
-    assert nav.box[1] == 26 and nav.box[3] == 34
+    assert item.box == (16, 28, 270, 34)
+    assert edit.box == (0, 0, 270, 34)
+    assert nav.visible == 0
+    btn = next(c for c in win.children if c.name == '_q2_rs_btn')
+    assert btn.box == (294, 27, 62, 36)
 
 
 @pytest.mark.parametrize('text, query, want_min', [

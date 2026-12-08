@@ -25,12 +25,12 @@ EVT_CLICK, EVT_DESTROY, EVT_KEY_UP, EVT_POINTER_DOWN, EVT_POINTER_ABORT = (
 W_PARENT, W_EMITTER, EVENT_KEY = O['W_PARENT'], O['W_EMITTER'], O['EVENT_KEY']
 REC_ID, REC_TYPE, REC_CUE_START = O['REC_ID'], O['REC_TYPE'], O['REC_CUE_START']
 PLAYS_SLOTS, RATE_SLOTS, RESUME_SLOTS = O['PLAYS_SLOTS'], O.get('RATE_SLOTS', 0), O['RESUME_SLOTS']
-LONG_SONG_S, RATE_HOLD_MS = O['LONG_SONG_S'], O['RATE_HOLD_MS']
+RATE_HOLD_MS = O['RATE_HOLD_MS']
 LIBRARY, FOLDER = 0xf001, 1
 STOP, REPEAT = 11, 8  # a handler's RET_STOP; a timer's RET_REPEAT
 PLAYS_FILE, RESUME_FILE = '/mnt/data/ringnav-plays', '/mnt/data/ringnav-resume'
 RATINGS, ALBUM_RATINGS, LENGTHS = '/mnt/data/ringnav-ratings', '/mnt/data/ringnav-album-ratings', '/mnt/data/ringnav-durations-v1'
-FAV_CLICK = 0x53c968  # Now Playing's heart: stock's My Fav toggle
+FAV_CLICK = 0x540488  # Now Playing's heart: stock's My Fav toggle
 TIDAL_DIR = '/mnt/mmc/.tidal'
 DOT = '·'
 HEART, NO_HEART = '♥', '♡'
@@ -988,152 +988,6 @@ def lengths(*pairs, stamp=(1000, 2000, 0)):
 def clock_text(fw):
     """toolsTimeItoa's m:ss, whatever stock's exact format."""
     fw.mock('toolsTimeItoa', lambda out, sec, *_: C.memmove(out, b'%d:%02d\0' % (sec // 60, sec % 60), 8) and 0)
-
-
-def test_long_songs_lists_those_over_ten_minutes_longest_first(fw, ui, song, clock_text):
-    a, b, c = song(b'/m/a.flac', b'A', b'X'), song(b'/m/b.flac', b'B'), song(b'/m/c.flac', b'C', b'Z')
-    Library(fw, ui, [a, b, c])
-    Files(fw, {LENGTHS: lengths((b'/m/a.flac', 700), (b'/m/b.flac', 1200), (b'/m/c.flac', LONG_SONG_S))})
-    probe = Probe(fw, {})
-    call(fw, 'long_songs')
-    page = ui.top()
-    assert ui.name[page] == 'longsongs_page' and ui.rows(page) == [('B', '20:00'), ('A', f'X {DOT} 11:40')]
-    assert not probe.threads  # every length known
-    ui.click(page, 1)
-    assert ui.played == [([b, a], 1, LIBRARY)]
-
-
-def test_long_songs_with_none_says_so(fw, ui, song):
-    Library(fw, ui, [song(b'/m/a.flac', b'A')])
-    Files(fw, {LENGTHS: lengths((b'/m/a.flac', 60))})
-    call(fw, 'long_songs')
-    assert ui.rows(ui.top()) == [('No songs over 10 minutes', None)]
-    call(fw, 'long_songs')  # pressed again while it is open
-    assert len(ui.windows) == 1
-
-
-def test_long_songs_measures_the_unknown_first_then_lists_them(fw, ui, song, clock_text):
-    a, b, c = song(b'/m/a.flac', b'A'), song(b'/m/b.flac', b'B'), song(b'/m/c.flac', b'C')
-    Library(fw, ui, [a, b, c])
-    files = Files(fw, {LENGTHS: lengths((b'/m/a.flac', 900))})
-    probe = Probe(fw, {b'/m/b.flac': 3600, b'/m/c.flac': None})
-    call(fw, 'long_songs')
-    page = ui.top()
-    assert ui.rows(page) == [('Cancel', None)] and 'Measuring songs…' in ui.shown(page)
-    assert [ms for _, ms in ui.pending('ls_poll')] == [250]
-    assert ui.fire('ls_poll') == REPEAT and 'Measuring songs… 0/3' in ui.shown(page)
-    probe.run()
-    assert sorted(probe.opened) == [b'/m/b.flac', b'/m/c.flac']  # only the two never measured
-    assert ui.fire('ls_poll') == 0 and not ui.pending('ls_poll')
-    assert ui.rows(page) == [('B', '60:00'), ('A', '15:00')]
-    # what was measured is kept, sorted, a file TagLib can't read as 0 so it isn't measured again
-    assert files.files[LENGTHS] == lengths((b'/m/a.flac', 900), (b'/m/b.flac', 3600), (b'/m/c.flac', 0))
-
-
-def test_long_songs_cancel_lists_what_is_known(fw, ui, song, clock_text):
-    a, b = song(b'/m/a.flac', b'A'), song(b'/m/b.flac', b'B')
-    Library(fw, ui, [a, b])
-    files = Files(fw, {LENGTHS: lengths((b'/m/a.flac', 900))})
-    probe = Probe(fw, {b'/m/b.flac': 3600})
-    call(fw, 'long_songs')
-    ui.click(ui.top(), 0)  # Cancel, before the worker measured anything
-    probe.run()  # cancellation is cooperative; join only after the worker exits
-    assert ui.fire('ls_poll') == 0
-    assert len(fw.calls('fw_pthread_join')) == 1  # the worker stopped and joined
-    assert ui.rows(ui.top()) == [('A', '15:00')] and files.files[LENGTHS] == lengths((b'/m/a.flac', 900))
-
-
-def test_long_songs_closed_while_measuring_keeps_what_was_measured(fw, ui, song, clock_text):
-    a, b = song(b'/m/a.flac', b'A'), song(b'/m/b.flac', b'B')
-    Library(fw, ui, [a, b])
-    files = Files(fw)
-    probe = Probe(fw, {b'/m/a.flac': 700, b'/m/b.flac': 800})
-    call(fw, 'long_songs')
-    probe.run()
-    ui.close(ui.top())
-    assert not ui.pending('ls_poll') and files.files[LENGTHS] == lengths((b'/m/a.flac', 700), (b'/m/b.flac', 800))
-    measured = len(probe.opened)
-    call(fw, 'long_songs')  # opened again: nothing left to measure
-    assert len(probe.opened) == measured and len(probe.threads) == 1 and ui.captions(ui.top()) == ['B', 'A']
-
-
-def test_long_songs_closed_with_the_switch_off_stops_its_pass(fw, ui, song, clock_text):
-    Library(fw, ui, [song(b'/m/a.flac', b'A'), song(b'/m/b.flac', b'B'), song(b'/m/c.flac', b'C')])
-    files = Files(fw, {LENGTHS: lengths((b'/m/a.flac', 700))})
-    seconds = {b'/m/b.flac': 800, b'/m/c.flac': 900}
-    probe = Probe(fw, seconds)
-    call(fw, 'long_songs')
-    opened = probe.open
-    fw.mock('taglib_file_new', lambda *a: ui.close(ui.top()) or opened(*a))  # closed during the first file
-    probe.run()
-    first, = probe.opened  # it stops at the next check
-    assert fw.fn('durations_busy', C.c_int, C.c_void_p, C.c_void_p)(None, None) == 0
-    assert files.files[LENGTHS] == lengths((b'/m/a.flac', 700), (first, seconds[first]))  # what was measured is kept
-
-
-def test_long_songs_closed_with_the_switch_on_lets_its_pass_finish(fw, ui, song, clock_text):
-    Library(fw, ui, [song(b'/m/a.flac', b'A')])
-    Files(fw)
-    Config(fw, SCANDURATIONS=b'1')
-    fw.fn('pod_settings', None)()
-    probe = Probe(fw, {b'/m/a.flac': 700})
-    call(fw, 'long_songs')
-    ui.close(ui.top())
-    probe.run()
-    assert probe.opened == [b'/m/a.flac']
-
-
-def test_long_songs_after_a_restart_walks_nothing_when_every_song_has_a_length(fw, ui, song, clock_text):
-    """A fresh durations state (RAM, gone at power-off) over a full cache: listed at once."""
-    Library(fw, ui, [song(b'/m/a.flac', b'A')])
-    Files(fw, {LENGTHS: lengths((b'/m/a.flac', 700))})
-    probe = Probe(fw, {})
-    call(fw, 'long_songs')
-    assert not probe.threads and not fw.calls('ringnav_statx') and ui.rows(ui.top()) == [('A', '11:40')]
-
-
-def test_a_lengths_file_that_cannot_be_read_is_not_written_over(fw, ui, song, clock_text):
-    Library(fw, ui, [song(b'/m/a.flac', b'A')])
-    old = lengths((b'/m/x.flac', 700), (b'/m/y.flac', 800))
-    files = Files(fw, {LENGTHS: old})
-    read = files.fread
-    fw.mock('fw_fread', lambda out, size, count, f, *_: 0 if files.open[f][0] == LENGTHS else read(out, size, count, f))
-    probe = Probe(fw, {b'/m/a.flac': 900})
-    call(fw, 'long_songs')
-    probe.run()
-    ui.fire('ls_poll')
-    assert ui.captions(ui.top()) == ['A'] and files.files[LENGTHS] == old  # this visit's, kept in memory alone
-
-
-def test_a_cue_track_s_length_is_its_own(fw, ui, song, clock_text):
-    whole = song(b'/m/book.flac', b'Whole', cue=100, end=800)  # both ends: no measuring
-    last = song(b'/m/book.flac', b'Last', cue=800)  # to the file's end
-    tail = song(b'/m/side.flac', b'Tail', cue=1000)
-    Library(fw, ui, [whole, last, tail])
-    files = Files(fw)
-    probe = Probe(fw, {b'/m/book.flac': 1500, b'/m/side.flac': 900})
-    call(fw, 'long_songs')
-    probe.run()
-    ui.fire('ls_poll')
-    assert ui.rows(ui.top()) == [('Whole', '11:40'), ('Last', '11:40')] or \
-        ui.rows(ui.top()) == [('Last', '11:40'), ('Whole', '11:40')]  # 700 s each; Tail starts past its end
-    assert sorted(probe.opened) == [b'/m/book.flac', b'/m/side.flac']  # for Last and Tail: Whole has both ends
-    assert files.files[LENGTHS] == lengths((b'/m/book.flac', 1500), (b'/m/side.flac', 900))
-
-
-def test_a_file_two_cue_tracks_run_to_the_end_of_is_kept_once(fw, ui, song, clock_text):
-    """Two CUE tracks to one unmeasured file's end each want it measured; the lengths file keeps it once, and
-    both tracks' lengths come from it."""
-    early, late = song(b'/m/book.flac', b'Early', cue=300), song(b'/m/book.flac', b'Late', cue=800)
-    Library(fw, ui, [late, early])
-    files = Files(fw)
-    probe = Probe(fw, {b'/m/book.flac': 1500})
-    call(fw, 'long_songs')
-    assert ui.fire('ls_poll') == REPEAT and 'Measuring songs… 0/2' in ui.shown(ui.top())  # one job per track
-    probe.run()
-    ui.fire('ls_poll')
-    assert ui.rows(ui.top()) == [('Early', '20:00'), ('Late', '11:40')]  # 1200 s and 700 s, longest first
-    assert files.files[LENGTHS] == lengths((b'/m/book.flac', 1500))  # one exact-path entry
 
 
 # Upload Scrobbles.
@@ -2387,9 +2241,9 @@ def about(ui, rows):
 
 
 def about_rows(ui, view):
-    """Each row's (title, value); the thanks, where it still stands, as its key alone."""
+    """Each row's (title, value) or (title,); the thanks, where it still stands, as its key alone."""
     firsts = [ui.kids[item][0] for item in ui.kids[view]]
-    return [tuple(ui.text[label] for label in ui.kids.get(first, ())) or (ui.text[first],) for first in firsts]
+    return [tuple(ui.text[label] for label in ui.kids.get(first, ()) if label in ui.text) or (ui.text[first],) for first in firsts]
 
 
 def test_about_shows_stock_s_version_and_the_payload_s_after_it_without_stock_s_thanks(fw, ui):
@@ -2398,7 +2252,11 @@ def test_about_shows_stock_s_version_and_the_payload_s_after_it_without_stock_s_
     assert fw.fn('ringnav_about', C.c_int, C.c_void_p, C.c_void_p)(win, None) == 5
     version, beta = host.tools_build.VERSION, host.tools_build.BETA
     assert about_rows(ui, view) == [ABOUT[0], ('FW. Version', host.tools_build.STOCK_VERSION), ('CFW. Version', 'Q2 Neo ' + version + (f' beta {beta}' if beta else '')),
-                                    *ABOUT[2:]]
+                                    *ABOUT[2:], ('system_prove',)]
+    opened = []
+    fw.mock('navigator_to', lambda name, *_: opened.append(C.string_at(name).decode()))
+    prove_button = ui.kids[ui.kids[view][-1]][0]
+    assert ui.handler(prove_button, EVT_CLICK)() == 0 and opened == ['systemset/prove_page']
 
 
 @pytest.mark.parametrize('mac, toasts', [('a0:b1:c2:d3:e4:f5', ['a0:b1:c2:d3:e4:f5']), ('', [])])

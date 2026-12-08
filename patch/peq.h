@@ -44,12 +44,6 @@ void crash_note(const char *path, const char *file, const char *log, unsigned ev
 /* The o32 syscall nr(a, b, c): its result, or -1 when the kernel reports an error
  * (coverflow_loader.c) */
 int cf_syscall(int nr, long a, long b, long c);
-/* Card apps without root (app_user.c): the card mounted for APP_UID; the drop, in a forked child;
- * system() as APP_UID */
-int app_card(void);
-void app_user(void);
-void app_system(const char *cmd);
-void app_own(const char *path);
 #ifdef canvas_set_fill_color
 /* Light Mode: every colour the payload draws passes ui_ink (theme_engine.c) on its way to these
  * stock setters, as stock's own colours pass the style and image hooks. stock_* sets a colour read
@@ -222,15 +216,6 @@ void press_stamp(void), press_forget(void);
  * never 0, just before a pause's mute; hciplayer reads it at the resume. */
 #define MUTE_FILE PEQ_ROOT "/tmp/q2mute"
 void mute_stamp(void);
-/* librespot (spotify.c) and its restart loop, whose pid its launcher left, stopped: Spotify's idle
- * stop and a takeover app's row, which lets ALSA go too. A q2video sink ends with librespot's pipe.
- */
-#define SPOT_OUT "/tmp/q2-librespot.out" /* the output for the card's aplay.sh, none on the DAC */
-#define SPOT_DOWNLOAD                                                                              \
-    "/tmp/q2-librespot.download" /* backend download progress, independent of playback */
-#define SPOT_KILL_REST                                                                             \
-    "killall -9 librespot aplay; "                                                                 \
-    "rm -f /tmp/q2-librespot /tmp/q2-librespot.state " SPOT_OUT " " SPOT_DOWNLOAD
 double decibels(double power); /* 10 log10 */
 
 /* Audited against hciplayer 9c3f8c6d… and MPlayer 1.3.0 libaf/af.h: the filter peq_player.c opens.
@@ -282,8 +267,6 @@ widget_t *page_list_or(widget_t *page, widget_t *body, const char *name, const c
 int page_push(widget_t *view, int dir);
 widget_t *page_row_detail(widget_t *view, int index, const char *caption, const char *detail,
                           int (*click)(void *, event_t *));
-widget_t *page_row_detail_into(widget_t *view, int index, const char *caption, const char *detail,
-                               int (*click)(void *, event_t *));
 void page_row_into(widget_t *view, int index, const char *caption, int (*click)(void *, event_t *));
 void row_into(widget_t *item, int h);
 void list_toggle(widget_t *label, const char *title, int on); /* navigation.c: a row's switch */
@@ -298,7 +281,6 @@ long file_size(const char *path);                   /* coverflow.c: -1 when it c
 int ff_reap(int pid, unsigned *left);               /* coverflow.c: a child reaped within *left */
 int picture_size(const char *path, int *w, int *h); /* coverflow.c */
 void *read_all(const char *path, unsigned max, unsigned *size); /* scrobble.c */
-int sfnt_whole(const unsigned char *b, unsigned n);             /* script.c */
 int visual(widget_t *s, int n, int *c, int *frac);
 int thumb(const char *src, const char *dst, int w, int h);
 int thumb_within(const char *src, const char *dst, int w, int h, unsigned *left);
@@ -343,16 +325,11 @@ enum {
     POD_FOLDERCOVER,
     POD_BIG_LIB, /* Display's Fast Navigation: Cover Flow's letters and their half copies
                     (coverflow_thumb.c, lettered, coverflow_halves); off unless the key is 1 */
-    POD_PL_CF,   /* Display's Playlist View: List or Cover Flow, as Artist View */
     POD_SCAN_DURATIONS,
     POD_CF_POSITION,
     POD_HIDE_STREAM, /* Appearance's Hide Streaming / Hide Folder (coverflow_home_layout) */
     POD_HIDE_FOLDER,
-    POD_REMIND_DAILY, /* System Update's Update Notifications (netupdate_poll); netupdate.c passes
-                         pod_rows 26 */
-    POD_ALBUM_GRID,   /* Library & Folders' Album View: stock's value and PLAYSET key
-                         (album_view_toggle) */
-    POD_HIDE_HIRES,   /* Appearance's Hide Hi-Res: Library's row (home.c ringnav_localmusic) */
+    POD_REMIND_DAILY, /* System Update's Update Notifications (netupdate_poll) */
     POD_BT_RECEIVE,   /* Bluetooth's Receive Audio (headset_bt_service; the bluealsa2 launcher) */
     POD_CF_ART_LOG,   /* Display's Log Failed Artwork: coverflow.c build_art */
     /* Display's Hide Duplicate Albums and Hide Duplicate Songs: coverflow.c music_albums and
@@ -410,12 +387,10 @@ int thread_lower(int idle);   /* coverflow_loader.c: a worker's nice 19 and its 
 int ringnav_statx(int dirfd, const char *path, int flags, unsigned mask, void *buf);
 void *coverflow_album_tracks(void *r);
 void *coverflow_cover_tracks(void *r); /* as Cover Flow lists them: Hide Duplicate Songs */
-/* coverflow.c: qsort's order of unsigned keys; whether key is in keys[0..n), sorted so, and the
- * first there not below it (n for none) */
+/* coverflow.c: qsort's order of unsigned keys and whether key is in keys[0..n), sorted so */
 int key_cmp(const void *a, const void *b);
 int has_key(const unsigned *keys, unsigned n, unsigned key);
-unsigned key_at(const unsigned *keys, unsigned n, unsigned key);
-unsigned album_id(void *r), album_dir(const char *p, int disc), artist_id(const char *name);
+unsigned album_dir(const char *p, int disc);
 /* navigation.c: Cover Flow's glide and its letter */
 int carousel_glide(widget_t *w, int goal, unsigned ms, int easing);
 void coverflow_letter(widget_t *w, unsigned letter, unsigned now);
@@ -442,7 +417,6 @@ void tidal_all(int press, char *out, unsigned size), tidal_poll(void), tidal_all
     tidal_all_show(void), tidal_card_away(void);
 void list_row_show(widget_t *row, int on); /* home.c: Home's Now Playing row */
 void ringnav_wdt_long(void);               /* system.c: the watchdog's long count for a long pass */
-int ringnav_smart_awake(void);             /* navigation.c: Smart Awake (IPOD KEEPLIT) is on */
 unsigned curl_save(const void *data, unsigned size, unsigned n, void *file); /* netupdate.c */
 /* scrobble.c: a libcurl handle for url, verified with the firmware's CA file */
 void *tls_easy(const char *url, long connect_s, long timeout_s);
@@ -543,7 +517,6 @@ int theme_font(widget_t *w, int role, int was);
 void face_states(widget_t *w, const char *face,
                  int px);           /* navigation.c: the face in every label state */
 #define FONT_ROW (-2)               /* was: cache the answer in w's own "_font" prop */
-void marq_restart(widget_t *row);   /* navigation.c: its title changed, its marquee re-armed */
 void list_stop_scroll(widget_t *w); /* navigation.c: its scroll animation stopped */
 /* script.c: per-script display (docs/internals.md#themes, Scripts) */
 /* w keeps the theme's bold intent where its text fell back to stock's face */
@@ -561,7 +534,7 @@ static inline int script_cjk(unsigned c) {
 }
 /* c's capital for Minimal's small capitals: Unicode's simple capital of each letter of ASCII,
  * Latin-1 and Latin Extended-A but µ and ſ, of ơ ư, Cyrillic and Vietnamese's letters with tone
- * marks; anything else (Greek too) is c. ponytail: checked on stock V1.36's font after font_letters
+ * marks; anything else (Greek too) is c. ponytail: checked on stock V1.39's font after font_letters
  * (tools/build.py): where it has the small letter it has the capital (of Cyrillic from U+0492 it
  * has neither case); a new base font, or a new range here, needs the same check: a capital the font
  * lacks draws nothing. */
@@ -581,8 +554,7 @@ static inline unsigned script_upper(unsigned c) {
         return (c - 1) | 1; /* pairs, the capital odd */
     return c == 0x4cf ? 0x4c0 : c;
 }
-void bar_title_sync(widget_t *win); /* navigation.c: bar title names win */
-void bar_title_name(widget_t *win); /* navigation.c: names win by its name, on top or not */
+void bar_title_sync(widget_t *win);                   /* navigation.c: bar title names win */
 void np_mark_add(widget_t *const *image, unsigned n); /* np_marks.c */
 /* clock.c's analog clock painter (flat Set Time); colours are final. */
 typedef struct {
@@ -596,8 +568,6 @@ void paint_clock(widget_t *w, canvas_t *canvas, int x, int y, int size, const ch
                  int m, const clock_part_t *parts, int n);
 void paint_art(widget_t *w, canvas_t *canvas, const char *name, int x, int y);
 void paint_bar(widget_t *w, canvas_t *canvas); /* flat.c: status bar on full-screen windows */
-int bar_title_x(void);
-int bar_title_y(void);
 void final_text(canvas_t *canvas, const char *face, const unsigned *s, const void *r, unsigned px,
                 unsigned color);
 unsigned bar_battery_key(void);
@@ -625,13 +595,11 @@ int lockscreen_touch(widget_t *wm, event_t *e, unsigned type);
 int glance_wheel(widget_t *wm, unsigned type, unsigned key);
 void info_poll(void);          /* lockscreen.c: the info screen's timer, with the screen lit */
 int xfade_page(widget_t *top); /* crossfade.c */
-int ipod_battery(void);        /* theme_engine.c: IPOD BATTERY, 0 Icon, else a percentage */
 int title_gone(void *w, event_t *event); /* ... and looks for its source again at the next sync */
 int bar_title_fits(widget_t *label);     /* label's text fits the bar's title box */
 int ipod_light(void);                    /* theme_engine.c: Light Mode */
-unsigned flat_page(void);    /* flat.c: the page's ground, 0xRRGGBB, 0 unless the flip is on */
-unsigned unflip(unsigned v); /* theme_engine.c: the grey Light Mode's flip turns into v */
-int ipod_square_art(void);   /* navigation.c: Classic, and Modern under Square */
+unsigned flat_page(void);  /* flat.c: the page's ground, 0xRRGGBB, 0 unless the flip is on */
+int ipod_square_art(void); /* navigation.c: Classic, and Modern under Square */
 #define SPOT_GREY 0xffaaaaaau
 void radio_search(void);      /* radio.c */
 void toast(const char *text); /* navigation.c */
@@ -656,35 +624,13 @@ const char *coverflow_sort_name(void);          /* coverflow.c */
 unsigned coverflow_sort_count(void);
 int coverflow_sort_at(unsigned i), coverflow_sort_current(void);
 const char *coverflow_sort_label(int sort);
-void coverflow_sort_set(int sort), coverflow_sort_step(void), coverflow_refresh_art(void);
+void coverflow_sort_set(int sort), coverflow_refresh_art(void);
 void coverflow_clean_end(void); /* coverflow.c: a clean end mid-build strikes no album */
-/* Playlists as Cover Flow: coverflow.c's covers of lists (p_deque_playlist), 0 when it has none,
- * its centred playlist (a cover's hold) and its close of the covers; playlists.c's open of playlist
- * cd_num from its row on the Playlists page win under them, its index in the live list, and New
- * Playlist (edit 0) or Select Playlists… (1) on that page. */
-int coverflow_playlists(void *lists);
-int coverflow_playlist_queue(void); /* the queue a playlist's cover played, no load since */
-void *coverflow_playlist(widget_t *page);
-widget_t *coverflow_playlists_close(void);
-void playlist_open(widget_t *win, int cd_num);
-unsigned playlist_index(int cd_num);
-void playlists_edit(int edit);
-#define SHORTCUT_NONE 11 /* IPOD SHORTCUT's None: Home has no Shortcut row */
+#define SHORTCUT_NONE 11        /* IPOD SHORTCUT's None: Home has no Shortcut row */
 /* IPOD SHORTCUT's Rated Artists: Ratings → Artists */
 #define SHORTCUT_RATED_ARTISTS 12
 int page_keyup(void *ctx, event_t *event); /* navigation.c: Return leaves a payload page */
 int ringnav_localclass(int cls);           /* navigation.c: load_localclass_list's hook */
-/* page_tabs.c: two-tab header strip (Era's Decades/Years tabs), drawn in ringnav_paint
- * (store_paint); Previous and Next switch the tabs (store_tabs_key) */
-widget_t *store_tabs(widget_t *page, widget_t *view, const char *const *names, void (*pick)(int));
-int store_tabs_key(widget_t *top, unsigned key);
-void store_tabs_set(widget_t *strip, int tab, const int *updates);
-void store_paint(widget_t *w, canvas_t *canvas);
-/* page_tabs.c: s in the theme's face at px, h rows from y: align 0 from x, 1 centred on it,
- * 2 ending at it; Minimal's capitals spaced. Its width. */
-int text_at(canvas_t *canvas, const char *s, int x, int y, int h, unsigned px, unsigned color,
-            int align);
-enum { LEFT, MID, RIGHT };    /* text_at's align */
 void album_lyrics_stop(void); /* onlinematch.c: Download Album Lyrics before USB storage */
 
 int client_h(void); /* theme_engine.c: 320 - V_BAR (Neo client area height) */

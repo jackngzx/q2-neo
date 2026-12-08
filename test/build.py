@@ -236,7 +236,7 @@ logo_check()
 
 def validate_assets(directory):
     import functools, json, re, struct, subprocess
-    from build import sha, run, fileoff, symbols, BLUEALSA, AAC_44K1, GRADIENT_LEAF, WM_PAINT_LEAF, QUEUE_LEAF, HELPER, HELPER_LIKE, BOOT_HOOK, REMOTE, REMOTE_HOOK, LOG_HOOK, WHEEL_LOG_HOOK, S90PLAY, S11LOGO, LOGO_HOOK, LOGO_LIGHT, BLUEALSA2, BT_KEEPALIVE, BLUETOOTHD, BT_GRACE, RTC_WRITE, WIFI_LPS, HOOKS, LOCK_CLOCK_12H, WATCHDOG, WATCHDOG_SLEEP, DROP_CACHES, STREAM_POLL_CALLS, DARK_POLLS, WHEEL_TS_READ, PDR
+    from build import sha, run, fileoff, symbols, BLUEALSA, GRADIENT_LEAF, WM_PAINT_LEAF, QUEUE_LEAF, HELPER, HELPER_LIKE, BOOT_HOOK, REMOTE, REMOTE_HOOK, LOG_HOOK, WHEEL_LOG_HOOK, S90PLAY, S11LOGO, LOGO_HOOK, LOGO_LIGHT, BLUEALSA2, BT_KEEPALIVE, BLUETOOTHD, BT_GRACE, RTC_WRITE, WIFI_LPS, HOOKS, WATCHDOG, WATCHDOG_SLEEP, DROP_CACHES, STREAM_POLL_CALLS, DARK_POLLS, WHEEL_TS_READ, PDR
     from ipod import (ART_PLACEHOLDERS, sized_art, AUDIT, TOOLBAR_SWITCHES, KEEP_TOOLBAR, SLEEP_TIMER, STOCK_ROWS, HOME_LISTED, BOTTOM, CONFIRM, VOLUME, BIGCOVER, BC_ART, BC_TITLE_PAD, QUICK_SETTINGS, QS_TOP, QS_LABEL_GAP, QS_LABEL_H,
                       QS_LABEL_W, QS_ROW_GAP, QS_PITCH, QS_BAR, QS_TOUCH, QS_EDGE, QS_SUN, HOME_LABEL_END, HOME_LIST_W, HOME_TEXT_X, HOME_TOP, PITCH, ARTIST_PAGE, HOME_OURS, HOME_PAGE, HOME_ROWS, NAVBAR_ONLY, PLAYING_PAGE, SET_ROW, SET_ROWS, SET_TOP, UI_ASSETS,
                       NP_BAR, NP_FILL, NP_TOUCH, NP_MARGIN, NP_POS_X, NP_TOP, STATUS_BAR, STATUS_HIDDEN, STATUS_LEFT, STATUS_MARGIN, STATUS_RIGHT, STATUS_RIGHT_CLASSIC_LIGHT, CLOCK_MIN, CLOCK_TEXT, corner_inset, corner_x,
@@ -248,17 +248,17 @@ def validate_assets(directory):
     from build import patch_timezones, TIMEZONES, CJK, english_ui
     zones = bytearray(stock)
     patch_timezones(zones)
-    start = fileoff(stock, 0x77efb0)
+    start = fileoff(stock, 0x782f90)
     labels = [zones[start+i*32:start+(i+1)*32].split(b'\0')[0] for i in range(1+len(TIMEZONES))]
     assert labels == [b'timedate_auto'] + [label.encode() for label, _ in TIMEZONES]
     assert demo[start:start+28*64] == zones[start:start+28*64]
-    for address in (0x4c1bd8, 0x4c1ed8, 0x4c23f4, 0x504eec):
+    for address in (0x4c1d48, 0x4c2048, 0x4c2564, 0x508998):
         off = fileoff(stock, address)
         assert demo[off:off+4] == zones[off:off+4]
     assert manifest['version'].encode()+b'\0' in demo
     # A widget's style, as stock's widget_update_style passes it to the style's notify: lw $4, W_ASTYLE($16).
     astyle = int(re.search(r'#define W_ASTYLE (0x[0-9a-f]+)', (ROOT/'patch/offsets.inc').read_text())[1], 16)
-    off = fileoff(stock, 0x6717d8)
+    off = fileoff(stock, 0x675788)
     assert int.from_bytes(stock[off:off+4], 'little') == 0x8e040000 | astyle
     # .pdr (build.py PDR), past every LOAD segment, ships zeroed.
     assert demo[PDR[0]:PDR[0]+PDR[1]] == bytes(PDR[1]) and any(stock[PDR[0]:PDR[0]+PDR[1]])
@@ -266,18 +266,16 @@ def validate_assets(directory):
     assert demo.index(RTC_WRITE[1]) == stock.index(RTC_WRITE[0])
     # Wi-Fi keeps its power save: network_checkstatus's lps=0 becomes lps=2, the one byte at file
     # offset 0x3852bd, and networkGetWifiSignal jumps to the payload, which reads rx_signal instead.
-    assert demo.index(WIFI_LPS[1]) == stock.index(WIFI_LPS[0]) == 0x3852bd - 25 and WIFI_LPS[0] not in demo
-    assert [i for i in range(0x385290, 0x3852f0) if demo[i] != stock[i]] == [0x3852bd] and demo[0x3852bd:0x3852be] == b'2'
+    assert demo.index(WIFI_LPS[1]) == stock.index(WIFI_LPS[0]) == 0x389fdd - 25 and WIFI_LPS[0] not in demo
+    assert [i for i in range(0x389fb0, 0x38a010) if demo[i] != stock[i]] == [0x389fdd] and demo[0x389fdd:0x389fde] == b'2'
     off = fileoff(stock, HOOKS['networkGetWifiSignal'][0])
     assert demo[off:off+8] == j(symbols(directory/'patch.elf')['ringnav_wifi_signal']).to_bytes(4, 'little') + bytes(4)
-    # The lock window's 12-hour clock reads hour:minutes (H:mm), in stock HH:TT's slot after its 24-hour hh:mm.
-    assert demo.index(LOCK_CLOCK_12H[1]) == stock.index(LOCK_CLOCK_12H[0]) and LOCK_CLOCK_12H[0] not in demo
     # The slide hint names a stock animator and gives it a duration (a missing one means stock's 500 ms).
     assert re.fullmatch(r'htranslate\(duration=\d+\)', SLIDE) and b'\0htranslate\0' in stock
     # The animated lookup pages need synchronous unwind.
-    for address, slot in ((0x4a7ed4, 0x468), (0x4af83c, 0x468), (0x537fbc, 0x420)):
+    for address, slot in ((0x4a8044, 0x468), (0x4af9ac, 0x468), (0x53badc, 0x420)):
         off = fileoff(stock, address)
-        want = struct.pack('<III', 0x8f99a914, 0x0320f809, 0x8fa40000 | slot)
+        want = struct.pack('<III', 0x8f99a91c, 0x0320f809, 0x8fa40000 | slot)
         assert demo[off:off+12] == want
     # Every hook and leaf jumps to its payload function (build.py pins the leaves' words): the
     # leaves are window_manager_paint (card games), style_get_gradient and main_loop_queue_event.
@@ -290,7 +288,7 @@ def validate_assets(directory):
         assert entry['address'] == hex(address)
         assert struct.unpack_from('<I', stock, off)[0] == int(entry['original'], 16)
         assert struct.unpack_from('<I', demo, off)[0] == int(entry['replacement'], 16)
-        assert stock[off-8:off-4] == struct.pack('<I', 0x8f99fa14)
+        assert stock[off-8:off-4] == struct.pack('<I', 0x8f99fa38)
     changed = manifest['changed_assets']
     xx = 'release/assets/default/raw/images/xx/'
     STOCK_NAMED_ICONS = ('menu_coverflow.png', 'menu_coverflowdown.png')
@@ -335,7 +333,7 @@ def validate_assets(directory):
     # Home: Carousel's cards in their own colours, stock's untouched, Coverflow's added.
     for name in ICONS:
         assert read('rootfs.squashfs', xx+name) == (ROOT/'assets/icons'/name).read_bytes(), name
-    for name in STOCK_NAMED_ICONS:  # stock V1.36's Album Wall card icons have Cover Flow's names: ours take their place
+    for name in STOCK_NAMED_ICONS:  # stock V1.39's Album Wall card icons have Cover Flow's names: ours take their place
         assert name in ICONS and changed[xx+name] == dict(original_sha256=sha(read('stock.squashfs', xx+name)), sha256=sha((ROOT/'assets/icons'/name).read_bytes()))
     tag_old, tag_new = read('stock.squashfs', TAG_C), read('rootfs.squashfs', TAG_C)
     assert tag_new == zero_pdr(patch_m4b_cover(tag_old), TAG_C)
@@ -366,7 +364,7 @@ def validate_assets(directory):
     n = 2 * struct.unpack_from('<H', new, 2)[0]
     table = dict(zip(*[iter(new[o:new.index(b'\0', o)] for o in struct.unpack_from(f'<{n}I', new, 4))] * 2))
     assert [table[k] for k, _, _ in LABELS] == [v for _, _, v in LABELS] and table[b'powerm_sleep'] == b'Sleep Timer'
-    # Auto-Shutdown timer table at 0x783acc (SAVEPOWER_TIMES): stock 1/3/5/10 min replaced with 10m/30m/1h/2h.
+    # Auto-Shutdown timer table at 0x7887fc (SAVEPOWER_TIMES): stock 1/3/5/10 min replaced with 10m/30m/1h/2h.
     demo_raw, demo_out = read('stock.squashfs', 'release/bin/demo'), read('rootfs.squashfs', 'release/bin/demo')
     for addr, old_w, new_w in SAVEPOWER_TIMES:
         assert struct.unpack_from('<I', demo_raw, fileoff(demo_raw, addr))[0] == old_w
@@ -423,11 +421,12 @@ def validate_assets(directory):
     assert read('rootfs.squashfs', BLUEALSA2) == read('stock.squashfs', BLUEALSA2).replace(*BT_KEEPALIVE)  # keep-alive 5 s, Receive Audio
     daemon = read('stock.squashfs', BLUETOOTHD)  # a connection the other side opens: 30 s to 1 s
     assert read('rootfs.squashfs', BLUETOOTHD) == zero_pdr(daemon.replace(*BT_GRACE), BLUETOOTHD) != zero_pdr(daemon, BLUETOOTHD)
-    # bluealsa: AAC capability, the A2DP Sink default, the two DROP jumps, the silence sites, and one appended LOAD payload.
+    # bluealsa: the A2DP Sink default, the two DROP jumps, the silence sites, and one appended LOAD payload.
+    # Stock V1.39 cleared the 44.1 kHz AAC source capability bit at 0x317b8 upstream; verify it stays clear.
     from build import BT_DROP, BT_DROP_HANDLER, BT_DROP_PAYLOAD, BT_SILENCE_SITES, BT_SINK_DEFAULT, patch_bluealsa, segments
     old, new = read('stock.squashfs', BLUEALSA), read('rootfs.squashfs', BLUEALSA)
     header = segments(old)[-1][0]
-    allowed = {AAC_44K1, *range(header, header+32)}
+    allowed = set(range(header, header+32))
     for address, size in ((BT_DROP, 8), (BT_DROP_HANDLER, 8), (BT_SINK_DEFAULT[0], 4), *((a, 4) for a, *_ in BT_SILENCE_SITES)):
         off = fileoff(old, address)
         allowed.update(range(off, off+size))
@@ -435,7 +434,7 @@ def validate_assets(directory):
     assert {i for i in range(len(old)) if bare[i] != new[i]} <= allowed
     assert new == zero_pdr(patch_bluealsa(old), BLUEALSA)
     assert segments(new)[-1][1][2] == BT_DROP_PAYLOAD
-    assert new[AAC_44K1] == 0 and manifest['bluealsa_sha256'] == sha(new)
+    assert old[0x317b8] == 0 and manifest['bluealsa_sha256'] == sha(new)
     from bluealsa import check as check_bluetooth_drop
     check_bluetooth_drop(directory)
     from build import SCROBBLE_CA
@@ -634,7 +633,7 @@ def validate_assets(directory):
             assert not bad, (rel, bad)
         if rel not in changed:
             assert new == (default_config(original) if rel == DEFAULT_CONFIG else original), rel
-            assert rel != DEFAULT_CONFIG or new.endswith(b'NAVHIDE=0\n') and not original.endswith(b'\n'), rel  # a save's new section starts its own line
+            assert rel != DEFAULT_CONFIG or new.endswith(b'NAVHIDE=0\n'), rel  # a save's new section starts its own line
             continue
         assert changed[rel] == dict(original_sha256=sha(original), sha256=sha(new))
         if '/raw/styles/' in rel:
@@ -762,7 +761,7 @@ def validate_assets(directory):
             assert all(v == '#00000000' for k,v in root[3][1][2].items() if k.startswith('style:'))
             assert [r[2]['name'] for r in sv[3]] == ['btn_'+n for n in HOME_ROWS] and HOME_ROWS[2] == 'coverflow'
             for name, (_, _, _, (label, image)) in zip(HOME_ROWS, sv[3]):
-                ours = HOME_OURS.get(name, name)  # stock V1.36 binds img_coverflow and translates label_coverflow: ours are named apart
+                ours = HOME_OURS.get(name, name)  # stock V1.39 binds img_coverflow and translates label_coverflow: ours are named apart
                 assert label[2]['name'] == ('label_library' if name == 'localmusic' else 'label_'+ours)
                 assert image[2] == {'name': HOME_LISTED.get(name, 'img_'+ours), 'clickable': 'true'}
                 # Labels end before the chevron's glyph; longer ones scroll (only_focus) or end in an ellipsis.
@@ -874,7 +873,7 @@ def validate_assets(directory):
             assert named['label_playlen'][2]['visible'] == 'false'
             assert {v for n in ('label_playtime', 'label_ipod_remain') for k, v in named[n][2].items() if k.endswith(':text_color')} == {'#AAAAAA'}
             # Stock places the A-B markers at y 250 and x = 50 + t * 290 / length; iPod's follow its bar.
-            assert [int.from_bytes(demo[fileoff(demo, a):fileoff(demo, a)+4], 'little') for a in (0x53ba88, 0x53baa0)] == [
+            assert [int.from_bytes(demo[fileoff(demo, a):fileoff(demo, a)+4], 'little') for a in (0x53f5a8, 0x53f5c0)] == [
                 0x24020000 | NP_BAR[2], 0x24420000 | NP_BAR[0]]
             continue
         if short == ARTIST_PAGE:
@@ -957,7 +956,7 @@ def validate_assets(directory):
     xm = g.bar_right
     assert xm >= corner_inset((g.bar - 2 - g.batt_h) // 2) and g.batt_h <= g.bar - 1 and bar['view_right'][2]['children_layout'].endswith(f'xm={xm},s={inc("STATUS_GAP")})')
     payload_symbols = symbols(directory/'patch.elf')
-    for address in [AUDIT['immediates'][0]['sites'][0][0], '0x532d3c', '0x534cf8', '0x4b5874', AUDIT['row_layout_calls']['sites'][0][0],
+    for address in [AUDIT['immediates'][0]['sites'][0][0], '0x53683c', '0x5387f8', '0x4b59e4', AUDIT['row_layout_calls']['sites'][0][0],
                     hex(inc('LIST_VIEW_LAYOUT_SLOT'))]:
         damaged = bytearray(stock)
         damaged[fileoff(stock, int(address, 16))] ^= 1

@@ -4,14 +4,12 @@
  * this plays the sound on ALSA DEVICE ("-" for none; VOLUME, Bluetooth's or a soft USB volume's
  * 0-100, scales it as hciplayer does there, and "h" before it marks a USB DAC that applies the
  * volume itself). demo sends keys as datagrams to RADIO_SOCK: v and a byte the volume set, q quit.
- * q2video -s DEVICE VOLUME is librespot's sink on Bluetooth or a USB DAC (spotify.c): stdin's
- * 44.1 kHz sound, v and q on SINK_SOCK. No MIPS sysroot: the declarations below are glibc 2.28's
- * and alsa-lib's, with MIPS o32 constants. */
+ * No MIPS sysroot: the declarations below are glibc 2.28's and alsa-lib's, with MIPS o32
+ * constants. */
 #define RATE 48000
 #define CHUNK 512      /* frames per ALSA write, about 11 ms */
 #define LATENCY 200000 /* ALSA buffer, us */
 #define RADIO_SOCK "/tmp/q2radio.sock"
-#define SINK_SOCK "/tmp/q2sink.sock" /* spotify.c SPOT_SINK */
 #define SWAP_FILE "/tmp/q2swap"
 #define MONO_FILE "/tmp/q2mono"          /* peq.h's: an int, 1 for Mono Audio */
 #define RADIO_STATE "/tmp/q2radio.state" /* key=value lines, as spotify.c reads librespot's */
@@ -124,7 +122,7 @@ int pthread_create(unsigned long *, const void *, void *(*)(void *), void *),
 int snd_pcm_open(void **, const char *, int, int), snd_pcm_close(void *), snd_pcm_drop(void *);
 int snd_pcm_set_params(void *, int, int, unsigned, unsigned, int, unsigned),
     snd_pcm_prepare(void *);
-int snd_pcm_recover(void *, int, int), snd_pcm_delay(void *, long *), snd_pcm_drain(void *);
+int snd_pcm_recover(void *, int, int), snd_pcm_delay(void *, long *);
 const char *snd_strerror(int);
 long snd_pcm_writei(void *, const void *, unsigned long), snd_pcm_avail(void *);
 int snd_pcm_get_params(void *, unsigned long *, unsigned long *);
@@ -439,25 +437,6 @@ static int radio(int argc, char **argv) {
     return 0;
 }
 
-/* -s DEVICE VOLUME: librespot's sink off the headphone DAC (spotify.c, the card's aplay.sh): its
- * 44.1 kHz S16 stereo from stdin until it ends or the device fails, at the soft volume, with v and
- * q on SINK_SOCK as radio's. */
-static int sink(char **argv) {
-    int soft = argv[2][0] != 'h', quit = 0, sock = dgram_listen(SINK_SOCK);
-    unsigned long thread = 0;
-    sound_open(argv[1], argv[2], 44100);
-    if (au.pcm && !pthread_create(&thread, 0, writer, 0)) /* au.fd 0: stdin */
-        while (!au.done && !quit) {
-            struct pollfd p = { sock, 1, 0 };
-            if (poll(&p, 1, 500) > 0) radio_key(sock, soft, &quit);
-        }
-    /* an end, not a quit or a lost device: the buffer's last 200 ms still play (never paused in
-     * ALSA, so the drain ends) */
-    if (au.done && !quit && !au.error[0]) snd_pcm_drain(au.pcm);
-    unlink(SINK_SOCK);
-    return !au.pcm;
-}
-
 int main(int argc, char **argv) {
     if (argc < 3) return 2;
     /* Stock ALSA's plug/prepare leaves a slave lock held; our PCM calls never overlap. */
@@ -465,7 +444,6 @@ int main(int argc, char **argv) {
     for (int fd = 3; fd < 1024; ++fd) close(fd); /* demo's, inherited */
     signal(SIGCHLD, 0);                          /* SIG_DFL, so waitpid sees ffmpeg */
     if (argc > 3 && !strcmp(argv[1], "-r")) return radio(argc - 1, argv + 1);
-    if (argc > 3 && !strcmp(argv[1], "-s")) return sink(argv + 1);
     return 2;
 }
 #endif

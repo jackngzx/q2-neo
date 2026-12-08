@@ -422,15 +422,12 @@ Sort: Recently Added	Sort: Recently Added	並び順: 最近追加
 Sort: Most Played	Sort: Most Played	並び順: よく聴く曲
 Sort: Random	Sort: Random	並び順: ランダム
 Sort: Year	Sort: Year	並び順: 年
-%u song	%u song	%u曲
-%u songs	%u songs	%u曲
 All albums	All albums	すべてのアルバム
 Albums	Albums	アルバム
 Preparing artwork… %d/%d	Preparing artwork… %d/%d	アートワーク準備中… %d/%d
 Update Library first	Update Library first	先にライブラリを更新してください
 Cancel	Cancel	キャンセル
 File not found	File not found	ファイルが見つかりません
-Missing	Missing	見つかりません
 %u Song	%u Song	%u曲
 %u Songs	%u Songs	%u曲
 %u Album	%u Album	%uアルバム
@@ -503,22 +500,7 @@ Clear All Downloads…	Clear All Downloads…	ダウンロードをすべて削�
 Remove Downloads?	Remove Downloads?	ダウンロードを削除しますか?
 Keeps settings	Keeps settings	設定は保持されます
 Remove	Remove	削除
-%02ds	%02ds	%02d秒
-%ds	%ds	%d秒
-Era unavailable	Era unavailable	年代データがありません
-Album not found	Album not found	アルバムが見つかりません
-%u album	%u album	%uアルバム
-%u albums	%u albums	%uアルバム
 Play All	Play All	すべて再生
-Every song, shuffled	Every song, shuffled	全曲をシャッフル再生
-Decades	Decades	年代別
-Years	Years	年別
-Era	Era	年代
-No dated albums yet	No dated albums yet	年情報のあるアルバムがありません
-Long Songs	Long Songs	長時間曲
-No songs over 10 minutes	No songs over 10 minutes	10分以上の曲がありません
-Measuring songs… %d/%d	Measuring songs… %d/%d	曲を計測中… %d/%d
-Measuring songs…	Measuring songs…	曲を計測中…
 Name	Name	名前
 Artist	Artist	アーティスト
 Year Ascending	Year Ascending	年 (昇順)
@@ -557,16 +539,9 @@ Volume only	Volume only	音量のみ
 Charge Limit (%u%%)	Charge Limit (%u%%)	充電上限 (%u%%)
 Wake: Single Press	Wake: Single Press	復帰: 1回押し
 Wake: Double Press	Wake: Double Press	復帰: 2回押し
-Artist View: Grid	Artist View: Grid	アーティスト表示: グリッド
-Artist View: Cover Flow	Artist View: Cover Flow	アーティスト表示: カバーフロー
-Artist View: List	Artist View: List	アーティスト表示: リスト
-Year Order: Newest First	Year Order: Newest First	年順: 新しい順
-Year Order: Oldest First	Year Order: Oldest First	年順: 古い順
 Artists: Artist	Artists: Artist	アーティスト: アーティスト
 Artists: Album Artist	Artists: Album Artist	アーティスト: アルバムアーティスト
 Resume on Connect	Resume on Connect	接続時に再生再開
-Artist Album Order: Year	Artist Album Order: Year	アーティスト内アルバム順: 年
-Artist Album Order: A–Z	Artist Album Order: A–Z	アーティスト内アルバム順: A–Z
 Volume Guard	Volume Guard	音量ガード
 Hold Return: Now Playing	Hold Return: Now Playing	戻る長押し: 再生中
 Hold Return: Home	Hold Return: Home	戻る長押し: ホーム
@@ -580,16 +555,11 @@ Smart Wi-Fi	Smart Wi-Fi	スマートWi-Fi
 Enlarged Album Art	Enlarged Album Art	アルバムアート拡大
 Folder Album Cover	Folder Album Cover	フォルダカバー表示
 Fast Navigation	Fast Navigation	高速ナビ
-Playlist View: List	Playlist View: List	プレイリスト表示: リスト
-Playlist View: Cover Flow	Playlist View: Cover Flow	プレイリスト表示: カバーフロー
 Scan Song Durations	Scan Song Durations	曲の長さをスキャン
 Position Bar	Position Bar	位置バー
 Hide Streaming	Hide Streaming	ストリーミングを非表示
 Hide Folder	Hide Folder	フォルダを非表示
 Update Notifications	Update Notifications	更新通知
-Album View: List	Album View: List	アルバム表示: リスト
-Album View: Grid	Album View: Grid	アルバム表示: グリッド
-Hide Hi-Res	Hide Hi-Res	ハイレゾを非表示
 Receive Audio	Receive Audio	音声を受信
 Log Failed Artwork	Log Failed Artwork	アートワーク失敗ログ
 Hide Duplicate Albums	Hide Duplicate Albums	重複アルバムを非表示
@@ -648,7 +618,6 @@ Shortcut: %s	Shortcut: %s	ショートカット: %s
 Rounded Corners	Rounded Corners	角丸表示
 Smart Awake	Smart Awake	スマート点灯
 Click With Headphones	Click With Headphones	ヘッドホン時操作音
-Single Press Scrub	Single Press Scrub	1回押しシーク
 Time in Title	Time in Title	タイトルに時刻
 Restart to apply?	Restart to apply?	再起動して適用しますか?
 Restart	Restart	再起動
@@ -918,7 +887,6 @@ Previous Album	Previous Album	前のアルバム
 Resume	Resume	再生を再開
 View Queue	View Queue	キューを表示
 More…	More…	その他…
-New Playlist	New Playlist	新規プレイリスト
 Sort By…	Sort By…	並び順…
 Group by: Folder	Group by: Folder	グループ: フォルダ
 Group by: Album	Group by: Album	グループ: アルバム
@@ -1022,8 +990,6 @@ Show this description overlay after lingering 1.5 seconds on a settings option.	
 Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	ステータスバーでのバッテリー残量の表示形式を選択します。
 Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	ステータスバーのタイトル領域に現在時刻を表示します。
 Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	ストリーミングやフォルダなど使わない項目を非表示にします。
-Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	アーティストのアルバム一覧をグリッド、カバーフロー、リストから選択します。
-Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	プレイリストをリスト表示またはカバーフローで閲覧します。
 Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	カバーフローでのアルバムの並び順を選択します。
 Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	次回カバーフローを開いた時にアートワークキャッシュを再構築します。
 Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	頭文字ジャンプを表示し、大規模ライブラリのスクロールを高速化します。
@@ -1055,11 +1021,7 @@ Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-s
 Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	DACのデジタルフィルタ特性を選択します。
 Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	DSD音源のデコード・出力方式を選択します。
 Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	USB DAC音声出力とハードウェア音量の動作を設定します。
-Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	アーティストタグ、アルバム表示形式、並び順、フォルダ起点を設定します。
 Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	アーティスト一覧を曲アーティストまたはアルバムアーティストで分類します。
-Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	ライブラリのアルバム一覧をリスト表示とカバーグリッドで切り替えます。
-Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	アーティスト内のアルバムを年順またはA-Z順で並べ替えます。
-Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	年順の並びを新しい順または古い順に設定します。
 Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	アルバムの初期並び順: 名前、アーティスト、年、最近追加。
 Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	曲の初期並び順: タイトル、アーティスト、アルバム、年。
 Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	アーティスト内アルバムの初期並び順: 年または名前。
@@ -1097,7 +1059,6 @@ Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode betw
 Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	再生速度 (1x〜2x) を変更します。48 kHz未満の音源のみ有効です。
 Add the current track to a playlist.	Add the current track to a playlist.	再生中の曲をプレイリストに追加します。
 Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	この曲のカバーアートと歌詞を検索してダウンロードします。
-Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	イコライザを開き、PEQ、3バンド、プリセットを設定します。
 Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	夜間に画面を暖色にします (オフ、オン、自動 19:00-7:00)。
 Select a setting to adjust.	Select a setting to adjust.	調整する設定を選択してください。
 Sleep Timer: %d min	Sleep Timer: %d min	スリープタイマー: %d分
@@ -1142,11 +1103,9 @@ Angled Cover	Angled Cover	斜めカバー
 Format & Bitrate	Format & Bitrate	形式とビットレート
 Library on Home	Library on Home	ホームにライブラリ
 Row Preview	Row Preview	行プレビュー
-Rated Albums	Rated Albums	評価済みアルバム
 Podcasts	Podcasts	ポッドキャスト
 Audiobooks	Audiobooks	オーディオブック
 None	None	なし
-Rated Artists	Rated Artists	評価済みアーティスト
 Play a Tidal album or playlist first	Play a Tidal album or playlist first	先にTIDALのアルバムかプレイリストを再生してください
 Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	ダウンロード中 %u/%u (押して停止)
 Download Playing Songs	Download Playing Songs	再生中の曲をダウンロード
@@ -1261,3 +1220,22 @@ Phoenix	Phoenix	フェニックス
 Kolkata	Kolkata	コルカタ
 Brisbane	Brisbane	ブリスベン
 Auckland	Auckland	オークランド
+Adjust Bluetooth headset output volume and initial level.	Adjust Bluetooth headset output volume and initial level.	Bluetoothヘッドセットの出力音量と初期音量を調整します。
+Audio & Controls	Audio & Controls	オーディオと操作
+Audio Codec	Audio Codec	オーディオコーデック
+Available Devices	Available Devices	利用可能な機器
+Bluetooth device name shown when pairing or receiving audio.	Bluetooth device name shown when pairing or receiving audio.	ペアリング時や受信時に表示されるBluetooth機器名。
+Choose the Bluetooth audio codec and LDAC bitrate priority.	Choose the Bluetooth audio codec and LDAC bitrate priority.	BluetoothオーディオコーデックとLDACビットレート優先度を選択します。
+Connect a Bluetooth headset to adjust	Connect a Bluetooth headset to adjust	Bluetooth機器を接続して
+Connection	Connection	接続
+Device Name	Device Name	機器名
+Devices	Devices	機器
+Headset Volume	Headset Volume	ヘッドセット音量
+MAX	MAX	最大
+Max	Max	最大
+No Headset Connected	No Headset Connected	ヘッドセット未接続
+Paired Devices	Paired Devices	ペアリング済み機器
+Scan for Devices	Scan for Devices	機器をスキャン
+Search nearby Bluetooth headphones and speakers in pairing mode.	Search nearby Bluetooth headphones and speakers in pairing mode.	ペアリング待機中の近くのBluetoothイヤホンやスピーカーを検索します。
+USED	USED	使用済
+its hardware volume.	its hardware volume.	機器側の音量を調整します。

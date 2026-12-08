@@ -1613,29 +1613,6 @@ def test_a_single_press_turns_the_screen_off_as_stocks_release(fw, ui, now):
     assert releases == [KEY_CENTER]  # dark: nothing to turn off
 
 
-def test_single_press_scrub_swaps_the_presses(fw, ui, mcl, st):
-    theme(fw, st, CLASSIC, SCRUBSINGLE=1)
-    releases = []
-    fw.mock('on_wm_keyup_fun', lambda w, event, *_: releases.append(1))
-    now = Now(fw, ui, mcl, st)
-    press(now, 200000)
-    ui.run(ui.due('np_scrub')[0])
-    assert st.scrub == 1 and releases == []
-    press(now, 200500)  # one press ends it
-    assert st.scrub == 0
-    press(now, 201000)
-    press(now, 201100)  # a double press: the screen off
-    assert releases == [1] and st.scrub == 0
-
-
-def test_single_press_scrubs_overdue_press_starts_and_ends_one(fw, ui, mcl, st):
-    theme(fw, st, CLASSIC, SCRUBSINGLE=1)
-    now = Now(fw, ui, mcl, st)
-    press(now, 200000)
-    assert press(now, 200400) == STOP  # its timer not yet run: the single now, and this press ends it
-    assert st.scrub == 0 and now.seeks() == [] and len(fw.calls('playing_timer_clear')) == 1
-
-
 def test_a_scrub_closes_the_volume_band_over_the_page_first(fw, ui, now, st):
     vol = ui.widget(ui.wm, 'volume_dialog', 0, 200, 375, 120, kind='dialog')
     ui.set_str(vol, b'name', b'volume_dialog')
@@ -1713,7 +1690,6 @@ def test_the_page_opens_on_its_song_s_cover_whatever_stock_s_init_showed(fw, ui,
     def unloads():
         return [C.string_at(a[1]) for _, a in fw.calls('image_manager_unload_bitmap_by_name')]
     assert unloads() == [file] and ui.prop(now.cover, b'image') == file  # its cached bitmap dropped first
-    assert fw.fn('np_art_ready', C.c_int)()
     fw.fn('navigation__np_art_poll', None)()
     assert unloads() == [file]  # loaded once
 
@@ -1726,28 +1702,9 @@ def test_a_page_opening_before_its_song_s_cover_keeps_stock_s_image(fw, ui, mcl,
     ui.set_str(now.cover, b'image', b'play_defaultcover')
     now.open()
     assert fw.calls('image_manager_unload_bitmap_by_name') == []
-    assert ui.prop(now.cover, b'image') == b'play_defaultcover' and not fw.fn('np_art_ready', C.c_int)()
+    assert ui.prop(now.cover, b'image') == b'play_defaultcover'
 
 
-# Cover Flow's landing hands over to Now Playing's own art once that is this song's (np_art_ready): np_art_poll loaded
-# it, not before.
-def test_the_art_is_ready_once_the_poll_took_this_song_s_cover(fw, ui, now, st):
-    poll, ready = fw.fn('navigation__np_art_poll', None), fw.fn('np_art_ready', C.c_int)
-    poll()
-    assert not ready()  # the player's cover is another song's still
-    fw.var('fw_ctx_g_lastcover_url', C.c_char * 1024).value = now.paths[2].value
-    fw.var('g_playcover_type', C.c_ubyte).value = 1
-    assert not ready()  # this song's written: not loaded yet
-    poll()
-    assert ready()
-    fw.var('g_playcover_type', C.c_ubyte).value = 3
-    poll()
-    assert ready()  # none: stock's placeholder is the answer
-
-
-# A card app's URL queue: every song's REC_PATH is "" and a cover by URL leaves g_lastcover_url "", so the type and the
-# track's path are the same for every song; only the file stock's cover thread wrote (its size and time) tells their
-# art apart. The thread clears its request before it downloads, and a cover asked for mid-download lands after it.
 # Classic's progress bar (ipod_bar, paint_scrubber) and the rows painter (paint_rows_bar).
 def scrubber(fw, w, canvas):
     fw.fn('paint_scrubber', None, C.c_void_p, C.c_void_p)(w, canvas.p)
@@ -2198,7 +2155,7 @@ def test_smart_awake_holds_the_screen_on_off_the_art_page_while_playing(fw, ui, 
     ui.now += 500
     poll()  # once a second
     assert len(fw.calls('reset_poweroptions_timer')) == lit
-    assert fw.fn('ringnav_smart_awake', C.c_int)() == keep and st.np_slide == lyr.slide
+    assert st.np_slide == lyr.slide
 
 
 # Classic's Spotify and Internet Radio Now Playing (stream_ipod): the local page's places, and the art's frame

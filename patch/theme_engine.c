@@ -1,6 +1,13 @@
 /* Neo settings, INI reader, Light Mode flip, scheme(), and accent color mapping. */
 #include "navigation.h"
 
+/* w's text isn't s. AWTK keeps a widget's text as UTF-32, which widget_get_prop_str(w, "text")
+ * never returns, so a compare through it always differs and every set repaints. */
+int text_differs(widget_t *w, const char *s) {
+    char cur[512] = ""; /* stock writes nothing when it doesn't fit */
+    return widget_get_text_utf8(w, cur, sizeof cur) || strcmp(cur, s);
+}
+
 /* A setting under section in the stock config.ini, a decimal 0 to n - 1 (write_int_config writes
  * them so), else def (a missing key too): toolsReadConfig(path, section, key, out, default) copies
  * the value, or the default. */
@@ -147,16 +154,6 @@ static inline __attribute__((always_inline)) unsigned flip_in(unsigned c, int rg
 unsigned flip(unsigned c) { return flip_in(c, 0); }
 unsigned flip_rgb(unsigned c) { return flip_in(c, 1); }
 unsigned flip_if(int on, unsigned c) { return on ? flip_rgb(c) : c; }
-/* The grey whose flip is v, by the paper's mean channel and the ink; v itself unflipped. */
-unsigned unflip(unsigned v) {
-    if (!ipod_paper()) return v;
-    const scheme_t *S = light_row();
-    int p = (int)((S->paper >> 16) + (S->paper >> 8 & 255) + (S->paper & 255)) / 3;
-    int d = (int)(S->ink & 255) - p;
-    if (!d) return v;
-    int u = ((int)v - p) * 255 / d;
-    return (unsigned)(u < 0 ? 0 : u > 255 ? 255 : u);
-}
 
 /* Every colour the payload draws passes here (peq.h wraps the canvas setters), as stock's pass
  * the style and image hooks: flipped in Light Mode, or mapped to Neo's dark surface palette. A
@@ -221,11 +218,10 @@ _Static_assert(DRIFT_TEXELS >= 4 * (375 - HOME_SPLIT_W) * CLIENT_H_MAX,
 int client_h(void) { return 320 - V_BAR; }
 
 /* The [IPOD] payload settings indexed by SETTING_*: 0 Home, 1 Battery, 2 Shortcut, 3 Corners,
- * 4 Light Mode, 5 Smart Awake, 6 Click With Headphones, 7 Single Press Scrub, 8 Time in Title;
+ * 4 Light Mode, 5 Smart Awake, 6 Click With Headphones, 7 Time in Title;
  * SETTING_OWN + k for neo_opts[k]. */
-const char *const setting_keys[SETTING_OWN] = { "HOME",      "BATTERY",     "SHORTCUT",
-                                                "ROUNDED",   "LIGHT",       "KEEPLIT",
-                                                "KEYTONEHP", "SCRUBSINGLE", "TIMETITLE" };
+const char *const setting_keys[SETTING_OWN] = { "HOME",  "BATTERY", "SHORTCUT",  "ROUNDED",
+                                                "LIGHT", "KEEPLIT", "KEYTONEHP", "TIMETITLE" };
 const int setting_counts[SETTING_OWN] = { SETTING_N_HOME,
                                           SETTING_N_BATTERY,
                                           SETTING_N_SHORTCUT,
@@ -233,11 +229,11 @@ const int setting_counts[SETTING_OWN] = { SETTING_N_HOME,
                                           SETTING_N_LIGHT,
                                           2,
                                           2,
-                                          2,
                                           2 };
-int *const setting_values[SETTING_OWN] = { &st.home,       &st.battery,      &st.shortcut,
-                                           &st.rounded,    &st.light,        &st.keep_lit,
-                                           &st.keytone_hp, &st.scrub_single, &st.time_title };
+int *const setting_values[SETTING_OWN] = {
+    &st.home,  &st.battery,  &st.shortcut,   &st.rounded,
+    &st.light, &st.keep_lit, &st.keytone_hp, &st.time_title
+};
 
 /* The local time now into buf (struct tm: tm_sec @0, tm_min @4, tm_hour @8), or 0 when the clock
  * cannot be read. */
@@ -271,9 +267,9 @@ void light_apply(const int *tm) {
 /* First settings read: all [IPOD] payload keys and Neo's own options in a single INI pass. */
 __attribute__((noinline)) static void settings_read(void) {
     static const unsigned char defs[SETTING_OWN] = {
-        [SETTING_HOME] = 0,      [SETTING_BATTERY] = 3,     [SETTING_SHORTCUT] = SETTING_N_SHORTCUT,
-        [SETTING_ROUNDED] = 1,   [SETTING_LIGHT] = 0,       [SETTING_KEEPLIT] = 0,
-        [SETTING_KEYTONEHP] = 0, [SETTING_SCRUBSINGLE] = 0, [SETTING_TIMETITLE] = 1,
+        [SETTING_HOME] = 0,      [SETTING_BATTERY] = 3,   [SETTING_SHORTCUT] = SETTING_N_SHORTCUT,
+        [SETTING_ROUNDED] = 1,   [SETTING_LIGHT] = 0,     [SETTING_KEEPLIT] = 0,
+        [SETTING_KEYTONEHP] = 0, [SETTING_TIMETITLE] = 1,
     };
     ini_buf_t ini;
     ini_buf_open(&ini, "/mnt/data/config.ini");
@@ -345,16 +341,10 @@ int ipod_light(void) {
     accent();
     return st.light == 2 ? st.light_day : st.light;
 }
-int ipod_battery(void) {
-    accent();
-    return st.battery;
-}
 int ipod_home_shown(void) { return shortcut() != SHORTCUT_NONE; }
 const char *const shortcut_names[SETTING_N_SHORTCUT] = {
-    [1] = N_("Artists"), N_("Albums"),     N_("Favourites"),
-    N_("Rated Albums"),  N_("Shuffle"),    [7] = N_("Playlists"),
-    N_("Podcasts"),      N_("Audiobooks"), [SHORTCUT_NONE] = N_("None"),
-    N_("Rated Artists")
+    [1] = N_("Artists"),   N_("Albums"),   N_("Favourites"), [5] = N_("Shuffle"),
+    [7] = N_("Playlists"), N_("Podcasts"), N_("Audiobooks"), [SHORTCUT_NONE] = N_("None"),
 };
 _Static_assert(SHORTCUT_RATED_ARTISTS + 1 == SETTING_N_SHORTCUT, "Rated Artists is the last");
 const char *ipod_home_shortcut(void) { return shortcut_names[shortcut_target()]; }

@@ -422,15 +422,12 @@ Sort: Recently Added	Sort: Recently Added	정렬: 최근 추가
 Sort: Most Played	Sort: Most Played	정렬: 최다 재생
 Sort: Random	Sort: Random	정렬: 무작위
 Sort: Year	Sort: Year	정렬: 연도
-%u song	%u song	%u곡
-%u songs	%u songs	%u곡
 All albums	All albums	전체 앨범
 Albums	Albums	앨범
 Preparing artwork… %d/%d	Preparing artwork… %d/%d	아트워크 준비 중… %d/%d
 Update Library first	Update Library first	먼저 라이브러리를 업데이트하세요
 Cancel	Cancel	취소
 File not found	File not found	파일을 찾을 수 없음
-Missing	Missing	없음
 %u Song	%u Song	%u곡
 %u Songs	%u Songs	%u곡
 %u Album	%u Album	%u개 앨범
@@ -503,22 +500,7 @@ Clear All Downloads…	Clear All Downloads…	모든 다운로드 지우기…
 Remove Downloads?	Remove Downloads?	다운로드를 삭제할까요?
 Keeps settings	Keeps settings	설정은 유지됩니다
 Remove	Remove	삭제
-%02ds	%02ds	%02d초
-%ds	%ds	%d초
-Era unavailable	Era unavailable	시대 정보 없음
-Album not found	Album not found	앨범을 찾을 수 없음
-%u album	%u album	%u개 앨범
-%u albums	%u albums	%u개 앨범
 Play All	Play All	전체 재생
-Every song, shuffled	Every song, shuffled	모든 곡 무작위 재생
-Decades	Decades	연대별
-Years	Years	연도별
-Era	Era	시대별
-No dated albums yet	No dated albums yet	연도 정보가 있는 앨범 없음
-Long Songs	Long Songs	긴 곡
-No songs over 10 minutes	No songs over 10 minutes	10분 이상 곡 없음
-Measuring songs… %d/%d	Measuring songs… %d/%d	곡 길이 측정 중… %d/%d
-Measuring songs…	Measuring songs…	곡 길이 측정 중…
 Name	Name	이름
 Artist	Artist	아티스트
 Year Ascending	Year Ascending	연도 오름차순
@@ -557,16 +539,9 @@ Volume only	Volume only	볼륨만
 Charge Limit (%u%%)	Charge Limit (%u%%)	충전 제한 (%u%%)
 Wake: Single Press	Wake: Single Press	화면 켜기: 한 번 누르기
 Wake: Double Press	Wake: Double Press	화면 켜기: 두 번 누르기
-Artist View: Grid	Artist View: Grid	아티스트 보기: 그리드
-Artist View: Cover Flow	Artist View: Cover Flow	아티스트 보기: 커버 플로우
-Artist View: List	Artist View: List	아티스트 보기: 목록
-Year Order: Newest First	Year Order: Newest First	연도 정렬: 최신순
-Year Order: Oldest First	Year Order: Oldest First	연도 정렬: 오래된순
 Artists: Artist	Artists: Artist	아티스트 기준: 아티스트
 Artists: Album Artist	Artists: Album Artist	아티스트 기준: 앨범 아티스트
 Resume on Connect	Resume on Connect	연결 시 자동 재생
-Artist Album Order: Year	Artist Album Order: Year	아티스트 앨범 정렬: 연도
-Artist Album Order: A–Z	Artist Album Order: A–Z	아티스트 앨범 정렬: A–Z
 Volume Guard	Volume Guard	볼륨 보호
 Hold Return: Now Playing	Hold Return: Now Playing	뒤로 길게 누르기: 재생 중
 Hold Return: Home	Hold Return: Home	뒤로 길게 누르기: 홈
@@ -580,16 +555,11 @@ Smart Wi-Fi	Smart Wi-Fi	스마트 Wi-Fi
 Enlarged Album Art	Enlarged Album Art	앨범 아트 확대
 Folder Album Cover	Folder Album Cover	폴더 앨범 커버
 Fast Navigation	Fast Navigation	빠른 탐색
-Playlist View: List	Playlist View: List	재생목록 보기: 목록
-Playlist View: Cover Flow	Playlist View: Cover Flow	재생목록 보기: 커버 플로우
 Scan Song Durations	Scan Song Durations	곡 길이 스캔
 Position Bar	Position Bar	위치 막대
 Hide Streaming	Hide Streaming	스트리밍 숨기기
 Hide Folder	Hide Folder	폴더 숨기기
 Update Notifications	Update Notifications	업데이트 알림
-Album View: List	Album View: List	앨범 보기: 목록
-Album View: Grid	Album View: Grid	앨범 보기: 그리드
-Hide Hi-Res	Hide Hi-Res	Hi-Res 숨기기
 Receive Audio	Receive Audio	오디오 수신
 Log Failed Artwork	Log Failed Artwork	아트워크 오류 기록
 Hide Duplicate Albums	Hide Duplicate Albums	중복 앨범 숨기기
@@ -648,7 +618,6 @@ Shortcut: %s	Shortcut: %s	바로가기: %s
 Rounded Corners	Rounded Corners	둥근 모서리
 Smart Awake	Smart Awake	스마트 화면 유지
 Click With Headphones	Click With Headphones	헤드폰 연결 시 키음
-Single Press Scrub	Single Press Scrub	한 번 눌러 탐색
 Time in Title	Time in Title	제목에 시간 표시
 Restart to apply?	Restart to apply?	적용하려면 재시작할까요?
 Restart	Restart	재시작
@@ -918,7 +887,6 @@ Previous Album	Previous Album	이전 앨범
 Resume	Resume	이어서 재생
 View Queue	View Queue	대기열 보기
 More…	More…	더 보기…
-New Playlist	New Playlist	새 재생목록
 Sort By…	Sort By…	정렬 기준…
 Group by: Folder	Group by: Folder	묶음 기준: 폴더
 Group by: Album	Group by: Album	묶음 기준: 앨범
@@ -1022,8 +990,6 @@ Show this description overlay after lingering 1.5 seconds on a settings option.	
 Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	상태 표시줄의 배터리 잔량 표시 방식을 선택합니다.
 Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	상태 표시줄 제목 영역에 현재 시각을 표시합니다.
 Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	스트리밍이나 폴더 등 사용하지 않는 항목을 숨깁니다.
-Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	아티스트의 앨범을 볼 때 그리드, 커버 플로우 또는 목록을 선택합니다.
-Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	재생목록을 기본 목록 또는 커버 플로우로 탐색합니다.
 Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	커버 플로우에서 사용할 앨범 정렬 순서를 선택합니다.
 Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	다음에 열 때 캐시된 커버 플로우 앨범 아트워크를 다시 생성합니다.
 Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	큰 라이브러리에서 빠른 이동 글자를 표시하고 스크롤 속도를 높입니다.
@@ -1055,11 +1021,7 @@ Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-s
 Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	DAC 디지털 필터 특성을 선택합니다.
 Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	DSD 오디오 스트림의 디코딩 및 출력 방식을 선택합니다.
 Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	USB DAC 오디오 출력과 하드웨어 볼륨 동작을 설정합니다.
-Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	아티스트 태그, 앨범 보기 방식, 정렬 및 폴더 루트를 설정합니다.
 Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	트랙 아티스트 또는 앨범 아티스트 태그 기준으로 아티스트를 묶습니다.
-Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	라이브러리 -> 앨범을 목록(연도 · 아티스트) 또는 커버 그리드로 전환합니다.
-Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	아티스트의 앨범을 연도순 또는 이름순(A-Z)으로 정렬합니다.
-Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	앨범의 연도 정렬을 최신순 또는 오래된순으로 설정합니다.
 Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	라이브러리 -> 앨범 기본 정렬: 이름, 아티스트, 연도 또는 최근 추가.
 Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	라이브러리 -> 곡 기본 정렬: 제목, 아티스트, 앨범 또는 연도.
 Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	아티스트 앨범의 기본 정렬: 연도 또는 이름.
@@ -1097,7 +1059,6 @@ Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode betw
 Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	재생 속도(1x, 1.25x, 1.5x, 2x)를 조절합니다. 48 kHz 이하 파일에만 적용됩니다.
 Add the current track to a playlist.	Add the current track to a playlist.	현재 트랙을 재생목록에 추가합니다.
 Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	이 트랙의 커버 아트와 가사를 검색해 다운로드합니다.
-Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	이퀄라이저를 열어 PEQ, 3밴드 또는 프리셋을 설정합니다.
 Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	야간에 화면 색감을 따뜻하게 조절합니다 (끔, 켬, 자동 19:00-7:00).
 Select a setting to adjust.	Select a setting to adjust.	조절할 설정을 선택하세요.
 Sleep Timer: %d min	Sleep Timer: %d min	취침 타이머: %d분
@@ -1142,11 +1103,9 @@ Angled Cover	Angled Cover	기울어진 커버
 Format & Bitrate	Format & Bitrate	포맷 및 비트레이트
 Library on Home	Library on Home	홈에 라이브러리 표시
 Row Preview	Row Preview	항목 미리보기
-Rated Albums	Rated Albums	별점 앨범
 Podcasts	Podcasts	팟캐스트
 Audiobooks	Audiobooks	오디오북
 None	None	없음
-Rated Artists	Rated Artists	별점 아티스트
 Play a Tidal album or playlist first	Play a Tidal album or playlist first	먼저 TIDAL 앨범이나 재생목록을 재생하세요
 Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	다운로드 중 (%u/%u). 눌러서 중지
 Download Playing Songs	Download Playing Songs	재생 중인 곡 다운로드
@@ -1261,3 +1220,22 @@ Phoenix	Phoenix	피닉스
 Kolkata	Kolkata	콜카타
 Brisbane	Brisbane	브리즈번
 Auckland	Auckland	오클랜드
+Adjust Bluetooth headset output volume and initial level.	Adjust Bluetooth headset output volume and initial level.	블루투스 이어폰 출력 볼륨과 초기 볼륨을 조절합니다.
+Audio & Controls	Audio & Controls	오디오 및 제어
+Audio Codec	Audio Codec	오디오 코덱
+Available Devices	Available Devices	사용 가능한 기기
+Bluetooth device name shown when pairing or receiving audio.	Bluetooth device name shown when pairing or receiving audio.	페어링 또는 오디오 수신 시 표시되는 블루투스 기기 이름입니다.
+Choose the Bluetooth audio codec and LDAC bitrate priority.	Choose the Bluetooth audio codec and LDAC bitrate priority.	블루투스 오디오 코덱과 LDAC 비트레이트 우선순위를 선택합니다.
+Connect a Bluetooth headset to adjust	Connect a Bluetooth headset to adjust	블루투스 이어폰을 연결하면
+Connection	Connection	연결
+Device Name	Device Name	기기 이름
+Devices	Devices	기기
+Headset Volume	Headset Volume	이어폰 볼륨
+MAX	MAX	최대
+Max	Max	최대
+No Headset Connected	No Headset Connected	연결된 이어폰 없음
+Paired Devices	Paired Devices	페어링된 기기
+Scan for Devices	Scan for Devices	기기 검색
+Search nearby Bluetooth headphones and speakers in pairing mode.	Search nearby Bluetooth headphones and speakers in pairing mode.	페어링 모드인 주변 블루투스 이어폰과 스피커를 검색합니다.
+USED	USED	사용됨
+its hardware volume.	its hardware volume.	하드웨어 볼륨을 조절할 수 있습니다.

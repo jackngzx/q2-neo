@@ -546,6 +546,12 @@ def test_reanchor_places_functions_that_moved():
         assert sorted(mp.back) == list(range(len(a.words))) and mp.unexplained == set()
 
 
+def test_reanchor_handles_same_address_in_calls_and_votes(old, new, mp):
+    mp.calls[old.s['one']] = collections.Counter({new.s['one']: 1})
+    mp.votes[old.s['one']] = collections.Counter({new.s['one']: 1})
+    assert mp.reanchor() == 0
+
+
 def test_map_carries_data(old, new, mp):
     s, t = old.s, new.s
     assert mp.data(old.gp) == (new.gp, 'gp') and mp.lookup(old.gp) == (new.gp, 'gp')

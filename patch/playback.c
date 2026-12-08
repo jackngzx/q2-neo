@@ -157,23 +157,6 @@ static volatile unsigned wh_tick_at __attribute__((section(".scratch"))),
     wh_since __attribute__((section(".scratch"))), wh_armed_at __attribute__((section(".scratch")));
 static volatile int wh_armed __attribute__((section(".scratch")));
 volatile int wheel_mute __attribute__((section(".scratch")));
-/* A card app's wheel (addon_player.c): n ticks, clockwise (KEY_NEXT, down a list) for n > 0, each
- * a press and a release posted as SyncLink's keys are (ringnav_post_key, so Buttons Lock passes
- * them), as many as leave WHEEL_QUEUE_FREE slots, wheel_post's guard; each stamps a ring frame, so
- * tick_gate takes it as a finger's. Returns the ticks posted. */
-int wheel_remote(int n) {
-    unsigned char *loop = main_loop();
-    unsigned short *q = loop ? *(unsigned short **)(loop + LOOP_QUEUE) : 0;
-    int key = n > 0 ? KEY_NEXT : KEY_PREV, k = 0;
-    for (n = n < 0 ? -n : n; q && k < n; ++k) {
-        int used = q[2] ? q[3] : (q[1] - q[0] + q[3]) % q[3];
-        if (q[3] - used < WHEEL_QUEUE_FREE + 2) break;
-        wheel_frame_at = (unsigned)time_now_ms();
-        ringnav_post_key(loop, 1, key);
-        ringnav_post_key(loop, 0, key);
-    }
-    return k;
-}
 #if Q2POD_DEV
 /* ponytail: temporary, --dev builds only, comes out once the runaway report is explained. The last
  * WL_FRAMES ring frames in RAM, a store per frame; a copy goes to /mnt/data/q2-wheel.log, synced to
@@ -271,7 +254,7 @@ static void wl_note_tick(unsigned now, unsigned before) {
 
 /* main_loop_queue_event (tools/build.py QUEUE_LEAF): the one way into the UI loop's queue, for
  * every input thread, SyncLink's keys and idle requests alike; full, it drops its oldest event. The
- * touch thread (tslib_run, 0x635c50) posts an event of type 0 for every sample with no pressure
+ * touch thread (tslib_run, 0x639c00) posts an event of type 0 for every sample with no pressure
  * while it holds no finger down, which the loop hands the window manager as EVT_NONE. Twenty of
  * them would evict a queued release, and the wheel and Centre were dead until a tap (inferred;
  * q2-wheel.log showed thread=0, last=move). They mean nothing, so they are not queued; everything
@@ -357,7 +340,7 @@ void wheel_sample(int *ts, int ret, char *info) {
     if (ret <= 0) return;
     wl_note_frame(ts); /* x as it came, before anything judges it */
     if (!ts[2]) {      /* lifted */
-        /* Stock's lift path (0x638a68) ticks on an x away from its touch-down x, 0 once it has seen
+        /* Stock's lift path (0x63ca18) ticks on an x away from its touch-down x, 0 once it has seen
          * this touch's lift, per sample and past wheel_post's guard: it only ever sees that x. */
         ts[0] = wh_anchor;
         wh_anchor = 0;
@@ -523,7 +506,7 @@ int ringnav_speed(int mode) {
     char path[80], tmp[84];
     /* player_initconfig re-applies speed when hciplayer reconnects after a disconnect; not a user
      * edit. */
-    if (__builtin_return_address(0) == (void *)0x51e04c || (unsigned)mode >= 4) {
+    if (__builtin_return_address(0) == (void *)0x521b0c || (unsigned)mode >= 4) {
         playback_speed_start();
         return stock_speed_trampoline(g_playspeed_mode);
     }
@@ -1046,7 +1029,7 @@ static void commit(unsigned next, int replay) {
  * the order carries on after it and it neither plays again later in the pass nor drops the tracks
  * it jumped; an ordered queue's in place, so the tracks after it follow. A pick inside a pending
  * Play Next takes only its entry off the list, the rest stay pending. */
-#define VIEW_QUEUE_RET 0x53acf8 /* playerqueue_row_on_click: View Queue's row, past its checks */
+#define VIEW_QUEUE_RET 0x53e818 /* playerqueue_row_on_click: View Queue's row, past its checks */
 int ringnav_start_queue(int at) {
     unsigned x = (unsigned)at;
     follow_queue();
@@ -1133,7 +1116,7 @@ int ringnav_mode(int mode) {
     int initconfig = __builtin_return_address(0) == (void *)INITCONFIG_MODE_RET;
     if (initconfig) {
         /* A new hciplayer has no filter: peq_chain attaches again. With the EQ on,
-         * player_initconfig's own set_equalizer_value (0x51e068, before this call) has put it in
+         * player_initconfig's own set_equalizer_value (0x521b28, before this call) has put it in
          * already. */
         if (!g_equalizer_flag) peq_chained = 0;
     }
@@ -1290,10 +1273,10 @@ static int change_music(int next) {
     *skip = was;
     return result;
 }
-/* on_wm_timer_dialog's skip past a file it can't play (jalr player_next_music, 0x4f4dd4, which
+/* on_wm_timer_dialog's skip past a file it can't play (jalr player_next_music, 0x4f555c, which
  * tail-branches here with ra restored) is the only Next nobody pressed; its Folder Skip load stamps
  * nothing either. */
-#define UNPLAYABLE_NEXT_RET 0x4f4ddc
+#define UNPLAYABLE_NEXT_RET 0x4f5564
 int ringnav_change(int next) {
     press_natural = __builtin_return_address(0) == (void *)UNPLAYABLE_NEXT_RET;
     int result = change_music(next);
@@ -1335,10 +1318,10 @@ void playback_np(void) {
     if (mclGetPlayStatus() == 3) player_play_pause();
 }
 /* Picks of the playing file reach player_start from each of these; none reads its result. */
-#define PAGE_PICK_RET 0x53e514      /* playing_page_init, which opens Now Playing itself */
-#define ALBUM_PLAY_RET 0x4a97c0     /* the album page's play (0x4a96c0), which stays on its page */
-#define ALBUMINFO_PLAY_RET 0x4ac008 /* a song list's Play All (localmusic_songs_play_all) */
-/* The same row of the same list: nothing starts. SyncLink's (0x5264c4, 0x5266b4), off the UI
+#define PAGE_PICK_RET 0x542034      /* playing_page_init, which opens Now Playing itself */
+#define ALBUM_PLAY_RET 0x4a9930     /* the album page's play (0x4a9830), which stays on its page */
+#define ALBUMINFO_PLAY_RET 0x4ac178 /* a song list's Play All (localmusic_songs_play_all) */
+/* The same row of the same list: nothing starts. SyncLink's (0x529f84, 0x52a174), off the UI
  * thread, stays silent, the track playing on. From another list stock loads it, and the poll goes
  * back to the place. Not a press: an app's .play (press_natural), Shuffle Albums' load, DLNA and
  * online. An album's Play All then opens Now Playing, as a song's row does. */
@@ -1466,7 +1449,7 @@ static void reverse_rows(void *queue, unsigned from, unsigned to) {
 }
 /* Play Next or Add: the tracks land at pos+1 (next) or the end, and every queue index moves with
  * them. The stock side (deque, shuffle pool, last pick, previous index, gapless preload) is kept
- * whether or not advanced play is on; the preload closes as mclSetPlayMode @0x5bd98c does, flag -1,
+ * whether or not advanced play is on; the preload closes as mclSetPlayMode @0x5c14c0 does, flag -1,
  * then advanced play's own state follows. Returns the index the first track lands at. */
 unsigned playback_queue_insert(void *queue, void *add, int next) {
     follow_queue();
@@ -1498,38 +1481,6 @@ unsigned playback_queue_insert(void *queue, void *add, int next) {
     }
     playback_insert(at, n, next);
     return at;
-}
-/* A card app's remove (addon_player.c): the queue's row at, not the playing one, leaves it. The row
- * is turned to the end and popped, and every index after it moves down, as playback_queue_insert
- * moves them up: the position, the shuffle pool (at's own entry out), the last pick and the
- * previous index; the preload closes, as its index may name at or one after it. Advanced play
- * follows as it follows stock's own delete. 0 when at is no row or the playing one. */
-int playback_queue_remove(unsigned at) {
-    void *q = queue(), *pool = P(MCL_POOL, 0);
-    unsigned size = q ? deque_size(q) : 0, pos = (unsigned)M(MCL_POS), k = 0;
-    if (at >= size || at == pos) return 0;
-    close_preload();
-    reverse_rows(q, at, size);
-    reverse_rows(q, at, size - 1);
-    deque_pop_back(q);
-    unsigned n = pool ? deque_size(pool) : 0;
-    for (unsigned i = 0; i < n; ++i) {
-        int x = *(int *)deque_at(pool, i);
-        if ((unsigned)x != at) *(int *)deque_at(pool, k++) = (unsigned)x > at ? x - 1 : x;
-    }
-    for (; n > k; --n) deque_pop_back(pool);
-    if (pos > at && pos < size) M(MCL_POS) = (int)pos - 1;
-    if (M(MCL_LASTPOS) != -1 && (unsigned)M(MCL_LASTPOS) >= at)
-        M(MCL_LASTPOS) = (unsigned)M(MCL_LASTPOS) == at ? -1 : M(MCL_LASTPOS) - 1;
-    if (back_to && (unsigned)back_to - 1 >= at)
-        back_to = (unsigned)back_to - 1 == at ? 0 : back_to - 1;
-    if (!s.active) {
-        s.dirty = 1; /* the plain snapshot, on the next UI pass */
-        return 1;
-    }
-    follow_queue();
-    playback_save();
-    return 1;
 }
 /* Up Next's hold: the queue's track at from plays next, ahead of any pending Play Next. Only the
  * pending list changes: from joins its front (out of its old place there), so the queue, its
@@ -1910,7 +1861,7 @@ int playback_resumed(void *r) {
     return pending && s.resume_elapsed && (unsigned)M(MCL_POS) == s.resume_pos &&
            fnv(FNV_SEED, P(r, REC_PATH)) == s.resume_key;
 }
-/* Stock Shuffle's next, drawn ahead so Crossfade can ask about the file. Stock's pick (0x5ba7d0)
+/* Stock Shuffle's next, drawn ahead so Crossfade can ask about the file. Stock's pick (0x5be2d0)
  * takes the current index out of the pool and sets the position to a random one left there, which
  * stays until it is current: so ringnav_shuffle overrides the position with this draw, a uniform
  * one of the same set. Neither touches the pool. The two records say the queue under it hasn't

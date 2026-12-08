@@ -147,11 +147,6 @@ unsigned cover_colors_stamp_of(widget_t *page) {
     if (!hold_is_np(page)) return 0;
     return 0x80000000u | ((cc.rgb & 0xffffffu) << 3) | (unsigned)(mode & 7);
 }
-unsigned cover_colors_stamp(void) {
-    if (!cover_colors_mode() || !cc.valid) return 0;
-    return cover_colors_stamp_of(neo_active_page());
-}
-
 /* Refresh cached cover colors when Now Playing's cover changes (called from np_art_poll). */
 void cover_colors_poll(unsigned key) {
     if (!st.np_cover || !cover_colors_mode()) return;
@@ -251,9 +246,4 @@ unsigned cover_colors_apply_of(widget_t *page, int light, unsigned *ground, unsi
     *muted = cover_colors_clamp(mix(*ink, *ground, 1, 3), *ground, 350);
     *accent = cover_colors_clamp(neo_hsl_rgb(cc.hue, 780, light ? 340 : 740), *ground, 320);
     return (cc.key ^ 0x303u) | 1u;
-}
-unsigned cover_colors_apply(int light, unsigned *ground, unsigned *hairline, unsigned *track,
-                            unsigned *accent, unsigned *muted, unsigned *ink) {
-    return cover_colors_apply_of(neo_active_page(), light, ground, hairline, track, accent, muted,
-                                 ink);
 }

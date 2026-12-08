@@ -192,8 +192,8 @@ BOTTOM, PITCH, BODY, ART, ART_INSET = IPOD.BOTTOM, IPOD.PITCH, IPOD.BODY, IPOD.A
 NP_POS_X, NP_ICONS_END, NP_BAR_X, NP_BAR, NP_TIME_X = IPOD.NP_POS_X, IPOD.NP_ICONS_END, IPOD.NP_BAR_X, IPOD.NP_BAR, IPOD.NP_TIME_X
 check(set(vars(IPOD)) == {'BOTTOM', 'PITCH', 'BODY', 'ART', 'ART_INSET', 'NP_POS_X', 'NP_ICONS_END', 'NP_BAR_X', 'NP_BAR', 'NP_TIME_X'},
       'a with_geometry field needs its module name above')
-check([NP_MARGIN, NP_ART, NP_TEXT_X, NP_TEXT_W, *NP_BAR[::2], NP_TIMES_Y, NP_TIME_X] ==  # Radio's
-      [inc('SPOT_' + n) for n in 'ART_X ART_PX TEXT_X TEXT_W BAR_X BAR_W TIMES_Y TIME_X'.split()], 'SPOT_* != NP_*')
+check([NP_MARGIN, NP_ART, NP_TEXT_X, NP_TEXT_W, NP_TIMES_Y, NP_TIME_X] ==  # Radio's
+      [inc('SPOT_' + n) for n in 'ART_X ART_PX TEXT_X TEXT_W TIMES_Y TIME_X'.split()], 'SPOT_* != NP_*')
 check(inc('NP_ART_TOP') == NP_TOP + NP_ART_Y, 'NP_ART_TOP != NP_TOP + NP_ART_Y')
 NP_GREY = '#AAAAAA'              # stock secondary text (s_scrlabel_gray24l)
 NP_TRACK = f'#{inc("TRACK_COLOR"):06x}'
@@ -254,12 +254,12 @@ def encode(root):
 # stock string table already has these keys. The Albums tab and page start active (see ARTIST_ALBUMS).
 ARTIST_PAGE = 'localmusic/artistinfo_page.bin'
 ARTIST_TABS = {'btn_track': ('单曲', 'local_allsongs'), 'btn_album': ('专辑', 'album')}
-# Stock init builds the Songs view (0x4af8ac); call the stock Albums tab click handler (0x4aeb1c)
+# Stock init builds the Songs view (0x4afa1c); call the stock Albums tab click handler (0x4aec8c)
 # instead, which sets the tab state, queries the artist's albums and builds them. Songs stays a tap away.
 # The handler's address makes both patched words (the low half $t9 takes, the bal's distance), so a rebase carries them.
-ARTIST_ALBUMS_TAB = 0x4aeb1c
-ARTIST_ALBUMS = [(0x4b12bc, 0x2739f8ac, 0x27390000 | ARTIST_ALBUMS_TAB & 0xffff),
-                 (0x4b12c0, 0x0411f97a, 0x04110000 | (ARTIST_ALBUMS_TAB - 0x4b12c0 - 4 >> 2) & 0xffff)]
+ARTIST_ALBUMS_TAB = 0x4aec8c
+ARTIST_ALBUMS = [(0x4b142c, 0x2739fa1c, 0x27390000 | ARTIST_ALBUMS_TAB & 0xffff),
+                 (0x4b1430, 0x0411f97a, 0x04110000 | (ARTIST_ALBUMS_TAB - 0x4b1430 - 4 >> 2) & 0xffff)]
 
 
 def artist_tabs(root):
@@ -307,7 +307,7 @@ def home_card(menu, at, row, text):
 
 # Home becomes a list of the stock cards' names, in stock order with Coverflow third,
 # Shortcut before Streaming and one Settings row for Playback and System settings.
-# home_page_init (0x534b6c) looks up no widget: its widget_foreach visitor (0x534750) binds img_*
+# home_page_init (0x53866c) looks up no widget: its widget_foreach visitor (0x538250) binds img_*
 # clicks and translates label_* by name, and only img_left/img_right reach the slide_menu. Each row's transparent image covers the row, on top of its label, so it takes the
 # tap and is the row's click target for the wheel. The payload binds Coverflow, Shortcut
 # and Settings, which slides list_view_homeset, hidden until then and
@@ -345,7 +345,7 @@ def home_list(name, rows, g, extra=None, view_name=None):
         views.append(['view', [0, i * g.home_row, HOME_LIST_W, g.home_row], {'name': 'btn_' + row}, [
             ['hscroll_label', [HOME_TEXT_X, 0, HOME_LIST_W - HOME_TEXT_X - HOME_LABEL_END, g.home_row], label, []],
             ['image', [0, 0, HOME_LIST_W, g.home_row], {'name': g.home_lib and HOME_LISTED.get(row) or 'img_' + HOME_OURS.get(row, row), 'clickable': 'true'}, []]]])
-    # The list_view's layout (0x5fd234) makes its scroll view vertical only for a mobile scroll bar,
+    # The list_view's layout (0x6011e4) makes its scroll view vertical only for a mobile scroll bar,
     # which Home has none of, and scroll_view_create leaves it off; the payload navigates only
     # vertical scroll views.
     h = g.home_row * len(views) or 320 - g.bar
@@ -361,7 +361,7 @@ def ipod_home(root, g=SET0):
     check([n[2]['name'] for n in root[3][0][3]] == ['btn_' + r for r in
             ('playing', 'localmusic', 'coverflow', 'folder', 'stream', 'playset', 'sysset')], 'Unexpected home cards')
     menu = root[3][0]
-    del menu[3][2]  # stock V1.36's Album Wall card: not offered, and Cover Flow's card has its place
+    del menu[3][2]  # stock V1.39's Album Wall card: not offered, and Cover Flow's card has its place
     home_card(menu, 2, 'coverflow', 'Cover Flow')
     home_card(menu, 4, 'rockbox', 'Rockbox')
     menu[3][1][3][1][2].update(LIBRARY)
@@ -407,7 +407,7 @@ def patch_style(data, audit):
     return bytes(out)
 
 
-# systembar_showface (0x5417d0) finds every widget by name, recursively from the bar,
+# systembar_showface (0x5452d0) finds every widget by name, recursively from the bar,
 # and each second re-shows the volume, EQ, BT, synclink and Wi-Fi widgets and resets their text and
 # images, but never their geometry. So widgets iPod hides move off-screen instead of going invisible.
 # The volume number stays hidden: stock already opens dialog/volume_dialog on every wheel change.
@@ -539,8 +539,8 @@ def np_slider(slider, x, cy, w, h):
 
 
 def np_buttons(named):
-    """Stock V1.36's Now Playing buttons without the two it added, for its spectrum and VU pages, which Q2 Pod doesn't
-    offer: playing_page_init's visitor (0x53c5dc) binds them by name, img_spectrum and img_vu, so with neither in the
+    """Stock V1.39's Now Playing buttons without the two it added, for its spectrum and VU pages, which Q2 Pod doesn't
+    offer: playing_page_init's visitor (0x5400fc) binds them by name, img_spectrum and img_vu, so with neither in the
     page nothing opens those. Stock places Return and More by layout since; here their boxes are set."""
     buttons = named['view_buttons']
     check([n[2].get('name') for n in buttons[3]] == ['img_return', 'img_spectrum', 'img_fav', 'img_more', 'img_vu', 'img_playmode'],
@@ -666,7 +666,7 @@ def bigcover_page(root):
 # two-line QS_LABEL_H area in the stock 16px style, top-aligned so single- and two-line labels start
 # on one line, QS_LABEL_GAP under its icon and QS_ROW_GAP above the next row. Brightness becomes a
 # slim QS_BAR track in a QS_TOUCH-high slider (tap or drag anywhere on it, as stock) between the
-# stock dim and bright suns, which keep their images. dialog_statusbar_dialog_init (0x4a2338)
+# stock dim and bright suns, which keep their images. dialog_statusbar_dialog_init (0x4a24b8)
 # finds these widgets by name and never moves or resizes them.
 QUICK_SETTINGS = 'dialog/statusbar_dialog.bin'
 QS_TOP, QS_ICON, QS_LABEL_GAP, QS_LABEL_H, QS_ROW_GAP, QS_LABEL_W = 20, 60, 6, 40, 12, 80
@@ -1098,7 +1098,7 @@ def patch_asset(path, data, g=SET0):  # pragma: no mutate block
 
 # The GOT loads patch_code writes, of stock's navigator_close and dummy_destroy. No stock word beside one names its slot,
 # and a slot moves with each stock build: tools/build.py checks that each still holds its function.
-CLOSE_LOAD, DUMMY_LOAD = 0x8f99a914, 0x8f99ea00
+CLOSE_LOAD, DUMMY_LOAD = 0x8f99a91c, 0x8f99ea24
 
 
 def patch_code(data, symbols):
@@ -1107,7 +1107,7 @@ def patch_code(data, symbols):
 
     # Lookup song handlers loop until Now Playing is on top; animated Back cannot finish
     # until they return. Close each named page synchronously with stock navigator_close.
-    for address, name_slot in ((0x4a7ed4, 0x468), (0x4af83c, 0x468), (0x537fbc, 0x420)):
+    for address, name_slot in ((0x4a8044, 0x468), (0x4af9ac, 0x468), (0x53badc, 0x420)):
         word(address, 0x8f99af04, CLOSE_LOAD, 'lookup unwind uses navigator_close')
         word(address + 4, 0x0320f809, 0x0320f809, 'lookup close call')
         word(address + 8, 0, 0x8fa40000 | name_slot, 'lookup close receives the top window name')
@@ -1125,31 +1125,31 @@ def patch_code(data, symbols):
     for name, call in (('stock_row_layout_calls', 'stock_set_row_layout'), ('stock_row_text_calls', 'stock_row_text'), ('stock_row_style_calls', 'stock_row_style')):
         for address, instruction in AUDIT[name]['sites']:
             word(int(address, 16), int(instruction, 16), jal(symbols[call]), AUDIT[name]['purpose'])
-    word(0x532d3c, 0x0320f809, 0, 'folder rebind retains the width owned by its row layouter')
+    word(0x53683c, 0x0320f809, 0, 'folder rebind retains the width owned by its row layouter')
     # Show Navigation Bar: each page moves its list for the switch, to the box its asset has anyway while the bar shows. The
-    # lists keep the boxes their assets give them, ours included: each call's GOT load takes stock's dummy_destroy (0x72bd8c,
+    # lists keep the boxes their assets give them, ours included: each call's GOT load takes stock's dummy_destroy (0x72fd3c,
     # which returns 0) instead of widget_move_resize or widget_resize.
     for address, instruction in AUDIT['navbar_resize_calls']['sites']:
         word(int(address, 16), int(instruction, 16), DUMMY_LOAD, AUDIT['navbar_resize_calls']['purpose'])
     # Playlist page's Import/Export tiles: no icon (0 wide), the label spans the 164px tile in
-    # stock's centred s_scrlabel_white24c (0x77c990) instead of 91px after the icon.
-    for icon, style in ((0x4b56c0, 0x4b5748), (0x4b57e8, 0x4b5874)):
+    # stock's centred s_scrlabel_white24c (0x780970) instead of 91px after the icon.
+    for icon, style in ((0x4b5830, 0x4b58b8), (0x4b5958, 0x4b59e4)):
         word(icon, 0x24070032, 0x24070000, 'playlist tile icon width 0')
         word(icon + 0x54, 0x2407005b, 0x240700a4, 'playlist tile label spans the tile')
         word(icon + 0x60, 0x2405003f, 0x24050000, 'playlist tile label at the tile edge')
-        word(style, 0x2505c434, 0x25050000 | 0x77c990 & 0xffff, 'playlist tile label centred')
-    # iPod settings rows: the list_view layouter's layout slot (data, vtable 0x93a4bc + 8).
+        word(style, 0x25050414, 0x25050000 | 0x780970 & 0xffff, 'playlist tile label centred')
+    # iPod settings rows: the list_view layouter's layout slot (data, vtable 0x93fae4 + 8).
     word(inc('LIST_VIEW_LAYOUT_SLOT'), inc('LIST_VIEW_LAYOUT'), symbols['ipod_list_layout'],
          'settings lists stack SET_ROW rows and map their children')
     # toolsTimeItoa's formats, as an iPod writes times: 0:02 and 1:02:03, not 00:02 and 01:02:03.
-    for address, old, new in ((0x78bba0, 0x64323025, 0x253a6425), (0x78bba4, 0x3230253a, 0x3a643230),
-                              (0x78bba8, 0x30253a64, 0x64323025), (0x78bbac, 0x00006432, 0),
-                              (0x78bbb0, 0x64323025, 0x253a6425), (0x78bbb4, 0x3230253a, 0x00643230),
-                              (0x78bbb8, 0x00000064, 0)):
+    for address, old, new in ((0x790948, 0x64323025, 0x253a6425), (0x79094c, 0x3230253a, 0x3a643230),
+                              (0x790950, 0x30253a64, 0x64323025), (0x790954, 0x00006432, 0),
+                              (0x790958, 0x64323025, 0x253a6425), (0x79095c, 0x3230253a, 0x00643230),
+                              (0x790960, 0x00000064, 0)):
         word(address, old, new, 'times without a leading zero')
     # home_page_init's memory-play resume opens Now Playing; outside car mode it runs the page's player_start alone.
-    word(0x534cf8, 0x0320f809, jal(symbols['ringnav_boot']),
+    word(0x5387f8, 0x0320f809, jal(symbols['ringnav_boot']),
          'boot resume restores the queue paused and stays on Home')
     # Stock skips that resume with Require Output on (bnez g_block_withoutphone_flag), whatever is connected.
-    word(0x534c4c, 0x1440003c, 0, 'boot resume with Require Output on')
+    word(0x53874c, 0x1440003c, 0, 'boot resume with Require Output on')
     return changes

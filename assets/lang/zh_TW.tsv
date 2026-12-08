@@ -422,15 +422,12 @@ Sort: Recently Added	Sort: Recently Added	排序: 最近加入
 Sort: Most Played	Sort: Most Played	排序: 最常播放
 Sort: Random	Sort: Random	排序: 隨機
 Sort: Year	Sort: Year	排序: 年份
-%u song	%u song	%u 首歌曲
-%u songs	%u songs	%u 首歌曲
 All albums	All albums	所有專輯
 Albums	Albums	專輯
 Preparing artwork… %d/%d	Preparing artwork… %d/%d	正在準備封面… %d/%d
 Update Library first	Update Library first	請先更新音樂庫
 Cancel	Cancel	取消
 File not found	File not found	找不到檔案
-Missing	Missing	遺失
 %u Song	%u Song	%u 首歌曲
 %u Songs	%u Songs	%u 首歌曲
 %u Album	%u Album	%u 張專輯
@@ -503,22 +500,7 @@ Clear All Downloads…	Clear All Downloads…	清除所有下載…
 Remove Downloads?	Remove Downloads?	移除下載項目？
 Keeps settings	Keeps settings	保留設定
 Remove	Remove	移除
-%02ds	%02ds	%02d 秒
-%ds	%ds	%d 秒
-Era unavailable	Era unavailable	無法取得年代資料
-Album not found	Album not found	找不到專輯
-%u album	%u album	%u 張專輯
-%u albums	%u albums	%u 張專輯
 Play All	Play All	播放全部
-Every song, shuffled	Every song, shuffled	隨機播放所有歌曲
-Decades	Decades	年代
-Years	Years	年份
-Era	Era	時期
-No dated albums yet	No dated albums yet	尚無標註年份的專輯
-Long Songs	Long Songs	長篇曲目
-No songs over 10 minutes	No songs over 10 minutes	無超過 10 分鐘的歌曲
-Measuring songs… %d/%d	Measuring songs… %d/%d	正在掃描歌曲… %d/%d
-Measuring songs…	Measuring songs…	正在掃描歌曲…
 Name	Name	名稱
 Artist	Artist	演出者
 Year Ascending	Year Ascending	年份（由舊到新）
@@ -557,16 +539,9 @@ Volume only	Volume only	僅音量
 Charge Limit (%u%%)	Charge Limit (%u%%)	充電上限 (%u%%)
 Wake: Single Press	Wake: Single Press	喚醒: 單按
 Wake: Double Press	Wake: Double Press	喚醒: 雙按
-Artist View: Grid	Artist View: Grid	演出者檢視: 格狀
-Artist View: Cover Flow	Artist View: Cover Flow	演出者檢視: Cover Flow
-Artist View: List	Artist View: List	演出者檢視: 清單
-Year Order: Newest First	Year Order: Newest First	年份順序: 由新到舊
-Year Order: Oldest First	Year Order: Oldest First	年份順序: 由舊到新
 Artists: Artist	Artists: Artist	演出者分組: 演出者
 Artists: Album Artist	Artists: Album Artist	演出者分組: 專輯演出者
 Resume on Connect	Resume on Connect	連線時自動續播
-Artist Album Order: Year	Artist Album Order: Year	演出者專輯順序: 年份
-Artist Album Order: A–Z	Artist Album Order: A–Z	演出者專輯順序: A–Z
 Volume Guard	Volume Guard	音量防護
 Hold Return: Now Playing	Hold Return: Now Playing	長按返回鍵: 播放中
 Hold Return: Home	Hold Return: Home	長按返回鍵: 主畫面
@@ -580,16 +555,11 @@ Smart Wi-Fi	Smart Wi-Fi	智慧 Wi-Fi
 Enlarged Album Art	Enlarged Album Art	放大專輯封面
 Folder Album Cover	Folder Album Cover	資料夾專輯封面
 Fast Navigation	Fast Navigation	快速導覽
-Playlist View: List	Playlist View: List	播放清單檢視: 清單
-Playlist View: Cover Flow	Playlist View: Cover Flow	播放清單檢視: Cover Flow
 Scan Song Durations	Scan Song Durations	掃描歌曲長度
 Position Bar	Position Bar	位置指示列
 Hide Streaming	Hide Streaming	隱藏串流
 Hide Folder	Hide Folder	隱藏資料夾
 Update Notifications	Update Notifications	更新通知
-Album View: List	Album View: List	專輯檢視: 清單
-Album View: Grid	Album View: Grid	專輯檢視: 格狀
-Hide Hi-Res	Hide Hi-Res	隱藏 Hi-Res
 Receive Audio	Receive Audio	接收藍牙音訊
 Log Failed Artwork	Log Failed Artwork	記錄封面讀取失敗
 Hide Duplicate Albums	Hide Duplicate Albums	隱藏重複專輯
@@ -648,7 +618,6 @@ Shortcut: %s	Shortcut: %s	捷徑: %s
 Rounded Corners	Rounded Corners	圓角風格
 Smart Awake	Smart Awake	智慧喚醒
 Click With Headphones	Click With Headphones	接耳機時保留按鍵音
-Single Press Scrub	Single Press Scrub	單按拖曳進度
 Time in Title	Time in Title	標題顯示時間
 Restart to apply?	Restart to apply?	立即重新啟動以套用？
 Restart	Restart	重新啟動
@@ -918,7 +887,6 @@ Previous Album	Previous Album	上一張專輯
 Resume	Resume	繼續播放
 View Queue	View Queue	檢視播放佇列
 More…	More…	更多…
-New Playlist	New Playlist	新增播放清單
 Sort By…	Sort By…	排序方式…
 Group by: Folder	Group by: Folder	分組方式: 資料夾
 Group by: Album	Group by: Album	分組方式: 專輯
@@ -1022,8 +990,6 @@ Show this description overlay after lingering 1.5 seconds on a settings option.	
 Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	選擇狀態列的電池電量顯示方式。
 Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	在狀態列標題區顯示目前時間。
 Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	隱藏不常用的項目，例如串流或資料夾。
-Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	瀏覽演出者專輯時選擇格狀、Cover Flow 或清單檢視。
-Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	以經典清單或 Cover Flow 瀏覽播放清單。
 Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	選擇 Cover Flow 中的專輯排序方式。
 Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	下次開啟 Cover Flow 時重新建立專輯封面快取。
 Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	顯示字母索引並加速大型音樂庫的捲動瀏覽。
@@ -1055,11 +1021,7 @@ Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-s
 Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	選擇 DAC 數位重建濾波器特性。
 Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	選擇 DSD 音訊串流的解碼與輸出方式。
 Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	設定 USB DAC 音訊輸出與硬體音量行為。
-Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	設定演出者標籤、專輯清單/格狀檢視、排序與資料夾根目錄。
 Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	依曲目演出者或專輯演出者標籤分組演出者。
-Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	在清單（含年份 · 演出者）與封面格狀間切換專輯檢視。
-Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	依發行年份或 A–Z 字母順序排列演出者的專輯。
-Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	依年份由新到舊或由舊到新排列專輯。
 Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	音樂庫專輯預設排序：名稱、演出者、年份或最近加入。
 Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	音樂庫歌曲預設排序：標題、演出者、專輯或年份。
 Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	演出者專輯預設排序：年份或名稱。
@@ -1097,7 +1059,6 @@ Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode betw
 Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	調整播放速度（1x、1.25x、1.5x、2x），僅適用於 48 kHz 以下檔案。
 Add the current track to a playlist.	Add the current track to a playlist.	將目前曲目加入播放清單。
 Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	搜尋並下載此曲目的專輯封面與歌詞。
-Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	開啟等化器以設定 PEQ、三段式或預設曲線。
 Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	夜間調暖螢幕色溫（關閉、開啟或自動 19:00–7:00）。
 Select a setting to adjust.	Select a setting to adjust.	選擇要調整的設定項目。
 Sleep Timer: %d min	Sleep Timer: %d min	睡眠定時器: %d 分鐘
@@ -1142,11 +1103,9 @@ Angled Cover	Angled Cover	斜角封面
 Format & Bitrate	Format & Bitrate	格式與位元率
 Library on Home	Library on Home	主畫面顯示音樂庫
 Row Preview	Row Preview	項目即時預覽
-Rated Albums	Rated Albums	已評分專輯
 Podcasts	Podcasts	Podcast
 Audiobooks	Audiobooks	有聲書
 None	None	無
-Rated Artists	Rated Artists	已評分演出者
 Play a Tidal album or playlist first	Play a Tidal album or playlist first	請先播放 Tidal 專輯或播放清單
 Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	下載中 %u / %u，按任意鍵停止
 Download Playing Songs	Download Playing Songs	下載播放中歌曲
@@ -1261,3 +1220,22 @@ Phoenix	Phoenix	鳳凰城
 Kolkata	Kolkata	加爾各答
 Brisbane	Brisbane	布里斯本
 Auckland	Auckland	奧克蘭
+Adjust Bluetooth headset output volume and initial level.	Adjust Bluetooth headset output volume and initial level.	調整藍牙耳機輸出音量與初始音量。
+Audio & Controls	Audio & Controls	音訊與控制
+Audio Codec	Audio Codec	音訊編解碼器
+Available Devices	Available Devices	可用裝置
+Bluetooth device name shown when pairing or receiving audio.	Bluetooth device name shown when pairing or receiving audio.	配對或接收音訊時顯示的藍牙裝置名稱。
+Choose the Bluetooth audio codec and LDAC bitrate priority.	Choose the Bluetooth audio codec and LDAC bitrate priority.	選擇藍牙音訊編解碼器與 LDAC 位元率優先度。
+Connect a Bluetooth headset to adjust	Connect a Bluetooth headset to adjust	請先連接藍牙耳機
+Connection	Connection	連線
+Device Name	Device Name	裝置名稱
+Devices	Devices	裝置
+Headset Volume	Headset Volume	耳機音量
+MAX	MAX	最大
+Max	Max	最大
+No Headset Connected	No Headset Connected	未連接耳機
+Paired Devices	Paired Devices	已配對裝置
+Scan for Devices	Scan for Devices	掃描裝置
+Search nearby Bluetooth headphones and speakers in pairing mode.	Search nearby Bluetooth headphones and speakers in pairing mode.	搜尋附近處於配對模式的藍牙耳機與喇叭。
+USED	USED	已用
+its hardware volume.	its hardware volume.	以調整其硬體音量。

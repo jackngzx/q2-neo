@@ -5,7 +5,7 @@
  * sorted manifest (/mnt/data/q2-scan-manifest), skip unchanged files completely, delete removed
  * rows via the songtable_fileurl index, refresh modified files in place (preserving id and
  * time_create), and insert only newly added files (or dirty CUE/ISO folders) through stock's own
- * tools_insert_song_to_db (0x5da07c) / tools_scan_folder_list (0x5d6520).
+ * tools_insert_song_to_db (0x5de02c) / tools_scan_folder_list (0x5da4d0).
  *
  * When no manifest exists yet, songtable is empty, or the user triggers Full Library Scan, runs a
  * fast single-pass full rebuild (no O(D^2) parent directory re-reads and no per-file usleep) and
@@ -1032,7 +1032,7 @@ int fast_scan_all(int (*stock)(void *, void *), void *a, void *b) {
     return failed ? -1 : 1;
 }
 
-/* Update Library page (updatemusic_page_init, 0x542514): relabel stock's Scan music now row to
+/* Update Library page (updatemusic_page_init, 0x546014): relabel stock's Scan music now row to
  * "Quick Library Scan" and append a 4th row "Full Library Scan" below Scan specified folders that
  * sets force_full_flag and triggers stock's own scan click. */
 extern int stock_updatemusic_init_trampoline(widget_t *win, void *ctx);

@@ -422,15 +422,12 @@ Sort: Recently Added	Sort: Recently Added	เรียง: เพิ่มล่
 Sort: Most Played	Sort: Most Played	เรียง: เล่นบ่อยที่สุด
 Sort: Random	Sort: Random	เรียง: สุ่ม
 Sort: Year	Sort: Year	เรียง: ปี
-%u song	%u song	%u เพลง
-%u songs	%u songs	%u เพลง
 All albums	All albums	ทุกอัลบั้ม
 Albums	Albums	อัลบั้ม
 Preparing artwork… %d/%d	Preparing artwork… %d/%d	กำลังเตรียมปก… %d/%d
 Update Library first	Update Library first	อัปเดตคลังเพลงก่อน
 Cancel	Cancel	ยกเลิก
 File not found	File not found	ไม่พบไฟล์
-Missing	Missing	ไม่พบข้อมูล
 %u Song	%u Song	%u เพลง
 %u Songs	%u Songs	%u เพลง
 %u Album	%u Album	%u อัลบั้ม
@@ -503,22 +500,7 @@ Clear All Downloads…	Clear All Downloads…	ล้างรายการด�
 Remove Downloads?	Remove Downloads?	ลบรายการดาวน์โหลด?
 Keeps settings	Keeps settings	คงการตั้งค่าไว้
 Remove	Remove	ลบออก
-%02ds	%02ds	%02d วิ
-%ds	%ds	%d วิ
-Era unavailable	Era unavailable	ไม่มีข้อมูลยุคสมัย
-Album not found	Album not found	ไม่พบอัลบั้ม
-%u album	%u album	%u อัลบั้ม
-%u albums	%u albums	%u อัลบั้ม
 Play All	Play All	เล่นทั้งหมด
-Every song, shuffled	Every song, shuffled	สุ่มเล่นทุกเพลง
-Decades	Decades	ทศวรรษ
-Years	Years	ปี
-Era	Era	ยุคสมัย
-No dated albums yet	No dated albums yet	ยังไม่มีอัลบั้มที่ระบุปี
-Long Songs	Long Songs	เพลงยาว
-No songs over 10 minutes	No songs over 10 minutes	ไม่มีเพลงที่ยาวเกิน 10 นาที
-Measuring songs… %d/%d	Measuring songs… %d/%d	กำลังวัดเพลง… %d/%d
-Measuring songs…	Measuring songs…	กำลังวัดเพลง…
 Name	Name	ชื่อ
 Artist	Artist	ศิลปิน
 Year Ascending	Year Ascending	ปี (เก่าไปใหม่)
@@ -557,16 +539,9 @@ Volume only	Volume only	เฉพาะระดับเสียง
 Charge Limit (%u%%)	Charge Limit (%u%%)	จำกัดการชาร์จ (%u%%)
 Wake: Single Press	Wake: Single Press	ปลุกจอ: กดครั้งเดียว
 Wake: Double Press	Wake: Double Press	ปลุกจอ: กดสองครั้ง
-Artist View: Grid	Artist View: Grid	มุมมองศิลปิน: ตาราง
-Artist View: Cover Flow	Artist View: Cover Flow	มุมมองศิลปิน: Cover Flow
-Artist View: List	Artist View: List	มุมมองศิลปิน: รายการ
-Year Order: Newest First	Year Order: Newest First	เรียงปี: ใหม่ไปเก่า
-Year Order: Oldest First	Year Order: Oldest First	เรียงปี: เก่าไปใหม่
 Artists: Artist	Artists: Artist	ศิลปิน: ศิลปินเพลง
 Artists: Album Artist	Artists: Album Artist	ศิลปิน: ศิลปินอัลบั้ม
 Resume on Connect	Resume on Connect	เล่นต่อเมื่อเชื่อมต่อ
-Artist Album Order: Year	Artist Album Order: Year	เรียงอัลบั้มศิลปิน: ปี
-Artist Album Order: A–Z	Artist Album Order: A–Z	เรียงอัลบั้มศิลปิน: A–Z
 Volume Guard	Volume Guard	ป้องกันเร่งเสียง
 Hold Return: Now Playing	Hold Return: Now Playing	กดย้อนกลับค้าง: กำลังเล่น
 Hold Return: Home	Hold Return: Home	กดย้อนกลับค้าง: หน้าแรก
@@ -580,16 +555,11 @@ Smart Wi-Fi	Smart Wi-Fi	Smart Wi-Fi
 Enlarged Album Art	Enlarged Album Art	ขยายปกอัลบั้ม
 Folder Album Cover	Folder Album Cover	ปกอัลบั้มในโฟลเดอร์
 Fast Navigation	Fast Navigation	เลื่อนนำทางเร็ว
-Playlist View: List	Playlist View: List	มุมมองเพลย์ลิสต์: รายการ
-Playlist View: Cover Flow	Playlist View: Cover Flow	มุมมองเพลย์ลิสต์: Cover Flow
 Scan Song Durations	Scan Song Durations	สแกนความยาวเพลง
 Position Bar	Position Bar	แถบตำแหน่ง
 Hide Streaming	Hide Streaming	ซ่อนสตรีมมิง
 Hide Folder	Hide Folder	ซ่อนโฟลเดอร์
 Update Notifications	Update Notifications	แจ้งเตือนอัปเดต
-Album View: List	Album View: List	มุมมองอัลบั้ม: รายการ
-Album View: Grid	Album View: Grid	มุมมองอัลบั้ม: ตาราง
-Hide Hi-Res	Hide Hi-Res	ซ่อน Hi-Res
 Receive Audio	Receive Audio	รับสัญญาณเสียง
 Log Failed Artwork	Log Failed Artwork	บันทึกปกที่โหลดไม่ได้
 Hide Duplicate Albums	Hide Duplicate Albums	ซ่อนอัลบั้มซ้ำ
@@ -648,7 +618,6 @@ Shortcut: %s	Shortcut: %s	ทางลัด: %s
 Rounded Corners	Rounded Corners	มุมโค้งมน
 Smart Awake	Smart Awake	เปิดจออัจฉริยะ
 Click With Headphones	Click With Headphones	เสียงคลิกเมื่อเสียบหูฟัง
-Single Press Scrub	Single Press Scrub	กดครั้งเดียวเพื่อกรอเพลง
 Time in Title	Time in Title	แสดงเวลาในแถบชื่อ
 Restart to apply?	Restart to apply?	รีสตาร์ทเพื่อใช้งาน?
 Restart	Restart	รีสตาร์ท
@@ -918,7 +887,6 @@ Previous Album	Previous Album	อัลบั้มก่อนหน้า
 Resume	Resume	เล่นต่อ
 View Queue	View Queue	ดูคิวเล่น
 More…	More…	เพิ่มเติม…
-New Playlist	New Playlist	สร้างเพลย์ลิสต์
 Sort By…	Sort By…	เรียงตาม…
 Group by: Folder	Group by: Folder	จัดกลุ่มตาม: โฟลเดอร์
 Group by: Album	Group by: Album	จัดกลุ่มตาม: อัลบั้ม
@@ -1022,8 +990,6 @@ Show this description overlay after lingering 1.5 seconds on a settings option.	
 Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	เลือกรูปแบบการแสดงแบตเตอรี่บนแถบสถานะ
 Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	แสดงเวลาปัจจุบันในพื้นที่ชื่อเรื่องของแถบสถานะ
 Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	ซ่อนหมวดที่ไม่ได้ใช้ เช่น สตรีมมิง หรือ โฟลเดอร์
-Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	เลือกเลย์เอาต์แบบตาราง Cover Flow หรือรายการเมื่อดูอัลบั้มของศิลปิน
-Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	ดูเพลย์ลิสต์แบบรายการคลาสสิกหรือ Cover Flow
 Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	เลือกลำดับการเรียงอัลบั้มใน Cover Flow
 Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	สร้างแคชปกอัลบั้ม Cover Flow ใหม่ในครั้งถัดไปที่เปิด
 Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	แสดงตัวอักษรข้ามหมวดและเร่งความเร็วการเลื่อนในคลังเพลงขนาดใหญ่
@@ -1055,11 +1021,7 @@ Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-s
 Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	เลือกลักษณะฟิลเตอร์ดิจิทัลของชิป DAC
 Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	เลือกวิธีถอดรหัสและส่งออกสัญญาณเสียง DSD
 Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	ตั้งค่าเอาต์พุตเสียง USB DAC และการควบคุมระดับเสียง
-Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	ตั้งค่าแท็กศิลปิน มุมมองอัลบั้ม การเรียงลำดับ และโฟลเดอร์หลัก
 Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	จัดกลุ่มศิลปินตามแท็กศิลปินเพลงหรือศิลปินอัลบั้ม
-Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	สลับ คลังเพลง -> อัลบั้ม ระหว่างรายการ (ปี · ศิลปิน) กับตารางปก
-Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	เรียงอัลบั้มของศิลปินตามปีหรือตามตัวอักษร A-Z
-Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	เรียงอัลบั้มตามปีจากใหม่ไปเก่าหรือเก่าไปใหม่
 Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	การเรียงเริ่มต้นของ คลังเพลง -> อัลบั้ม: ชื่อ ศิลปิน ปี หรือเพิ่มล่าสุด
 Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	การเรียงเริ่มต้นของ คลังเพลง -> เพลง: ชื่อเพลง ศิลปิน อัลบั้ม หรือปี
 Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	การเรียงเริ่มต้นสำหรับอัลบั้มของศิลปิน: ปี หรือชื่อ
@@ -1097,7 +1059,6 @@ Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode betw
 Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	ปรับความเร็วเล่น (1x, 1.25x, 1.5x, 2x) ใช้ได้เฉพาะไฟล์ต่ำกว่า 48 kHz
 Add the current track to a playlist.	Add the current track to a playlist.	เพิ่มเพลงที่กำลังเล่นลงในเพลย์ลิสต์
 Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	ค้นหาและดาวน์โหลดปกอัลบั้มและเนื้อเพลงสำหรับแทร็กนี้
-Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	เปิดอีควอไลเซอร์เพื่อปรับ PEQ, 3 แบนด์ หรือพรีเซ็ต
 Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	ปรับสีหน้าจอให้อุ่นในตอนกลางคืน (ปิด เปิด หรืออัตโนมัติ 19:00-7:00)
 Select a setting to adjust.	Select a setting to adjust.	เลือกการตั้งค่าที่ต้องการปรับ
 Sleep Timer: %d min	Sleep Timer: %d min	ตั้งเวลาปิด: %d นาที
@@ -1142,11 +1103,9 @@ Angled Cover	Angled Cover	ปกเอียงมีมิติ
 Format & Bitrate	Format & Bitrate	รูปแบบและบิตเรต
 Library on Home	Library on Home	คลังเพลงบนหน้าแรก
 Row Preview	Row Preview	ตัวอย่างแถวเมนู
-Rated Albums	Rated Albums	อัลบั้มติดดาว
 Podcasts	Podcasts	พอดแคสต์
 Audiobooks	Audiobooks	หนังสือเสียง
 None	None	ไม่มี
-Rated Artists	Rated Artists	ศิลปินติดดาว
 Play a Tidal album or playlist first	Play a Tidal album or playlist first	เล่นอัลบั้มหรือเพลย์ลิสต์ TIDAL ก่อน
 Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	กำลังโหลด %u จาก %u กดเพื่อหยุด
 Download Playing Songs	Download Playing Songs	ดาวน์โหลดเพลงที่กำลังเล่น
@@ -1261,3 +1220,22 @@ Phoenix	Phoenix	ฟีนิกซ์
 Kolkata	Kolkata	โกลกาตา
 Brisbane	Brisbane	บริสเบน
 Auckland	Auckland	โอ๊คแลนด์
+Adjust Bluetooth headset output volume and initial level.	Adjust Bluetooth headset output volume and initial level.	ปรับระดับเสียงออกและระดับเสียงเริ่มต้นของหูฟังบลูทูธ
+Audio & Controls	Audio & Controls	เสียงและการควบคุม
+Audio Codec	Audio Codec	ตัวแปลงสัญญาณเสียง
+Available Devices	Available Devices	อุปกรณ์ที่พร้อมเชื่อมต่อ
+Bluetooth device name shown when pairing or receiving audio.	Bluetooth device name shown when pairing or receiving audio.	ชื่ออุปกรณ์บลูทูธที่แสดงเมื่อจับคู่หรือรับเสียง
+Choose the Bluetooth audio codec and LDAC bitrate priority.	Choose the Bluetooth audio codec and LDAC bitrate priority.	เลือกตัวแปลงสัญญาณเสียงบลูทูธและลำดับความสำคัญบิตเรต LDAC
+Connect a Bluetooth headset to adjust	Connect a Bluetooth headset to adjust	เชื่อมต่อหูฟังบลูทูธเพื่อปรับ
+Connection	Connection	การเชื่อมต่อ
+Device Name	Device Name	ชื่ออุปกรณ์
+Devices	Devices	อุปกรณ์
+Headset Volume	Headset Volume	ระดับเสียงหูฟัง
+MAX	MAX	สูงสุด
+Max	Max	สูงสุด
+No Headset Connected	No Headset Connected	ไม่ได้เชื่อมต่อหูฟัง
+Paired Devices	Paired Devices	อุปกรณ์ที่จับคู่แล้ว
+Scan for Devices	Scan for Devices	ค้นหาอุปกรณ์
+Search nearby Bluetooth headphones and speakers in pairing mode.	Search nearby Bluetooth headphones and speakers in pairing mode.	ค้นหาหูฟังและลำโพงบลูทูธใกล้เคียงในโหมดจับคู่
+USED	USED	ใช้ไป
+its hardware volume.	its hardware volume.	ระดับเสียงของตัวหูฟัง

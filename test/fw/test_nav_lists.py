@@ -674,9 +674,9 @@ def test_a_picker_opens_on_its_current_option(fw, ui):
     assert again.selected == 2
 
 
-@pytest.mark.parametrize('name', ['sysset_page', 'display_page', 'localmusic_page', 'rated_page', 'longsongs_page'])
+@pytest.mark.parametrize('name', ['sysset_page', 'display_page', 'localmusic_page', 'rated_page'])
 def test_a_fixed_menu_opened_forward_starts_at_its_top(fw, ui, name):
-    """The iPod's rule: a settings menu (and Library, Most Played, Ratings' lists, Long Songs) opened again starts on
+    """The iPod's rule: a settings menu (and Library, Most Played, Ratings' lists) opened again starts on
     its first row, so Loved never opens on a row left in Top Rated (both rated_page); the page a Return shows keeps its
     row, as it keeps its view."""
     page = chosen(fw, ui, Page(ui, titles(20), name=name), 5)
@@ -687,13 +687,6 @@ def test_a_fixed_menu_opened_forward_starts_at_its_top(fw, ui, name):
     ui.top = page.win  # Return: the window under it, its view as it was
     paint(fw, page)
     assert page.selected == 5
-    if name == 'longsongs_page':  # its measured list replaces "Measuring songs…" in the same window
-        later = Page(ui, ['Cancel'], name=name)
-        paint(fw, later)
-        later.win.children.remove(later.view)
-        later.view = scroll_list(ui, later.win, titles(20))
-        paint(fw, later)
-        assert later.selected == 0
 
 
 def test_a_sliding_page_arrives_on_its_row_without_a_glide(fw, ui):
@@ -808,7 +801,7 @@ def test_a_held_power_key_leaves_only_its_shutdown_prompt_the_wheel(fw, ui):
 
 @pytest.mark.parametrize('flag', ['g_power_longkey', 'g_ingore_bootkey_flag', 'guard'])
 def test_the_release_that_ends_the_hold_leaves_the_shutdown_prompt_its_centre(fw, ui, flag):
-    """V1.36's confirm keeps every Centre release from on_wm_keyup_fun, which cleared the hold's flags."""
+    """V1.39's confirm keeps every Centre release from on_wm_keyup_fun, which cleared the hold's flags."""
     def flags():
         return (fw.var('g_power_longkey', C.c_ubyte).value, fw.var('g_ingore_bootkey_flag', C.c_ubyte).value,
                 C.string_at(O['BOOT_KEY_GUARD'], 1)[0])
@@ -1965,23 +1958,6 @@ def test_the_albums_shortcut_opens_all_albums(fw):
     fw.mock('navigator_to_with_context', lambda name, ctx, *_: seen.append((C.string_at(name), C.c_int.from_address(ctx).value)))
     fw.fn('home_shortcut_open', C.c_int, C.c_void_p, C.c_void_p)(None, None)
     assert seen == [(b'localmusic/album_page', O['CLASS_ALBUMS'])]
-
-
-@pytest.mark.parametrize('light', [0, 1])
-def test_unflip_finds_the_grey_light_mode_draws_as_v(fw, light):
-    theme(fw, 0, LIGHT=light)
-    unflip = fw.fn('unflip', C.c_uint, C.c_uint)
-    flip_v = fw.fn('flip_v', C.c_uint, C.c_uint, C.c_uint, C.c_uint)
-    flip = fw.fn('flip', C.c_uint, C.c_uint)
-    paper, ink = flip(0xff000000) & 255, flip(0xffffffff) & 255  # where black and white go
-    for v in range(256):
-        u = unflip(v)
-        if not light:
-            assert u == v
-        elif ink <= v <= paper:
-            assert abs(flip_v(u, paper, ink) - v) <= 1 and 0 <= u <= 255
-        else:
-            assert u == (255 if v < ink else 0)  # past the ends: the nearest Light Mode can draw
 
 
 # Pills and gradients.

@@ -1051,7 +1051,7 @@ def test_the_headsets_level_is_read_at_its_pace(fw, lit, failed, limit, gap):
 
 @pytest.mark.parametrize('limit, want', [(100, reads_as(100)), (60, 60)])
 def test_the_headsets_own_keys_move_the_q2s_volume_to_the_limit(fw, stock_bytes, limit, want):
-    level = stock_bytes(0xa4cbb5, 1)  # stock responseSetVolume's level
+    level = stock_bytes(0xa527f5, 1)  # stock responseSetVolume's level
     vol = VolPoll(fw, limit=limit, volume=40)
     vol.headset.level = 100
     vol.poll()
@@ -1061,7 +1061,7 @@ def test_the_headsets_own_keys_move_the_q2s_volume_to_the_limit(fw, stock_bytes,
 
 
 def test_the_volume_dialogs_slider_follows_the_headset(fw, stock_bytes):
-    stock_bytes(0xa4cbb5, 1)
+    stock_bytes(0xa527f5, 1)
     vol = VolPoll(fw, volume=40)
     name = C.create_string_buffer(b'volume_dialog')
     fw.mock('window_manager_get_top_window', lambda *_: 0x5100)
@@ -1243,7 +1243,7 @@ def test_dark_the_window_manager_paints_only_an_animation(fw, lit, animating, pa
     assert wm.call(wm.p) == 0 and len(wm.painted) == painted
 
 
-NP_UPDATE = 0x53cf08  # Now Playing's update: (window, force); the title, artist, heart and lyric rows only forced or flagged
+NP_UPDATE = 0x540a28  # Now Playing's update: (window, force); the title, artist, heart and lyric rows only forced or flagged
 
 
 class NowPlayingFront:
@@ -1996,25 +1996,6 @@ def test_a_tick_while_a_page_slides_is_held_and_replayed(fw, keys):
     keys.clock.now += 50
     assert ui.fire(timer=timers[0]) == 8 and sv.ints[SEL] == 1
     assert ui.fire(timer=timers[0]) == 0 and sv.ints[SEL] == 2 and not ui.due('navigation__replay_wheel')
-
-
-def test_a_landing_drops_the_held_ticks(fw, keys, st):
-    """drop_held, from land_start: ticks held before a tap's pick on Cover Flow's panel are not replayed into the
-    landing, where land_key would read one as a fresh turn and end it."""
-    ui = Ui(fw)
-    sv = list_page(ui)
-    select(fw, sv, 0)
-    ui.animating = 1
-    keys(KEY_NEXT, 5)
-    keys(KEY_NEXT, 5)
-    land = fw.var('coverflow_land__land', Land)
-    land.front, land.ms, land.len = LIBC.calloc(4, 1), -1, 400  # the pick: its press under way
-    fw.fn('drop_held', None)()
-    ui.animating = 0
-    keys.clock.now += 50
-    assert ui.fire('navigation__replay_wheel') == 0 and not ui.due('navigation__replay_wheel')
-    assert land.front and sv.ints[SEL] == 0  # the landing stays; the list didn't move
-    fw.fn('coverflow_land__land_end', None)()
 
 
 def test_a_reversal_drops_the_held_ticks(fw, keys, st):

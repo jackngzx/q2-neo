@@ -145,9 +145,7 @@ static int neo_section_of(widget_t *top) {
         !tk_strcmp(name, "coverflow_page") || !tk_strcmp(name, "search_dialog") ||
         !tk_strcmp(name, "rotarysearch_page") || !tk_strcmp(name, "upnext_page") ||
         !tk_strcmp(name, "albumdetail_page") || !tk_strcmp(name, "mostplayed_page") ||
-        !tk_strcmp(name, "era_page") || !tk_strcmp(name, "era_albums_page") ||
-        !tk_strcmp(name, "longsongs_page") || !tk_strcmp(name, "shuffle_page") ||
-        !tk_strcmp(name, "chapters_page"))
+        !tk_strcmp(name, "shuffle_page") || !tk_strcmp(name, "chapters_page"))
         return NEO_SEC_MUSIC;
     return NEO_SEC_SYSTEM;
 }

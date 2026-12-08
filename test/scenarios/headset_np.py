@@ -66,7 +66,7 @@ m.ears(3); assert m.playing; m.command(163); assert m.actions[-1]==(1,'local_nex
 for owner,page,want in ((3,'radionp_page',[(3,O['KEY_PLAY'])]),(3,'tidal_downloads',[(1,'pause')]),(3,'home_page',[(3,O['KEY_PLAY'])])):
     m=HeadsetMachine(owner); m.top=m.node('window',page,[])
     m.fn('media_key',O['KEY_PLAY']); assert m.actions==want,(page,m.actions); passed()
-# Require Output (docs/internals.md): stock V1.36's switch lets nothing start with no output connected, and Q2 Neo's
+# Require Output (docs/internals.md): stock V1.39's switch lets nothing start with no output connected, and Q2 Neo's
 # own starts ask stock's check_forbid_play_no_headset, as stock's do. Everywhere else this suite and test/fw answer for
 # that function; from here to Resume on connect stock's own code answers. First the gate alone, on both builds: it
 # refuses only with the switch on, outside test mode, and no output, which is a Bluetooth link with its codec up, a

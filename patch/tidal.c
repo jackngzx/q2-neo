@@ -77,8 +77,8 @@ static struct {
 } td __attribute__((section(".scratch")));
 static volatile int td_tag_pid __attribute__((section(".scratch")));
 
-/* mcl_tidalStartPlayer's only caller, the stream-URL thread (0x487b28), keeps its own copy of the
- * song id it fetched in $s2 from 0x48721c until it frees it after the call, so a skip that has
+/* mcl_tidalStartPlayer's only caller, the stream-URL thread (0x487ca8), keeps its own copy of the
+ * song id it fetched in $s2 from 0x48739c until it frees it after the call, so a skip that has
  * already rewritten tidalsongid can't file one track's stream under another's id. $s4 is its first
  * reply's file. For a song Download All asked for (tidal_play returns 1) the thread goes on at its
  * id's free (TIDAL_ALL_RET), past its own ending for a song started: a paused start's pause,
@@ -370,7 +370,7 @@ int tidal_play(const char *url, const char *id, const char *reply) {
      * dropped before the thread took it is over at the thread's next answer, this one. */
     int all = id && *td.asked && !strcmp(id, td.asked), mine = all && !td.dropped, start = 0;
     if (all || td.dropped) *td.asked = 0, td.dropped = 0;
-    /* The thread's favourites check (tidalCheckIsUserFavorites, 0x4873f4) was of this song: the
+    /* The thread's favourites check (tidalCheckIsUserFavorites, 0x487574) was of this song: the
      * heart is the playing one's again. Its reply file and its flag, which the ending passed over
      * would have seen to, go here; a song to play asked for since keeps the flag it set. */
     if (all) isFav_playing = td.fav, unlink(reply);
@@ -514,13 +514,13 @@ int ringnav_tidal_favs(void *offset) {
 
 extern int stock_tidaltrack_trampoline(void *a, void *b, void *c, void *d);
 /* get_tidal_trackurl: any Tidal track asked for (a queue restored at power-on, a pick in Now
- * Playing) wakes the stream thread, after stock has set its flag (0x484018). */
+ * Playing) wakes the stream thread, after stock has set its flag (0x484198). */
 int ringnav_tidal_track(void *a, void *b, void *c, void *d) {
     /* A song to play comes before one Download All asked for: the fetch in flight's answer
      * tidal_play passes over (dropped), its flag is cleared, which stock raises again for its own
-     * song (0x484018) and offline leaves down, so the thread doesn't fetch that song again, and
+     * song (0x484198) and offline leaves down, so the thread doesn't fetch that song again, and
      * tidal_poll asks for nothing while stock sets up its own (starting), then for that song
-     * again. ponytail: stock's curl_stop_httpget (0x506168) only sets a flag httpRequest never
+     * again. ponytail: stock's curl_stop_httpget (0x509c18) only sets a flag httpRequest never
      * reads, so the song to play waits for the fetch in flight, at most httpRequest's 7 s
      * timeout a request. */
     pthread_mutex_lock(td.lock);
@@ -585,8 +585,7 @@ void tidal_all(int press, char *out, unsigned size) {
         for (unsigned i = 0, n = q ? deque_size(q) : 0; i < n; ++i) {
             void *r = deque_at(q, i);
             const char *id = P(r, REC_TIDAL_ID);
-            if (id && *id && strlen(id) < sizeof td.asked && !tk_str_start_with(id, "app:"))
-                _deque_push_back(all, r);
+            if (id && *id && strlen(id) < sizeof td.asked) _deque_push_back(all, r);
         }
         pthread_mutex_lock(td.lock);
         if (deque_size(all))

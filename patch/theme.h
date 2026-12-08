@@ -50,7 +50,6 @@ extern const unsigned char neo_role_px[ROLE_N];
 #define NEO_ART_TEXT_X 72
 #define NEO_ART_TEXT_END 335
 #define NEO_ART_PLACEHOLDER 36
-#define NEO_ART_RADIUS 6
 #define NEO_ROW_TEXT_END 345
 #define NEO_CHEVRON_X 348
 #define NEO_HOME_CHEVRON_X 166
@@ -84,7 +83,6 @@ extern const unsigned char neo_role_px[ROLE_N];
 #define NEO_QS_GROUND 0xefeff7u
 #define NEO_DATE_GAP 6
 #define NEO_NP_BAR 4
-#define NEO_NP_SCRUB 8
 #define NEO_NP_INFO_DARK 0xa5a2a5u
 #define NEO_NP_INFO_LIGHT 0x5a5c62u
 

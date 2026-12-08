@@ -325,7 +325,7 @@ def nowplaying_page(fw, ui, **config):
     return page
 
 
-HIDES = ['Hide Streaming', 'Hide Folder', 'Hide Hi-Res']
+HIDES = ['Hide Streaming', 'Hide Folder']
 
 
 def homebar_page(fw, ui, **config):
@@ -655,14 +655,14 @@ def test_the_hide_duplicate_switches_are_off_unless_1_and_save_their_key(fw, row
 
 
 class Settings:
-    """Unified Settings hub: its stock rows (0-8: Language, Wireless, Network, Display, Power, Wheel Function, In-Vehicle,
-    General, System) and what ringnav_systemset builds around them."""
+    """Unified Settings hub: its V1.39 stock rows (0-9: Language, Wireless, Network, Display, Power, Wheel Function, In-Vehicle,
+    General, System, Technical Proof) and what ringnav_systemset builds around them."""
     def __init__(self, fw, ui, keytone=0):
         self.win = ui.window('sysset_page')
         nav = ui.add('view', self.win, name='view_navbar')
         ui.add('label', nav, name='title')
         self.view = ui.add('scroll_view', self.win, name='scroll_view_sysset')
-        for i in range(9):
+        for i in range(10):
             ui.add('list_item', self.view, name=f'stock_{i}')
         fw.var('g_keytone_flag', C.c_ubyte).value = keytone
         fw.fn('ringnav_systemset', C.c_int, C.c_void_p, C.c_void_p)(self.win.addr, None)
@@ -678,13 +678,13 @@ def test_unified_settings_hub_rows_buckets_and_system_subpage(fw):
         'Appearance', 'stock_3', 'Controls',
         'Wi-Fi', 'Bluetooth', 'stock_2', 'SyncLink',
         'stock_4', 'System',
-        'stock_0', 'stock_1', 'stock_5', 'stock_6', 'stock_7', 'stock_8',
+        'stock_0', 'stock_1', 'stock_5', 'stock_6', 'stock_7', 'stock_8', 'stock_9',
     ]
     buckets = [item.children[0].text for item in page.view.children if item.name == '_q2_bucket']
     assert buckets == ['Music', 'Interface', 'Connections', 'Device']
-    # Language, Wireless, Wheel Function, In-Vehicle, General and stock System stay hidden
+    # Language, Wireless, Wheel Function, In-Vehicle, General, stock System and Technical Proof stay hidden
     assert [item.name for item in page.view.children if not item.visible] == [
-        'stock_0', 'stock_1', 'stock_5', 'stock_6', 'stock_7', 'stock_8',
+        'stock_0', 'stock_1', 'stock_5', 'stock_6', 'stock_7', 'stock_8', 'stock_9',
     ]
     # Direct connectivity rows open Wi-Fi, Bluetooth and SyncLink directly
     opened = []

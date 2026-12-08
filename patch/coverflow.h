@@ -14,12 +14,10 @@
 #include "playback.h"
 #include "xiph.h"
 
-enum { ARTIST_ALBUMS = 1, ALBUM_TRACKS, PLAYLISTS }; /* cf.scoped */
-/* after the albums: an artist's All albums (two or more), the rated albums' Sort; none after the
- * library's, whose Sort and Refresh are Cover Flow settings' Sort and Refresh Cover Flow
- * (coverflow_sort_step, coverflow_refresh_art), nor after the playlists */
-#define CARDS                                                                                      \
-    (cf.scoped == ARTIST_ALBUMS ? deque_size(cf.albums) > 1 : cf.scoped && cf.scoped != PLAYLISTS)
+enum { ARTIST_ALBUMS = 1, ALBUM_TRACKS }; /* cf.scoped */
+/* after the albums: an artist's All albums (two or more); none after the library's, whose Sort
+ * and Refresh are in Settings -> Cover Flow. */
+#define CARDS (cf.scoped == ARTIST_ALBUMS ? deque_size(cf.albums) > 1 : cf.scoped != 0)
 #define ABS(x) ((x) < 0 ? -(x) : (x))
 
 typedef struct {
@@ -40,14 +38,11 @@ typedef struct {
     unsigned timer, title_timer; /* title_timer: the captions follow the centre cover mid-move */
     int titled;                  /* the album the captions name, + 1 */
     unsigned saved_album, albums_gen; /* albums_gen: library_gen when albums was queried */
-    int screen, album, running, text_albums;
+    int screen, album, running;
     volatile int done, total, cancel;
-    /* Scoped (ARTIST_ALBUMS, RATED_ALBUMS, ALBUM_TRACKS or PLAYLISTS, else 0): an artist's albums
-     * (coverflow_artist), albums holding them, the rated ones (coverflow_rated), stock holding them
-     * in the library's order and sort their own order, one album's tracks alone
-     * (coverflow_goto_album), or the playlists, albums holding their containers
-     * (coverflow_playlists); all_albums, all_stock and all_sort the library's, back on close.
-     * No saved album. */
+    /* Scoped (ARTIST_ALBUMS or ALBUM_TRACKS, else 0): an artist's albums (coverflow_artist) or
+     * one album's tracks alone (coverflow_goto_album); all_albums, all_stock and all_sort hold the
+     * library's state, restored on close. No saved album. */
     int scoped, all_sort;
     void *all_albums, *all_stock;
 } cf_page_t;
@@ -198,8 +193,6 @@ int flip_alloc(void);
 int flip_capture(void);
 void slant_render_rgb(unsigned *d, int pitch, int side, int rows, const unsigned *tex, int t,
                       unsigned bg_abgr);
-void slant_render(unsigned *d, int pitch, int side, int rows, const unsigned *tex, int t,
-                  unsigned paper);
 unsigned album_key(void *r);
 unsigned tags_key(const char *artist, const char *album);
 unsigned album_ident(const char *album, const char *album_artist, const char *path);

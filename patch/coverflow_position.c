@@ -27,8 +27,7 @@ static void position_reset(int redraw) {
 void coverflow_position_reset(void) { position_reset(1); }
 
 static int position_live(void) {
-    return cf.covers && cf.slide && covers_live() && !cf.text_albums && !fl.panel &&
-           pod_value(POD_CF_POSITION);
+    return cf.covers && cf.slide && covers_live() && !fl.panel && pod_value(POD_CF_POSITION);
 }
 
 /* A single temporary UI timer finishes the fade even when nothing else repaints the shelf.

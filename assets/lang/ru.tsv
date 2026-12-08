@@ -422,15 +422,12 @@ Sort: Recently Added	Sort: Recently Added	Сортировка: Недавние
 Sort: Most Played	Sort: Most Played	Сортировка: Частые
 Sort: Random	Sort: Random	Сортировка: Случайно
 Sort: Year	Sort: Year	Сортировка: Год
-%u song	%u song	%u песня
-%u songs	%u songs	%u песен
 All albums	All albums	Все альбомы
 Albums	Albums	Альбомы
 Preparing artwork… %d/%d	Preparing artwork… %d/%d	Подготовка обложек… %d/%d
 Update Library first	Update Library first	Сначала обновите медиатеку
 Cancel	Cancel	Отмена
 File not found	File not found	Файл не найден
-Missing	Missing	Отсутствует
 %u Song	%u Song	%u песня
 %u Songs	%u Songs	%u песен
 %u Album	%u Album	%u альбом
@@ -503,22 +500,7 @@ Clear All Downloads…	Clear All Downloads…	Очистить все загру
 Remove Downloads?	Remove Downloads?	Удалить загрузки?
 Keeps settings	Keeps settings	Настройки сохранятся
 Remove	Remove	Удалить
-%02ds	%02ds	%02dс
-%ds	%ds	%dс
-Era unavailable	Era unavailable	Эпоха недоступна
-Album not found	Album not found	Альбом не найден
-%u album	%u album	%u альбом
-%u albums	%u albums	%u альбомов
 Play All	Play All	Воспроизвести всё
-Every song, shuffled	Every song, shuffled	Все песни вперемешку
-Decades	Decades	Десятилетия
-Years	Years	Годы
-Era	Era	Эпоха
-No dated albums yet	No dated albums yet	Нет альбомов с указанием года
-Long Songs	Long Songs	Длинные треки
-No songs over 10 minutes	No songs over 10 minutes	Нет песен длиннее 10 минут
-Measuring songs… %d/%d	Measuring songs… %d/%d	Измерение песен… %d/%d
-Measuring songs…	Measuring songs…	Измерение песен…
 Name	Name	Название
 Artist	Artist	Исполнитель
 Year Ascending	Year Ascending	Год (по возрастанию)
@@ -557,16 +539,9 @@ Volume only	Volume only	Только громкость
 Charge Limit (%u%%)	Charge Limit (%u%%)	Лимит заряда (%u%%)
 Wake: Single Press	Wake: Single Press	Пробуждение: 1 нажатие
 Wake: Double Press	Wake: Double Press	Пробуждение: 2 нажатия
-Artist View: Grid	Artist View: Grid	Вид исполнит.: Сетка
-Artist View: Cover Flow	Artist View: Cover Flow	Вид исполнит.: Cover Flow
-Artist View: List	Artist View: List	Вид исполнит.: Список
-Year Order: Newest First	Year Order: Newest First	По году: Сначала новые
-Year Order: Oldest First	Year Order: Oldest First	По году: Сначала старые
 Artists: Artist	Artists: Artist	Исполнители: Исполнитель
 Artists: Album Artist	Artists: Album Artist	Исполнители: Исп. альбома
 Resume on Connect	Resume on Connect	Автовоспр. при подкл.
-Artist Album Order: Year	Artist Album Order: Year	Альбомы исполн.: По году
-Artist Album Order: A–Z	Artist Album Order: A–Z	Альбомы исполн.: А–Я
 Volume Guard	Volume Guard	Защита громкости
 Hold Return: Now Playing	Hold Return: Now Playing	Удерж. Назад: Сейчас играет
 Hold Return: Home	Hold Return: Home	Удерж. Назад: Главная
@@ -580,16 +555,11 @@ Smart Wi-Fi	Smart Wi-Fi	Умный Wi-Fi
 Enlarged Album Art	Enlarged Album Art	Крупная обложка
 Folder Album Cover	Folder Album Cover	Обложки в папках
 Fast Navigation	Fast Navigation	Быстрая прокрутка
-Playlist View: List	Playlist View: List	Вид плейлистов: Список
-Playlist View: Cover Flow	Playlist View: Cover Flow	Вид плейлистов: Cover Flow
 Scan Song Durations	Scan Song Durations	Сканир. длительность
 Position Bar	Position Bar	Полоса позиции
 Hide Streaming	Hide Streaming	Скрыть Стриминг
 Hide Folder	Hide Folder	Скрыть Папки
 Update Notifications	Update Notifications	Уведомл. об обновлениях
-Album View: List	Album View: List	Вид альбомов: Список
-Album View: Grid	Album View: Grid	Вид альбомов: Сетка
-Hide Hi-Res	Hide Hi-Res	Скрыть Hi-Res
 Receive Audio	Receive Audio	Приём аудио
 Log Failed Artwork	Log Failed Artwork	Лог ошибок обложек
 Hide Duplicate Albums	Hide Duplicate Albums	Скрыть дубли альбомов
@@ -648,7 +618,6 @@ Shortcut: %s	Shortcut: %s	Ярлык: %s
 Rounded Corners	Rounded Corners	Скруглённые углы
 Smart Awake	Smart Awake	Умный экран
 Click With Headphones	Click With Headphones	Щелчок в наушниках
-Single Press Scrub	Single Press Scrub	Перемотка 1 нажатием
 Time in Title	Time in Title	Время в заголовке
 Restart to apply?	Restart to apply?	Перезагрузить для применения?
 Restart	Restart	Перезагрузка
@@ -918,7 +887,6 @@ Previous Album	Previous Album	Пред. альбом
 Resume	Resume	Продолжить
 View Queue	View Queue	Открыть очередь
 More…	More…	Ещё…
-New Playlist	New Playlist	Новый плейлист
 Sort By…	Sort By…	Сортировать…
 Group by: Folder	Group by: Folder	Группировка: Папка
 Group by: Album	Group by: Album	Группировка: Альбом
@@ -1022,8 +990,6 @@ Show this description overlay after lingering 1.5 seconds on a settings option.	
 Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	Способ отображения заряда батареи в строке состояния.
 Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	Показывать текущее время в заголовке строки состояния.
 Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	Скрыть неиспользуемые разделы, например Стриминг или Папки.
-Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Сетка, Cover Flow или список для альбомов исполнителя.
-Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	Просмотр плейлистов в виде списка или Cover Flow.
 Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	Порядок сортировки альбомов в Cover Flow.
 Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	Пересобрать кэш обложек Cover Flow при следующем открытии.
 Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	Показывать буквы быстрого перехода и ускорить прокрутку списков.
@@ -1055,11 +1021,7 @@ Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-s
 Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	Выбор характеристики цифрового фильтра ЦАП.
 Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	Способ декодирования и вывода аудиопотоков DSD.
 Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	Настройка аудиовыхода USB DAC и регулировки громкости.
-Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	Теги исполнителей, вид альбомов, сортировка и корневая папка.
 Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	Группировать исполнителей по тегу трека или исполнителя альбома.
-Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Список (Год · Исполнитель) или сетка обложек в разделе Альбомы.
-Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	Сортировать альбомы исполнителя по году или по алфавиту.
-Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	Порядок альбомов по году: сначала новые или сначала старые.
 Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Сортировка альбомов: Название, Исполнитель, Год или Недавние.
 Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	Сортировка песен: Название, Исполнитель, Альбом или Год.
 Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	Сортировка альбомов исполнителя: Год или Название.
@@ -1097,7 +1059,6 @@ Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode betw
 Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Скорость воспроизведения (1x–2x). Только для файлов ниже 48 кГц.
 Add the current track to a playlist.	Add the current track to a playlist.	Добавить текущий трек в плейлист.
 Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	Поиск и загрузка обложки и текста для этого трека.
-Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	Открыть эквалайзер: PEQ, 3-полосный или готовые пресеты.
 Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	Тёплые цвета экрана ночью (Выкл., Вкл. или Авто 19:00–7:00).
 Select a setting to adjust.	Select a setting to adjust.	Выберите настройку для изменения.
 Sleep Timer: %d min	Sleep Timer: %d min	Таймер сна: %d мин
@@ -1142,11 +1103,9 @@ Angled Cover	Angled Cover	Наклон обложки
 Format & Bitrate	Format & Bitrate	Формат и битрейт
 Library on Home	Library on Home	Медиатека на главной
 Row Preview	Row Preview	Превью пункта
-Rated Albums	Rated Albums	Оценённые альбомы
 Podcasts	Podcasts	Подкасты
 Audiobooks	Audiobooks	Аудиокниги
 None	None	Нет
-Rated Artists	Rated Artists	Оценённые исполнители
 Play a Tidal album or playlist first	Play a Tidal album or playlist first	Сначала включите альбом или плейлист Tidal
 Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	Загрузка %u из %u. Нажмите для отмены
 Download Playing Songs	Download Playing Songs	Скачать играющие песни
@@ -1261,3 +1220,22 @@ Phoenix	Phoenix	Финикс
 Kolkata	Kolkata	Калькутта
 Brisbane	Brisbane	Брисбен
 Auckland	Auckland	Окленд
+Adjust Bluetooth headset output volume and initial level.	Adjust Bluetooth headset output volume and initial level.	Настройка выходной и начальной громкости Bluetooth-наушников.
+Audio & Controls	Audio & Controls	Аудио и управление
+Audio Codec	Audio Codec	Аудиокодек
+Available Devices	Available Devices	Доступные устройства
+Bluetooth device name shown when pairing or receiving audio.	Bluetooth device name shown when pairing or receiving audio.	Имя Bluetooth-устройства при сопряжении и приёме звука.
+Choose the Bluetooth audio codec and LDAC bitrate priority.	Choose the Bluetooth audio codec and LDAC bitrate priority.	Выбор аудиокодека Bluetooth и приоритета битрейта LDAC.
+Connect a Bluetooth headset to adjust	Connect a Bluetooth headset to adjust	Подключите BT-наушники для
+Connection	Connection	Подключение
+Device Name	Device Name	Имя устройства
+Devices	Devices	Устройства
+Headset Volume	Headset Volume	Громкость наушников
+MAX	MAX	МАКС
+Max	Max	Макс
+No Headset Connected	No Headset Connected	Наушники не подключены
+Paired Devices	Paired Devices	Сопряжённые устройства
+Scan for Devices	Scan for Devices	Поиск устройств
+Search nearby Bluetooth headphones and speakers in pairing mode.	Search nearby Bluetooth headphones and speakers in pairing mode.	Поиск ближайших Bluetooth-наушников и колонок в режиме сопряжения.
+USED	USED	ЗАНЯТО
+its hardware volume.	its hardware volume.	регулировки аппаратной громкости.

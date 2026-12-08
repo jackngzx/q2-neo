@@ -422,15 +422,12 @@ Sort: Recently Added	Sort: Recently Added	Sắp xếp: Mới thêm
 Sort: Most Played	Sort: Most Played	Sắp xếp: Nghe nhiều
 Sort: Random	Sort: Random	Sắp xếp: Ngẫu nhiên
 Sort: Year	Sort: Year	Sắp xếp: Năm
-%u song	%u song	%u bài hát
-%u songs	%u songs	%u bài hát
 All albums	All albums	Tất cả album
 Albums	Albums	Album
 Preparing artwork… %d/%d	Preparing artwork… %d/%d	Đang tạo ảnh bìa… %d/%d
 Update Library first	Update Library first	Hãy cập nhật thư viện trước
 Cancel	Cancel	Hủy
 File not found	File not found	Không tìm thấy tệp
-Missing	Missing	Bị thiếu
 %u Song	%u Song	%u bài hát
 %u Songs	%u Songs	%u bài hát
 %u Album	%u Album	%u album
@@ -503,22 +500,7 @@ Clear All Downloads…	Clear All Downloads…	Xóa tất cả tệp tải về�
 Remove Downloads?	Remove Downloads?	Xóa các tệp đã tải?
 Keeps settings	Keeps settings	Giữ nguyên cài đặt
 Remove	Remove	Xóa
-%02ds	%02ds	%02dg
-%ds	%ds	%dg
-Era unavailable	Era unavailable	Chưa có dữ liệu thời kỳ
-Album not found	Album not found	Không tìm thấy album
-%u album	%u album	%u album
-%u albums	%u albums	%u album
 Play All	Play All	Phát tất cả
-Every song, shuffled	Every song, shuffled	Mọi bài hát, ngẫu nhiên
-Decades	Decades	Thập niên
-Years	Years	Năm
-Era	Era	Thời kỳ
-No dated albums yet	No dated albums yet	Chưa có album ghi năm
-Long Songs	Long Songs	Bài hát dài
-No songs over 10 minutes	No songs over 10 minutes	Không có bài dài trên 10 phút
-Measuring songs… %d/%d	Measuring songs… %d/%d	Đang đo bài hát… %d/%d
-Measuring songs…	Measuring songs…	Đang đo bài hát…
 Name	Name	Tên
 Artist	Artist	Nghệ sĩ
 Year Ascending	Year Ascending	Năm tăng dần
@@ -557,16 +539,9 @@ Volume only	Volume only	Chỉ âm lượng
 Charge Limit (%u%%)	Charge Limit (%u%%)	Giới hạn sạc (%u%%)
 Wake: Single Press	Wake: Single Press	Đánh thức: Nhấn 1 lần
 Wake: Double Press	Wake: Double Press	Đánh thức: Nhấn 2 lần
-Artist View: Grid	Artist View: Grid	Xem nghệ sĩ: Lưới
-Artist View: Cover Flow	Artist View: Cover Flow	Xem nghệ sĩ: Cover Flow
-Artist View: List	Artist View: List	Xem nghệ sĩ: Danh sách
-Year Order: Newest First	Year Order: Newest First	Thứ tự năm: Mới trước
-Year Order: Oldest First	Year Order: Oldest First	Thứ tự năm: Cũ trước
 Artists: Artist	Artists: Artist	Nghệ sĩ: Nghệ sĩ bài hát
 Artists: Album Artist	Artists: Album Artist	Nghệ sĩ: Nghệ sĩ album
 Resume on Connect	Resume on Connect	Phát tiếp khi kết nối
-Artist Album Order: Year	Artist Album Order: Year	Album của nghệ sĩ: Theo năm
-Artist Album Order: A–Z	Artist Album Order: A–Z	Album của nghệ sĩ: A–Z
 Volume Guard	Volume Guard	Chống chạm âm lượng
 Hold Return: Now Playing	Hold Return: Now Playing	Giữ Quay lại: Đang phát
 Hold Return: Home	Hold Return: Home	Giữ Quay lại: Trang chủ
@@ -580,16 +555,11 @@ Smart Wi-Fi	Smart Wi-Fi	Wi-Fi thông minh
 Enlarged Album Art	Enlarged Album Art	Ảnh bìa phóng to
 Folder Album Cover	Folder Album Cover	Ảnh bìa thư mục
 Fast Navigation	Fast Navigation	Cuộn nhanh
-Playlist View: List	Playlist View: List	Xem danh sách phát: Danh sách
-Playlist View: Cover Flow	Playlist View: Cover Flow	Xem danh sách phát: Cover Flow
 Scan Song Durations	Scan Song Durations	Quét độ dài bài hát
 Position Bar	Position Bar	Thanh vị trí
 Hide Streaming	Hide Streaming	Ẩn Phát trực tuyến
 Hide Folder	Hide Folder	Ẩn Thư mục
 Update Notifications	Update Notifications	Thông báo cập nhật
-Album View: List	Album View: List	Xem album: Danh sách
-Album View: Grid	Album View: Grid	Xem album: Lưới
-Hide Hi-Res	Hide Hi-Res	Ẩn Hi-Res
 Receive Audio	Receive Audio	Nhận âm thanh
 Log Failed Artwork	Log Failed Artwork	Ghi nhật ký ảnh lỗi
 Hide Duplicate Albums	Hide Duplicate Albums	Ẩn album trùng lặp
@@ -648,7 +618,6 @@ Shortcut: %s	Shortcut: %s	Phím tắt: %s
 Rounded Corners	Rounded Corners	Bo tròn góc
 Smart Awake	Smart Awake	Giữ sáng thông minh
 Click With Headphones	Click With Headphones	Âm phím khi đeo tai nghe
-Single Press Scrub	Single Press Scrub	Nhấn một lần để tua
 Time in Title	Time in Title	Hiện giờ trên tiêu đề
 Restart to apply?	Restart to apply?	Khởi động lại để áp dụng?
 Restart	Restart	Khởi động lại
@@ -918,7 +887,6 @@ Previous Album	Previous Album	Album trước
 Resume	Resume	Tiếp tục
 View Queue	View Queue	Xem hàng đợi
 More…	More…	Thêm…
-New Playlist	New Playlist	Danh sách phát mới
 Sort By…	Sort By…	Sắp xếp theo…
 Group by: Folder	Group by: Folder	Nhóm theo: Thư mục
 Group by: Album	Group by: Album	Nhóm theo: Album
@@ -1022,8 +990,6 @@ Show this description overlay after lingering 1.5 seconds on a settings option.	
 Choose how battery charge is shown in the status bar.	Choose how battery charge is shown in the status bar.	Chọn cách hiển thị mức pin trên thanh trạng thái.
 Show the current clock time in the status bar title area.	Show the current clock time in the status bar title area.	Hiển thị giờ hiện tại ở vùng tiêu đề thanh trạng thái.
 Hide unused sections such as Streaming or Folder.	Hide unused sections such as Streaming or Folder.	Ẩn các mục không dùng như Phát trực tuyến hoặc Thư mục.
-Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Choose Grid, Cover Flow or List layout when viewing an artist's albums.	Chọn kiểu Lưới, Cover Flow hoặc Danh sách khi xem album của nghệ sĩ.
-Browse playlists as a classic list or Cover Flow.	Browse playlists as a classic list or Cover Flow.	Duyệt danh sách phát theo dạng danh sách cổ điển hoặc Cover Flow.
 Choose the album sort order used in Cover Flow.	Choose the album sort order used in Cover Flow.	Chọn thứ tự sắp xếp album trong Cover Flow.
 Rebuild cached Cover Flow album artwork on the next open.	Rebuild cached Cover Flow album artwork on the next open.	Tạo lại bộ đệm ảnh bìa Cover Flow ở lần mở tiếp theo.
 Show jump letters and speed up scrolling across large libraries.	Show jump letters and speed up scrolling across large libraries.	Hiện chữ cái nhảy nhanh và tăng tốc cuộn trên thư viện lớn.
@@ -1055,11 +1021,7 @@ Show full-screen album artwork after 10 seconds idle on Now Playing.	Show full-s
 Select the DAC digital reconstruction filter characteristic.	Select the DAC digital reconstruction filter characteristic.	Chọn đặc tính bộ lọc tái tạo số của DAC.
 Choose how DSD audio streams are decoded and output.	Choose how DSD audio streams are decoded and output.	Chọn cách giải mã và xuất luồng âm thanh DSD.
 Configure USB DAC audio output and hardware volume behavior.	Configure USB DAC audio output and hardware volume behavior.	Thiết lập đầu ra âm thanh USB DAC và hành vi âm lượng phần cứng.
-Configure artist tags, album list/grid view, sorting and Folder Root.	Configure artist tags, album list/grid view, sorting and Folder Root.	Chỉnh thẻ nghệ sĩ, xem album danh sách/lưới, sắp xếp và Thư mục gốc.
 Group Artists by Track Artist or Album Artist tag.	Group Artists by Track Artist or Album Artist tag.	Nhóm Nghệ sĩ theo thẻ Nghệ sĩ bài hát hoặc Nghệ sĩ album.
-Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Switch Library -> Albums between List (with Year · Artist) and Cover Grid.	Chuyển Thư viện -> Album giữa Danh sách (kèm Năm · Nghệ sĩ) và Lưới ảnh bìa.
-Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sort an artist's albums chronologically by Year or alphabetically A-Z.	Sắp xếp album của nghệ sĩ theo Năm hoặc bảng chữ cái A-Z.
-Order albums by Year newest first or oldest first.	Order albums by Year newest first or oldest first.	Xếp album theo Năm từ mới nhất hoặc cũ nhất trước.
 Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Default sort order for Library -> Albums: Name, Artist, Year or Recently Added.	Thứ tự mặc định cho Thư viện -> Album: Tên, Nghệ sĩ, Năm hoặc Mới thêm.
 Default sort order for Library -> Songs: Title, Artist, Album or Year.	Default sort order for Library -> Songs: Title, Artist, Album or Year.	Thứ tự mặc định cho Thư viện -> Bài hát: Tiêu đề, Nghệ sĩ, Album hoặc Năm.
 Default sort order for an artist's albums: Year or Name.	Default sort order for an artist's albums: Year or Name.	Thứ tự mặc định cho album của nghệ sĩ: Năm hoặc Tên.
@@ -1097,7 +1059,6 @@ Cycle repeat mode between Off, Repeat All and Repeat One.	Cycle repeat mode betw
 Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Adjust playback speed (1x, 1.25x, 1.5x, 2x). Only affects audio files below 48 kHz.	Chỉnh tốc độ phát (1x, 1,25x, 1,5x, 2x). Chỉ áp dụng cho tệp dưới 48 kHz.
 Add the current track to a playlist.	Add the current track to a playlist.	Thêm bài đang phát vào một danh sách phát.
 Search and download cover art and lyrics for this track.	Search and download cover art and lyrics for this track.	Tìm và tải ảnh bìa cùng lời bài hát cho bài này.
-Open the Equalizer to configure PEQ, 3-Band or preset curves.	Open the Equalizer to configure PEQ, 3-Band or preset curves.	Mở Bộ chỉnh âm để chỉnh PEQ, 3 dải hoặc cấu hình sẵn.
 Warm screen colours at night (Off, On or Auto 19:00-7:00).	Warm screen colours at night (Off, On or Auto 19:00-7:00).	Làm ấm màu màn hình ban đêm (Tắt, Bật hoặc Tự động 19:00-7:00).
 Select a setting to adjust.	Select a setting to adjust.	Chọn một cài đặt để điều chỉnh.
 Sleep Timer: %d min	Sleep Timer: %d min	Hẹn giờ tắt: %d phút
@@ -1142,11 +1103,9 @@ Angled Cover	Angled Cover	Ảnh bìa nghiêng
 Format & Bitrate	Format & Bitrate	Định dạng & Tốc độ bit
 Library on Home	Library on Home	Thư viện tại Trang chủ
 Row Preview	Row Preview	Xem trước mục chọn
-Rated Albums	Rated Albums	Album đã đánh giá
 Podcasts	Podcasts	Podcast
 Audiobooks	Audiobooks	Sách nói
 None	None	Không
-Rated Artists	Rated Artists	Nghệ sĩ đã đánh giá
 Play a Tidal album or playlist first	Play a Tidal album or playlist first	Hãy phát một album hoặc danh sách phát Tidal trước
 Downloading %u of %u. Press to stop	Downloading %u of %u. Press to stop	Đang tải %u / %u. Nhấn để dừng
 Download Playing Songs	Download Playing Songs	Tải các bài đang phát
@@ -1261,3 +1220,22 @@ Phoenix	Phoenix	Phoenix
 Kolkata	Kolkata	Kolkata
 Brisbane	Brisbane	Brisbane
 Auckland	Auckland	Auckland
+Adjust Bluetooth headset output volume and initial level.	Adjust Bluetooth headset output volume and initial level.	Điều chỉnh âm lượng đầu ra và mức ban đầu của tai nghe Bluetooth.
+Audio & Controls	Audio & Controls	Âm thanh & Điều khiển
+Audio Codec	Audio Codec	Codec âm thanh
+Available Devices	Available Devices	Thiết bị khả dụng
+Bluetooth device name shown when pairing or receiving audio.	Bluetooth device name shown when pairing or receiving audio.	Tên thiết bị Bluetooth hiển thị khi ghép đôi hoặc nhận âm thanh.
+Choose the Bluetooth audio codec and LDAC bitrate priority.	Choose the Bluetooth audio codec and LDAC bitrate priority.	Chọn codec âm thanh Bluetooth và mức ưu tiên bitrate LDAC.
+Connect a Bluetooth headset to adjust	Connect a Bluetooth headset to adjust	Kết nối tai nghe Bluetooth để chỉnh
+Connection	Connection	Kết nối
+Device Name	Device Name	Tên thiết bị
+Devices	Devices	Thiết bị
+Headset Volume	Headset Volume	Âm lượng tai nghe
+MAX	MAX	TỐI ĐA
+Max	Max	Tối đa
+No Headset Connected	No Headset Connected	Chưa kết nối tai nghe
+Paired Devices	Paired Devices	Thiết bị đã ghép đôi
+Scan for Devices	Scan for Devices	Quét thiết bị
+Search nearby Bluetooth headphones and speakers in pairing mode.	Search nearby Bluetooth headphones and speakers in pairing mode.	Tìm tai nghe và loa Bluetooth gần đây đang ở chế độ ghép đôi.
+USED	USED	ĐÃ DÙNG
+its hardware volume.	its hardware volume.	âm lượng phần cứng của tai nghe.

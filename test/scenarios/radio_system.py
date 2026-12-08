@@ -56,7 +56,7 @@ for failure in ('fopen','fwrite','fclose','rename'):
     assert m.files[LOGO_DST]==b'old' and LOGO_DST+'.tmp' not in m.files and m.toasts==[LOGO_FAIL],failure; passed()
 print('Boot logo: mount edges, validation, rotation, unchanged bytes and failed writes passed.')
 
-# System settings: stock V1.36's nine rows, its Language (English only for now), Wheel Function, In-Vehicle, General and System hidden, which the wheel
+# System settings: stock V1.39's nine rows, its Language (English only for now), Wheel Function, In-Vehicle, General and System hidden, which the wheel
 # Unified Settings hub: 13 visible rows (Music, Interface, Connections, Device) + 6 hidden stock rows.
 for mode in (0,):
     m=BootMachine({}); m.restack=True
@@ -144,7 +144,7 @@ for site in AUDIO_EXTENSION_CALLS:
     for ext, accepted in (('.m4b',1),('.M4B',1),('.m4B',1),('.M4b',1),('.m4a',1),('.M4A',1),('.flac',1),('.mp3',1),('.m4b.tmp',0),('.pdf',0)):
         m=Machine(); m.mock('strstr@GLIBC_2.0')
         formats=m.string('.mp3 .flac .m4a .M4A'); suffix=m.string(ext)
-        m.word(0x7000f000+(0xdd4 if site==0x5d4cac else 0xd64),formats)
+        m.word(0x7000f000+(0xdd4 if site==0x5d8c5c else 0xd64),formats)
         def extension_return(u,address,size,unused):
             u.reg_write(UC_MIPS_REG_PC,0x1000000)
         m.u.hook_add(UC_HOOK_CODE,extension_return,begin=site+8,end=site+8)

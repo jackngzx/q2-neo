@@ -301,7 +301,7 @@ class Map:
         sa, sb = self.bounds()
         inv = {j: i for i, j in enumerate(m) if j >= 0}
         moved = 0
-        for x, c in sorted(list(self.calls.items()) + list(self.votes.items())):
+        for x, c in sorted(list(self.calls.items()) + list(self.votes.items()), key=lambda item: item[0]):
             y = decisive(c)
             if y is None or not a.text <= x < a.end or not b.text <= y < b.end or x & 3 or y & 3 or self.code(x) == y: continue
             i0, j0 = (x - a.text) // 4, (y - b.text) // 4
@@ -703,8 +703,8 @@ class Stock:
             files = ((m.name, t.extractfile(m)) for m in t.getmembers())
             self.blobs = {name: f.read() for name, f in files if f}
         self.version = self.blobs['firmware_v20.info'].decode().splitlines()[1]
-        # ponytail: a real stock ZIP named otherwise (a 'V1.36b' version, a '(final)' folder) is refused until these patterns are widened
-        check(re.fullmatch(r'V[0-9]+(?:\.[0-9]+)+', self.version), f'{zip_path}: version {self.version!r} is no stock version (as V1.36 is)')
+        # ponytail: a real stock ZIP named otherwise (a 'V1.39b' version, a '(final)' folder) is refused until these patterns are widened
+        check(re.fullmatch(r'V[0-9]+(?:\.[0-9]+)+', self.version), f'{zip_path}: version {self.version!r} is no stock version (as V1.39 is)')
         check(re.fullmatch(r'[A-Za-z0-9 ._-]+/update\.tar', self.member), f'{zip_path}: folder {self.member!r} is no update.tar in a plainly named folder')
         self.dir = pathlib.Path(tempfile.mkdtemp(prefix=self.sha[:12] + '-', dir=work))
         self.squashfs = self.dir/'rootfs.squashfs'

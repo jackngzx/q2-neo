@@ -98,10 +98,7 @@ typedef struct {
 #define SVC_HIDE 260 /* STREAMHIDE, "key,key" */
 #define SVC_PROP "ringnav_svc"
     widget_t *sc_check[SVC_FIXED]; /* the Configuration page's switch labels, by service */
-    /* Long Songs page and its track deque (page_tracks). */
-    int empty_kind; /* the empty Library list empty_toast names and closes */
-    widget_t *ls_page;
-    void *ls_list;
+    int empty_kind;                /* the empty Library list empty_toast names and closes */
     int dark; /* 1: the backlight was off at the last UI loop pass; 2: a centre press woke it */
     /* Power's Charge limit (read once from config.ini's Q2POD), the value labels of that row
      * and Artists, and the poll: charging is held off at the limit;
@@ -113,7 +110,7 @@ typedef struct {
     int pod_read, charge_limit, wake_double, wake_pass, wake_eat,
         wake_down, /* 1: the held Centre press passes; 2: it is dropped */
         charge_held, artist_cf, year_old, resume, artist_az, hold_home, standby_limit, eq_output,
-        smart_wifi, big_library, playlist_cf, scan_durations, cf_position, hide_stream, hide_folder,
+        smart_wifi, big_library, scan_durations, cf_position, hide_stream, hide_folder,
         remind_daily;
     widget_t *pod_label[POD_COUNT];
     widget_t *art_cf_win;
@@ -196,8 +193,8 @@ typedef struct {
                          the next one */
     unsigned char np_stale; /* a dark tick skipped the update (ringnav_np_tick) */
     int np_left;
-    /* Album marquee: np_off px scrolled of the np_over px the album overflows its label. */
-    int np_off, np_over;
+    /* Album marquee: np_off px scrolled. */
+    int np_off;
     unsigned np_marquee;
     /* The info page's Genre line: its label, np_info's copy (genre_fill), and px scrolled. */
     widget_t *genre_label;
@@ -221,16 +218,15 @@ typedef struct {
     unsigned lyric_song, lyric_rows_song;
     /* Display settings, read from config.ini on first use, and the display page's value labels. */
     int settings_read, home, battery, shortcut, rounded, light,
-        light_day,    /* light_day: Auto's answer for now (LIGHT=2) */
-        keep_lit,     /* Smart Awake (#57, keep_lit_poll) */
-        keytone_hp,   /* Click With Headphones (ringnav_buzzer) */
-        scrub_single, /* Single Press Scrub (np_key) */
-        raw_ink;      /* a final colour's draw: ui_ink leaves it alone */
-    int own[OWN_N];   /* Neo's own [IPOD] options (neo_opts[] in theme_engine.c) */
+        light_day,  /* light_day: Auto's answer for now (LIGHT=2) */
+        keep_lit,   /* Smart Awake (#57, keep_lit_poll) */
+        keytone_hp, /* Click With Headphones (ringnav_buzzer) */
+        raw_ink;    /* a final colour's draw: ui_ink leaves it alone */
+    int own[OWN_N]; /* Neo's own [IPOD] options (neo_opts[] in theme_engine.c) */
     unsigned keep_lit_at;
     widget_t *sel_accent; /* the row on a coloured selection, for Light Mode's ink */
     int style_depth;      /* nested style hooks (a mutable style's fallback) map nothing */
-    widget_t *setting_label[9 + OWN_N]; /* SETTING_OWN + OWN_N */
+    widget_t *setting_label[8 + OWN_N]; /* SETTING_OWN + OWN_N */
     unsigned tone_key;  /* the wheel key whose press ringnav_keydown silenced, 0 when none */
     unsigned tick_drop; /* tick_gate: the wheel keys whose press it dropped, bits */
     unsigned tick_at;   /* tick_gate: the last tick it passed (ringnav_sleep's dark turn) */
@@ -288,9 +284,10 @@ extern int stock_keyup_trampoline(void *, event_t *), stock_touch_trampoline(voi
     stock_detail_trampoline(int, void *), stock_albuminfo_trampoline(widget_t *, void *),
     stock_artist_trampoline(int), stock_power_trampoline(widget_t *, void *),
     stock_systemset_trampoline(widget_t *, void *), stock_audioset_trampoline(widget_t *, void *),
-    stock_btrows_trampoline(widget_t *, void *), stock_playlist_trampoline(widget_t *),
-    stock_stream_trampoline(widget_t *, void *), stock_start_player_trampoline(void),
-    stock_standby_trampoline(void), stock_cardmount_trampoline(void),
+    stock_btrows_trampoline(widget_t *, void *), stock_btadjustvol_trampoline(widget_t *, void *),
+    stock_playlist_trampoline(widget_t *), stock_stream_trampoline(widget_t *, void *),
+    stock_start_player_trampoline(void), stock_standby_trampoline(void),
+    stock_cardmount_trampoline(void),
     stock_config_write_trampoline(const char *, const char *, const char *, const char *),
     stock_usbmode_trampoline(void *, void *, void *, void *),
     stock_hscroll_start_trampoline(widget_t *), stock_wifi_page_trampoline(widget_t *, void *),
@@ -531,7 +528,6 @@ enum {
     SETTING_LIGHT,
     SETTING_KEEPLIT,
     SETTING_KEYTONEHP,
-    SETTING_SCRUBSINGLE,
     SETTING_TIMETITLE,
     SETTING_OWN
 };
@@ -629,19 +625,15 @@ int stock_usb_status_trampoline(void);
 
 /* library_lists.c */
 void album_view_boot(void);
-void album_view_toggle(void);
 /* ringnav_localclass's: Albums' kept list for a load of cls (its size, else 0), and after an Albums
  * load from library_gen gen, whole when no read failed */
 int albums_again(int cls);
 void albums_made(int whole, unsigned gen);
 extern unsigned library_failed; /* navigation.c: failed library reads, as albums_made's */
-int era_menu(void *ctx, event_t *event);
 int era_sql(const char *sql, int (*row)(void *, int, char **, char **), void *ctx);
-int long_songs(void *ctx, event_t *event);
 void *songs_by_path(const char *const *paths, unsigned n);
 /* durations.c: UI-thread API (duration_seconds and duration_text in peq.h); the worker alone
  * probes files, the UI publishes after join. */
-int durations_start(void *songs), durations_busy(int *done, int *total);
 void durations_cancel(void), durations_poll(void), durations_shutdown(int bounded);
 void mp_counted(void *r, unsigned key, unsigned evicted);
 int most_played(void *ctx, event_t *event);
@@ -680,7 +672,7 @@ void qm_select(void);
 int qm_own_songs(void); /* queue_menu.c: the class a row of songs' own add takes them as, else 0 */
 /* The most songs one Add to Playlist adds (playlists.c pl_add_songs): the editor's PLE_ROWS, and
  * the bound on how long an add runs behind the picker, a slice a pass of the UI's loop. Stock's add
- * has no limit: batch_add_file (0x4ff344) runs a copy check, a highest-id read and an insert
+ * has no limit: batch_add_file (0x502d44) runs a copy check, a highest-id read and an insert
  * committed on its own for each song, and reads a folder file's tags first. ponytail: the
  * editor's number, to tune on a Q2. */
 #define PL_ADD_MAX 500
@@ -786,11 +778,8 @@ unsigned cover_colors_contrast(unsigned a, unsigned b);
 unsigned cover_colors_clamp(unsigned fg, unsigned bg, unsigned min_x100);
 int cover_colors_extract(const unsigned char *px, int w, int h, int stride, int fmt, int *out_hue,
                          int *out_sat, int *out_lit, unsigned *out_rgb);
-unsigned cover_colors_stamp(void);
 unsigned cover_colors_stamp_of(widget_t *page);
 void cover_colors_poll(unsigned key);
-unsigned cover_colors_apply(int light, unsigned *ground, unsigned *hairline, unsigned *track,
-                            unsigned *accent, unsigned *muted, unsigned *ink);
 unsigned cover_colors_apply_of(widget_t *page, int light, unsigned *ground, unsigned *hairline,
                                unsigned *track, unsigned *accent, unsigned *muted, unsigned *ink);
 
@@ -869,7 +858,6 @@ int album_only(void *list, void *r, int at);
 /* kb_wheel.c: continuous wheel navigation for the 4-row QWERTY keyboard (kb_default_t9). */
 int kbw_step_index(int cur, int n, int dir);
 void kb_wheel_open(widget_t *win);
-int kb_wheel_active(void);
 int kb_wheel_is_focused(widget_t *w);
 void kb_wheel_touch(void);
 int kb_wheel_keydown(widget_t *top, unsigned key);
