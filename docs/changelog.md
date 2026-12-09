@@ -1,5 +1,9 @@
 # Changelog
 
+- **1.3.1**:
+  - **Now Playing Options Headers Fix:** restores the **PLAYBACK** and **SETTINGS** section header bands on the **Now Playing Options** page (`np_options_page`) by letting each row and header keep its explicit height instead of forcing `item_height` across the list.
+  - **RTC Clock Persistence Fix:** patches V1.39's boot-time RTC sync (`hwclock -s` → `hwclock -su`) to match Q2 Neo's UTC RTC writes (`hwclock -wu`), so the clock keeps accurate local time across shutdown and cold boot without Wi-Fi.
+
 - **1.3.0**:
   - **Shanling Q2 V1.39 Base:** rebases Q2 Neo onto official stock firmware V1.39 and links V1.39's **Certification** page from **Settings → System → About**.
   - **Bluetooth & Headset Volume Redesign:** reorganizes **Bluetooth** into **Connection**, **Paired Devices**, **Available Devices**, and **Audio & Controls** with clean two-line rows, and redesigns **Headset Volume** into a live `0–100%` slider with scroll-wheel, touch drag, `−` / `Max` / `+` controls, and a disconnected state.

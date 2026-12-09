@@ -269,10 +269,12 @@ static int npo_build(widget_t *host) {
 
     int ch = widget_get_prop_int(page, "h", client_h());
     if (ch <= 0) ch = client_h();
+    /* No item_height: stock's list_view layout (0x601434) would force every child to item_height,
+     * stretching 26 px "_q2_bucket" section headers to NPO_ROW_H (36 px) so settings_bucket_paint()
+     * (which guards on W_H == BUCKET_H) skips them. Each row/band sets its own explicit height. */
     widget_t *lv = list_view_create(page, 0, 0, 375, ch);
     widget_t *view = (void *)0;
     if (lv) {
-        widget_set_prop_int(lv, "item_height", NPO_ROW_H);
         widget_set_prop_int(lv, "style:normal:bg_color", (int)0xff000000u);
         widget_set_prop_int(lv, "style:normal:border_color", 0);
         view = npo.view = scroll_view_create(lv, 0, 0, 375, ch);

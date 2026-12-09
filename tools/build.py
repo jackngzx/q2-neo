@@ -8,7 +8,7 @@ from typing import TypeVar
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ZIP_SHA = 'e70d0d16e2bfc843f563287d3554c0f746eba31f4a74751b1353b80447ff656d'
 DEMO_SHA = '64f6ffbeb8690bda210f32c8d16204fe16bb80fe0b7c10c3926703ac7352b04a'
-VERSION = '1.3.0'  # major.minor.patch, single digits, shown as is (About and release tag)
+VERSION = '1.3.1'  # major.minor.patch, single digits, shown as is (About and release tag)
 BETA = 0  # a pre-release's beta number (1-9), 0 for the release itself
 REPO = 'jackngzx/q2-neo'  # whose releases Network Update fetches (--update-repo) and release.py publishes
 # The updater's identity (firmware_v20.info and demo's version literal) must be 5 characters and
@@ -413,8 +413,11 @@ def default_config(config):
     # Stock's ends without a newline, so the first section a save added came out as NAVHIDE=0[Q2POD], which no read
     # finds: the first Q2 Pod setting saved after a reset was lost once.
     return config if config.endswith(b'\n') else config + b'\n'
-# toolsSetRtcTime's command, with its padding; -u keeps the RTC in UTC. See docs/internals.md#clock.
+# toolsSetRtcTime's and toolsGetRtcTime's commands, with their padding; -u keeps the RTC in UTC
+# across both writes and V1.39's boot-time toolsGetRtcTime() call in platform_init (0x520e18).
+# See docs/internals.md#clock.
 RTC_WRITE = (b'hwclock -w\0\0', b'hwclock -wu\0')
+RTC_READ = (b'hwclock -s\0\0', b'hwclock -su\0')
 # network_checkstatus's command once Wi-Fi connects (its digit at file offset 0x3852bd): stock turns
 # the radio's power save (LPS) off for the whole connection; 2 restores the driver's own default,
 # PS_MODE_MAX. See docs/internals.md#battery.
@@ -2390,7 +2393,10 @@ def build(zip_path, out, logo, dev=False, repo=REPO, stock_flac=False):  # pragm
     # About's FW. Version row reads it too (0x4c1220); ringnav_about shows STOCK_VERSION there instead.
     check(patched.count(b'V1.39\0') == 1, 'Version literal is not unique')
     patched = patched.replace(b'V1.39\0', version.encode()+b'\0')
+    check(patched.count(RTC_WRITE[0]) == 1, 'Unexpected RTC write command')
     patched = patched.replace(*RTC_WRITE)
+    check(patched.count(RTC_READ[0]) == 1, 'Unexpected RTC read command')
+    patched = patched.replace(*RTC_READ)
     check(patched.count(WIFI_LPS[0]) == 1, 'Unexpected Wi-Fi power save command')
     patched = patched.replace(*WIFI_LPS)
     check(re.search(r'\.pdr +PROGBITS +0+ +0*%x +0*%x ' % PDR, run('readelf', '-SW', demo)) and

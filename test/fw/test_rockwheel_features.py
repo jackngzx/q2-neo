@@ -670,6 +670,13 @@ def test_np_options_reopens_when_buried_under_another_page(fw):
     # Bury np_options_page under a sub-page and re-open: must close stale instance and open a new one.
     ui.window('playing_page')
     assert open_fn() == 1 and len(opened) == 2 and closed == [first]
+    # Section header bands must keep 26 px height (BUCKET_H) so settings_bucket_paint() draws them:
+    # list_view must NOT set item_height (which forces every child to 36 px in stock layout).
+    lv = next(c for c in opened[1].children if c.kind == 'list_view')
+    assert 'item_height' not in lv.props
+    view = next(c for c in lv.children if c.kind == 'scroll_view')
+    bands = [c for c in view.children if c.name == '_q2_bucket']
+    assert len(bands) == 2 and all(b.box[3] == 26 for b in bands)
 
 
 def test_np_mode_single_cb_guards_offscreen_and_reconciles_scrub_expiry(fw, st):
