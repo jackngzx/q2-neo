@@ -1,5 +1,8 @@
 # Changelog
 
+- **1.3.2**:
+  - **Album Cover Art & SD Storage Refresh Fix:** refreshes stock SD card storage state (`get_tfcard_memory`) once per mount in `ringnav_cardmount` whenever the card mounts after boot, is hot-swapped, or returns from USB Storage, fixing missing **Library → Albums** cover art (and `0.00 GB` storage reporting in **About**) caused by stock skipping every cover task while `g_sd_remain` stayed `0`.
+
 - **1.3.1**:
   - **Now Playing Options Headers Fix:** restores the **PLAYBACK** and **SETTINGS** section header bands on the **Now Playing Options** page (`np_options_page`) by letting each row and header keep its explicit height instead of forcing `item_height` across the list.
   - **RTC Clock Persistence Fix:** patches V1.39's boot-time RTC sync (`hwclock -s` → `hwclock -su`) to match Q2 Neo's UTC RTC writes (`hwclock -wu`), so the clock keeps accurate local time across shutdown and cold boot without Wi-Fi.

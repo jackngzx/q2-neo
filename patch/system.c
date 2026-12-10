@@ -12,6 +12,7 @@ static struct {
     int card_quiet; /* a Standby resumed at card_at: its card toasts are dropped (ringnav_cardmount)
                      */
     unsigned card_at;
+    int card_mem;   /* get_tfcard_memory() has refreshed g_sd_total/g_sd_remain for this mount */
     char state[96]; /* the state record last written (state_poll) */
     /* the boot logo's poll: last check, card seen mounted, its sync thread, its failure to toast */
     unsigned logo_at;
@@ -30,6 +31,20 @@ int ringnav_cardmount(void) {
         *(volatile char *)CARD_TOAST = 0;
     else
         pw.card_quiet = 0;
+    /* Stock calls get_tfcard_memory() only once, on check_cardmount_status's very first tick
+     * (last_tfstatus == -1). If the card mounts later (inserted after boot, hot-swapped, or
+     * remounted after USB Storage), g_sd_remain stays 0.0f and parse_albumcovertask_thd skips
+     * every album/artist/folder cover task (it gates on g_sd_remain > 0.1 GB). Refresh it once
+     * per mount once /mnt/mmc is mounted. */
+    if (g_usblink_status == 2 || access("/tmp/mmc_add", 4)) {
+        pw.card_mem = 0;
+    } else if (!pw.card_mem) {
+        unsigned card[36], mnt[36];
+        if (!__xstat(3, "/mnt/mmc", card) && !__xstat(3, "/mnt", mnt) && card[0] != mnt[0]) {
+            get_tfcard_memory();
+            pw.card_mem = 1;
+        }
+    }
     return result;
 }
 

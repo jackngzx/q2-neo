@@ -1729,6 +1729,56 @@ def test_a_standby_wake_drops_the_card_toasts(fw, st, power):
     assert toast.value == 1  # the window is over
 
 
+def test_ringnav_cardmount_refreshes_sd_memory_on_late_mount_and_remount(fw):
+    """Stock calls get_tfcard_memory() only on check_cardmount_status's first tick; a card
+    mounted later, hot-swapped, or returning from USB Storage must still refresh g_sd_remain so
+    parse_albumcovertask_thd does not skip every album cover task."""
+    present, mounted = [False], [False]
+    fw.mock('stock_cardmount_trampoline', lambda *_: 0)
+    fw.mock('fw_access', lambda path, *_: 0 if present[0] and C.string_at(path) == b'/tmp/mmc_add' else -1)
+
+    def xstat(ver, path, buf):
+        p = C.string_at(path)
+        dev = 2 if (p == b'/mnt/mmc' and mounted[0]) else 1
+        C.c_uint.from_address(buf).value = dev
+        return 0
+
+    fw.mock('fw___xstat', xstat)
+    check = fw.fn('ringnav_cardmount', C.c_int)
+    usb = fw.var('g_usblink_status', C.c_ubyte)
+    usb.value = 0
+
+    # Boot without card, then /tmp/mmc_add appears before /mnt/mmc finishes mounting.
+    check()
+    present[0] = True
+    check()
+    assert len(fw.calls('get_tfcard_memory')) == 0
+
+    # Once /mnt/mmc is mounted on a distinct device, refresh once and stay quiet on further ticks.
+    mounted[0] = True
+    check()
+    check()
+    assert len(fw.calls('get_tfcard_memory')) == 1
+
+    # Hot-swap (card removed then reinserted) refreshes again.
+    present[0] = False
+    mounted[0] = False
+    check()
+    present[0] = True
+    mounted[0] = True
+    check()
+    check()
+    assert len(fw.calls('get_tfcard_memory')) == 2
+
+    # USB Storage takes the card and returns it: refreshes again once USB Storage exits.
+    usb.value = 2
+    check()
+    usb.value = 0
+    check()
+    check()
+    assert len(fw.calls('get_tfcard_memory')) == 3
+
+
 def test_a_modal_dialogs_close_skips_a_dialog_already_freed(fw):
     """dialog_modal's close (DIALOG_CLOSE) closes its dialog while the window manager still holds it,
     and touches nothing once it is gone: stock's close read a freed dialog's parent (q2-crash.log)."""
